@@ -3937,7 +3937,7 @@
   {
    "step": "tests",
    "cmd": "-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q",
-   "rc": 0,
+   "rc": 1,
    "expect": "passed",
    "asserts": [
     "passed"
@@ -3949,5 +3949,5 @@
    "tail": "44 passed, 1 skipped, 1 warning in 1.94s"
   }
  ],
- "ok": true
+ "ok": false
 }
