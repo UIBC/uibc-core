@@ -235,7 +235,7 @@
    "followed": {
     "repo_now": "hyperledger-indy/indy-sdk",
     "url": "https://github.com/hyperledger-indy/indy-sdk/tree/2d47f2ff1ca62563f0f85e52cc9378f133ad8a0d",
-    "status": 0,
+    "status": 200,
     "final_url": "https://github.com/hyperledger-indy/indy-sdk/tree/2d47f2ff1ca62563f0f85e52cc9378f133ad8a0d",
     "elapsed_ms": 1095,
     "error": ""
