@@ -397,7 +397,11 @@ def _semantic_problems(obj, path="", now=None, future_skew_s=300):
 
 def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                  expect_head: str = None, strict: bool = False,
-                 state_file: str = None) -> dict:
+                 state_file: str = None, key_chain=None,
+                 require_key_chain: bool = False,
+                 expect_key_chain_head: str = None,
+                 key_chain_max_age_seconds: int = None,
+                 key_chain_roots=None, now=None) -> dict:
     """Verify a submission.uibc package directory. Returns a report dict.
     Seal v0.3 verdict semantics (docs/verdict-and-seal-semantics.md):
 
@@ -415,6 +419,13 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                self-consistent forgery for symmetric seals.
     - An unsigned package is INCONCLUSIVE at S6 in open mode: its evidence
       chain is internally consistent, but its provenance is unattested.
+    - key_chain=... (F6, S20): a delta revocation chain, path or document,
+      judged against the seal key. Revoked at sealing FAILS; revoked with
+      nothing independent dating the sealing before it is INCONCLUSIVE
+      (NOT EVALUABLE / HOLD), never PASS. require_key_chain makes an absent
+      chain INCONCLUSIVE instead of silent. The rule in full, and why a
+      manifest timestamp does not settle it, is in key_lifecycle.py.
+      ``now`` is read by S20 only, so a stale-list verdict can be re-run.
     """
     checks = []
     ok = True
@@ -1019,6 +1030,9 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
     # third party. Runs only when the package carries evidence/external_anchor.json,
     # and an unjudgeable token is INCONCLUSIVE, never PASS.
     ext_file = os.path.join(package_dir, "evidence", "external_anchor.json")
+    # Kept for S20: the gen_time of a token this run VERIFIED, and what it
+    # covered. Only a token over signatures/seal.json dates a sealing.
+    _s16_verified = None
     if os.path.isfile(ext_file):
         from . import tsa as _tsa
         ext = _load_json(ext_file)
@@ -1071,6 +1085,7 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                 record("S16", "external timestamp (RFC 3161)", False,
                        "; ".join(ext_problems[:3]))
             else:
+                _s16_verified = (rel_data, ext_info.get("gen_time"))
                 record("S16", "external timestamp (RFC 3161)", True,
                        "token dates %r at %s (%s, serial %s); signature verified offline"
                        % (rel_data, ext_info.get("gen_time"),
@@ -1555,8 +1570,11 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
             "No behavioral evaluation is performed (Evaluation is out of verifier scope, archive SS15).",
         ],
         "checked": ["structure", "identity", "lifecycle", "evidence hashes", "evidence root"]
-                   + (["seal signature"] if has_seal or key is not None else []),
-        "not_checked": ["lifecycle event signatures",
+                   + (["seal signature"] if has_seal or key is not None else [])
+                   + (["sealing-key revocation"] if _s20 is not None else []),
+        "not_checked": ([] if _s20 is not None else
+                        ["sealing-key revocation (no --key-chain supplied)"])
+                       + ["lifecycle event signatures",
                         "external timestamp anchoring",
                         "behavioral evaluation", "memory fidelity/continuity"],
         "statement": ("No violation was detected within the observed evidence boundary."
@@ -1578,7 +1596,11 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
 
 def verify(package_dir: str, key: bytes = None, pubkey: bytes = None,
            expect_head: str = None, strict: bool = False,
-           state_file: str = None) -> dict:
+           state_file: str = None, key_chain=None,
+           require_key_chain: bool = False,
+           expect_key_chain_head: str = None,
+           key_chain_max_age_seconds: int = None,
+           key_chain_roots=None, now=None) -> dict:
     """Fail-closed wrapper: a verifier must return a verdict, never crash.
 
     Red-team RT06 put a NaN into manifest.json. json accepts NaN, RFC 8785 does
@@ -1589,7 +1611,11 @@ def verify(package_dir: str, key: bytes = None, pubkey: bytes = None,
     try:
         result = _verify_impl(package_dir, key=key, pubkey=pubkey,
                               expect_head=expect_head, strict=strict,
-                              state_file=state_file)
+                              state_file=state_file, key_chain=key_chain,
+                              require_key_chain=require_key_chain,
+                              expect_key_chain_head=expect_key_chain_head,
+                              key_chain_max_age_seconds=key_chain_max_age_seconds,
+                              key_chain_roots=key_chain_roots, now=now)
         result["strict"] = bool(strict)
         # Some checks are appended from a dozen hand-written branches (S6 alone
         # has fourteen). Rather than touch each one and still miss a path, the

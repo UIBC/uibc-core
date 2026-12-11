@@ -13,13 +13,13 @@
 | S3 | lifecycle state machine + semantics | 是 | 13 | 1 | 27 |
 | S4 | evidence integrity | 是 | 36 | 3 | 57 |
 | S5 | evidence root | 是 | 16 | 3 | 41 |
-| S6 | seal signature | 是 | 29 | 1 | 48 |
+| S6 | seal signature | 是 | 30 | 1 | 49 |
 | S7 | evidence index metadata | 否 | 8 | 1 | 22 |
 | S8 | package checkpoint head | 否 | 10 | 2 | 34 |
-| S9 | head pinned out-of-band | 否 | 16 | 1 | 48 |
+| S9 | head pinned out-of-band | 否 | 17 | 1 | 49 |
 | S10 | attestation closure declared | 否 | 7 | 2 | 14 |
 | S11 | strict serialization | 是 | 9 | 1 | 24 |
-| S12 | timestamp and identifier strictness | 是 | 14 | 2 | 25 |
+| S12 | timestamp and identifier strictness | 是 | 15 | 2 | 25 |
 | S13 | merkle inclusion proofs | 否 | 11 | 4 | 17 |
 | S14 | strict base64 | 否 | 5 | 2 | 11 |
 | S15 | anchor event resolution | 否 | 8 | 4 | 16 |
@@ -28,7 +28,7 @@
 | S18 | policy artefact resolution | 否 | 11 | 2 | 21 |
 | S19 | freshness state | 否 | 10 | 1 | 25 |
 
-出厂包判定：`INCONCLUSIVE`，走到 8/20 项（未签名的包停在 S6，后面不越过去）。
+出厂包判定：`INCONCLUSIVE`，走到 8/21 项（未签名的包停在 S6，后面不越过去）。
 
 **每项检查都至少有一个测试文件提到**。
 
