@@ -75,8 +75,13 @@ SPEC = {
     "max_state": "VERIFIED",
     "not_checked": (
         "that the directory server accepted the operation (registry fact)",
-        "that the rotation key held the authority it claims at the time of signing",
+        "that the log handed over is the whole log: a server that withholds later "
+        "operations leaves a prefix that still verifies",
         "that any handle or at:// name resolves to this DID",
+        "the ordering rule among rotation keys (the first is highest authority): a "
+        "walk accepts any key in force, not only the first",
+        "which of a legacy genesis's signingKey and recoveryKey may sign which "
+        "operation: both are keys of that identity, and the split is registry policy",
     ),
 }
 
@@ -287,6 +292,18 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
     try:
         if genesis:
             _split(did)
+        if not isinstance(operation, dict):
+            raise PlcError("an operation is an object")
+        kind = operation.get("type")
+        if kind not in OPERATION_TYPES:
+            raise PlcError("type %r is not one of %s" % (kind, ", ".join(OPERATION_TYPES)))
+        if kind == "plc_tombstone":
+            raise PlcError("a tombstone retires a DID; it only means something at the end of "
+                           "a log, so walk the log with verify_log")
+        size = len(encode_dag_cbor(operation))
+        if size > MAX_OPERATION_BYTES:
+            raise PlcError("this operation encodes to %d bytes, over the specification's %d-byte "
+                           "cap" % (size, MAX_OPERATION_BYTES))
         cid = operation_cid(operation)
     except PlcError as exc:
         result["detail"] = str(exc)
@@ -312,7 +329,7 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
     try:
         signature = _decode_signature(operation.get("sig"))
         digest = unsigned_digest(operation)
-        keys = rotation_key_authority(operation)
+        keys = authority_keys(operation)
         signer = None
         for key in keys:
             try:
@@ -324,7 +341,7 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
             except Exception:
                 continue
         if signer is None:
-            result["detail"] = ("the signature verifies under none of the %d rotation keys "
+            result["detail"] = ("the signature verifies under none of the %d keys "
                                 "the operation itself names" % (len(keys),))
             return result
         # a rotation key signs either with the op's own key material or earlier
@@ -336,34 +353,260 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
     result["proven"].append(
         "the operation is signed by one of the rotation keys it names, low-S, over the "
         "DAG-CBOR bytes without 'sig'")
+    result["proven"].append("the signature covers prev, so a rewritten link cannot keep it")
     result["state"] = "VERIFIED"
     result["detail"] = ("self-consistent: the identifier is this operation's digest and the "
-                        "operation is signed by %s; the directory's acceptance of it, that "
-                        "key's authority at the time, and any handle binding remain unchecked"
+                        "operation is signed by %s; whether that key held authority at the "
+                        "time is a question for the whole log (see verify_log), and the "
+                        "directory's acceptance and any handle binding remain unchecked"
                         % (result["signer"],))
     return result
 
 
-def log_is_a_chain(operations, did=None):
-    """Walk a whole operation log offline: every CID, every signature, every `prev`."""
+#: Three object types appear in a log: the regular operation, the tombstone that
+#: ends it, and the deprecated `create` genesis that the registry still returns.
+OPERATION_TYPES = ("plc_operation", "create", "plc_tombstone")
+
+#: The specification caps an operation at 7500 bytes of DAG-CBOR (an anti-abuse
+#: limit, still the current value); nothing here enforced it before round 74.
+MAX_OPERATION_BYTES = 7500
+
+#: The deprecated genesis format's fields, verbatim from the specification, and
+#: still required: "validating software needs to support that format", because
+#: the identifiers of many existing DIDs hash the old bytes.
+LEGACY_CREATE_FIELDS = ("type", "signingKey", "recoveryKey", "handle", "service", "prev", "sig")
+
+#: Fields every regular operation carries.
+COMMON_FIELDS = ("type", "rotationKeys", "verificationMethods", "alsoKnownAs", "services")
+
+
+def operation_kind(operation, state_keys=None, index=0):
+    """create / update / rotate / tombstone, derived from the bytes.
+
+    Nothing in a regular operation says which of the three it is: a genesis has
+    `prev: null`, and a rotation is an operation with a `prev` whose `rotationKeys`
+    differ from the state before it. The two special types do say: `create` is the
+    deprecated genesis, `plc_tombstone` ends the log.
+    """
+    if operation.get("type") == "plc_tombstone":
+        return "tombstone"
+    if index == 0:
+        return "create"
+    if state_keys is not None and operation.get("rotationKeys") != state_keys:
+        return "rotate"
+    return "update"
+
+
+def authority_keys(operation):
+    """The keys an operation lists, in the form this module can check against.
+
+    A regular operation lists `rotationKeys`. The deprecated genesis lists
+    `recoveryKey` and `signingKey` instead; both are keys of that identity, and
+    which of the two may sign what is a policy question the bytes do not answer,
+    so both are taken as authority here and the split is named in `not_checked`.
+    """
+    if operation.get("type") == "create":
+        keys = []
+        for field in ("recoveryKey", "signingKey"):
+            value = operation.get(field)
+            if not isinstance(value, str) or not value.startswith("did:key:z"):
+                raise PlcError("the legacy genesis's %r is not a did:key value" % field)
+            keys.append(value)
+        return keys
+    return rotation_key_authority(operation)
+
+
+def _check_shape(operation, position):
+    """Shape and size, before any signature is looked at."""
+    if not isinstance(operation, dict):
+        raise PlcError("operation %d is not an object" % position)
+    kind = operation.get("type")
+    if kind not in OPERATION_TYPES:
+        raise PlcError("operation %d has type %r; the specification defines %s"
+                       % (position, kind, ", ".join(OPERATION_TYPES)))
+    if operation.get("sig") is None:
+        raise PlcError("operation %d carries no 'sig'" % position)
+    try:
+        size = len(encode_dag_cbor(operation))
+    except PlcError as exc:
+        raise PlcError("operation %d cannot be encoded: %s" % (position, exc))
+    if size > MAX_OPERATION_BYTES:
+        raise PlcError("operation %d encodes to %d bytes, over the specification's %d-byte cap"
+                       % (position, size, MAX_OPERATION_BYTES))
+    if kind == "plc_tombstone":
+        if operation.get("prev") is None:
+            raise PlcError("operation %d is a tombstone with no 'prev'" % position)
+        return kind
+    if kind == "create":
+        for field in LEGACY_CREATE_FIELDS:
+            if field not in operation:
+                raise PlcError("operation %d is a legacy create without %r" % (position, field))
+        if operation.get("prev") is not None:
+            raise PlcError("operation %d is a legacy create with a prev" % position)
+        return kind
+    for field in COMMON_FIELDS:
+        if field not in operation:
+            raise PlcError("operation %d carries no %r" % (position, field))
+    keys = operation.get("rotationKeys")
+    if not isinstance(keys, list) or not keys:
+        raise PlcError("operation %d's rotationKeys is not a list of did:key strings"
+                       % position)
+    for key in keys:
+        if not isinstance(key, str) or not key.startswith("did:key:z"):
+            raise PlcError("operation %d lists a rotation key that is not a did:key; "
+                           "rotationKeys must be a list of did:key strings" % position)
+    if position and operation.get("prev") is None:
+        raise PlcError("operation %d carries no 'prev'" % position)
+    if not position and operation.get("prev") is not None:
+        raise PlcError("operation %d is a genesis carrying a prev; a log's first operation "
+                       "has none" % position)
+    return kind
+
+
+def _verify_under(key_did, signature, digest):
+    """True if this signature verifies under this key; refusals propagate as False only
+    for 'wrong key', never for 'unreadable bytes'."""
+    try:
+        _verify_with(key_did, signature, digest)
+    except PlcError as exc:
+        if "out of range" in str(exc) or "low-S" in str(exc):
+            raise
+        return False
+    except Exception:
+        return False
+    return True
+
+
+def verify_log(did, operations, published_cids=None):
+    """Walk a whole operation log offline, taking authority from the state before each op.
+
+    The walker in round 63 verified each operation's signature against the rotation
+    keys **the operation itself** names, so an operation that restates its own
+    `rotationKeys` authorised itself. Authority comes from the previous state here:
+    a key rotated away cannot sign what follows, no matter what the operation claims.
+
+    Rules applied, all of them from the specification or from arithmetic:
+
+    * the first operation is a genesis: `prev: null`, regular or the deprecated
+      `create` form, and the identifier must be that operation's digest;
+    * every later operation names `prev` = the CID of the one before it;
+    * every signature verifies under a key in the *previous* state's keys (the
+      genesis uses the keys it lists, since there is none before it);
+    * rotation authority moves only through an operation whose `rotationKeys` changed;
+    * a tombstone is a legitimate last operation -- it clears the data and retires
+      the DID -- and nothing may follow it;
+    * an operation repeated in the log is not a chain;
+    * an operation over 7500 DAG-CBOR bytes is refused, as the specification says.
+
+    Not applied, and named in the result: the ordering rule among rotation keys
+    (first = highest authority) is a registry convention, and this walker accepts
+    any key in force; which of a legacy genesis's two keys may sign what is policy,
+    not bytes; and whether the log handed over is the whole log.
+    """
+    result = {"did": did, "state": "INVALID", "detail": "", "operations": 0, "steps": [],
+              "rotation_keys": None, "tombstoned": False,
+              "not_checked": list(SPEC["not_checked"])}
     if not isinstance(operations, list) or not operations:
-        raise PlcError("an operation log is a non-empty list")
-    previous = None
-    verdicts = []
+        result["detail"] = "an operation log is a non-empty list"
+        return result
+
+    state_keys = None
+    previous_cid = None
+    seen_cids = set()
+    tombstoned = False
     for index, operation in enumerate(operations):
-        verdict = verify_operation(did if index == 0 and did else None, operation,
-                                   genesis=(index == 0) and did is not None)
-        if verdict["state"] != "VERIFIED":
-            verdict["position"] = index
-            return {"state": "INVALID", "position": index, "detail": verdict["detail"],
-                    "verdicts": verdicts + [verdict]}
-        if index:
-            if operation.get("prev") != previous:
-                return {"state": "INVALID", "position": index, "verdicts": verdicts + [verdict],
-                        "detail": "operation %d points at %r, but the operation before it hashes "
-                                  "to %r" % (index, operation.get("prev"), previous)}
-        previous = verdict["cid"]
-        verdicts.append({"position": index, "cid": verdict["cid"], "signer": verdict["signer"]})
-    return {"state": "VERIFIED", "detail": "a log of %d operations: CIDs reproduced, prev links "
-            "matched, every signature verified under a rotation key the operation names"
-            % (len(operations),), "verdicts": verdicts}
+        step = {"position": index, "type": None, "cid": None, "signer": None}
+        try:
+            if tombstoned:
+                raise PlcError("operation %d follows a tombstone; the log ends there" % index)
+            kind_field = _check_shape(operation, index)
+            if kind_field == "plc_tombstone" and index == 0:
+                raise PlcError("a log begins with a tombstone, which retires a DID that "
+                               "must already exist")
+            if kind_field == "create" and index:
+                raise PlcError("operation %d is a second legacy create" % index)
+            if index and operation.get("prev") != previous_cid:
+                raise PlcError("operation %d points at %r, but operation %d hashes to %r"
+                               % (index, operation.get("prev"), index - 1, previous_cid))
+            cid = operation_cid(operation)
+            step["cid"] = cid
+            if index == 0 and did is not None and identifier_from_operation(operation) != did:
+                raise PlcError("the genesis digest gives %s, not %s: the operation in hand is "
+                               "not the one that created this identifier"
+                               % (identifier_from_operation(operation), did))
+            if cid in seen_cids:
+                raise PlcError("operation %d repeats an operation already in this log" % index)
+            if published_cids is not None and published_cids[index] != cid:
+                raise PlcError("operation %d hashes to %s, not the published %s"
+                               % (index, cid, published_cids[index]))
+            signature = _decode_signature(operation.get("sig"))
+            digest = unsigned_digest(operation)
+            authority = authority_keys(operation) if index == 0 else state_keys
+            if not isinstance(authority, list) or not authority:
+                raise PlcError("operation %d has no rotation key in force before it" % index)
+            signer = None
+            for key in authority:
+                if _verify_under(key, signature, digest):
+                    signer = key
+                    break
+            if signer is None:
+                raise PlcError("operation %d's signature verifies under none of the %d keys in "
+                               "force before it%s"
+                               % (index, len(authority),
+                                  " (the operation itself names others, and self-naming "
+                                  "confers no authority)" if index else ""))
+            # the kind is read before the state moves: reading it after would make
+            # every rotate look like the update that follows it
+            kind = "tombstone" if kind_field == "plc_tombstone" else operation_kind(
+                operation, state_keys, index)
+            if index == 0:
+                state_keys = authority
+            elif kind == "tombstone":
+                tombstoned = True
+            elif kind == "rotate":
+                state_keys = authority_keys(operation)
+            step["type"] = kind
+            step["signer"] = signer
+        except PlcError as exc:
+            step["detail"] = str(exc)
+            result["steps"].append(step)
+            result["detail"] = "operation %d: %s" % (index, exc)
+            return result
+        seen_cids.add(step["cid"])
+        previous_cid = step["cid"]
+        result["steps"].append(step)
+
+    result["state"] = "VERIFIED"
+    result["operations"] = len(operations)
+    result["rotation_keys"] = state_keys
+    result["tombstoned"] = tombstoned
+    result["detail"] = ("a log of %d operations: genesis first, every prev link matched, every "
+                        "signature verified under the keys in force at that point%s"
+                        % (len(operations),
+                           ", and it ends with a tombstone that retire the DID" if tombstoned
+                           else ""))
+    result["proven"] = [
+        "the identifier is the genesis operation's digest",
+        "each operation's CID is reproduced from its own bytes",
+        "each signature is under a key that held authority before the operation",
+        "rotation authority moved only through an operation whose rotationKeys changed",
+    ]
+    if tombstoned:
+        result["proven"].append("the log ends with a tombstone signed by a key in force before it")
+    return result
+
+
+def log_is_a_chain(operations, did=None):
+    """Walk a whole operation log offline: every CID, every signature, every `prev`.
+
+    Kept for callers of round 63's name; it now delegates to `verify_log`, because
+    the version that lived here checked signatures against the keys the operation
+    itself names -- see the note in `verify_log`.
+    """
+    if did is None:
+        raise PlcError("a log walk needs the identifier it is supposed to belong to")
+    verdict = verify_log(did, operations)
+    verdict["verdicts"] = verdict["steps"]
+    if verdict["state"] != "VERIFIED":
+        verdict["position"] = verdict["steps"][-1]["position"] if verdict["steps"] else 0
+    return verdict
