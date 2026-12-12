@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-12T21:58:17Z",
- "tree_sha256": "a2770374fe3153ff7ade1d598c011f5a3ca4ba738e456e0e9ca58293ec9f69b6",
+ "generated_at": "2026-12-12T22:03:37Z",
+ "tree_sha256": "0ba35b286dbbfa3822dae3546873bb1ad79d6138b81a8e8d5ddfc8a1a9b70126",
  "files_hashed": 3300,
- "content_sha256": "3d7beaae5d26557a0e572ac0696bb0d1946d072826f4268d1693ad0a071f7f22",
+ "content_sha256": "354eaddfea1f449c6368224aaf88675ca22bde11c560b056e57353bf5b520fc2",
  "content_files": 3300,
- "content_lf_sha256": "27b19f9c07ef28a5a018587956dcd81ddd3b5cd2a2795649dd2fcf74b8e683da",
+ "content_lf_sha256": "6198448ae0144da14e71ed4d627e398a7d7f704897eaf73eb37842ed2ee74ea9",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "25a807a9e93d720cc223a143d7669fbd27cbbc2df19d0d475dfae196f5896e21",
+  "sha256": "34e17c220407ffd05e1c25ad7ede1d44667119fecb5684fa26e7fd4703342536",
   "entries": 3300
  },
  "files_manifest_lf": {
@@ -1103,7 +1103,7 @@
   "docker/verify-env.pins": "9a189a164c74cac52ee4b6775a824212e02f501a4b737a5a094df43b19640125",
   "docs/ABSENCE.md": "7139ecd70a83e8f1dc3c59c347e5c4d4a215b43476b3f34ede1edce6048ca77a",
   "docs/ACCEPT-REFUSE-BOUNDARY.md": "228f1f381c00b21d5cbb3f4123656e019e432a082a78c467f84d8309f6392340",
-  "docs/ACCESSIBILITY.md": "c2555e3ca8373340fd4788c45a73101730351d58eeb1c123e52c7a6f27539dd6",
+  "docs/ACCESSIBILITY.md": "b1385dc63b32765140b6b240c4693382202c59cab938911bf7721ecd79813083",
   "docs/ACCESSIBILITY.zh-CN.md": "1e5bb296d8cd2eebb4f9e58f7d7a10013091fbdbb041fd9e3725133528f35fc5",
   "docs/ACCOUNT-GATE.md": "b2620d53eff206abc79a52b6acf9c6d16f9dc7bb2e4c54bc658d554e77ee8d76",
   "docs/ACPS-SPEC-IN-HAND.md": "df18882776b72e40e4f0261f7f2509eaadee3e2690f747ab44b0d814748b16c8",
@@ -1274,7 +1274,7 @@
   "docs/GLOSSARY.zh-CN.md": "d377c23dec5d42f0ac3046fb6561339341698a29f864536296bfe2d1aa0035d7",
   "docs/GROUNDS.md": "85116fcc348182316ca78f347f12317cee26b7ca40330484d7cc3bb40faa7f0a",
   "docs/GROUP-SEMANTICS-RECONCILE.md": "245f0b246ee403a6c6ec5a4bc22aec95055c8b21c912e773970643e602d13f25",
-  "docs/I18N-DRIFT.md": "47c0df9d946fdd7b9701ef305e646989241927e947907c25163fb27ca4062216",
+  "docs/I18N-DRIFT.md": "9a16b58a0253a2d6d7777b48fa32503a165fb4e36a8a867b96a118c30db40df2",
   "docs/ID-SPACES.md": "bf565a323f5ed75ec57c727e6db409c79aa83b8e6a28932bfc2d06984c8f5534",
   "docs/IDENTITY-ADAPTER.md": "6adf6b0d7c19ef1df8416bb82d25c6f8b18d55c39873a3491e73ffbcaeb92d3e",
   "docs/IDENTITY-MAPPING.md": "3e455fc34fd50fa8dbd4aa228b208cafba6b664e688962b78891e2168af564be",
@@ -2072,7 +2072,7 @@
   "fuzz/README.md": "1392f53ca3e873e726a00e483a746003cc2f4ab9e6c2ea79b69261255155fe8b",
   "fuzz/fuzz_jcs.py": "7513933abfb0445d4dd7214b72fcdff6962eca85c36c6b29107916f41bfbe7ec",
   "governance/acceptance.json": "01634a6d7eff7cf16766880b3275c9a78d2abac1d75ecdea39afdb42380a29bd",
-  "governance/access-report.json": "93967ad735cf037800a29970ea6357bc55a8622cb73e252ebbd603246e785e3c",
+  "governance/access-report.json": "0a8d553ca5845f6cf5d42128808109c06891be7f66d2b429f4efc525063537f7",
   "governance/adapters.json": "688490118d06931f64d259218ef65799062d840c718a1ee55917a46669d5930e",
   "governance/adoption.json": "e0cc199a9773bbe00fab47fab44e718a56923ba73611eff50e39d6ae34741035",
   "governance/attack-sim.json": "a9e424c849a3e6d04d2daf06cf9cc0bac22023bb9adf154c7805e152927b4e99",
@@ -3457,7 +3457,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.7,
+   "seconds": 1.1,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
@@ -3472,7 +3472,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 1.2,
+   "seconds": 1.3,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3486,7 +3486,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
@@ -3500,9 +3500,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 9.2,
+   "seconds": 11.9,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 8.26s"
+   "tail": "45 passed in 10.73s"
   }
  ],
  "ok": true
