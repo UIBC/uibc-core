@@ -1,0 +1,34 @@
+{
+  "schema": "uibc-container-run/v1",
+  "commit": "fdf9f891a22c7f18e5758734ed21180e775c5257",
+  "run": {
+    "id": "49036481426",
+    "job": "container-check",
+    "url": "https://github.com/UIBC/uibc-core/actions/runs/49036481426"
+  },
+  "image": {
+    "id": "sha256:1926f9167c8e214e9578a69ca08644cf6b3f2e907edb698042f89fd5ad24f537",
+    "base_pin_sha256": "7d86313e7a5d85b6252dfe4d42b5612cab2da28fafb200d739232d332516f7c5",
+    "node_pin_sha256": "55e38d9c59c4e382727b0b2728f17daedbc1ca9d8804dacba5bc953c22b05f2c",
+    "env_pins_sha256": "9a189a164c74cac52ee4b6775a824212e02f501a4b737a5a094df43b19640125"
+  },
+  "container": {
+    "uid": "10001",
+    "user": "uibc",
+    "writable": [
+      "/repo",
+      "$HOME"
+    ]
+  },
+  "steps": {
+    "gate": "PASS",
+    "parity": "PASS",
+    "demo": "PASS",
+    "tests": "PASS"
+  },
+  "second_impl": "VERDICT: TREE OK",
+  "log_sha256": "d637f9975b1d9d3b59159cbdf44457571b073c0a27d346cb388c0f09c0824025",
+  "fingerprint": "480a998f1f9d8383dab6aa74d71a284238c0598a9dcba23d927d49032173dfc4",
+  "fingerprint_files": 6,
+  "recorded_on": "github-actions ubuntu-latest"
+}

@@ -6,7 +6,7 @@
 > was executed on one machine, and it names the criteria that no amount of
 > reading can settle: whether a stranger can do this alone.
 
-**PARTIAL**: 9 MET / 1 PARTIAL / 2 NOT_MET, 12 criteria
+**PARTIAL**: 9 MET / 2 PARTIAL / 1 NOT_MET, 12 criteria
 
 ## Criteria
 
@@ -18,7 +18,7 @@
 | `DOCS_EIGHT_ROLES` | MET | 8/8 English pages, 8/8 zh-CN pages |  |
 | `ZERO_INSTALL_OFFLINE` | MET | `python -S -m uibc_core.cli demo` with sockets refused |  |
 | `PACKAGE_INSTALL_OFFLINE` | MET | wheel built by the standard library, installed into a fresh venv with --no-index --no-deps; the source path still needs a build backend |  |
-| `DOCKER_TESTED` | NOT_MET | the image was never built here: that needs a daemon and a deliberate decision, neither of which this gate has | the image was never built on a machine with a docker daemon |
+| `DOCKER_TESTED` | PARTIAL | a machine with a daemon built the image from these build inputs and ran the four steps inside it; the receipt survives its own checks against them, and says nothing about whether the source has moved since | built elsewhere, not here: the run id, the image id and the log hash are quoted from another machine and no offline reader can tell a produced receipt from a pasted one; the receipt covers the build inputs, not the source |
 | `EXAMPLE_DATASET` | MET | 3 case(s), 3 as expected |  |
 | `ONE_CLICK_REPORT` | MET | tools/quick_report.py produced 5 step(s) |  |
 | `RESOURCE_FLOOR` | MET | a low-resource mode exists: ceiling 8 MB of Python allocations enforced, peak flat as evidence grows 1 MB -> 16 MB (measured=True) and as packages grow 1 -> 12 (measured=True), and the run refuses to answer when the ceiling would be crossed (measured=True) |  |
@@ -47,6 +47,8 @@ Only cross-machine facts are kept here. Exit codes, megabyte peaks and the prese
 
 present=True, digest pinned=True, non-root user=True, executed=False — the image was never built here: that needs a daemon and a deliberate decision, neither of which this gate has
 
+A machine with a daemon built this image and ran the four steps inside it: run `https://github.com/UIBC/uibc-core/actions/runs/49036481426`, image `sha256:1926f9167c8e`, commit `fdf9f891a22c`. The record is believed only while the fingerprint of `docker/`, `uibc_core/` and `tools/outsider_rerun.py` still matches this tree — change a byte of any of them and this paragraph turns into a gap.
+
 ## Documents and languages
 
 | role | English | zh-CN |
@@ -67,6 +69,6 @@ Ambiguity reports on file: 1: A1
 ## What this page cannot claim
 
 - that anyone outside this repository has followed the guide;
-- that the Docker path works — it was never built here;
+- that the container receipt was produced rather than pasted: the run id, the image id and the log hash come from a machine this gate is not on, and no offline reader can tell the difference;
 - that `pip install` works offline from source on a host without a build backend;
 - that a translation is correct. One page is declared a translation; the rest are declared summaries, and a summary is not a spec.
