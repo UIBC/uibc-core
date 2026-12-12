@@ -34,7 +34,7 @@ is why <code>--check</code> trusts the digest and only asks the count as a secon
 opinion.</p>
 
 <h2>The four steps it reruns</h3>
-<table><tr><th>step</th><th>exit</th><th>result</th></tr><tr><td><code>gate</code></td><td>0</td><td>ok</td></tr><tr><td><code>parity</code></td><td>0</td><td>ok</td></tr><tr><td><code>demo</code></td><td>0</td><td>ok</td></tr><tr><td><code>tests</code></td><td>1</td><td>FAILED</td></tr></table>
+<table><tr><th>step</th><th>exit</th><th>result</th></tr><tr><td><code>gate</code></td><td>0</td><td>ok</td></tr><tr><td><code>parity</code></td><td>0</td><td>ok</td></tr><tr><td><code>demo</code></td><td>0</td><td>ok</td></tr><tr><td><code>tests</code></td><td>0</td><td>ok</td></tr></table>
 
 <h2>The ten gates</h3>
 <table><tr><th>gate</th><th>what it holds</th></tr><tr><td><code>own-corpus-receipt</code></td><td>tools/measure_own_corpus.py --check</td></tr><tr><td><code>coverage-picture</code></td><td>tools/build_corpus_sweep_svg.py --check</td></tr><tr><td><code>two-ruler-picture</code></td><td>tools/build_same_ruler_svg.py --check</td></tr><tr><td><code>reach-ladder-picture</code></td><td>tools/build_reach_ladder_svg.py --check</td></tr><tr><td><code>ledger-invariants</code></td><td>tools/build_upstream_ledger.py --selftest</td></tr><tr><td><code>claims-vs-receipts</code></td><td>tools/audit_claims_receipts.py</td></tr><tr><td><code>evidence-index</code></td><td>tools/build_evidence_index.py --check</td></tr><tr><td><code>vendored-corpus</code></td><td>tools/verify_vendored_corpus.py --check</td></tr><tr><td><code>outsider-receipt</code></td><td>tools/outsider_rerun.py --check</td></tr><tr><td><code>tree-digest-second-impl</code></td><td>tools/tree_digest_second_impl.py --check</td></tr></table>
@@ -60,10 +60,10 @@ ships in the repository.</p>
 
 <script id="snap" type="application/json">
 {
- "generated_at": "2026-12-12T23:33:37Z",
- "tree_sha256": "d7945d038c1ed79fb5cef7a256e660c9d77f26847a52af2fbae4e25ec7b1ff16",
- "content_sha256": "6bdfa9d5ded27f7d699fb90ab7a848f4c8549aca1ebadeefee5c2cf876c7388a",
- "content_lf_sha256": "550bfb518b894f8f855a6d1a3cc02f4298a296df3b9c955768df7bdb2a9c48d3",
+ "generated_at": "2026-12-12T23:44:24Z",
+ "tree_sha256": "bd8eba6315f14e42e793ad536b418f9a57650144f680b6681bf4fff25d2440eb",
+ "content_sha256": "bedf9a64bf2f2fc75becfeafd06662349f2db92699d49d26f823a278b9d29d66",
+ "content_lf_sha256": "0f0f502132ad88bda5194ae3c278cde55f7ae14712c23fda43c90cbdd3fc2ae6",
  "delivery": "commit",
  "files_hashed": 3303,
  "steps": [
@@ -84,8 +84,8 @@ ships in the repository.</p>
   },
   {
    "step": "tests",
-   "ok": false,
-   "rc": 1
+   "ok": true,
+   "rc": 0
   }
  ],
  "gates": [
@@ -130,7 +130,7 @@ ships in the repository.</p>
    "what": "tools/tree_digest_second_impl.py --check"
   }
  ],
- "receipt_ok": false,
+ "receipt_ok": true,
  "parity": {
   "repos": 41,
   "best_repo": "sphereon-opensource/ssi-sdk",

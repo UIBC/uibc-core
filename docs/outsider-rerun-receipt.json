@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-12T23:33:37Z",
- "tree_sha256": "d7945d038c1ed79fb5cef7a256e660c9d77f26847a52af2fbae4e25ec7b1ff16",
+ "generated_at": "2026-12-12T23:44:24Z",
+ "tree_sha256": "bd8eba6315f14e42e793ad536b418f9a57650144f680b6681bf4fff25d2440eb",
  "files_hashed": 3303,
- "content_sha256": "6bdfa9d5ded27f7d699fb90ab7a848f4c8549aca1ebadeefee5c2cf876c7388a",
+ "content_sha256": "bedf9a64bf2f2fc75becfeafd06662349f2db92699d49d26f823a278b9d29d66",
  "content_files": 3303,
- "content_lf_sha256": "550bfb518b894f8f855a6d1a3cc02f4298a296df3b9c955768df7bdb2a9c48d3",
+ "content_lf_sha256": "0f0f502132ad88bda5194ae3c278cde55f7ae14712c23fda43c90cbdd3fc2ae6",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "7b954312606144d35f481233564ca61c31f9b25db96d25feaafc7f1fbc3b2a5e",
+  "sha256": "41dc76b768c87085f493eac0b3a69a623f681b310cb743f26d1490965615c3b7",
   "entries": 3303
  },
  "files_manifest_lf": {
@@ -1359,7 +1359,7 @@
   "docs/REASON-COVERAGE.md": "0d3e87a97374cac9c19660999b4c0d757d6a8b6d7c484aca5e5d4296d58d7c65",
   "docs/REASON-LOCATOR.md": "c53aee2a091e94a037a97cbbf18d6a9fc57fc92305a605ff0c306802a8f47000",
   "docs/RECEIPT-FORMAT.md": "8f770a5b403bd8175b20f04a916518d79824133131a92279a6bb71b488f1baad",
-  "docs/REFS-DIRECT.md": "81671b9d2e53b1c7247f5d3eee4ba61e755660bbfbbb131b1f69769c892bb6ee",
+  "docs/REFS-DIRECT.md": "bd490bb5388f7f061ffa22deeadb915fb477d32422a1af7a973aa25ed51fba92",
   "docs/REFUSED-FLAG-RECONCILE.md": "b58b53aeceeafdcf032b52430f80d3578e1ef441dfd95ae5bb05ab02b13bc276",
   "docs/REGISTRY-CENSUS.json": "9e54594963b1b35ddc5c1a1b4b0418432f67366844b6ff21fc70ea14ee951612",
   "docs/REGISTRY-CENSUS.md": "eb4b3be6de146c3ab5e3f5f342481cf83b1c047854aa19b41bb3bff1150d57c0",
@@ -1541,7 +1541,7 @@
   "docs/platform-suite-readings.json": "7ea18108bd6a42337b95ce230e94fbff41cfc7698fa41dd6a33bcee680cd2703",
   "docs/prepush-sdist-report.json": "70547ae2d47982f95225a0956ba2eb180b5caf16da44178c6e08dac77fb85ff9",
   "docs/pypi-0.3.0-release.md": "5e279a6d5e02479441a57809da643b15d013e6fb0f9b4e277e2508024b8bffab",
-  "docs/refs-report.json": "a489c94401f467e2c75dafb82b50c9f1539290a774d88f881929d8d1bb423d23",
+  "docs/refs-report.json": "7488d395387897b14295cd0ef0953a00d2687ce750081c6de57de93b5eb4b64b",
   "docs/repro-axis-snapshot-20261202T0253Z.json": "520008012ae8084d7716c31acd0b4b9328cd0596bc5cb3250c6e4744a75b7c71",
   "docs/repro-axis-snapshot-20261202T0743Z.json": "b197bfa61aee1d3fb9fd968f31d1d699b038636c8f42c65860f5fc185036fef3",
   "docs/repro-axis-snapshot-20261202T0808Z.json": "e70f548c6c5340356c110d6a74ca0c36d8f1490f791f24842f9d50b7ba4a34d8",
@@ -2133,7 +2133,7 @@
   "governance/supply-report.json": "49f751a633e0b6ff7750875eb00f60f1be51c36e773b19ee820161f7fc8771d9",
   "governance/tasks.json": "1b2e94f569abffa7da3da716532c9f44f07f18064102f5e944a4e7d2a9ac6644",
   "governance/test-assets.json": "38a3e5d7ca3683f9552e14befb277cd67ce3ad78f0f2dbc866c81fdf4bb04350",
-  "governance/transparency-log.json": "b4322d522a5e5b077f6a787b441a967163452a35cfbcdab26c6df7bfa9ad93b6",
+  "governance/transparency-log.json": "3ad7a050ef3940e1c99f6a12dd366984f7fa3580f01cfbe524ca9455efbd32c9",
   "governance/transparency-report.json": "cdd7ced2c76a263152d65b955e8f2e2815b4e8b133bac3a8f692ab10b01560c5",
   "governance/trials.json": "d0ba4fec487d845a78cf011c50d81a5c08b0e7d5cc2178ed47785e9313cf41ca",
   "governance/verifier-network-report.json": "b2e0388f4db24f08759df1b12c95ac9ca086476d255f5bae2da6cd5facd243e8",
@@ -3460,7 +3460,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.9,
+   "seconds": 0.7,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
@@ -3475,7 +3475,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3489,24 +3489,24 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
   {
    "step": "tests",
    "cmd": "-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q",
-   "rc": 1,
+   "rc": 0,
    "expect": "passed",
    "asserts": [
     "passed"
    ],
    "missing": [],
-   "ok": false,
-   "seconds": 10.9,
-   "stdout_sha256": "a0c69a57f7fddb53626c78de3347d43375514cf10c7f247116e84f96a845f313",
-   "tail": "1 failed, 44 passed in 9.70s"
+   "ok": true,
+   "seconds": 10.5,
+   "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
+   "tail": "45 passed in 9.38s"
   }
  ],
- "ok": false
+ "ok": true
 }
