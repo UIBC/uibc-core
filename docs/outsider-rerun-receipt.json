@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-12T22:52:42Z",
- "tree_sha256": "539e6d0f45228bd47a642f968f39850e6657725bcd39f4cb7e2f54fc9d75a830",
+ "generated_at": "2026-12-12T22:55:46Z",
+ "tree_sha256": "316c00180237e0bc43bf3243d49fed5f0153a395b4fff077acb3b8c2086d4639",
  "files_hashed": 3303,
- "content_sha256": "76863e3e2c795fb0b5cea0dba014f56bd49528569d0a7c6c23986f6904b8d515",
+ "content_sha256": "5e2b1aeaa2984dcf0a2388ad7785f817a57039ce0fe484497700afb645cd6147",
  "content_files": 3303,
- "content_lf_sha256": "4e0e407d6243772c44e637573b1729179bcac2e0caa4c7746f54642b1e21816b",
+ "content_lf_sha256": "e9c9c8d3e4ab2ea91ba8f26502dcd3b2e095b576946e49f6545d25a4e6d186ca",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "4d6eb069c74aa4a478e65af673f66830a24b56138ba88042c7906271a8eb5cef",
+  "sha256": "715e5285ce7ff0c4b9a71f488bb06bad187478ee382d567bd099e54ea15a2351",
   "entries": 3303
  },
  "files_manifest_lf": {
@@ -1103,7 +1103,7 @@
   "docker/verify-env.pins": "9a189a164c74cac52ee4b6775a824212e02f501a4b737a5a094df43b19640125",
   "docs/ABSENCE.md": "7139ecd70a83e8f1dc3c59c347e5c4d4a215b43476b3f34ede1edce6048ca77a",
   "docs/ACCEPT-REFUSE-BOUNDARY.md": "228f1f381c00b21d5cbb3f4123656e019e432a082a78c467f84d8309f6392340",
-  "docs/ACCESSIBILITY.md": "b8af8b9e92ce823aad80ce3d89cabc192d6c8a40116a1f3d4e5114748ae997dc",
+  "docs/ACCESSIBILITY.md": "8a3cd999db2b6d4166c7201d89c6b7c157292dd48c9582a43ad62a15776ef199",
   "docs/ACCESSIBILITY.zh-CN.md": "1e5bb296d8cd2eebb4f9e58f7d7a10013091fbdbb041fd9e3725133528f35fc5",
   "docs/ACCOUNT-GATE.md": "b2620d53eff206abc79a52b6acf9c6d16f9dc7bb2e4c54bc658d554e77ee8d76",
   "docs/ACPS-SPEC-IN-HAND.md": "df18882776b72e40e4f0261f7f2509eaadee3e2690f747ab44b0d814748b16c8",
@@ -1274,7 +1274,7 @@
   "docs/GLOSSARY.zh-CN.md": "d377c23dec5d42f0ac3046fb6561339341698a29f864536296bfe2d1aa0035d7",
   "docs/GROUNDS.md": "85116fcc348182316ca78f347f12317cee26b7ca40330484d7cc3bb40faa7f0a",
   "docs/GROUP-SEMANTICS-RECONCILE.md": "245f0b246ee403a6c6ec5a4bc22aec95055c8b21c912e773970643e602d13f25",
-  "docs/I18N-DRIFT.md": "9a16b58a0253a2d6d7777b48fa32503a165fb4e36a8a867b96a118c30db40df2",
+  "docs/I18N-DRIFT.md": "f7bc7d91d48a0c2dc3eb869bc93835e67ce037aa34d9d30e2b5fd6b7d6230672",
   "docs/ID-SPACES.md": "bf565a323f5ed75ec57c727e6db409c79aa83b8e6a28932bfc2d06984c8f5534",
   "docs/IDENTITY-ADAPTER.md": "6adf6b0d7c19ef1df8416bb82d25c6f8b18d55c39873a3491e73ffbcaeb92d3e",
   "docs/IDENTITY-MAPPING.md": "3e455fc34fd50fa8dbd4aa228b208cafba6b664e688962b78891e2168af564be",
@@ -2072,7 +2072,7 @@
   "fuzz/README.md": "1392f53ca3e873e726a00e483a746003cc2f4ab9e6c2ea79b69261255155fe8b",
   "fuzz/fuzz_jcs.py": "7513933abfb0445d4dd7214b72fcdff6962eca85c36c6b29107916f41bfbe7ec",
   "governance/acceptance.json": "01634a6d7eff7cf16766880b3275c9a78d2abac1d75ecdea39afdb42380a29bd",
-  "governance/access-report.json": "80702b036f8c6b6f2239918e2fc7246e193381f593062ffe0b90e588b9d08598",
+  "governance/access-report.json": "7f62cebb971eaacb4a56f4aba58dd0200de44a27322811092885c3ddc5b382f3",
   "governance/adapters.json": "688490118d06931f64d259218ef65799062d840c718a1ee55917a46669d5930e",
   "governance/adoption.json": "e0cc199a9773bbe00fab47fab44e718a56923ba73611eff50e39d6ae34741035",
   "governance/attack-sim.json": "a9e424c849a3e6d04d2daf06cf9cc0bac22023bb9adf154c7805e152927b4e99",
@@ -3503,9 +3503,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 10.5,
+   "seconds": 10.3,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 9.35s"
+   "tail": "45 passed in 9.23s"
   }
  ],
  "ok": true
