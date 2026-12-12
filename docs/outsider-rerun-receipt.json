@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-12T23:22:07Z",
- "tree_sha256": "134fa2dd5a4e95012cd9285d91c16c0dcb38536531d0df86e478789d6c941688",
+ "generated_at": "2026-12-12T23:33:37Z",
+ "tree_sha256": "d7945d038c1ed79fb5cef7a256e660c9d77f26847a52af2fbae4e25ec7b1ff16",
  "files_hashed": 3303,
- "content_sha256": "1d81b61948b967c53093b65aa45058790d3b0185efc00768f660f24294c2c7b0",
+ "content_sha256": "6bdfa9d5ded27f7d699fb90ab7a848f4c8549aca1ebadeefee5c2cf876c7388a",
  "content_files": 3303,
- "content_lf_sha256": "e395e95bb39a9250c9b3b65cb7f1563f07fd5857b10552669e76ab8a7a3baa0c",
+ "content_lf_sha256": "550bfb518b894f8f855a6d1a3cc02f4298a296df3b9c955768df7bdb2a9c48d3",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "8178007a75409eace37c65d67fff061b23d6231b9108e3650d9b5231fc711652",
+  "sha256": "7b954312606144d35f481233564ca61c31f9b25db96d25feaafc7f1fbc3b2a5e",
   "entries": 3303
  },
  "files_manifest_lf": {
@@ -1481,7 +1481,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "f3d6001334ee4e72c2ac6ef75e9b26d0ddded434abdde7b68b241c2573099552",
-  "docs/competitor-parity.json": "7f120990f77a5c4d926db561d9388b7f872718ec53abc54c65de5d0b41b474d4",
+  "docs/competitor-parity.json": "1d090d6a36acf03f96951c7a322a4e657da85f51c142dcb3c6fe0706b22080b1",
   "docs/competitor-realrun.json": "89c3138d7284c50a4165be36ed4f850ca93f72cbde5d2dd2bc2f7dd61cdf4e56",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -2133,7 +2133,7 @@
   "governance/supply-report.json": "49f751a633e0b6ff7750875eb00f60f1be51c36e773b19ee820161f7fc8771d9",
   "governance/tasks.json": "1b2e94f569abffa7da3da716532c9f44f07f18064102f5e944a4e7d2a9ac6644",
   "governance/test-assets.json": "38a3e5d7ca3683f9552e14befb277cd67ce3ad78f0f2dbc866c81fdf4bb04350",
-  "governance/transparency-log.json": "91464c95a2bacb1c8f7a8e7b310aee77ac56737d160462e8102f96c6ec19660c",
+  "governance/transparency-log.json": "b4322d522a5e5b077f6a787b441a967163452a35cfbcdab26c6df7bfa9ad93b6",
   "governance/transparency-report.json": "cdd7ced2c76a263152d65b955e8f2e2815b4e8b133bac3a8f692ab10b01560c5",
   "governance/trials.json": "d0ba4fec487d845a78cf011c50d81a5c08b0e7d5cc2178ed47785e9313cf41ca",
   "governance/verifier-network-report.json": "b2e0388f4db24f08759df1b12c95ac9ca086476d255f5bae2da6cd5facd243e8",
@@ -3496,17 +3496,17 @@
   {
    "step": "tests",
    "cmd": "-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q",
-   "rc": 0,
+   "rc": 1,
    "expect": "passed",
    "asserts": [
     "passed"
    ],
    "missing": [],
-   "ok": true,
-   "seconds": 9.9,
-   "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 8.88s"
+   "ok": false,
+   "seconds": 10.9,
+   "stdout_sha256": "a0c69a57f7fddb53626c78de3347d43375514cf10c7f247116e84f96a845f313",
+   "tail": "1 failed, 44 passed in 9.70s"
   }
  ],
- "ok": true
+ "ok": false
 }
