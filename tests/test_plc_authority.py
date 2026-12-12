@@ -78,7 +78,7 @@ class TestTheGenesis(unittest.TestCase):
         genesis = _sign(_op([key], prev="bafyreiexample"), private)
         log = plc.verify_log(plc.identifier_from_operation(genesis), [genesis])
         self.assertEqual(log["state"], "INVALID")
-        self.assertIn("carries a prev", log["detail"])
+        self.assertIn("carrying a prev", log["detail"])
 
     def test_the_identifier_must_be_this_genesis(self):
         key, private = _key()
@@ -223,7 +223,7 @@ class TestWhatTheWalkStillCannotSay(unittest.TestCase):
         key, private = _key()
         genesis = _sign(_op([key]), private)
         log = plc.verify_log(plc.identifier_from_operation(genesis), [genesis])
-        self.assertEqual(len(log["not_checked"]), 4)
+        self.assertEqual(len(log["not_checked"]), 5)
         self.assertIn("whole log", " ".join(log["not_checked"]))
         self.assertNotIn("held the authority it claims", " ".join(log["not_checked"]))
 

@@ -22,7 +22,10 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 摘要二：标识符 | 同一个 SHA-256，取 base32 前 24 字符 | `identifier_from_operation()` |
 | 签名 | ECDSA-SHA256，raw `r‖s` 64 字节，base64url 无填充且尾位为零，必须 low-S；被签字节是**去掉 `sig` 字段**的 DAG-CBOR | `_decode_signature()` / `_verify_with()` |
 | 整条日志 | 逐条 CID、逐条 `prev` 链接、逐条签名，**权限取自上一状态** | `verify_log()`（`log_is_a_chain()` 转调它） |
-| 操作类型 | 类型字段只有 `plc_operation` / `plc_tombstone`；create/update/rotate 由字节推出来 | `operation_kind()` |
+| 操作类型 | 类型字段只有 `plc_operation` / `create`（旧格式创世）/ `plc_tombstone`；create/update/rotate 由字节推出来 | `operation_kind()` |
+| 墓碑 | 合法地结束一条日志：清空数据并注销该 DID，其后不得再有操作 | `verify_log()` 的 `tombstoned` |
+| 旧格式创世 | `create` + `signingKey`/`recoveryKey`/`handle`/`service`，规范要求校验方必须支持（很多既有 DID 的标识符哈希的是这版字节） | `authority_keys()` |
+| 大小上限 | 一条操作 DAG-CBOR 后不得超过 7500 字节 | `MAX_OPERATION_BYTES` |
 
 ## 日志级校验：权限不能由被校验的操作自己说
 
@@ -41,6 +44,16 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 键形状 | `rotationKeys` 必须是 `did:key:z…` 的**列表**；写成字符串给拒绝，不抛栈 |
 
 `tests/test_plc_authority.py` 17 条，钥匙与签名都在本地用 `cryptography` 现造（secp256k1、low-S 归一），不依赖夹具。其中最关键一条把两种判法的差别钉在一起：同一条伪造 rotate，单操作校验给 `VERIFIED`（它只看得见"自洽"），日志校验给 `INVALID` 并写明"self-naming confers no authority"。
+
+## 规范里写着、我先前没接的三条
+
+这三条都是**读规范读出来的**，不是我推的；第 74 轮补上，其中两条原本是**误拒**——合法的输入被判成非法。
+
+1. **墓碑（`plc_tombstone`）**。规范原文：*"A special operation type is a 'tombstone', which clears all of the data fields and permanently deactivates the DID."* 一个 DID 被注销后，它的日志以一条墓碑结尾，这是**合法状态**。上一版的写法是按类型名拒绝，于是"这条日志是有效的且已注销"被报成"INVALID"。现在墓碑可以由当时在任的钥匙签、必须带 `prev`、只能出现在末尾，日志判 `VERIFIED` 且 `tombstoned: true`。
+2. **旧格式创世（`type: "create"`）**。规范原文：*"Legacy `create` operations are stored in the PLC registry and may be returned in responses, so validating software needs to support that format … there exist many `did:plc` identifiers where the DID identifier itself is based on the hash of the old format."* 这份旧格式只有 `signingKey`、`recoveryKey`、`handle`、`service`，没有 `rotationKeys`。上一版按未知类型拒，等于把一大批真实 DID 判成非法。现在认这个格式，两把钥匙都算该身份的在任钥（**哪一把能签什么是注册表策略，不是字节能回答的**，这句写进了 `not_checked`）。
+3. **7500 字节上限**。规范原文：*"As an anti-abuse mechanism, operations have a maximum size when encoded as DAG-CBOR. The current limit is 7500 bytes."* 此前只写在纸上，没有任何一处检查。现在 `verify_operation()` 与 `verify_log()` 都拒超限，并报出实际字节数。
+
+`tests/test_plc_terminators.py` 17 条覆盖这三块，其中"刚好 7500 以下仍然通过"这一条是用来防我自己：只测拒、不测准，很容易把合法的大操作一起拒掉。
 
 ## 两处只有做出来才知道的细节
 
@@ -70,12 +83,13 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 2. 出版 CID 与本地重算一致（调用方给了才比）；
 3. 签名能由**它自己列出的** rotation key 验过，且 low-S、尾位为零、64 字节。
 
-同时 `not_proven` 永远带四条，不打折：
+同时 `not_proven` 永远带五条，不打折：
 
 - 目录服务器**有没有接受**这条操作（注册表的事实）；
 - 交出来的日志**是不是整条日志**：服务器扣下后段，留下的前缀照样验得过；
 - 任何 handle / `at://` 名字**是否解析**到这个 DID；
-- rotationKeys 的**排序规则**（第一把权限最高）没有施加：日志校验接受"当时在任"的任一把，不只第一把。
+- rotationKeys 的**排序规则**（第一把权限最高）没有施加：日志校验接受"当时在任"的任一把，不只第一把；
+- 旧格式创世的**两把钥匙各能签什么**（`signingKey` 与 `recoveryKey` 的分工是注册表策略，字节里没有）。
 
 "签名时那把钥匙是否在任"已从这张表里**移出**——单条操作判不了，`verify_log()` 按上一状态判得了。
 

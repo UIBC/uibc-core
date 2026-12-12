@@ -192,19 +192,20 @@ class TestWhatIsNotClaimed(unittest.TestCase):
         """Authority at the time used to be in this list. It is no longer:
         verify_log takes it from the state before each operation. What remains
         unchecked is what an offline walk cannot know."""
-        self.assertEqual(len(plc.SPEC["not_checked"]), 4)
+        self.assertEqual(len(plc.SPEC["not_checked"]), 5)
         joined = " ".join(plc.SPEC["not_checked"])
         self.assertIn("directory", joined)
         self.assertIn("whole log", joined)
         self.assertIn("handle", joined)
         self.assertIn("ordering rule", joined)
+        self.assertIn("registry policy", joined)
         self.assertNotIn("held the authority it claims", joined)
 
     def test_a_verified_verdict_still_carries_the_unproven_list(self):
         entry = entries()[0]
         verdict = plc.verify_operation(fixture()["did"], entry["operation"], entry["cid"])
         self.assertEqual(verdict["state"], "VERIFIED")
-        self.assertEqual(len(verdict["not_proven"]), 4)
+        self.assertEqual(len(verdict["not_proven"]), 5)
         self.assertIn("remain unchecked", verdict["detail"])
         self.assertIn("see verify_log", verdict["detail"])
 
