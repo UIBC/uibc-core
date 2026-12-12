@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-12T22:55:46Z",
- "tree_sha256": "316c00180237e0bc43bf3243d49fed5f0153a395b4fff077acb3b8c2086d4639",
+ "generated_at": "2026-12-12T23:22:07Z",
+ "tree_sha256": "134fa2dd5a4e95012cd9285d91c16c0dcb38536531d0df86e478789d6c941688",
  "files_hashed": 3303,
- "content_sha256": "5e2b1aeaa2984dcf0a2388ad7785f817a57039ce0fe484497700afb645cd6147",
+ "content_sha256": "1d81b61948b967c53093b65aa45058790d3b0185efc00768f660f24294c2c7b0",
  "content_files": 3303,
- "content_lf_sha256": "e9c9c8d3e4ab2ea91ba8f26502dcd3b2e095b576946e49f6545d25a4e6d186ca",
+ "content_lf_sha256": "e395e95bb39a9250c9b3b65cb7f1563f07fd5857b10552669e76ab8a7a3baa0c",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "715e5285ce7ff0c4b9a71f488bb06bad187478ee382d567bd099e54ea15a2351",
+  "sha256": "8178007a75409eace37c65d67fff061b23d6231b9108e3650d9b5231fc711652",
   "entries": 3303
  },
  "files_manifest_lf": {
@@ -1175,7 +1175,7 @@
   "docs/COMPETITOR-EVIDENCE-LINES.md": "88ab30f5e61921a17d3955e25a6e13b4f9f5c3cd58685382455303cf967cdf93",
   "docs/COMPETITOR-EVIDENCE.md": "483f66014e26a0a9f150951dd89c371ddeaeb9f17917d7a9f5f3823fc1465c0c",
   "docs/COMPETITOR-FACTS.json": "bdfe4337070c681e17ab1fcfd7e3b1011a4dd1e79d50ab87a72ead2c99207ffe",
-  "docs/COMPETITOR-GATE-PARITY.md": "9d83d163963cfe5a53c462900cd40e422538f2d096a71e20e8d6078015a75357",
+  "docs/COMPETITOR-GATE-PARITY.md": "219a43c457cdeb5c84638fb6a633064401e65c2ee5d85d8f11e6266e3b3e4078",
   "docs/COMPETITOR-GATE-PARITY.svg": "941209769e92d920bbf7812e45a9967b6d84a07d58f91cfc4dcbf2721e263982",
   "docs/COMPETITOR-REALRUN.md": "67117f90d04bdc83561fe5f260a13c6e97a3316bc46d392d311e85da2a6d782b",
   "docs/COMPETITORS.json": "bbc4df86a393aafb462769d2d28052e08e958e9de5a0c4647b0b37d722a4bdb3",
@@ -1481,7 +1481,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "f3d6001334ee4e72c2ac6ef75e9b26d0ddded434abdde7b68b241c2573099552",
-  "docs/competitor-parity.json": "0a74e179baea884f7878c62245acb06f334e6269df48da92774348ca934b277a",
+  "docs/competitor-parity.json": "7f120990f77a5c4d926db561d9388b7f872718ec53abc54c65de5d0b41b474d4",
   "docs/competitor-realrun.json": "89c3138d7284c50a4165be36ed4f850ca93f72cbde5d2dd2bc2f7dd61cdf4e56",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -3489,7 +3489,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
@@ -3503,9 +3503,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 10.3,
+   "seconds": 9.9,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 9.23s"
+   "tail": "45 passed in 8.88s"
   }
  ],
  "ok": true
