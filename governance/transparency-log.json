@@ -23,7 +23,7 @@
       "added": "2026-12-12",
       "id": "refs-report",
       "path": "docs/refs-report.json",
-      "sha256": "a489c94401f467e2c75dafb82b50c9f1539290a774d88f881929d8d1bb423d23"
+      "sha256": "7488d395387897b14295cd0ef0953a00d2687ce750081c6de57de93b5eb4b64b"
     },
     {
       "added": "2026-12-12",
@@ -65,9 +65,9 @@
   "history": [
     {
       "algorithm": "rfc6962-sha256",
-      "created": "2026-12-12T23:32:37+00:00",
+      "created": "2026-12-12T23:43:26+00:00",
       "prev": "",
-      "root": "37530fcb0627b188253fe53f94fa189395869eff299ba7d06f2f0a4c818759a9",
+      "root": "e68efcac6194f78a1de8b504aef053d61dd503db113743f9ebc9589aef8cf33a",
       "size": 10
     }
   ],
@@ -76,7 +76,7 @@
   ],
   "proofs": {
     "competitor-parity": [
-      "75acc56a611d802dc7a83e851238fad382f2387fca605dc96c94400bac0c9d3c",
+      "a6081b4e5fce2c2d4313961f89aa8608768218bd50762029695202eb429b93f9",
       "693f5103a75abecfd325e80f5cac55cff0ea90dd857593a59f4d0dc2cb95e57c",
       "898d2d8adcb319ce6f20e2397ac0caa73ca0ee7c2ac79acad8f57f8765a3af2d",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
@@ -84,28 +84,28 @@
     "event-log": [
       "c688f39175095dd0c86a8f4a9792f106ff8ddb65b8003bb7b8f1cf41a6f772cc",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
-      "7ae943bcfa0710b51572782e1efb3beba09fd8f5f2b4f0a4dc73b8ad13e8390b",
+      "7b6401f51b170db35276cd6396cde3d80317bcf41457ca20775a65e8fe11d9da",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ],
     "export-bundle": [
       "a416a21371efd206021fa6ca0d70fae897666b8271c2d81199c9191d29d0b211",
-      "15e9b4c2c7be99fdacdee0c5ff46d85f2701eacc4d3cb3d0c57a80591b82ae5d"
+      "626c1f6c02c7a9cb9bc79b3c7ce66cbe5c336a90215374865cc8dc50d20666cc"
     ],
     "observability-report": [
       "14749e79bdebe1deed6bb7ed9724017511144c6ee260d3c0c528f6a9bbba2e96",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
-      "7ae943bcfa0710b51572782e1efb3beba09fd8f5f2b4f0a4dc73b8ad13e8390b",
+      "7b6401f51b170db35276cd6396cde3d80317bcf41457ca20775a65e8fe11d9da",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ],
     "pilot-report": [
       "8806d733074329a6db40563352aede0301f26dfda61c0d9d7e0d98dd6cd86619",
       "6fb7f204acaf69bc9a848fd6fede5a800bee419212fdefaeab8cefb80432bddb",
-      "7ae943bcfa0710b51572782e1efb3beba09fd8f5f2b4f0a4dc73b8ad13e8390b",
+      "7b6401f51b170db35276cd6396cde3d80317bcf41457ca20775a65e8fe11d9da",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ],
     "portability-report": [
       "04d3266e8376e1e68e79e61449116647f6e5b0559c028d045f8b92695ab5d913",
-      "15e9b4c2c7be99fdacdee0c5ff46d85f2701eacc4d3cb3d0c57a80591b82ae5d"
+      "626c1f6c02c7a9cb9bc79b3c7ce66cbe5c336a90215374865cc8dc50d20666cc"
     ],
     "refs-report": [
       "36e01424e8bdf7418d573aeefbd433998f244738c23a7b53dcbbce7653078131",
@@ -116,18 +116,18 @@
     "sbom": [
       "c0aff4f33baa886618ea4575ab4ca6cdebebd03a1c959eb13a0f958fedb31c59",
       "6fb7f204acaf69bc9a848fd6fede5a800bee419212fdefaeab8cefb80432bddb",
-      "7ae943bcfa0710b51572782e1efb3beba09fd8f5f2b4f0a4dc73b8ad13e8390b",
+      "7b6401f51b170db35276cd6396cde3d80317bcf41457ca20775a65e8fe11d9da",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ],
     "verifier-network": [
       "3a78be9a629e056ebec177ebba1205196dc1301f2d3149e0b0756fe0e83adf43",
-      "2f4e8dc4296e7c6564333863e1a1f66b00fc4388397d0e7121ae4ce3abe54305",
+      "f85a16fdad4ce4d7f7bf93c4aacd542ed6fcb9672fe6d0ed239f73bc10591b99",
       "898d2d8adcb319ce6f20e2397ac0caa73ca0ee7c2ac79acad8f57f8765a3af2d",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ],
     "verifier-probe": [
       "625847ca129ca6ec3b05ebc350d2b3a14ae85ff4e83bb78060befa3b23108965",
-      "2f4e8dc4296e7c6564333863e1a1f66b00fc4388397d0e7121ae4ce3abe54305",
+      "f85a16fdad4ce4d7f7bf93c4aacd542ed6fcb9672fe6d0ed239f73bc10591b99",
       "898d2d8adcb319ce6f20e2397ac0caa73ca0ee7c2ac79acad8f57f8765a3af2d",
       "5c557179523c749993dbf531c0fe3d09691ec165a8153cf8a0d1a47526b74774"
     ]
@@ -1356,13 +1356,25 @@
       },
       "dropped_heads": 1,
       "why": "round 63: rebuild the log on the merged tree so the parity leaf matches what git checks out"
+    },
+    {
+      "at": "2026-12-12",
+      "dropped_head": {
+        "algorithm": "rfc6962-sha256",
+        "created": "2026-12-12T23:32:37+00:00",
+        "prev": "",
+        "root": "37530fcb0627b188253fe53f94fa189395869eff299ba7d06f2f0a4c818759a9",
+        "size": 10
+      },
+      "dropped_heads": 1,
+      "why": "round 63: rebuild after re-running refs at main"
     }
   ],
   "sth": {
     "algorithm": "rfc6962-sha256",
-    "created": "2026-12-12T23:32:37+00:00",
+    "created": "2026-12-12T23:43:26+00:00",
     "prev": "",
-    "root": "37530fcb0627b188253fe53f94fa189395869eff299ba7d06f2f0a4c818759a9",
+    "root": "e68efcac6194f78a1de8b504aef053d61dd503db113743f9ebc9589aef8cf33a",
     "size": 10
   }
 }
