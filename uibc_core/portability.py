@@ -731,9 +731,10 @@ def lifecycle_probe(root="."):
     def cli(*args):
         run = subprocess.run([sys.executable, "-m", "uibc_core.cli"] + list(args),
                              cwd=tmp, env=env, capture_output=True, text=True)
-        result["steps"].append({"args": " ".join(a if len(a) < 40 else "..."
-                                                 for a in args),
-                                "rc": run.returncode})
+        # Only the verb is recorded. Paths differ between runs (the temporary
+        # directory is new each time), and a report that carries them is a report
+        # whose own --check says STALE - which is how this was found.
+        result["steps"].append({"cmd": args[0], "rc": run.returncode})
         return run
 
     try:

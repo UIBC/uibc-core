@@ -112,43 +112,43 @@
     "package_untouched_by_revocation": true,
     "steps": [
       {
-        "args": "init ...",
+        "cmd": "init",
         "rc": 0
       },
       {
-        "args": "keygen --out ... --ed25519",
+        "cmd": "keygen",
         "rc": 0
       },
       {
-        "args": "register --agent-id own-lifecycle --owner ops@example.org ...",
+        "cmd": "register",
         "rc": 0
       },
       {
-        "args": "event --type ACTIVATE ...",
+        "cmd": "event",
         "rc": 0
       },
       {
-        "args": "evidence --file ... --type ACTION ...",
+        "cmd": "evidence",
         "rc": 0
       },
       {
-        "args": "submit ... --key ...",
+        "cmd": "submit",
         "rc": 0
       },
       {
-        "args": "verify ...",
+        "cmd": "verify",
         "rc": 0
       },
       {
-        "args": "revoke ... --key ... --out ...",
+        "cmd": "revoke",
         "rc": 0
       },
       {
-        "args": "gate ... --revocation ...",
+        "cmd": "gate",
         "rc": 3
       },
       {
-        "args": "verify ...",
+        "cmd": "verify",
         "rc": 0
       }
     ],

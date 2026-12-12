@@ -26,7 +26,7 @@ def test_the_whole_lifecycle_runs_from_the_command_line():
     assert result["package_untouched_by_revocation"] is True
     assert len(result["steps"]) >= 9
     assert all(step["rc"] == 0 for step in result["steps"]
-               if "gate" not in step["args"])
+               if step["cmd"] != "gate")
 
 
 def test_the_gate_is_asked_about_the_revocation_it_was_handed():
@@ -36,7 +36,7 @@ def test_the_gate_is_asked_about_the_revocation_it_was_handed():
     difference between "we wrote a file" and "the file changed an answer".
     """
     result = portability.lifecycle_probe(ROOT)
-    gate = [s for s in result["steps"] if "gate" in s["args"]]
+    gate = [s for s in result["steps"] if s["cmd"] == "gate"]
     assert gate, "the walk never asked the gate"
     assert gate[-1]["rc"] != 0
 
@@ -46,3 +46,16 @@ def test_the_criterion_appears_in_the_acceptance_matrix():
     assert "OWN_LIFECYCLE" in acc
     assert acc["OWN_LIFECYCLE"]["state"] in ("MET", "PARTIAL", "NOT_MET")
     assert "stranger" in acc["OWN_LIFECYCLE"]["gap"]
+
+
+def test_two_runs_produce_the_same_record():
+    """The record goes into a report whose --check compares it with a fresh run.
+
+    A temporary directory has a different path every time; recording paths made the
+    gate's own --check say STALE in CI while it passed locally, where the fixture
+    path happened to be stable. Only the verb and the exit code may be recorded.
+    """
+    first = portability.lifecycle_probe(ROOT)
+    second = portability.lifecycle_probe(ROOT)
+    assert first == second
+    assert all(set(step) == {"cmd", "rc"} for step in first["steps"])
