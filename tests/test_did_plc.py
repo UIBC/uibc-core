@@ -121,10 +121,15 @@ class TestTheDigests(unittest.TestCase):
         `prev` is signed, so a shifted link cannot keep a valid signature."""
         ops = [e["operation"] for e in entries()]
         ops[2] = dict(ops[2], prev=entries()[0]["cid"])
-        verdict = plc.log_is_a_chain(ops)
+        verdict = plc.log_is_a_chain(ops, fixture()["did"])
         self.assertEqual(verdict["state"], "INVALID")
         self.assertEqual(verdict["position"], 2)
-        self.assertIn("signature verifies under none", verdict["detail"])
+        # the walk catches the broken link by name...
+        self.assertIn("points at", verdict["detail"])
+        # ...and the signature itself is dead, because prev is inside the signed bytes
+        alone = plc.verify_operation(fixture()["did"], ops[2], genesis=False)
+        self.assertEqual(alone["state"], "INVALID")
+        self.assertIn("signature verifies under none", alone["detail"])
         self.assertEqual(plc.operation_cid(ops[0]), entries()[0]["cid"])
 
 
@@ -134,7 +139,7 @@ class TestTheSignature(unittest.TestCase):
         verdict = plc.verify_operation(fixture()["did"], entry["operation"], entry["cid"])
         self.assertEqual(verdict["state"], "VERIFIED", verdict["detail"])
         self.assertIn(verdict["signer"], entry["operation"]["rotationKeys"])
-        self.assertEqual(len(verdict["proven"]), 3)
+        self.assertEqual(len(verdict["proven"]), 4)
 
     def test_an_update_is_checked_without_binding_the_identifier(self):
         entry = entries()[1]
@@ -183,19 +188,25 @@ class TestWhatIsNotClaimed(unittest.TestCase):
         self.assertEqual(plc.describe(SAMPLE)["state"], "INCONCLUSIVE")
         self.assertIn("no operation was supplied", plc.describe(SAMPLE)["detail"])
 
-    def test_the_three_registry_facts_are_named_as_unchecked(self):
-        self.assertEqual(len(plc.SPEC["not_checked"]), 3)
+    def test_what_the_module_refuses_to_claim_is_named(self):
+        """Authority at the time used to be in this list. It is no longer:
+        verify_log takes it from the state before each operation. What remains
+        unchecked is what an offline walk cannot know."""
+        self.assertEqual(len(plc.SPEC["not_checked"]), 4)
         joined = " ".join(plc.SPEC["not_checked"])
         self.assertIn("directory", joined)
-        self.assertIn("authority", joined)
+        self.assertIn("whole log", joined)
         self.assertIn("handle", joined)
+        self.assertIn("ordering rule", joined)
+        self.assertNotIn("held the authority it claims", joined)
 
     def test_a_verified_verdict_still_carries_the_unproven_list(self):
         entry = entries()[0]
         verdict = plc.verify_operation(fixture()["did"], entry["operation"], entry["cid"])
         self.assertEqual(verdict["state"], "VERIFIED")
-        self.assertEqual(len(verdict["not_proven"]), 3)
+        self.assertEqual(len(verdict["not_proven"]), 4)
         self.assertIn("remain unchecked", verdict["detail"])
+        self.assertIn("see verify_log", verdict["detail"])
 
     def test_rotation_keys_must_be_did_key_strings(self):
         with self.assertRaises(plc.PlcError):
