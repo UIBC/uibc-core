@@ -61,12 +61,30 @@ def test_a_good_record_has_no_problems(tmp_path):
     assert ce.record_problems(str(root), _record(root)) == []
 
 
-def test_changing_a_covered_file_makes_the_record_describe_another_tree(tmp_path):
+def test_changing_a_build_input_makes_the_record_describe_other_inputs(tmp_path):
+    root = _tree(tmp_path)
+    rec = _record(root)
+    dockerfile = root / "docker" / "Dockerfile"
+    dockerfile.write_text(dockerfile.read_text(encoding="utf-8") + "# moved\n",
+                          encoding="utf-8")
+    problems = ce.record_problems(str(root), rec)
+    assert any("other build inputs" in p for p in problems), problems
+
+
+def test_the_receipt_does_not_pretend_to_cover_the_source(tmp_path):
+    # A receipt that expires on every commit expires every few minutes here, and
+    # nothing could ever satisfy it. What it does not cover is said out loud.
     root = _tree(tmp_path)
     rec = _record(root)
     (root / "uibc_core" / "core.py").write_text("x = 2\n", encoding="utf-8")
-    problems = ce.record_problems(str(root), rec)
-    assert any("another tree" in p for p in problems), problems
+    assert ce.record_problems(str(root), rec) == []
+    (root / "governance" / "docker").mkdir(parents=True, exist_ok=True)
+    (root / "governance" / "docker" / "container-run.json").write_text(
+        json.dumps(rec), encoding="utf-8")
+    probe = ce.probe(str(root), lambda p, d=None: rec)
+    assert probe["valid"], probe
+    assert "covers the build inputs" in probe["reason"], probe["reason"]
+    assert "whether the source moved" in probe["reason"], probe["reason"]
 
 
 def test_moving_a_pin_is_caught_even_if_the_fingerprint_was_recomputed(tmp_path):

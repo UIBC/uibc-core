@@ -97,11 +97,14 @@
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: container receipts and declared funding); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: container receipts, declared funding, lowercase audit flag); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: bytecode cannot move the container fingerprint); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: bytecode cannot move the container fingerprint); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the container receipt lands in the tree); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the container receipt lands in the tree); append-only cannot be claimed across it",
     "WITNESS_NONE: no second party has recorded a tree head"
   ],
-  "resets": 95,
-  "root": "da7d5cc1618c7bceb33485d1c0eef2d0d1a6366a082d5b6bfdf71141442bd04b",
-  "sth": "c2739eccd68bab55773da7f133cb0ff7ebd9bd9beb25d3181708a9b4c9380abb",
+  "resets": 98,
+  "root": "eb9dd950f6a0b60cf5d99e973f63e92697e699497b0e48996efa094c8c0d2c2f",
+  "sth": "b5ad415c89c33607e9b6e4caeb2d38564a13362fb6b9d05af91540231b1309d4",
   "witness_established": false,
   "witnesses": 0
 }

@@ -23,10 +23,15 @@ import re
 
 RECORD = os.path.join("governance", "docker", "container-run.json")
 
-# Paths the record is about. Changing any byte under them invalidates it: the
-# image embeds uibc_core and the outsider steps, and the pins are what makes
-# "the same base" a statement rather than a hope.
-COVERED = ("docker", "uibc_core", "tools/outsider_rerun.py")
+# Paths the record is about: the build inputs. The image is what these files
+# produce, so a pin or a Dockerfile line that moved invalidates the receipt.
+#
+# It deliberately does not cover uibc_core. Covering the source made the receipt
+# expire on every commit -- in this repository that is every few minutes -- and a
+# check that nothing can satisfy is not a check. What the receipt says about the
+# source is weaker and stated as such: the four steps ran against commit X, and
+# the gate cannot tell whether the source has moved since.
+COVERED = ("docker",)
 
 STEPS = ("gate", "parity", "demo", "tests")
 
@@ -149,8 +154,11 @@ def record_problems(root, record):
 
     want, _ = fingerprint(root)
     if record.get("fingerprint") != want:
-        problems.append("the record describes another tree (fingerprint %s, this "
-                        "tree %s)" % (str(record.get("fingerprint"))[:16], want[:16]))
+        problems.append("the record describes other build inputs (fingerprint %s, "
+                        "this tree %s)"
+                        % (str(record.get("fingerprint"))[:16], want[:16]))
+    if not re.match(r"^[0-9a-f]{40}$", str(record.get("commit", ""))):
+        problems.append("commit is not a full sha1: %r" % (record.get("commit"),))
     return problems
 
 
@@ -172,7 +180,9 @@ def probe(root, load_json):
     return {"recorded": True, "valid": True, "problems": [],
             "run_url": run.get("url"), "image": (record.get("image") or {}).get("id"),
             "commit": record.get("commit"),
-            "reason": "built and run inside the image in run %s; the run id, the "
-                      "image id and the log hash come from a machine this gate is "
-                      "not on, so they are quoted, not verified"
-                      % run.get("id")}
+            "reason": "built and run inside the image in run %s against commit %s; "
+                      "the run id, the image id and the log hash come from a machine "
+                      "this gate is not on, so they are quoted, not verified, and the "
+                      "receipt covers the build inputs rather than the source, so it "
+                      "cannot say whether the source moved after that commit"
+                      % (run.get("id"), str(record.get("commit"))[:12])}

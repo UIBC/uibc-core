@@ -605,8 +605,10 @@ def _docker_detail(docker):
         return "built and run on this machine"
     record = docker.get("record") or {}
     if record.get("recorded") and record.get("valid"):
-        return ("a machine with a daemon built the image and ran the four steps "
-                "inside it; the receipt survives its own checks against this tree")
+        return ("a machine with a daemon built the image from these build inputs "
+                "and ran the four steps inside it; the receipt survives its own "
+                "checks against them, and says nothing about whether the source "
+                "has moved since")
     if record.get("recorded"):
         return "a record exists but is not believed: " + (record.get("reason") or "")
     return docker.get("reason", "")
@@ -617,7 +619,8 @@ def _docker_gap(docker):
     if state == "PARTIAL":
         return ("built elsewhere, not here: the run id, the image id and the log "
                 "hash are quoted from another machine and no offline reader can "
-                "tell a produced receipt from a pasted one")
+                "tell a produced receipt from a pasted one; the receipt covers the "
+                "build inputs, not the source")
     record = docker.get("record") or {}
     if record.get("recorded"):
         return record.get("reason", "")
