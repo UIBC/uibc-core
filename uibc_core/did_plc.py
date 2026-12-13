@@ -50,7 +50,10 @@ __all__ = [
     "is_identifier",
     "describe",
     "verify_operation",
+    "verify_log",
     "rotation_key_authority",
+    "signer_index",
+    "rewrite_authority",
 ]
 
 METHOD = "plc"
@@ -58,6 +61,9 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz234567"
 IDENTIFIER_CHARS = 24
 PREFIX = "did:plc:"
 DID_LENGTH = len(PREFIX) + IDENTIFIER_CHARS
+#: the specification caps the list: "must include least 1 key and at most 5 keys, with
+#: no duplication" -- before this round nothing in the repository checked either half.
+MAX_ROTATION_KEYS = 5
 
 #: The seven states this repository speaks elsewhere are narrowed here on purpose:
 #: a DID whose operation is in hand can be *verified* as self-consistent, and a DID
@@ -78,8 +84,9 @@ SPEC = {
         "that the log handed over is the whole log: a server that withholds later "
         "operations leaves a prefix that still verifies",
         "that any handle or at:// name resolves to this DID",
-        "the ordering rule among rotation keys (the first is highest authority): a "
-        "walk accepts any key in force, not only the first",
+        "the 72-hour clock in the recovery window: the timestamps that half of the rule "
+        "needs live in the registry's audit metadata, not in the signed operation bytes, "
+        "so only the key-index half is decided (see rewrite_authority)",
         "which of a legacy genesis's signingKey and recoveryKey may sign which "
         "operation: both are keys of that identity, and the split is registry policy",
     ),
@@ -218,15 +225,113 @@ def describe(did):
     }
 
 
+def _repeated_key(keys):
+    """The first key that appears more than once, or None."""
+    seen = set()
+    for key in keys:
+        if key in seen:
+            return key
+        seen.add(key)
+    return None
+
+
 def rotation_key_authority(operation):
-    """Rotation keys in the order the specification gives them: descending authority."""
+    """Rotation keys in the order the specification gives them: descending authority.
+
+    The list is not merely "non-empty": the specification caps it at five entries and
+    forbids duplication ("must include least 1 key and at most 5 keys, with no
+    duplication"). Both halves are refused here, because a six-key list is not a
+    policy question -- it is a log the registry says it never accepted.
+    """
     keys = operation.get("rotationKeys")
     if not isinstance(keys, list) or not keys:
         raise PlcError("the operation lists no rotationKeys")
+    if len(keys) > MAX_ROTATION_KEYS:
+        raise PlcError("the operation lists %d rotation keys; the specification allows "
+                       "at most %d" % (len(keys), MAX_ROTATION_KEYS))
     for key in keys:
         if not isinstance(key, str) or not key.startswith("did:key:z"):
             raise PlcError("rotation keys are did:key strings; %r is not" % (key,))
+    repeated = _repeated_key(keys)
+    if repeated is not None:
+        raise PlcError("the operation lists %s twice; rotationKeys carry no duplicates"
+                       % repeated)
     return keys
+
+
+def signer_index(keys, operation):
+    """Which key of the list signed this operation, by position; None if none does.
+
+    The position matters because the specification ranks the list: "Keys are listed in
+    the `rotationKeys` field of operations in order of descending authority". None is
+    returned rather than -1, so "no key here signed this" stays distinguishable from
+    "the first key signed this".
+    """
+    if not isinstance(keys, list) or not keys:
+        return None
+    try:
+        signature = _decode_signature(operation.get("sig"))
+        digest = unsigned_digest(operation)
+    except PlcError:
+        return None
+    for index, key in enumerate(keys):
+        if _verify_under(key, signature, digest):
+            return index
+    return None
+
+
+def rewrite_authority(state_keys, invalidated, recovery):
+    """Whether this recovery operation may rewrite that one: the index half of the rule.
+
+    The specification (Key Rotation & Account Recovery) accepts a recovery operation
+    when the key that signs it "has a lower index in the `rotationKeys` array than the
+    key that signed the to-be-invalidated operation". A lower index is higher authority,
+    so the rule says: only a key ranked above the one that wrote the history can
+    clobber it.
+
+    The other half of the same rule -- "within 72hrs of the to-be-invalidated
+    operation" -- is **not decidable from the bytes**: operations in the audit log carry
+    no `createdAt` (checked against the public 4-operation log in
+    `tests/fixtures/plc_log.json`), the timestamps live in the registry's audit
+    metadata, and signed bytes say nothing about when they were submitted. So
+    `allowed` is True/False on the index rule alone, and `window_decided` stays False
+    so no caller can read this as "inside 72 hours".
+
+    `allowed` is None when either operation cannot be matched to a key in force: an
+    unreadable input is not a refusal, and saying False would launder it as one.
+    """
+    verdict = {"allowed": None, "invalidated_index": None, "recovery_index": None,
+               "window_decided": False, "reason": "", "not_checked": [
+                   "that the recovery operation was submitted within 72 hours of the one "
+                   "it rewrites: the timestamps are registry metadata, not signed bytes",
+                   "that the registry accepted either operation",
+               ]}
+    if not isinstance(state_keys, list) or not state_keys:
+        verdict["reason"] = "no rotation key in force was supplied, so no ranking exists"
+        return verdict
+    if not isinstance(invalidated, dict) or not isinstance(recovery, dict):
+        verdict["reason"] = "both operations must be objects"
+        return verdict
+    invalidated_at = signer_index(state_keys, invalidated)
+    recovery_at = signer_index(state_keys, recovery)
+    verdict["invalidated_index"] = invalidated_at
+    verdict["recovery_index"] = recovery_at
+    if invalidated_at is None or recovery_at is None:
+        verdict["reason"] = ("the %s operation's signature verifies under none of the keys "
+                             "in force, so its rank is unknown"
+                             % ("invalidated" if invalidated_at is None else "recovery"))
+        return verdict
+    if recovery_at < invalidated_at:
+        verdict["allowed"] = True
+        verdict["reason"] = ("key %d signed the recovery and key %d signed the operation it "
+                             "rewrites; rank %d is above rank %d"
+                             % (recovery_at, invalidated_at, recovery_at, invalidated_at))
+    else:
+        verdict["allowed"] = False
+        verdict["reason"] = ("key %d signed the recovery but key %d signed the operation it "
+                             "rewrites; a recovery key must rank above the one it clobbers"
+                             % (recovery_at, invalidated_at))
+    return verdict
 
 
 def _decode_signature(text):
@@ -455,6 +560,13 @@ def _check_shape(operation, position):
         if not isinstance(key, str) or not key.startswith("did:key:z"):
             raise PlcError("operation %d lists a rotation key that is not a did:key; "
                            "rotationKeys must be a list of did:key strings" % position)
+    if len(keys) > MAX_ROTATION_KEYS:
+        raise PlcError("operation %d lists %d rotation keys; the specification allows at most "
+                       "%d" % (position, len(keys), MAX_ROTATION_KEYS))
+    repeated = _repeated_key(keys)
+    if repeated is not None:
+        raise PlcError("operation %d lists %s twice; rotationKeys carry no duplicates"
+                       % (position, repeated))
     if position and operation.get("prev") is None:
         raise PlcError("operation %d carries no 'prev'" % position)
     if not position and operation.get("prev") is not None:
@@ -498,10 +610,12 @@ def verify_log(did, operations, published_cids=None):
     * an operation repeated in the log is not a chain;
     * an operation over 7500 DAG-CBOR bytes is refused, as the specification says.
 
-    Not applied, and named in the result: the ordering rule among rotation keys
-    (first = highest authority) is a registry convention, and this walker accepts
-    any key in force; which of a legacy genesis's two keys may sign what is policy,
-    not bytes; and whether the log handed over is the whole log.
+    Not applied, and named in the result: the 72-hour clock in the recovery window (its
+    timestamps are registry metadata, not signed bytes -- see `rewrite_authority`, which
+    decides the index half and reports the clock as undecided); which of a legacy
+    genesis's two keys may sign what, policy rather than bytes; and whether the log
+    handed over is the whole log. Each step reports `signer_index`, so the ranking the
+    specification gives the list is visible rather than flattened away.
     """
     result = {"did": did, "state": "INVALID", "detail": "", "operations": 0, "steps": [],
               "rotation_keys": None, "tombstoned": False,
@@ -515,7 +629,8 @@ def verify_log(did, operations, published_cids=None):
     seen_cids = set()
     tombstoned = False
     for index, operation in enumerate(operations):
-        step = {"position": index, "type": None, "cid": None, "signer": None}
+        step = {"position": index, "type": None, "cid": None, "signer": None,
+                "signer_index": None}
         try:
             if tombstoned:
                 raise PlcError("operation %d follows a tombstone; the log ends there" % index)
@@ -545,9 +660,11 @@ def verify_log(did, operations, published_cids=None):
             if not isinstance(authority, list) or not authority:
                 raise PlcError("operation %d has no rotation key in force before it" % index)
             signer = None
-            for key in authority:
+            signer_rank = None
+            for rank, key in enumerate(authority):
                 if _verify_under(key, signature, digest):
                     signer = key
+                    signer_rank = rank
                     break
             if signer is None:
                 raise PlcError("operation %d's signature verifies under none of the %d keys in "
@@ -567,6 +684,9 @@ def verify_log(did, operations, published_cids=None):
                 state_keys = authority_keys(operation)
             step["type"] = kind
             step["signer"] = signer
+            # the rank is worth reporting: the specification ranks the list, and a caller
+            # asking "could a higher authority key rewrite this?" needs the position
+            step["signer_index"] = signer_rank
         except PlcError as exc:
             step["detail"] = str(exc)
             result["steps"].append(step)
@@ -590,6 +710,7 @@ def verify_log(did, operations, published_cids=None):
         "each operation's CID is reproduced from its own bytes",
         "each signature is under a key that held authority before the operation",
         "rotation authority moved only through an operation whose rotationKeys changed",
+        "no operation in the log lists more than five rotation keys or the same key twice",
     ]
     if tombstoned:
         result["proven"].append("the log ends with a tombstone signed by a key in force before it")
