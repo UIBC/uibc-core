@@ -40,6 +40,7 @@ canonicalisation of arbitrary documents.
 
 import base64
 import datetime
+import hashlib
 import ipaddress
 import json
 import re
@@ -57,6 +58,9 @@ __all__ = [
     "did_web_url",
     "split_did_url",
     "did_url",
+    "did_web_response",
+    "DOCUMENT_CONTENT_TYPES",
+    "document_content_type_problem",
     "resolve_with_metadata",
     "DIDResolutionResult",
     "DID_RESOLUTION_ERRORS",
@@ -898,20 +902,104 @@ class _NoDowngradeRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def _fetch_json(url, timeout):
+    body, content_type, _status = _fetch_bytes(url, timeout)
+    return _parse_document(body, content_type, url)
+
+
+def _fetch_bytes(url, timeout):
+    """Fetch a document and return `(body, content_type)` -- the header, not just the body.
+
+    Before this round the transport threw the header away and only the bytes
+    survived, so a host answering `200 text/html` -- a soft 404, a login wall, a
+    rewritten page -- reached `json.loads` as "document is not JSON". The bytes
+    were checked for size and the JSON for syntax; nothing checked that the thing
+    arriving was claimed to be a DID document at all.
+    """
     assert_public_host(url)
     _refuse_if_not_global(urllib.parse.urlsplit(url).hostname or "")
     request = urllib.request.Request(url, headers={
-        "Accept": "application/did+ld+json, application/json",
+        "Accept": "application/did+json, application/did+ld+json, application/json",
         "User-Agent": "uibc-core-did/0.1",
     })
     opener = urllib.request.build_opener(_NoDowngradeRedirect())
     with opener.open(request, timeout=timeout) as response:  # nosec B310 - https enforced above
         body = response.read(MAX_DOCUMENT_BYTES + 1)
         enforce_size(response.headers.get("Content-Length"), body)
+        content_type = response.headers.get("Content-Type")
+        status = response.status
+    return body, content_type, status
+
+
+#: The media types a DID document may arrive as. `application/did+json` is the one
+#: DID Core 6.2.1 requires a producer to use; `application/did+ld+json` (E.2) is a
+#: JSON serialisation and parses like any other; `application/json` is what most
+#: hosts in the wild actually send, and refusing it would refuse documents that are
+#: perfectly readable. Everything else -- `text/html` above all -- is refused.
+DOCUMENT_CONTENT_TYPES = ("application/did+json", "application/did+ld+json",
+                         "application/json")
+
+
+def document_content_type_problem(content_type):
+    """Return why a Content-Type is not a DID document's, or None when it is fine."""
+    if content_type is None or not str(content_type).strip():
+        return ("the response carries no Content-Type: a resolver that cannot tell "
+                "what arrived must not treat it as a DID document")
+    base = str(content_type).split(";")[0].strip().lower()
+    if base in DOCUMENT_CONTENT_TYPES:
+        return None
+    return ("the response is %r, not a DID document media type (%s): a page, a login "
+            "wall or a soft 404 arriving with 200 is not a document"
+            % (base, ", ".join(DOCUMENT_CONTENT_TYPES)))
+
+
+def _parse_document(body, content_type, url, size_checked=False):
+    """Turn the bytes a host sent into a DID document, or refuse with a reason.
+
+    Four checks, in this order, each with its own message: what the host *claims*
+    it sent, how big it is, whether it decodes, and whether it is one JSON object.
+    Keeping them separate is the point -- "not JSON" covers three different faults,
+    and a caller that has to guess which one happened cannot fix any of them.
+    """
+    problem = document_content_type_problem(content_type)
+    if problem:
+        raise DIDError("document at %s: %s" % (url, problem))
+    if not size_checked:
+        enforce_size(None, body)
+    if not isinstance(body, bytes):
+        raise DIDError("document at %s: body is %r, not bytes" % (url, type(body)))
     try:
-        return json.loads(body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise DIDError("document at %s is not JSON: %s" % (url, exc)) from None
+        text = body.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise DIDError("document at %s does not decode as UTF-8 (byte %d): %s"
+                       % (url, exc.start, exc.reason)) from None
+    try:
+        document = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise DIDError("document at %s is not JSON (line %d column %d): %s"
+                       % (url, exc.lineno, exc.colno, exc.msg)) from None
+    if not isinstance(document, dict):
+        raise DIDError("document at %s is a %s, and DID Core 6.1 requires all entries "
+                       "of a DID document to be included in the root JSON Object"
+                       % (url, type(document).__name__))
+    return document
+
+
+def did_web_response(did, timeout=10):
+    """Fetch a did:web document and report what the host actually sent.
+
+    The bytes and the header, not a verdict: a probe has to be able to record a
+    document it refused, and `_fetch_json` gives no way to say what came back.
+    """
+    url = did_web_url(did)
+    body, content_type, status = _fetch_bytes(url, timeout)
+    return {
+        "url": url,
+        "status": status,
+        "content_type": content_type,
+        "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(),
+        "body": body,
+    }
 
 
 def _wba_e1_profile(did):
