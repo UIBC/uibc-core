@@ -32,6 +32,15 @@ import sys
 import tempfile
 import time
 
+# A cp936 console raises UnicodeEncodeError on any character it cannot encode, which turns a
+# successful run into a traceback after the verdict was already decided. Replacing the character
+# affects display only; the exit code and every verdict are untouched.
+try:
+    sys.stdout.reconfigure(errors="replace")
+    sys.stderr.reconfigure(errors="replace")
+except Exception:
+    pass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "manifest.json")
 CASES = os.path.join(HERE, "cases")
@@ -80,13 +89,15 @@ def verifier_version(command):
         pyz = [t for t in _split(command.replace("{pkg}", "")) if t.endswith(".pyz")]
         if pyz:
             out = subprocess.run([sys.executable, pyz[0], "--version"],
-                                 capture_output=True, text=True, timeout=30)
+                                 capture_output=True, text=True, encoding="utf-8",
+                                 errors="replace", timeout=30)
             if out.returncode == 0 and out.stdout.strip():
                 return out.stdout.strip()
             return "unknown"
         out = subprocess.run([sys.executable, "-c",
                               "import uibc_core;print(uibc_core.__version__)"],
-                             capture_output=True, text=True, timeout=30)
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", timeout=30)
         if out.returncode == 0:
             return out.stdout.strip()
     except Exception:
@@ -103,7 +114,8 @@ def call_verifier(command, pkg):
     # verifier that is not installed. Reported as unparsed so the preflight below
     # turns it into exit 3 with no receipt.
     try:
-        proc = subprocess.run(argv, capture_output=True, text=True, timeout=180)
+        proc = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=180)
     except OSError as exc:
         return {"result": "FAIL", "checks": [], "unparsed": True,
                 "verifier_unstartable": True, "returncode": None,
@@ -228,8 +240,8 @@ def main():
     ap.add_argument("--require-all-checks", action="store_true",
                     help="a refusal must name every expected check, not just one. "
                          "Measured 2026-11-27 on the 200-case corpus: with name-one a "
-                         "blanket 'FAIL + [S4]' scores 42.0% and 'FAIL + [S12]' 32.5%; "
-                         "with name-all the same liars score 13.5% and 9.5%, while the "
+                         "blanket 'FAIL + [S4]' scores 42.0%% and 'FAIL + [S12]' 32.5%%; "
+                         "with name-all the same liars score 13.5%% and 9.5%%, while the "
                          "reference implementation stays at 200/200")
     ap.add_argument("--receipt", default="receipt.json",
                     help="where to write the run receipt; '' to skip")
