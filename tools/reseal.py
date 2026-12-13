@@ -32,7 +32,8 @@ STEPS = [
     {"name": "econ", "run": [PY, "tools/econ_gate.py"],
      "writes": ["governance/econ-report.json", "docs/ECOSYSTEM.md"]},
     {"name": "access", "run": [PY, "tools/access_gate.py"],
-     "writes": ["governance/access-report.json", "docs/ACCESSIBILITY.md"]},
+     "writes": ["governance/access-report.json", "docs/ACCESSIBILITY.md",
+                "docs/I18N-DRIFT.md"]},
     {"name": "moat", "run": [PY, "tools/moat_report.py", "--write"],
      "writes": ["docs/MOATS-AND-STAGES.md"]},
     # The monitor reads the reports above, so it runs after them.
@@ -46,10 +47,16 @@ STEPS = [
     {"name": "portability", "run": [PY, "tools/portability_gate.py"],
      "writes": ["governance/export-bundle.json", "governance/portability-report.json",
                 "docs/PORTABILITY.md"]},
-    # The log hashes the event log and the bundle, so it runs after both.
+    # The log hashes the event log and the bundle, so it runs after both. It is
+    # the one artefact whose value *is* its history: wiping it to prove it can be
+    # rebuilt would delete the record the rebuild is supposed to attest to. Its
+    # reproducibility is therefore only the convergence one, and it says so.
     {"name": "transparency", "run": [PY, "tools/transparency_gate.py", "--build",
                                      "--rewrite",
-                                     "reseal: the ordered run rewrote evidence the log covers"]},
+                                     "reseal: the ordered run rewrote evidence the log covers"],
+     "writes": ["governance/transparency-log.json", "governance/transparency-report.json"],
+     "no_wipe": "append-only: wiping the log would delete the history it exists to keep, "
+                "so it is checked by convergence only"},
     # The index lists the log's root, so it comes after the log.
     {"name": "index", "run": [PY, "tools/build_evidence_index.py", "--write"],
      "writes": ["docs/EVIDENCE-INDEX.md"]},
@@ -63,6 +70,10 @@ STEPS = [
 def main(argv):
     if "--run" in argv:
         log = print
+        # A wipe that was killed mid-step leaves the tree with a hole in it. Put
+        # those bytes back before measuring anything, or the first thing the run
+        # would measure is the damage.
+        R.recover_orphaned_stash(HERE, log=log)
         before = R.tree_digests(HERE)
         passes, history = 0, []
         # A merged tree can need more than two passes: the first pass repairs what
@@ -88,15 +99,32 @@ def main(argv):
                 break
         doc = R.receipt_doc(history, [] if not moved else moved, before, STEPS)
         doc["passes"] = passes
-        R.write_receipt(HERE, doc)
         if moved:
+            doc["converged"] = False
+            doc["proved"], doc["not_proved"] = [], {}
+            R.write_receipt(HERE, doc)
             print("RESEAL DID NOT CONVERGE after %d passes: %d file(s) still move on every "
                   "run -- a producer that depends on being run last" % (passes, len(moved)))
             for rel in moved[:8]:
                 print("  DRIFT %s" % rel)
             return 1
+        # Convergence says the sequence is stable. It does not say that each step
+        # can still stand behind its own bytes; that needs the wipe.
+        proved, refused = R.prove_steps(HERE, STEPS)
+        doc["proved"], doc["not_proved"] = proved, refused
+        R.write_receipt(HERE, doc)
+        bad = [s["name"] for s in STEPS
+               if s["name"] not in proved and s["name"] not in refused]
+        if bad:
+            print("RESEAL FAIL: %d step(s) could not rebuild their own declared outputs: %s"
+                  % (len(bad), ", ".join(bad)))
+            print("A step that cannot rebuild its output from its inputs is a step whose "
+                  "bytes nobody can rederive, which makes the receipt an assertion.")
+            return 1
         print("RESEAL CONVERGED: %d step(s), %d pass(es), %d artefact(s) named in %s"
               % (len(STEPS), passes, len(doc["artifacts"]), R.RECEIPT))
+        print("RESEAL PROVED: %d step(s) rebuilt byte for byte from their inputs, %d excused "
+              "with a reason" % (len(proved), len(refused)))
         return 0
 
     if "--check" in argv:
@@ -114,7 +142,9 @@ def main(argv):
             print("RESEAL FAIL: %d problem(s)" % len(problems))
             return 1
         print("RESEAL OK: %d step(s) in the recorded order, %d artefact(s) still the ones "
-              "the run produced" % (len(doc.get("order") or []), len(doc.get("artifacts") or {})))
+              "the run produced, %d rebuilt from their inputs, %d excused"
+              % (len(doc.get("order") or []), len(doc.get("artifacts") or {}),
+                 len(doc.get("proved") or []), len(doc.get("not_proved") or {})))
         return 0
 
     print(__doc__)

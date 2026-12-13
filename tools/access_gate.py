@@ -199,7 +199,7 @@ def main(argv=None):
     json_path = os.path.join(root, REPORT)
     page_path = os.path.join(root, PAGE)
     drift_path = os.path.join(root, DRIFT)
-    drift_text = i18n_drift.render(i18n_drift.rows(root))
+    drift_text = i18n_drift.render(i18n_drift.rows(root, skip=access.SELF_WRITTEN))
 
     if args.check:
         old = access.load_json(json_path, None)

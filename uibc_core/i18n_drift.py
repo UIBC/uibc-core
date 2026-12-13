@@ -71,12 +71,17 @@ def _kept(tok, page_path, text):
     return False
 
 
-def rows(root):
+def rows(root, skip=()):
     data = json.load(open(os.path.join(root, "governance", "i18n", "pages.json"),
                           encoding="utf-8"))
+    skip = set(skip)
     out = []
     for page in data.get("pages", []):
         if page.get("lang") == "en" or not page.get("source"):
+            continue
+        if page["path"] in skip or page.get("source") in skip:
+            # A page whose source this suite writes cannot be evidence about that
+            # source: the reading would depend on the last run, not the inputs.
             continue
         src = page["source"]
         en = _headings(os.path.join(root, src))

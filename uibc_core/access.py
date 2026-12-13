@@ -53,6 +53,13 @@ CRITICAL_TERMS = (
     "assurance", "tamper", "offline", "conformance vector",
 )
 
+# Pages this suite writes itself. A page cannot be evidence about itself: if the
+# gate measured the file it just produced, its reading would depend on the last
+# run rather than on the inputs, and a rebuild from the inputs would never agree.
+# Round 66 found this with a wipe: with `docs/ACCESSIBILITY.md` taken away, the
+# gate reported "declared page does not exist" about its own output.
+SELF_WRITTEN = ("docs/ACCESSIBILITY.md", "docs/I18N-DRIFT.md")
+
 SOCKET_BLOCK = '''\
 import socket
 class _Blocked(RuntimeError):
@@ -100,6 +107,10 @@ def page_problems(root):
     for page in data.get("pages", []):
         path = page.get("path", "")
         seen.add(path)
+        if path in SELF_WRITTEN or page.get("source") in SELF_WRITTEN:
+            # This gate writes that page; it cannot audit it. Named, not hidden:
+            # `SELF_AUDIT_EXCLUDED` in the report says which pages were let out.
+            continue
         full = os.path.join(root, path)
         if not os.path.exists(full):
             problems.append(f"P1 declared page does not exist: {path}")
@@ -651,7 +662,7 @@ def acceptance(root, deployment, docs, glossary, dataset, docker, report_probe,
 
     amb = load_json(os.path.join(root, "governance", "i18n", "ambiguities.json"), {}) or {}
     from . import i18n_drift
-    drift = i18n_drift.rows(root)
+    drift = i18n_drift.rows(root, skip=SELF_WRITTEN)
     no_number = [r["page"] for r in drift if r["claimed"] is None]
     wrong = [r["page"] for r in drift if r["claimed"] is not None and not r["matches"]]
     # A page the registry calls a full translation is held to 80% of its source's
@@ -672,7 +683,8 @@ def acceptance(root, deployment, docs, glossary, dataset, docker, report_probe,
         f"{sum(r['names_en'] for r in drift)} kept, "
         f"translations keep all of theirs); {len(amb.get('items', []))} ambiguity "
         f"report(s) on file; the table names the source sections each page does not "
-        f"reach",
+        f"reach; {len(SELF_WRITTEN)} page(s) the gate writes are excluded, because a "
+        f"page cannot be evidence about itself",
         None if not (no_number or wrong or thin or renamed) else
         "no number: " + (", ".join(no_number) or "none")
         + "; number does not match: " + (", ".join(wrong) or "none")

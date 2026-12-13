@@ -42,11 +42,56 @@ ones already on the tree prints `LOG UNCHANGED` and does not write, because the
 stamp means *when this set of leaves was first attested*, not *when this file was
 last touched*.
 
+## The second claim: take the output away and it comes back
+
+Convergence alone cannot say which bytes a step stands behind. A step that writes
+nothing because its output is already there and a step that writes nothing because
+it is broken look identical on a steady pass. So `--run` also does a wipe:
+
+> Take a step's declared outputs away, run that step alone, and the tree must come
+> back byte for byte, with nothing else moving.
+
+This is what a `make generate && git diff --exit-code` check cannot see. A diff
+compares the tree before and after regenerating; a producer that quietly reads its
+own previous output out of the tree passes that comparison, because the previous
+output is still on disk while it runs. With the output in a temporary directory
+instead, the same producer produces nothing, and `--run` names it.
+
+The wipe found two defects the moment it was switched on:
+
+- **A gate was auditing its own output.** `docs/ACCESSIBILITY.md` is written by
+  `tools/access_gate.py`, and `governance/i18n/pages.json` also listed it as a page
+  that must exist and as the source of its own Chinese translation. With the page
+  taken away the gate reported "declared page does not exist" — about a file it
+  had just been asked to produce. Its drift counters were counting its own text
+  too (`77 of 159 kept` versus `73 of 142`). A page cannot be evidence about
+  itself: both the page checks and the drift table now skip the pages this suite
+  writes, and the report says how many it skipped rather than quietly dropping
+  them.
+- **A written page was not declared.** `docs/I18N-DRIFT.md` is written by the same
+  gate and was missing from its `writes` list, so the wipe saw it change as
+  "collateral". The declaration is now complete, and a step that writes outside
+  its declaration fails the run instead of looking fine.
+
+One step is deliberately not wiped: the transparency log is append-only, and
+wiping it would destroy the history it exists to attest. Its reason is recorded
+in the receipt (`not_proved`), not left as a silent exception, and the receipt
+check fails if a step is neither rebuilt nor excused with a non-empty reason.
+
+The wipe is the one operation here that can damage a tree: killing it mid-step
+leaves the declared files in a temporary directory. Every stash therefore writes a
+pointer in the system temp directory before it takes anything away, and `--run`
+puts those bytes back before it measures anything. That was found the hard way —
+the first run of the wipe was killed by a five-minute command timeout and left
+`docs/bundle-tamper.json` missing.
+
 ## The receipt
 
 `governance/reseal-run.json` (`uibc-reseal-run/v1`) records the order that ran,
-whether the second pass converged, any file that moved on it, and a sha256 for
-every artefact the sequence is responsible for. `tools/check_prepush_obligations.py`
+whether the second pass converged, any file that moved on it, what each step
+declares it writes, which steps were rebuilt from their inputs byte for byte
+(`proved`), which were excused and why (`not_proved`), and a sha256 for every
+artefact the sequence is responsible for. `tools/check_prepush_obligations.py`
 now asks `--check` before every push, so a tree whose reports no longer match
 each other fails locally with the command that repairs it instead of failing
 later on a machine that cannot explain it.
