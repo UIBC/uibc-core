@@ -61,7 +61,7 @@ UNKNOWN is not a soft pass. It means the repository does not record the fact the
 | S3_CLOCK_REGRESSION_DETECTED | pass | 1 violation(s) with a 1970 timestamp |
 | S4_TRUE_POSITIVE | pass | synthetic ABSENT provenance raises A4 |
 | S5_NO_FALSE_ALARM | pass | synthetic SIGNED provenance does not raise A4 |
-| S6_PERMISSION_ISOLATION | pass | mode=0o644 secret=False |
+| S6_PERMISSION_ISOLATION | pass | no secret material in the log; file mode is not meaningful on Windows |
 | S7_DEGRADED_REPORTED | pass | 0 component record(s) missing; verdict degrades accordingly |
 
 ## Trends
