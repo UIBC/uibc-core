@@ -171,11 +171,22 @@ class TestTheSizeCap(unittest.TestCase):
         self.did = plc.identifier_from_operation(self.genesis)
 
     def _sized_update(self, target):
-        """An update padded to (about) a given DAG-CBOR size, by growing alsoKnownAs."""
+        """An update padded to (about) a given DAG-CBOR size.
+
+        Round 79 taught this helper one thing: it used to pad with a 6500-character
+        single alias segment, which is no longer a legal handle (63 characters per
+        segment, 253 overall) -- and padding with a *legal* handle is impossible at this
+        size, because 7500 bytes cannot be reached through a 253-character string. So
+        the padding moved to the PDS endpoint, which the specification bounds by nothing
+        but its type. Otherwise the size test would be measuring the handle judge.
+        """
         pad = ""
         while True:
             update = _sign(_op([self.key], prev=plc.operation_cid(self.genesis),
-                               also=("at://alice.example.com", "at://" + pad)), self.private)
+                               extra={"services": {"atproto_pds": {
+                                   "type": "AtprotoPersonalDataServer",
+                                   "endpoint": "https://pds.bsky.social/" + pad}}}),
+                           self.private)
             size = len(plc.encode_dag_cbor(update))
             if size >= target:
                 return update, size
