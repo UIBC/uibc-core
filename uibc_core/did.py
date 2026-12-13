@@ -1235,6 +1235,50 @@ def _fetch_text(url, timeout):
         raise DIDError("the log at %s is not UTF-8 text: %s" % (url, exc)) from None
 
 
+#: 3.2.1 parameters that ask for *something other than* the current document. This
+#: build has no version history and no canonicalisation for a hashlink, so none of
+#: them can be satisfied -- and returning the current document while the URL asks for
+#: version 1 answers a different question than the one asked.
+UNAVAILABLE_PARAMETERS = ("versionId", "versionTime", "hl")
+
+#: 3.2.1: "The following table provides common DID parameters that function the same
+#: way across all DID methods." No method in this build keeps versions, so the answer
+#: is the same for all of them, and it is a refusal rather than a document.
+_VERSION_REASONS = {
+    "versionId": "3.2.1 says versionId \"Identifies a specific version of a DID "
+                 "document to be resolved\"; this build keeps no version history, so "
+                 "the version cannot be looked up",
+    "versionTime": "3.2.1 says versionTime names \"the DID document that was valid "
+                   "for a DID at a certain time\"; this build keeps no version "
+                   "history, so no document can be shown to be the one valid then",
+    "hl": "3.2.1 says hl is \"a resource hash of the DID document\" (HASHLINK); this "
+          "build has no canonicalisation whose bytes that hash could be checked "
+          "against, so it cannot honour the integrity claim",
+}
+
+
+def unavailable_parameter_problem(parts):
+    """Why this DID URL asks for something this build cannot produce, or None.
+
+    "Adding a DID parameter to a DID URL means that the parameter becomes part of
+    the identifier for a resource" (3.2.1). So a request carrying one of these is a
+    request for a *different* resource, and answering with the current document
+    would be answering a question nobody asked. `service` and `relativeRef` are not
+    here: they are honoured, in `dereference`.
+    """
+    asked = [name for name in UNAVAILABLE_PARAMETERS if name in parts.parameters]
+    if not asked:
+        return None
+    if len(asked) > 1:
+        # Two selectors that the spec does not order: 3.2.1 gives no rule for
+        # "versionId 1 at versionTime T", so picking one would be this build's
+        # invention rather than the spec's answer.
+        return ("the DID URL carries %s together: 3.2.1 gives no rule for combining "
+                "version selectors, and this build will not invent one"
+                % " and ".join(asked))
+    return _VERSION_REASONS[asked[0]]
+
+
 def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
     """Resolve a DID (or a DID URL with a fragment) to a document.
 
@@ -1244,6 +1288,14 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
     Silently ignoring it would let a caller believe it had pinned `#key-2` while
     reading `#key-1`.
     """
+    try:
+        parts = did_url(did)
+    except DIDError:
+        parts = None
+    if parts is not None:
+        problem = unavailable_parameter_problem(parts)
+        if problem:
+            raise DIDError("%s: %s" % (did, problem))
     base, fragment = split_did_url(did)
     document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
                                 endpoint=endpoint, with_result=with_result)
@@ -1571,6 +1623,10 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
     if parts.path:
         raise DIDError("the DID URL %r carries a path: a path names a resource under "
                        "a service, and resolving does not dereference one" % (did,))
+    problem = unavailable_parameter_problem(parts)
+    if problem:
+        return DIDRepresentationResult(did, error="notFound", detail=problem,
+                                       did_document_metadata=did_document_metadata)
     try:
         media_type = _representation_media_type(accept)
     except _RepresentationNotSupported as exc:
@@ -1744,6 +1800,9 @@ def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
     except DIDError as exc:
         return DIDDereferenceResult(url, error="invalidDidUrl", detail=str(exc))
     media_type = accept
+    problem = unavailable_parameter_problem(parts)
+    if problem:
+        return DIDDereferenceResult(url, error="notFound", detail=problem)
     try:
         document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
                                      endpoint=endpoint)
@@ -1876,6 +1935,9 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
         # identifier, which is perfectly well formed.
         raise DIDError("the DID URL %r carries a path: a path names a resource under "
                        "a service, and resolving does not dereference one" % (did,))
+    problem = unavailable_parameter_problem(did_url(did))
+    if problem:
+        return DIDResolutionResult(did, error="notFound", detail=problem)
     try:
         _representation(accept)
     except _RepresentationNotSupported as exc:

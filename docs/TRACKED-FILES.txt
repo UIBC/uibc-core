@@ -1227,6 +1227,7 @@ docs/DID-RESOLVE-REPRESENTATION.md
 docs/DID-SERVICES.md
 docs/DID-URL-DEREFERENCE.md
 docs/DID-URL-PARAMETERS.md
+docs/DID-URL-VERSION-PARAMETERS.md
 docs/DID-URL.md
 docs/DID-WEB-BYTES.md
 docs/DID-WEB-PROBE.json
@@ -2429,6 +2430,7 @@ tests/test_did_resolve_representation.py
 tests/test_did_services.py
 tests/test_did_url_fragment.py
 tests/test_did_url_parameters.py
+tests/test_did_version_parameters.py
 tests/test_did_wba.py
 tests/test_did_web_hardening.py
 tests/test_did_web_policy.py
