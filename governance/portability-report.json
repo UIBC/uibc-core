@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
   "as_of": "2026-12-09",
-  "bundle_digest": "66a811ed47ab4917622573999f5f5c33657b92e62fb0cff7bc1b7a182af1b9e1",
+  "bundle_digest": "04a881287d47a7ce5f814cc5963ad776975157a19731670fcfcaa05d229520ac",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",

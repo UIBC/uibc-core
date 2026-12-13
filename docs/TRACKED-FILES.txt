@@ -1219,6 +1219,7 @@ docs/DID-LANDSCAPE.md
 docs/DID-METHOD-OWNERSHIP.md
 docs/DID-RELATIONSHIPS.md
 docs/DID-SERVICES.md
+docs/DID-URL-PARAMETERS.md
 docs/DID-URL.md
 docs/DIDCN-PROBE.md
 docs/DIDCN-RECHECK-20261212.md
@@ -2407,6 +2408,7 @@ tests/test_did_plc.py
 tests/test_did_relationships.py
 tests/test_did_services.py
 tests/test_did_url_fragment.py
+tests/test_did_url_parameters.py
 tests/test_did_wba.py
 tests/test_did_web_hardening.py
 tests/test_did_web_policy.py
