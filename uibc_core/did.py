@@ -39,8 +39,9 @@ canonicalisation of arbitrary documents.
 """
 
 import base64
-import json
+import datetime
 import ipaddress
+import json
 import re
 import socket
 import urllib.parse
@@ -54,6 +55,10 @@ __all__ = [
     "parse",
     "did_web_url",
     "split_did_url",
+    "did_url",
+    "DidURL",
+    "DID_URL_PARAMETERS",
+    "service_for_url",
     "resolve_method_id",
     "verification_method_ids",
     "RELATIONSHIPS",
@@ -232,16 +237,15 @@ def split_did_url(text):
         raise DIDError("a DID URL is a string")
     base, _, fragment = text.partition("#")
     if "?" in base:
-        raise DIDError("a DID URL with a query (%r) is not something this build "
-                       "resolves: the query selects a representation, not the DID"
-                       % (text,))
+        raise DIDError("a DID URL with a query (%r) is not something this splitter "
+                       "returns: it would silently drop the parameters. Use "
+                       "did_url() to read them" % (text,))
     if "/" in base:
-        raise DIDError("a DID URL with a path (%r) is not something this build "
-                       "resolves: a service path is not part of identity" % (text,))
+        raise DIDError("a DID URL with a path (%r) is not something this splitter "
+                       "returns: it would silently drop the path. Use did_url() to "
+                       "read it" % (text,))
     parse(base)
-    if "#" in fragment and "#" in text.partition("#")[2]:
-        pass
-    if base.count("#") or text.count("#") > 1:
+    if text.count("#") > 1:
         raise DIDError("a DID URL carries at most one fragment: %r" % (text,))
     if fragment:
         bad = [c for c in fragment if c in _FRAGMENT_FORBIDDEN]
@@ -251,6 +255,283 @@ def split_did_url(text):
     if text.endswith("#"):
         raise DIDError("the fragment in %r is empty" % (text,))
     return base, (fragment or None)
+
+
+#: The DID parameters DID Core v1.0 registers in 3.2.1, and what each value must be.
+DID_URL_PARAMETERS = ("service", "relativeRef", "versionId", "versionTime", "hl")
+
+# RFC3986: pchar = unreserved / pct-encoded / sub-delims / ":" / "@". The percent
+# sign is handled separately so a bare "%" is refused instead of read as a literal.
+_PATH_CHARS = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    "-._~!$&'()*+,;=:@"
+)
+_QUERY_NAME_CHARS = _PATH_CHARS - frozenset("&=")
+_QUERY_VALUE_CHARS = (_PATH_CHARS - frozenset("&")) | frozenset("/?")
+# Characters no URI component may carry literally: RFC3986 2.2 reserves them,
+# and a URI is ASCII (non-ASCII has to be percent-encoded, not dropped in).
+_URI_BAD_RAW = frozenset(' \t\n\r\f\v"<>\\^`{|}#') | frozenset(
+    chr(code) for code in range(0x20)
+)
+_HEX = frozenset("0123456789ABCDEFabcdef")
+
+_XSD_DATETIME_UTC = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$"
+)
+_SCHEME_PREFIX = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
+
+
+def _check_component(text, where, allowed):
+    """Refuse what a URI component cannot hold literally, and incomplete escapes.
+
+    A percent sign that is not followed by two hex digits is the case that matters
+    most: `%zz` is not an escape, it is three characters that will be handed to
+    somebody else's decoder, and `%2` is a truncated one.
+    """
+    i = 0
+    length = len(text)
+    while i < length:
+        char = text[i]
+        if char == "%":
+            escape = text[i + 1:i + 3]
+            if len(escape) != 2 or escape[0] not in _HEX or escape[1] not in _HEX:
+                raise DIDError("%s carries %r, which is not a percent-encoded octet"
+                               % (where, text[i:i + 3]))
+            i += 3
+            continue
+        if ord(char) > 127:
+            raise DIDError("%s carries %r, which is not ASCII: a URI must percent-"
+                           "encode it, not carry it" % (where, char))
+        if char in _URI_BAD_RAW or char not in allowed:
+            raise DIDError("%s carries %r, which is not allowed there"
+                           % (where, char))
+        i += 1
+    return text
+
+
+def _pct_decode(value):
+    """Decode the percent-escapes a DID parameter value carries.
+
+    A service id may contain `#`, which in a URI must be written `%23`; comparing
+    the raw text against the document would then report a service that exists as
+    missing. The value is already known to be ASCII with well-formed escapes.
+    """
+    out = bytearray()
+    i = 0
+    while i < len(value):
+        if value[i] == "%":
+            out.append(int(value[i + 1:i + 3], 16))
+            i += 3
+            continue
+        out.append(ord(value[i]))
+        i += 1
+    return out.decode("utf-8", "strict")
+
+
+def _check_xsd_datetime_utc(value, name):
+    """`versionTime` MUST be a UTC-normalised XML datetime without sub-seconds."""
+    match = _XSD_DATETIME_UTC.match(value)
+    if not match:
+        raise DIDError("the %s parameter (%r) is not a UTC XML datetime: DID Core "
+                       "requires a value normalised to UTC 00:00:00 with no sub-"
+                       "second precision, e.g. 2020-12-20T19:17:47Z"
+                       % (name, value))
+    year, month, day, hour, minute, second = (int(part) for part in match.groups())
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        raise DIDError("the %s parameter (%r) names a date that does not exist"
+                       % (name, value))
+    # xs:dateTime allows 24:00:00 as the end of a day, and 60 seconds for a leap
+    # second. Both are legal there, so refusing them would be a false refusal.
+    if hour > 24 or minute > 59 or second > 60 or (hour == 24 and (minute or second)):
+        raise DIDError("the %s parameter (%r) names a time of day that does not exist"
+                       % (name, value))
+
+
+def _check_relative_ref(value):
+    """`relativeRef` is a relative reference (RFC3986 4.2), with escapes spelled out."""
+    if not value:
+        raise DIDError("the relativeRef parameter is empty: it must name a resource "
+                       "at the service endpoint")
+    if _SCHEME_PREFIX.match(value):
+        raise DIDError("the relativeRef parameter (%r) carries a scheme: it must be "
+                       "relative, because the service endpoint supplies the rest"
+                       % (value,))
+    if value.startswith("//"):
+        raise DIDError("the relativeRef parameter (%r) is a network-path reference: "
+                       "it carries a host, which a relative reference does not"
+                       % (value,))
+    for segment in value.replace("?", "/").split("/"):
+        _check_component(segment, "the relativeRef parameter", _PATH_CHARS)
+
+
+def _check_parameter(name, value):
+    """Apply the value rule DID Core 3.2.1 fixes for each registered parameter."""
+    if not value:
+        raise DIDError("the %s parameter is empty: DID parameters are name=value "
+                       "pairs" % (name,))
+    if name not in DID_URL_PARAMETERS:
+        # Unregistered parameters are read and returned, not refused: 3.2.1 says
+        # method specifications add their own, and "Support for all DID Parameters
+        # is OPTIONAL". Still, the value has to be a URI-safe ASCII string.
+        _check_component(value, "the %s parameter" % (name,), _QUERY_VALUE_CHARS)
+        return
+    if name == "relativeRef":
+        _check_relative_ref(value)
+        return
+    if name == "versionTime":
+        _check_xsd_datetime_utc(value, name)
+        return
+    # service, versionId, hl: "MUST be an ASCII string".
+    _check_component(value, "the %s parameter" % (name,), _QUERY_VALUE_CHARS)
+    if name == "service":
+        decoded = _pct_decode(value)
+        if _SCHEME_PREFIX.match(decoded) and not decoded.startswith("did:"):
+            raise DIDError("the service parameter (%r) is an absolute URI: it "
+                           "identifies a service by its id in this document, not by "
+                           "an address" % (decoded,))
+
+
+class DidURL:
+    """One reading of a DID URL, with every ABNF part kept separate.
+
+    `did-url = did path-abempty [ "?" query ] [ "#" fragment ]`. The parts are not
+    interchangeable: the path names a resource under a service, the query carries
+    DID parameters that change *which* resource is named, and the fragment selects
+    something inside the DID document.
+    """
+
+    __slots__ = ("did", "path", "segments", "parameters", "repeated", "fragment")
+
+    def __init__(self, did, path, segments, parameters, repeated, fragment):
+        self.did = did
+        self.path = path
+        self.segments = segments
+        self.parameters = parameters
+        self.repeated = repeated
+        self.fragment = fragment
+
+    def get(self, name, default=None):
+        return self.parameters.get(name, default)
+
+    def __eq__(self, other):
+        if not isinstance(other, DidURL):
+            return NotImplemented
+        return (self.did, self.path, self.parameters, self.fragment) == (
+            other.did, other.path, other.parameters, other.fragment)
+
+    def __hash__(self):
+        return hash((self.did, self.path, tuple(sorted(self.parameters.items())),
+                     self.fragment))
+
+    def __repr__(self):
+        return "DidURL(did=%r, path=%r, parameters=%r, fragment=%r)" % (
+            self.did, self.path, self.parameters, self.fragment)
+
+
+def did_url(text):
+    """Read a DID URL into its four parts, refusing what the ABNF forbids.
+
+    Before this round a DID URL with a path or a query was refused whole, and a
+    `#svc/path` fragment was accepted -- so the one form that carries a service
+    address (`?service=files&relativeRef=/resume.pdf`) could not be read at all,
+    while a fragment that is not a DID Core fragment was read without complaint.
+    """
+    if isinstance(text, DidURL):
+        return text
+    if not isinstance(text, str):
+        raise DIDError("a DID URL is a string")
+    head, marker, fragment = text.partition("#")
+    if fragment and "#" in fragment:
+        raise DIDError("a DID URL carries at most one fragment: %r" % (text,))
+    if marker and not fragment:
+        raise DIDError("the fragment in %r is empty" % (text,))
+    if fragment:
+        bad = [c for c in fragment if c in _FRAGMENT_FORBIDDEN]
+        if bad:
+            raise DIDError("the fragment %r carries %r, which is not allowed in a "
+                           "fragment" % (fragment, bad[0]))
+    if "?" in head:
+        head, _, query = head.partition("?")
+    else:
+        query = None
+    if "/" in head:
+        base, _, rest = head.partition("/")
+        path = "/" + rest
+    else:
+        base, path = head, ""
+    parse(base)
+    segments = ()
+    if path:
+        if "//" in path:
+            raise DIDError("the path in %r carries an empty segment: path-abempty "
+                           "allows one slash per segment boundary, not two"
+                           % (text,))
+        for segment in path[1:].split("/"):
+            _check_component(segment, "the path in %r" % (text,), _PATH_CHARS)
+        segments = tuple(path[1:].split("/"))
+    parameters = {}
+    repeated = []
+    if query is not None:
+        if not query:
+            raise DIDError("the query in %r is empty: a bare '?' names no parameter"
+                           % (text,))
+        for item in query.split("&"):
+            if not item:
+                raise DIDError("the query in %r carries an empty parameter: '&&' or "
+                               "a trailing '&' names nothing" % (text,))
+            name, sep, value = item.partition("=")
+            if not sep:
+                raise DIDError("the parameter %r in %r is not a name=value pair"
+                               % (item, text))
+            _check_component(name, "the parameter name in %r" % (text,),
+                             _QUERY_NAME_CHARS)
+            _check_parameter(name, value)
+            if name in parameters:
+                # DID Core does not forbid a repeated name, and this build will not
+                # invent a refusal. It also will not pretend the two agree: the
+                # caller is told, and keeps the first reading.
+                if name not in repeated:
+                    repeated.append(name)
+                continue
+            parameters[name] = value
+    return DidURL(base, path, segments, parameters, tuple(repeated),
+                  fragment or None)
+
+
+def service_for_url(document, url):
+    """The service a `?service=` DID URL selects, checked against the document.
+
+    DID Core 3.2.1: the `service` parameter "Identifies a service from the DID
+    document by service ID". If `relativeRef` is present it names a resource "at a
+    service endpoint, which is selected ... by using the service parameter" -- so
+    a relativeRef without a service names nothing.
+    """
+    parts = did_url(url)
+    if "service" not in parts.parameters:
+        if "relativeRef" in parts.parameters:
+            raise DIDError("the DID URL %r carries relativeRef but no service: the "
+                           "reference has to be resolved against a service endpoint"
+                           % (parts,))
+        raise DIDError("the DID URL %r carries no service parameter: it does not "
+                       "select a service" % (parts,))
+    if "relativeRef" in parts.parameters and parts.parameters["service"] == "":
+        raise DIDError("the service parameter is empty")
+    subject = document.get("id") if isinstance(document, dict) else None
+    if not isinstance(subject, str):
+        raise DIDError("DID document has no string id")
+    wanted = _pct_decode(parts.parameters["service"])
+    if wanted.startswith("did:"):
+        target = wanted
+    else:
+        target = subject + "#" + wanted.lstrip("#")
+    for service in services(document):
+        if service["id"] == target:
+            return service
+    raise DIDError("the service parameter names %r, and this document has no service "
+                   "with that id (it has %s)"
+                   % (wanted, [s["id"] for s in services(document)] or "none"))
 
 
 def verification_method_ids(document):
