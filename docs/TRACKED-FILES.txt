@@ -1216,6 +1216,7 @@ docs/DIAGNOSTICS.md
 docs/DID-ETHR.md
 docs/DID-KEY-TYPES.md
 docs/DID-LANDSCAPE.md
+docs/DID-URL.md
 docs/DIDCN-PROBE.md
 docs/DIDCN-RECHECK-20261212.md
 docs/DISPOSITIONS.md
@@ -2399,6 +2400,7 @@ tests/test_did_key_types.py
 tests/test_did_peer.py
 tests/test_did_pkh.py
 tests/test_did_plc.py
+tests/test_did_url_fragment.py
 tests/test_did_wba.py
 tests/test_did_web_hardening.py
 tests/test_did_web_policy.py
@@ -2547,6 +2549,7 @@ tests/test_platform_suite_readings.py
 tests/test_plc_authority.py
 tests/test_plc_data_fields.py
 tests/test_plc_document.py
+tests/test_plc_handle_syntax.py
 tests/test_plc_rotation_order.py
 tests/test_plc_terminators.py
 tests/test_plc_transforms.py

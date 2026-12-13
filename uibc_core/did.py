@@ -53,6 +53,9 @@ __all__ = [
     "UnsupportedMethod",
     "parse",
     "did_web_url",
+    "split_did_url",
+    "resolve_method_id",
+    "verification_method_ids",
     "did_wba_url",
     "did_webvh_url",
     "resolve",
@@ -203,8 +206,91 @@ def did_jwk_document(did):
     }
 
 
+
+#: DID Core v1.0: "did-url = did path-abempty [ "?" query ] [ "#" fragment ]". This
+#: build resolves a bare DID plus an optional fragment; a path or a query is refused
+#: rather than guessed at, because both change *which* resource is being named.
+_FRAGMENT_FORBIDDEN = set(' \t\n\r\f\v"<>\\^`{|}')
+
+
+def split_did_url(text):
+    """Split `did:...#frag` into (base DID, fragment or None), refusing the rest.
+
+    Before this round `_DID_RE` accepted `#` inside the method-specific id, so
+    `did:web:example.com#key-1` parsed with `example.com#key-1` as the *host* and
+    `did_web_url()` built `https://example.com#key-1/.well-known/did.json` -- a fragment
+    fused into a hostname. A DID URL is a valid name (DID Core gives it an ABNF), so the
+    fix is to separate it, not to refuse the whole form.
+    """
+    if not isinstance(text, str):
+        raise DIDError("a DID URL is a string")
+    base, _, fragment = text.partition("#")
+    if "?" in base:
+        raise DIDError("a DID URL with a query (%r) is not something this build "
+                       "resolves: the query selects a representation, not the DID"
+                       % (text,))
+    if "/" in base:
+        raise DIDError("a DID URL with a path (%r) is not something this build "
+                       "resolves: a service path is not part of identity" % (text,))
+    parse(base)
+    if "#" in fragment and "#" in text.partition("#")[2]:
+        pass
+    if base.count("#") or text.count("#") > 1:
+        raise DIDError("a DID URL carries at most one fragment: %r" % (text,))
+    if fragment:
+        bad = [c for c in fragment if c in _FRAGMENT_FORBIDDEN]
+        if bad:
+            raise DIDError("the fragment %r carries %r, which is not allowed in a "
+                           "fragment" % (fragment, bad[0]))
+    if text.endswith("#"):
+        raise DIDError("the fragment in %r is empty" % (text,))
+    return base, (fragment or None)
+
+
+def verification_method_ids(document):
+    """The verification method ids a document declares, with relative ones resolved.
+
+    DID Core: "If the id property ... is a relative URI, it is resolved against the
+    document's id". `#key-1` in a document whose id is `did:web:example.com` means
+    `did:web:example.com#key-1` -- and callers comparing a seal's `kid` against the
+    literal string `#key-1` would call a good seal wrong.
+    """
+    if not isinstance(document, dict):
+        raise DIDError("DID document must be an object")
+    subject = document.get("id")
+    if not isinstance(subject, str):
+        raise DIDError("DID document has no string id")
+    methods = document.get("verificationMethod")
+    if isinstance(methods, dict):
+        methods = [methods]
+    if not isinstance(methods, list):
+        return []
+    ids = []
+    for method in methods:
+        if not isinstance(method, dict):
+            continue
+        kid = method.get("id")
+        if not isinstance(kid, str) or not kid:
+            continue
+        ids.append(resolve_method_id(subject, kid))
+    return ids
+
+
+def resolve_method_id(subject, kid):
+    """`#key-1` -> `did:...#key-1`; an absolute id is returned as written."""
+    if not isinstance(kid, str) or not kid:
+        raise DIDError("a verification method id is a non-empty string")
+    if kid.startswith("#"):
+        return subject + kid
+    return kid
+
+
 def _https_did_url(did, expected):
-    method, ident = parse(did)
+    base, fragment = split_did_url(did)
+    if fragment is not None:
+        raise DIDError("a DID URL with a fragment (%r) identifies a key inside a "
+                       "document, not a document to fetch" % (did,))
+    method, ident = parse(base)
     if method != expected:
         raise UnsupportedMethod("this URL builder only accepts did:%s, got did:%s"
                                 % (expected, method))
@@ -571,7 +657,29 @@ def _fetch_text(url, timeout):
 
 
 def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
-    """Resolve a DID to a document.
+    """Resolve a DID (or a DID URL with a fragment) to a document.
+
+    A fragment does not change which document is fetched -- it names a key inside it.
+    So the document is fetched and checked as usual, and the fragment is only
+    *validated*: it must name a verification method the document actually declares.
+    Silently ignoring it would let a caller believe it had pinned `#key-2` while
+    reading `#key-1`.
+    """
+    base, fragment = split_did_url(did)
+    document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
+                                endpoint=endpoint, with_result=with_result)
+    if fragment is not None:
+        inner = document["document"] if with_result else document
+        wanted = base + "#" + fragment
+        if wanted not in verification_method_ids(inner):
+            raise DIDError("the DID URL names %r, which the document does not declare "
+                           "(it declares: %s)"
+                           % (wanted, ", ".join(verification_method_ids(inner)) or "none"))
+    return document
+
+
+def _resolve_document(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
+    """Resolve a bare DID to a document.
 
     `fetcher(url, timeout)` is injectable for tests. `endpoint` is used only by
     the registry-resolved China methods, and is never defaulted.
@@ -644,8 +752,14 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
         % (method, ", ".join("did:" + m for m in SUPPORTED_METHODS + did_cn.METHODS)))
 
 
-def document_ed25519_key(document):
-    """Return (public_key_bytes, verification_method_id) from a DID document."""
+def document_ed25519_key(document, fragment=None):
+    """Return (public_key_bytes, verification_method_id) from a DID document.
+
+    The returned id is absolute: a relative `#key-1` is resolved against the document
+    id, because a caller comparing it against a seal's `kid` needs the name the DID
+    actually has. With `fragment`, only that method is considered -- a DID URL that
+    names `#key-2` must not quietly return `#key-1`.
+    """
     if not isinstance(document, dict):
         raise DIDError("DID document must be an object")
     methods = document.get("verificationMethod")
@@ -653,10 +767,17 @@ def document_ed25519_key(document):
         methods = [methods]
     if not isinstance(methods, list):
         raise DIDError("DID document has no verificationMethod array")
+    subject = document.get("id")
+    candidates = 0
     for method in methods:
         if not isinstance(method, dict):
             continue
-        kid = method.get("id")
+        raw_kid = method.get("id")
+        kid = resolve_method_id(subject, raw_kid) if isinstance(raw_kid, str) else raw_kid
+        if fragment is not None and (not isinstance(kid, str)
+                                     or not kid.endswith("#" + fragment)):
+            continue
+        candidates += 1
         multibase = method.get("publicKeyMultibase")
         if multibase:
             prefix, raw = _multibase_decode(multibase)
@@ -676,13 +797,20 @@ def document_ed25519_key(document):
                 return bytes.fromhex(hex_key), kid
             except ValueError:
                 continue
+    if fragment is not None and candidates:
+        raise DIDError("the fragment %r names %d method(s), none of which carry a usable "
+                       "Ed25519 key" % (fragment, candidates))
+    if fragment is not None:
+        raise DIDError("the fragment %r names no verification method in this document"
+                       % (fragment,))
     raise DIDError("no usable Ed25519 verification method in DID document")
 
 
 def resolve_ed25519_key(did, timeout=10, fetcher=None, endpoint=None):
-    """Resolve a DID and return its Ed25519 key as (public_key, kid)."""
+    """Resolve a DID (or DID URL with a fragment) and return (public_key, kid)."""
+    base, fragment = split_did_url(did)
     return document_ed25519_key(resolve(did, timeout=timeout, fetcher=fetcher,
-                                        endpoint=endpoint))
+                                        endpoint=endpoint), fragment=fragment)
 
 
 def verify_seal_with_did(did, identity, manifest, sig_b64, lifecycle=None,

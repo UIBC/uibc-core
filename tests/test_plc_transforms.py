@@ -21,7 +21,8 @@ from uibc_core import did_plc as plc
 from tests.test_plc_authority import _key, _op, _sign
 
 
-def _legacy(signing, recovery, private, handle="alice.test", service="https://pds.test"):
+def _legacy(signing, recovery, private, handle="alice.bsky.social",
+            service="https://pds.example.org"):
     return _sign({"type": "create", "signingKey": signing, "recoveryKey": recovery,
                   "handle": handle, "service": service, "prev": None}, private)
 
@@ -71,10 +72,10 @@ class TestTheConversionIsAReadingAid(unittest.TestCase):
         self.assertEqual(converted["type"], "plc_operation")
         self.assertEqual(converted["rotationKeys"], [self.recovery, self.signing])
         self.assertEqual(converted["verificationMethods"], {"atproto": self.signing})
-        self.assertEqual(converted["alsoKnownAs"], ["at://alice.test"])
+        self.assertEqual(converted["alsoKnownAs"], ["at://alice.bsky.social"])
         self.assertEqual(converted["services"],
                          {"atproto_pds": {"type": "AtprotoPersonalDataServer",
-                                          "endpoint": "https://pds.test"}})
+                                          "endpoint": "https://pds.example.org"}})
         self.assertIsNone(converted["prev"])
         self.assertEqual(converted["sig"], self.legacy["sig"])
 

@@ -140,9 +140,17 @@ class TestTheShouldsAreAdvisories(unittest.TestCase):
                            also=["at://alice.test"]), self.private)
         log = plc.verify_log(plc.identifier_from_operation(genesis), [genesis, update])
         self.assertEqual(log["state"], "VERIFIED", log["detail"])
-        self.assertEqual(len(log["advisories"]), 1)
+        # Round 79: `alice.test` is syntax-valid and ends in a *reserved* TLD, which the
+        # handle specification says "should not fail syntax validation" but "must
+        # immediately fail any attempt at registration, resolution". So a genesis that
+        # used to be clean now carries exactly that one advisory -- and the update
+        # carries it too, because it repeats the same alias.
+        self.assertEqual(len(log["advisories"]), 2)
         self.assertIn("operation 0", log["advisories"][0])
-        self.assertEqual(log["steps"][1]["advisories"], [])
+        self.assertIn("has no scheme", log["advisories"][0])
+        self.assertIn("operation 1", log["advisories"][1])
+        self.assertIn("reserved top-level domain", log["advisories"][1])
+        self.assertEqual(len(log["steps"][1]["advisories"]), 1)
 
     def test_the_public_log_carries_no_advisories(self):
         """A reading, not an assumption: the 4 published operations break no SHOULD."""
@@ -185,6 +193,13 @@ class TestTheLegacyGenesisFields(unittest.TestCase):
 
     def test_the_bare_handle_and_https_service_pass_clean(self):
         verdict = self._verdict(self._genesis())
+        self.assertEqual(verdict["state"], "VERIFIED", verdict["detail"])
+        # was `[]` before round 79; `alice.test` is now correctly reported as reserved
+        self.assertEqual(len(verdict["advisories"]), 1)
+        self.assertIn("reserved top-level domain", verdict["advisories"][0])
+
+    def test_a_syntax_valid_handle_on_a_real_domain_is_still_clean(self):
+        verdict = self._verdict(self._genesis(handle="alice.bsky.social"))
         self.assertEqual(verdict["state"], "VERIFIED", verdict["detail"])
         self.assertEqual(verdict["advisories"], [])
 

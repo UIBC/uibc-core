@@ -160,6 +160,45 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 
 关于夹具只说一句：号本身是公开的，本仓**不主张**它属于谁，也没做任何归属查询。
 
+## handle 这一字段，此前只查了一层
+
+上一轮以前，本仓对 handle 只做了两件事：不能带 scheme（`://`），以及新旧格式各自的位置。
+但 handle 是**读者唯一会看到的那个名字**，它的语法一直没人读过。规范指向
+<https://atproto.com/specs/handle>（2026-12-13 取回原文），逐句落成判据：
+
+| 规范原句 | 本仓判据 |
+| --- | --- |
+| "at most 253 characters" | 超 253 拒 |
+| "at least two segments. That is, 'bare' top-level domains are not allowed" | 单段拒 |
+| "No proceeding or trailing ASCII periods are allowed" | 首尾句点拒；空段拒 |
+| 每段 "at least 1 and at most 63 characters" | 段长 0 或 >63 拒 |
+| "ASCII letters (a-z), digits (0-9), and hyphens (-)" | 其它字符拒（含非 ASCII） |
+| "Segments can not start or end with a hyphen" | 段首尾连字符拒 |
+| "the last segment ... can not start with a numeric digit" | TLD 以数字开头拒（IPv4 顺带落网） |
+| "IPv6 addresses are separated by colons" | 带冒号拒（端口同理） |
+| "Handles are not case-sensitive, and should be normalized to lowercase" | 大小写混写**通过**，回报 `normalized` |
+
+一句必须分开判的话："Reserved top-level domains **should not fail syntax validation**
+... but they **must immediately fail any attempt at registration, resolution**."
+所以 `.test` / `.local` 这类保留 TLD：语法过，另出一条"注册与解析不成立"的 advisory，
+**不**升级成拒。两个判定拆成 `handle_syntax()` 与 `handle_registration_note()`。
+
+接进操作的两处：`alsoKnownAs` 里 `at://…` 的 handle 部分语法不合法即**拒**（一个不是
+handle 的 handle 永远解析不出来）；旧格式创世的 `handle` 同样。保留 TLD 只出 advisory。
+另外 `alsoKnownAs` 是"priority-ordered list"，重复列出同一个别名加不了第二个名字，
+报一条 advisory。
+
+**这一改把本仓自己的夹具打响了。** `tests/fixtures` 与多处测试用 `alice.test`——
+`.test` 正是保留 TLD，于是原先"零 advisory"的几条断言变成 1 条。这不是误报：
+一个 `.test` 域名在真实解析里永远不会成立，此前只是没人说。断言按实测改，并在注释里
+写明原因；新加一条用 `alice.bsky.social` 的用例，保证"真实域名仍然干净"这一半也被钉住。
+
+还有一处**只有两条上限放一起才看得见**：7500 字节的操作上限塞不进一个合法 handle。
+253 字符的 handle 撑不到 7500 字节，所以"把操作撑到上限附近"这件事只能靠 `endpoint`
+这类没有长度约束的字段来做。原先的尺寸测试正是拿一个 6500 字符的单段别名去撑——
+那在语法上从来不是 handle，只是没人判过。测试改成用 PDS 端点填充，字节上限才真的在量
+字节上限，而不是在量 handle 判器。
+
 ## 两个"看起来安全"的变换
 
 规范里有两处听起来只是整理工作：标识符"the entire identifier is lower-case (and

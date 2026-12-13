@@ -58,6 +58,8 @@ __all__ = [
     "rewrite_authority",
     "normalize_identifier",
     "from_legacy",
+    "handle_syntax",
+    "handle_registration_note",
 ]
 
 METHOD = "plc"
@@ -299,6 +301,75 @@ def from_legacy(operation):
             "are listed here as rotation keys",
         ],
     }
+
+
+
+#: atproto handle syntax, quoted from <https://atproto.com/specs/handle> (fetched
+#: 2026-12-13): "at most 253 characters", "at least two segments", "no proceeding or
+#: trailing ASCII periods", each segment "at least 1 and at most 63 characters" from
+#: "ASCII letters (a-z), digits (0-9), and hyphens (-)", segments "can not start or end
+#: with a hyphen", and "the last segment ... can not start with a numeric digit".
+#: "Handles are not case-sensitive, and should be normalized to lowercase".
+MAX_HANDLE_CHARS = 253
+MAX_LABEL_CHARS = 63
+#: "Reserved" top-level domains "should not fail syntax validation ... but they must
+#: immediately fail any attempt at registration, resolution". Syntax is as far as this
+#: module goes, so a reserved TLD is reported as a registration problem, not a refusal.
+RESERVED_TLDS = ("local", "localhost", "example", "invalid", "test", "onion")
+
+
+def handle_syntax(handle):
+    """Judge a bare handle against the published syntax, and say why when it fails.
+
+    Returns ``{"ok": bool, "problems": [...], "normalized": <lower-cased>}``. This is
+    syntax only: whether the handle is *reserved*, *available*, or *resolves* is three
+    further questions, and the specification is explicit that a reserved TLD "should
+    not fail syntax validation".
+    """
+    if not isinstance(handle, str):
+        return {"ok": False, "problems": ["a handle is a string"], "normalized": None}
+    problems = []
+    if not handle:
+        return {"ok": False, "problems": ["the handle is empty"], "normalized": ""}
+    if len(handle) > MAX_HANDLE_CHARS:
+        problems.append("%d characters, over the %d limit"
+                        % (len(handle), MAX_HANDLE_CHARS))
+    for char in handle:
+        if not (char.isascii() and (char.isalnum() or char == "-" or char == ".")):
+            problems.append("%r is not an ASCII letter, digit, hyphen or period" % (char,))
+            break
+    if handle.startswith(".") or handle.endswith("."):
+        problems.append("a leading or trailing period is not allowed")
+    labels = handle.split(".")
+    if len(labels) < 2:
+        problems.append("a handle has at least two segments, so a bare top-level domain "
+                        "is not a handle")
+    for label in labels:
+        if not label:
+            problems.append("a segment is empty")
+        elif len(label) > MAX_LABEL_CHARS:
+            problems.append("segment %r is %d characters, over the %d limit"
+                            % (label, len(label), MAX_LABEL_CHARS))
+        elif label.startswith("-") or label.endswith("-"):
+            problems.append("segment %r starts or ends with a hyphen" % (label,))
+    if len(labels) >= 2 and labels[-1] and labels[-1][0].isdigit():
+        problems.append("the last segment %r starts with a digit" % (labels[-1],))
+    if ":" in handle:
+        problems.append("a colon means an IPv6 address or a port, neither of which is a "
+                        "handle")
+    return {"ok": not problems, "problems": problems, "normalized": handle.lower()}
+
+
+def handle_registration_note(handle):
+    """The one more thing syntax cannot settle: a reserved TLD passes validation and
+    still cannot be registered or resolved."""
+    if not isinstance(handle, str):
+        return None
+    labels = handle.lower().split(".")
+    if labels and labels[-1] in RESERVED_TLDS:
+        return ("%r ends in the reserved top-level domain %r: the syntax is valid, "
+                "registration and resolution are not" % (handle, labels[-1]))
+    return None
 
 
 def _repeated_key(keys):
@@ -655,6 +726,7 @@ def _check_shape(operation, position):
 
 
 #: a URI scheme, loosely: `at://handle`, `https://…`, `did:web:…` is not one of these
+AT_HANDLE_PREFIX = "at://"
 _SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.\-]*://", re.IGNORECASE)
 
 
@@ -700,6 +772,13 @@ def _check_data_fields(operation, position):
         if "://" in handle:
             raise PlcError("%s's handle %r carries a scheme; the legacy genesis stores a "
                            "bare handle" % (where, handle))
+        verdict = handle_syntax(handle)
+        if not verdict["ok"]:
+            raise PlcError("%s's handle %r is not a handle: %s"
+                           % (where, handle, "; ".join(verdict["problems"])))
+        note = handle_registration_note(handle)
+        if note is not None:
+            advisories.append("%s: %s" % (where, note))
         service = operation.get("service")
         if not isinstance(service, str) or not service:
             raise PlcError("%s's service is not a string" % where)
@@ -727,12 +806,26 @@ def _check_data_fields(operation, position):
     aka = operation.get("alsoKnownAs")
     if not isinstance(aka, list):
         raise PlcError("%s's alsoKnownAs is not a list of URIs" % where)
+    seen_aliases = set()
     for uri in aka:
         if not isinstance(uri, str) or not uri:
             raise PlcError("%s's alsoKnownAs holds a non-string entry %r" % (where, uri))
         if _SCHEME_RE.match(uri) is None:
             advisories.append("%s's alsoKnownAs entry %r has no scheme, so it is a string "
                               "and not a URI" % (where, uri))
+        elif uri.lower().startswith(AT_HANDLE_PREFIX):
+            verdict = handle_syntax(uri[len(AT_HANDLE_PREFIX):])
+            if not verdict["ok"]:
+                raise PlcError("%s's alsoKnownAs entry %r does not carry a handle: %s"
+                               % (where, uri, "; ".join(verdict["problems"])))
+            note = handle_registration_note(uri[len(AT_HANDLE_PREFIX):])
+            if note is not None:
+                advisories.append("%s's alsoKnownAs: %s" % (where, note))
+        seen = uri in seen_aliases
+        seen_aliases.add(uri)
+        if seen:
+            advisories.append("%s's alsoKnownAs lists %r twice; the list is priority "
+                              "ordered, so a repeat adds no second name" % (where, uri))
 
     services = operation.get("services")
     if not isinstance(services, dict):
