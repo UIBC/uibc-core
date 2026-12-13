@@ -1,0 +1,71 @@
+{
+ "checked_at": "2026-12-13T08:27:43Z",
+ "operator": "this build's operator, from this machine, over the public internet; not a third-party attestation",
+ "probes": [
+  {
+   "did": "did:web:identity.foundation",
+   "url": "https://identity.foundation/.well-known/did.json",
+   "status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "bytes": 1367,
+   "sha256": "ed807e81aac6a391f0909afdafc728a8908064ff820866e1df330fd0db85f59b",
+   "transport": "parsed as one JSON object",
+   "resolve": "resolved",
+   "document_id": "did:web:identity.foundation",
+   "expected": "resolved",
+   "holds": true
+  },
+  {
+   "did": "did:web:danubetech.com",
+   "url": "https://danubetech.com/.well-known/did.json",
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 2687,
+   "sha256": "d39e370e81a358e21270e38ec815960f9392c3059fce628c28a679c6431f8fc5",
+   "transport": "parsed as one JSON object",
+   "resolve": "resolved",
+   "document_id": "did:web:danubetech.com",
+   "expected": "resolved",
+   "holds": true
+  },
+  {
+   "did": "did:web:www.zhihu.com",
+   "url": "https://www.zhihu.com/.well-known/did.json",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 6011,
+   "sha256": "18e60dad0803d9a9464aa5220fc4fe61dbab247ff232eb0da79aec2edf35a148",
+   "transport": "refused: document at https://www.zhihu.com/.well-known/did.json: the response is 'text/html', not a DID document media type (application/did+json, application/did+ld+json, application/json): a page, a login wall or a soft 404 arriving with 200 is not a document",
+   "resolve": "raised",
+   "document_id": null,
+   "expected": "raised",
+   "holds": true
+  },
+  {
+   "did": "did:web:spruceid.com",
+   "url": null,
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 10,
+   "sha256": "493fda53120050f85836032324409be6c6484f90a0755ae0c6a673ba7626818b",
+   "transport": "http 404: the host answered with a body, and not with a DID document",
+   "resolve": "notFound",
+   "document_id": null,
+   "expected": "notFound",
+   "holds": true
+  },
+  {
+   "did": "did:web:w3c-ccg.github.io",
+   "url": null,
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 9115,
+   "sha256": "70d613e3acfba24fd2876fcbacaf639e1e111ef4d54baf70761c47673f37d6a3",
+   "transport": "http 404: the host answered with a body, and not with a DID document",
+   "resolve": "notFound",
+   "document_id": null,
+   "expected": "notFound",
+   "holds": true
+  }
+ ]
+}
