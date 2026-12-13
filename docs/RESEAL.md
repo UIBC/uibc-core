@@ -1,0 +1,64 @@
+# Resealing is a sequence
+
+Every generated artefact in this repository hashes another one:
+
+```
+gate reports ─┐
+              ├→ export bundle ─┐
+tamper corpus ┘                 ├→ transparency log → evidence index
+                event log ──────┘
+```
+
+Nothing used to state that order. Round 64 measured what that costs: four
+separate "stale" readings on a tree nobody had edited — the event log indexing a
+refs report from before the last refs run, transparency leaves hashed before the
+final commits, the tamper corpus describing an export bundle a later gate had
+rewritten, and the portability report naming a bundle digest that no longer
+existed. Every one of them was a producer that ran before the thing it reads.
+
+    python tools/reseal.py --run      # run the sequence, then prove it converges
+    python tools/reseal.py --check    # does the receipt still describe this tree?
+
+## What is claimed, and what is measured
+
+The order is not declared as a dependency graph. A hand-written graph is a
+second copy of the truth and goes stale exactly like the artefacts do. Instead
+the graph is **measured**: the tree is hashed before and after each producer, and
+the files that moved are the ones that producer wrote. What the run then claims
+is one sentence that can be falsified cheaply:
+
+> Running the whole sequence a second time leaves the tree where the first run
+> left it.
+
+A producer that stamps the clock into its output on every run fails that
+sentence. The transparency log failed it the first time this was tried: its head
+carries the time of attestation, so rebuilding an unchanged leaf set moved the
+file. The fix is in `transparency_gate.build` — a rebuild whose leaves are the
+ones already on the tree prints `LOG UNCHANGED` and does not write, because the
+stamp means *when this set of leaves was first attested*, not *when this file was
+last touched*.
+
+## The receipt
+
+`governance/reseal-run.json` (`uibc-reseal-run/v1`) records the order that ran,
+whether the second pass converged, any file that moved on it, and a sha256 for
+every artefact the sequence is responsible for. `tools/check_prepush_obligations.py`
+now asks `--check` before every push, so a tree whose reports no longer match
+each other fails locally with the command that repairs it instead of failing
+later on a machine that cannot explain it.
+
+## What is deliberately not in the sequence
+
+The outsider receipt. Sealing it needs the inventory committed first, because
+the inventory is a tracked file that the receipt digests — so it cannot be a step
+in a run that produces the very bytes that commit would contain. `tools/outsider_rerun.py`
+says this itself, and `check_prepush_obligations` asks for it separately.
+
+## The honest limit
+
+`--check` verifies that the receipt still names the bytes that are here, and that
+the recorded run converged. It does **not** re-run the producers: a tree where
+two artefacts are mutually consistent but both wrong would still pass, and the
+receipt cannot tell you that. Re-running the sequence (`--run`) is the only thing
+that can, which is why the honest claim here is "the order was run and converged
+on these bytes", not "these bytes are correct".

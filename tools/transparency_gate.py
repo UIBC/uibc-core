@@ -108,6 +108,16 @@ def build(rewrite_reason=None):
             continue
         entries.append({"id": ident, "path": rel, "sha256": sha256_file(full), "added": today()})
     leaves = [bytes.fromhex(e["sha256"]) for e in entries]
+    # A rebuild whose leaves are the ones already on the tree must not write:
+    # the head is stamped with the clock, so writing anyway would change the
+    # file every time and no two reseal runs could ever converge. The stamp
+    # means "when this set of leaves was first attested", not "when this file
+    # was last touched".
+    if history and [e["sha256"] for e in entries] == [e.get("sha256") for e in
+                                                      (old.get("entries") or [])]:
+        print("LOG UNCHANGED: %d entries, root=%s (rebuild would only move the clock)"
+              % (len(entries), str(history[-1].get("root"))[:16]))
+        return 0
     rewrites = list(old.get("rewrites") or [])
     if history and not T.verify_append_only(leaves, history[-1]) and not rewrite_reason:
         print("REFUSING TO BUILD: the new leaves do not extend the last recorded head "

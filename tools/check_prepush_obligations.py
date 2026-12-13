@@ -176,6 +176,19 @@ def main(argv=None) -> int:
     elif args.verbose:
         print("OK   autonomy report: current")
 
+    # The generated artefacts hash each other, so "reseal" is a sequence and not a
+    # set of commands. The receipt records the order that converged and the bytes it
+    # produced; if either has moved, the sequence in the receipt is no longer the
+    # one this tree needs.
+    rc, tail = delegate([sys.executable, "tools/reseal.py", "--check"])
+    if rc != 0:
+        problems.append(("reseal receipt",
+                         f"the recorded reseal no longer describes this tree ({tail})",
+                         ["python tools/reseal.py --run",
+                          "git add -A", "git commit -m 'chore: reseal'"]))
+    elif args.verbose:
+        print("OK   reseal receipt: the recorded order still names these bytes")
+
     if not args.skip_slow:
         rc, tail = delegate([sys.executable, "tools/outsider_rerun.py", "--check"])
         if rc != 0:

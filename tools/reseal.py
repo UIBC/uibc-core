@@ -1,0 +1,111 @@
+"""Reseal every generated artefact in the order the artefacts themselves demand.
+
+    python tools/reseal.py --run      # run the sequence, then prove it converges
+    python tools/reseal.py --check    # does the receipt still describe this tree?
+
+The order below is the one round 64 had to work out by hand, after four separate
+"stale" readings on a tree nobody had edited. It is not declared as a graph: the
+graph is measured (`uibc_core/reseal.py` hashes the tree around each producer),
+and the property claimed is the one that can be falsified cheaply -- running the
+sequence twice leaves the tree where the first run left it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+
+from uibc_core import reseal as R  # noqa: E402
+
+PY = sys.executable
+
+# Producers before consumers, every time. The reason is in each comment, because
+# the comment is the only thing a reader has to check against reality.
+STEPS = [
+    # Producers before consumers, every time. Each step names what it is
+    # responsible for: a sequence that changes nothing in a steady tree must
+    # still be able to say which bytes it is standing behind.
+    {"name": "econ", "run": [PY, "tools/econ_gate.py"],
+     "writes": ["governance/econ-report.json", "docs/ECOSYSTEM.md"]},
+    {"name": "access", "run": [PY, "tools/access_gate.py"],
+     "writes": ["governance/access-report.json", "docs/ACCESSIBILITY.md"]},
+    {"name": "moat", "run": [PY, "tools/moat_report.py", "--write"],
+     "writes": ["docs/MOATS-AND-STAGES.md"]},
+    # The monitor reads the reports above, so it runs after them.
+    {"name": "observability", "run": [PY, "tools/observability_gate.py"],
+     "writes": ["governance/event-log.json", "governance/observability-report.json",
+                "docs/OBSERVABILITY.md"]},
+    # The tamper corpus is packed into the export bundle, so it comes before it.
+    {"name": "tamper", "run": [PY, "tools/bundle_tamper_check.py", "--write"],
+     "writes": ["docs/bundle-tamper.json", "docs/BUNDLE-TAMPER.md"]},
+    # The bundle packs everything above; the portability page names its digest.
+    {"name": "portability", "run": [PY, "tools/portability_gate.py"],
+     "writes": ["governance/export-bundle.json", "governance/portability-report.json",
+                "docs/PORTABILITY.md"]},
+    # The log hashes the event log and the bundle, so it runs after both.
+    {"name": "transparency", "run": [PY, "tools/transparency_gate.py", "--build",
+                                     "--rewrite",
+                                     "reseal: the ordered run rewrote evidence the log covers"]},
+    # The index lists the log's root, so it comes after the log.
+    {"name": "index", "run": [PY, "tools/build_evidence_index.py", "--write"],
+     "writes": ["docs/EVIDENCE-INDEX.md"]},
+]
+
+# The outsider receipt is deliberately absent: sealing it needs a commit first
+# (the inventory it digests is a tracked file), so it cannot be a step in a run
+# that produces the very bytes that commit would contain. Its own tool says so.
+
+
+def main(argv):
+    if "--run" in argv:
+        log = print
+        first, after_first = R.run_pass(HERE, STEPS, log=log)
+        failed = [r for r in first if r["rc"] != 0]
+        if failed:
+            doc = R.receipt_doc(first, [], after_first, STEPS)
+            doc["converged"] = False
+            R.write_receipt(HERE, doc)
+            print("RESEAL FAIL: %s returned %d (%s)"
+                  % (failed[0]["name"], failed[0]["rc"], failed[0]["tail"]))
+            return 1
+        second, after_second = R.run_pass(HERE, STEPS, log=lambda *_: None)
+        drift = R.moved(after_first, after_second)
+        doc = R.receipt_doc(first, drift, after_second, STEPS)
+        R.write_receipt(HERE, doc)
+        if drift:
+            print("RESEAL DID NOT CONVERGE: %d file(s) moved on the second run -- a producer "
+                  "that depends on being run last" % len(drift))
+            for rel in drift[:8]:
+                print("  DRIFT %s" % rel)
+            return 1
+        print("RESEAL CONVERGED: %d steps, %d artefact(s) named in %s"
+              % (len(STEPS), len(doc["artifacts"]), R.RECEIPT))
+        return 0
+
+    if "--check" in argv:
+        path = os.path.join(HERE, *R.RECEIPT.split("/"))
+        if not os.path.exists(path):
+            print("RESEAL FAIL: no receipt at %s -- run `python tools/reseal.py --run`"
+                  % R.RECEIPT)
+            return 1
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        problems = R.receipt_problems(HERE, doc)
+        for p in problems:
+            print("FAIL %s" % p)
+        if problems:
+            print("RESEAL FAIL: %d problem(s)" % len(problems))
+            return 1
+        print("RESEAL OK: %d step(s) in the recorded order, %d artefact(s) still the ones "
+              "the run produced" % (len(doc.get("order") or []), len(doc.get("artifacts") or {})))
+        return 0
+
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
