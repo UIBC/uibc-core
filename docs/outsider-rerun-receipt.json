@@ -1,7 +1,7 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-13T06:45:39Z",
+ "generated_at": "2026-12-13T06:46:21Z",
  "tree_sha256": "4de351849c4eb7652d005ab1aad9dc696820fc14484dc60feafc207e011c6764",
  "files_hashed": 3322,
  "content_sha256": "4272bc85fbee972d55a68914456d68895b1fd88e458e580c22bfd7ed010bed35",
@@ -3479,7 +3479,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
@@ -3494,7 +3494,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3508,7 +3508,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
@@ -3522,9 +3522,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 11.2,
+   "seconds": 11.0,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 9.91s"
+   "tail": "45 passed in 9.85s"
   }
  ],
  "ok": true
