@@ -60,6 +60,8 @@ __all__ = [
     "relationship_methods",
     "document_controllers",
     "verification_method_owner",
+    "services",
+    "service_endpoints",
     "did_wba_url",
     "did_webvh_url",
     "resolve",
@@ -896,6 +898,152 @@ def _assert_method_owned_by_document(document, method):
                        "be a delegation the document does not declare"
                        % (method.get("id"), owner, subject,
                           ", ".join(allowed[1:]) or "none declared"))
+
+
+def _uri_problem(value):
+    """RFC 3986 says a URI starts with a scheme; "example.com/msg" is a reference.
+
+    DID Core asks for URIs in the `service` property, and a string that only looks
+    like a host is the failure worth catching: a caller that concatenates it onto
+    something else silently builds the wrong address.
+    """
+    if not isinstance(value, str) or not value:
+        return "is not a non-empty string"
+    head = value.split(":", 1)[0]
+    if ":" not in value or not head or not head[0].isalpha():
+        return "carries no scheme, so it is a relative reference rather than a URI"
+    if any(c in head for c in " /?#"):
+        return "has a scheme that is not RFC 3986 shaped"
+    return None
+
+
+def _service_id(document, raw):
+    if not isinstance(raw, str) or not raw:
+        raise DIDError("a service id is a non-empty string, got %r" % (raw,))
+    if raw.startswith("#"):
+        subject = document.get("id")
+        if not isinstance(subject, str):
+            raise DIDError("the document has no string id, so a relative service id "
+                           "(%r) cannot be resolved" % (raw,))
+        return subject + raw
+    problem = _uri_problem(raw)
+    if problem:
+        raise DIDError("service id %r %s" % (raw, problem))
+    return raw
+
+
+def _service_types(raw, sid):
+    if isinstance(raw, str):
+        entries = [raw]
+    elif isinstance(raw, list):
+        entries = raw
+    else:
+        raise DIDError("service %r has a type of %r; the specification allows a string "
+                       "or a set of strings" % (sid, type(raw).__name__))
+    if not entries:
+        raise DIDError("service %r has an empty type set; the specification says a "
+                       "string or a set of strings" % (sid,))
+    for entry in entries:
+        if not isinstance(entry, str) or not entry:
+            raise DIDError("service %r has a type entry of %r, not a non-empty string"
+                           % (sid, entry))
+    return entries
+
+
+def _service_endpoints(raw, sid):
+    """An endpoint is a URI, a map, or a set of those. Anything else is refused."""
+    if isinstance(raw, dict):
+        return [raw]
+    if isinstance(raw, str):
+        problem = _uri_problem(raw)
+        if problem:
+            raise DIDError("service %r has a serviceEndpoint %r that %s" % (sid, raw, problem))
+        return [raw]
+    if isinstance(raw, list):
+        if not raw:
+            raise DIDError("service %r has an empty serviceEndpoint set; the "
+                           "specification says one or more" % (sid,))
+        out = []
+        for entry in raw:
+            if isinstance(entry, dict):
+                out.append(entry)
+            elif isinstance(entry, str):
+                problem = _uri_problem(entry)
+                if problem:
+                    raise DIDError("service %r has a serviceEndpoint entry %r that %s"
+                                   % (sid, entry, problem))
+                out.append(entry)
+            else:
+                raise DIDError("service %r has a serviceEndpoint entry of %r; a set holds "
+                               "strings and maps" % (sid, type(entry).__name__))
+        return out
+    raise DIDError("service %r has a serviceEndpoint of %r; the specification allows a URI, "
+                   "a map, or a set of those" % (sid, type(raw).__name__))
+
+
+def services(document):
+    """The services a document advertises, each one checked against the rules.
+
+    DID Core: "Each service map MUST contain id, type, and serviceEndpoint". And for
+    the id: "A conforming consumer MUST produce an error if it detects multiple service
+    entries with the same id" -- which is the one that matters most here, because two
+    entries under one name hand the caller whichever endpoint a dict lookup happened to
+    keep, and nothing in the document says which one is the lie.
+
+    Returns a list of `{"id": absolute, "type": [..], "serviceEndpoint": [...]}` in the
+    document's order. An absent `service` property returns `[]`: "advertises nothing" is
+    not "advertises something broken".
+    """
+    if not isinstance(document, dict):
+        raise DIDError("DID document must be an object")
+    raw = document.get("service")
+    if raw is None:
+        return []
+    if isinstance(raw, dict):
+        raise DIDError("the service property is a set of services, but this document "
+                       "gives one map; wrap it in an array, because a single map cannot "
+                       "be told apart from a malformed entry")
+    if not isinstance(raw, list):
+        raise DIDError("the service property is %r, not a set of services"
+                       % (type(raw).__name__,))
+    out, seen = [], {}
+    for entry in raw:
+        if not isinstance(entry, dict):
+            raise DIDError("a service entry is %r, not a map" % (type(entry).__name__,))
+        for field in ("id", "type", "serviceEndpoint"):
+            if field not in entry:
+                raise DIDError("a service entry %s; the specification says each service "
+                               "map MUST contain id, type, and serviceEndpoint"
+                               % ("has no " + field if field != "serviceEndpoint"
+                                  else "has no serviceEndpoint"))
+        sid = _service_id(document, entry.get("id"))
+        if sid in seen:
+            raise DIDError("two service entries share the id %r (endpoints %r and %r); a "
+                           "consumer must produce an error rather than pick one"
+                           % (sid, seen[sid], entry.get("serviceEndpoint")))
+        seen[sid] = entry.get("serviceEndpoint")
+        out.append({"id": sid,
+                    "type": _service_types(entry.get("type"), sid),
+                    "serviceEndpoint": _service_endpoints(entry.get("serviceEndpoint"), sid)})
+    return out
+
+
+def service_endpoints(document, type=None):
+    """The endpoints of every service whose type set names `type` (or all of them).
+
+    A filter that matches nothing returns `[]`, which is the honest answer: this
+    document never offered that kind of service. It is not the same as a document with
+    no `service` property, and callers that need to tell those apart call `services()`.
+    """
+    entries = services(document)
+    if type is None:
+        chosen = entries
+    else:
+        chosen = [e for e in entries if type in e["type"]]
+    out = []
+    for entry in chosen:
+        out.extend(entry["serviceEndpoint"])
+    return out
 
 
 def document_ed25519_key(document, fragment=None, purpose=None, allow_foreign_controller=False):
