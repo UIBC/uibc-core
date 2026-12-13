@@ -68,6 +68,8 @@ __all__ = [
     "DidURL",
     "DID_URL_PARAMETERS",
     "service_for_url",
+    "also_known_as",
+    "alias_reciprocated",
     "resolve_method_id",
     "verification_method_ids",
     "RELATIONSHIPS",
@@ -541,6 +543,113 @@ def service_for_url(document, url):
     raise DIDError("the service parameter names %r, and this document has no service "
                    "with that id (it has %s)"
                    % (wanted, [s["id"] for s in services(document)] or "none"))
+
+
+def _uri_problem_in(value):
+    """Why this string is not a URI conforming to RFC3986, or None when it is."""
+    if not isinstance(value, str):
+        return "is %r, not a string" % (type(value).__name__,)
+    if not value:
+        return "is empty"
+    if not value.isascii():
+        return "carries a non-ASCII character: a URI percent-encodes those"
+    if any(char in _URI_BAD_RAW for char in value) or " " in value:
+        return "carries a character a URI may not hold literally"
+    parts = urllib.parse.urlsplit(value)
+    if not parts.scheme:
+        # RFC3986 URI = scheme ":" hier-part ...; a bare name has no scheme and is a
+        # relative reference, which is not a URI.
+        return "carries no scheme: a relative reference is not a URI"
+    if not re.match(r"^[A-Za-z][A-Za-z0-9+.\-]*$", parts.scheme):
+        return "has the malformed scheme %r" % (parts.scheme,)
+    if "%" in value:
+        i = 0
+        while i < len(value):
+            if value[i] == "%":
+                escape = value[i + 1:i + 3]
+                if len(escape) != 2 or escape[0] not in _HEX or escape[1] not in _HEX:
+                    return "carries %r, which is not a percent-encoded octet" % (
+                        value[i:i + 3],)
+                i += 3
+                continue
+            i += 1
+    return None
+
+
+def also_known_as(document):
+    """The identifiers this document says its subject is also known by.
+
+    DID Core 5.1.3: the property is OPTIONAL, and "If present, the value MUST be a
+    set where each item in the set is a URI conforming to [RFC3986]". Note the
+    difference from `controller`: there the value may be "a string or a set of
+    strings", here only a set -- so a bare string is refused, which is the shape
+    most implementations quietly accept.
+
+    Nothing here decides equivalence. 5.1.3: "the presence of an alsoKnownAs
+    assertion does not prove that this assertion is true", and 9.14: these values
+    "can not be trusted without performing verification steps outside of the
+    governing DID method". This returns what the document *claims*.
+    """
+    if not isinstance(document, dict):
+        raise DIDError("DID document must be an object")
+    if "alsoKnownAs" not in document:
+        return ()
+    claimed = document["alsoKnownAs"]
+    if isinstance(claimed, str):
+        raise DIDError("alsoKnownAs is %r: DID Core 5.1.3 requires a set of URIs, and "
+                       "a single string is not a set (unlike controller, which may be "
+                       "one string)" % (claimed,))
+    if not isinstance(claimed, list):
+        raise DIDError("alsoKnownAs is a %s, and 5.1.3 requires a set of URIs"
+                       % (type(claimed).__name__,))
+    subject = document.get("id")
+    uris = []
+    for item in claimed:
+        problem = _uri_problem_in(item)
+        if problem:
+            raise DIDError("an alsoKnownAs entry %s (%r)" % (problem, item))
+        if isinstance(subject, str) and item == subject:
+            raise DIDError("alsoKnownAs names the document's own id %r: 5.1.3 is a "
+                           "statement that the subject is identified by *other* "
+                           "identifiers" % (subject,))
+        if item in uris:
+            raise DIDError("alsoKnownAs names %r twice: a set does not carry the same "
+                           "item twice" % (item,))
+        uris.append(item)
+    return tuple(uris)
+
+
+def alias_reciprocated(document, other):
+    """Whether two documents each name the other, and what that does and does not mean.
+
+    5.1.3: "Applications might choose to consider two identifiers related by
+    alsoKnownAs to be equivalent if the alsoKnownAs relationship is reciprocated in
+    the reverse direction. It is best practice not to consider them equivalent in
+    the absence of this inverse relationship."
+
+    So this answers one narrow question -- is the claim mutual? -- and refuses to
+    answer the wider one. The return value says so in its own field: `equivalent`
+    is deliberately absent, because a mutual claim between two documents this build
+    did not authenticate is still just two documents agreeing with each other.
+    """
+    if not isinstance(document, dict) or not isinstance(other, dict):
+        raise DIDError("both sides must be DID documents")
+    first, second = document.get("id"), other.get("id")
+    if not isinstance(first, str) or not isinstance(second, str):
+        raise DIDError("both documents must carry a string id")
+    forward = second in also_known_as(document)
+    backward = first in also_known_as(other)
+    return {
+        "forward": forward,
+        "backward": backward,
+        "reciprocated": forward and backward,
+        "first": first,
+        "second": second,
+        "equivalent": None,
+        "note": ("a mutual claim: 5.1.3 says the presence of an alsoKnownAs assertion "
+                 "does not prove it is true, so this is what two documents claim, "
+                 "not what is established"),
+    }
 
 
 def verification_method_ids(document):
