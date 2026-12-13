@@ -346,20 +346,25 @@ def _pct_decode(value):
     return out.decode("utf-8", "strict")
 
 
-def _check_xsd_datetime_utc(value, name):
-    """`versionTime` MUST be a UTC-normalised XML datetime without sub-seconds."""
+def _check_xsd_datetime_utc(value, name, what="parameter"):
+    """`versionTime` MUST be a UTC-normalised XML datetime without sub-seconds.
+
+    The metadata timestamps (`created`, `updated`, `nextUpdate`) use the same sentence
+    in 7.1.3, so they go through here with `what="property"` rather than a second copy
+    of the rule that could drift from this one.
+    """
     match = _XSD_DATETIME_UTC.match(value)
     if not match:
-        raise DIDError("the %s parameter (%r) is not a UTC XML datetime: DID Core "
+        raise DIDError("the %s %s (%r) is not a UTC XML datetime: DID Core "
                        "requires a value normalised to UTC 00:00:00 with no sub-"
                        "second precision, e.g. 2020-12-20T19:17:47Z"
-                       % (name, value))
+                       % (name, what, value))
     year, month, day, hour, minute, second = (int(part) for part in match.groups())
     try:
         datetime.date(year, month, day)
     except ValueError:
-        raise DIDError("the %s parameter (%r) names a date that does not exist"
-                       % (name, value))
+        raise DIDError("the %s %s (%r) names a date that does not exist"
+                       % (name, what, value))
     # xs:dateTime allows 24:00:00 as the end of a day, and 60 seconds for a leap
     # second. Both are legal there, so refusing them would be a false refusal.
     if hour > 24 or minute > 59 or second > 60 or (hour == 24 and (minute or second)):
@@ -1258,10 +1263,44 @@ DID_RESOLUTION_ERRORS = ("invalidDid", "notFound", "representationNotSupported")
 RESOLVE_REPRESENTATIONS = ("application/did+json",)
 
 
-#: The DID document metadata properties this build can judge at all. The rest are
-#: either about fields no did:web resolver can know (versionId, nextUpdate) or
-#: about timestamps this build would have to invent.
-JUDGED_DOCUMENT_METADATA = ("equivalentId", "canonicalId")
+#: The DID document metadata properties 7.1.3 defines and this build can judge. Two
+#: kinds of rule: the timestamps (`created`, `updated`, `nextUpdate`) share one format,
+#: and `deactivated` is a boolean that may not travel as the string "true".
+JUDGED_DOCUMENT_METADATA = ("created", "updated", "deactivated", "nextUpdate",
+                            "versionId", "nextVersionId", "equivalentId", "canonicalId")
+
+#: 7.1.3 uses one sentence for three of them: "a string formatted as an XML Datetime
+#: normalized to UTC 00:00:00 and without sub-second decimal precision".
+_TIMESTAMP_METADATA = ("created", "updated", "nextUpdate")
+
+
+def _metadata_timestamp_problem(value, name):
+    """Why this metadata timestamp breaks 7.1.3's one format, or None.
+
+    The same shape as the `versionTime` DID URL parameter, deliberately: one rule in
+    the spec, one check in this build, so the two cannot drift apart.
+    """
+    if not isinstance(value, str):
+        return "%s is a %s, and 7.1.3 requires a UTC XML datetime string" % (
+            name, type(value).__name__)
+    try:
+        _check_xsd_datetime_utc(value, name, what="metadata property")
+    except DIDError as exc:
+        return str(exc)
+    return None
+
+
+def _metadata_ascii_problem(value, name):
+    """Why this metadata value is not the ASCII string 7.1.3 asks for, or None."""
+    if not isinstance(value, str):
+        return "%s is a %s, and 7.1.3 requires an ASCII string" % (
+            name, type(value).__name__)
+    if not value.isascii():
+        return "%s carries a non-ASCII character (%r): 7.1.3 asks for an ASCII string" % (
+            name, value)
+    if not value:
+        return "%s is empty, and an empty version identifier says nothing" % (name,)
+    return None
 
 
 def _same_method(did, other, property_name):
@@ -1349,6 +1388,23 @@ def document_metadata_problem(document_metadata, did):
     if not isinstance(document_metadata, dict):
         return "DID document metadata is a %s, and 7.3 requires a map" % (
             type(document_metadata).__name__,)
+    for name in _TIMESTAMP_METADATA:
+        if name in document_metadata:
+            problem = _metadata_timestamp_problem(document_metadata[name], name)
+            if problem:
+                return problem
+    if "deactivated" in document_metadata:
+        claimed = document_metadata["deactivated"]
+        # 7.1.3 says the boolean true/false outright; "true" the string is not it.
+        if not isinstance(claimed, bool):
+            return ("deactivated is a %s (%r): 7.1.3 requires the boolean true or "
+                    "false, and no other type reads as it"
+                    % (type(claimed).__name__, claimed))
+    for name in ("versionId", "nextVersionId"):
+        if name in document_metadata:
+            problem = _metadata_ascii_problem(document_metadata[name], name)
+            if problem:
+                return problem
     try:
         equivalent_ids(document_metadata, did)
         canonical_id(document_metadata, did)

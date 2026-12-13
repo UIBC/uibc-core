@@ -1219,6 +1219,7 @@ docs/DID-ETHR.md
 docs/DID-JSONLD-CONTEXT.md
 docs/DID-KEY-TYPES.md
 docs/DID-LANDSCAPE.md
+docs/DID-METADATA-TIMESTAMPS.md
 docs/DID-METHOD-OWNERSHIP.md
 docs/DID-RELATIONSHIPS.md
 docs/DID-RESOLUTION-METADATA.md
@@ -2413,6 +2414,7 @@ tests/test_did_host_resolution.py
 tests/test_did_jsonld_context.py
 tests/test_did_jwk.py
 tests/test_did_key_types.py
+tests/test_did_metadata_timestamps.py
 tests/test_did_method_ownership.py
 tests/test_did_peer.py
 tests/test_did_pkh.py

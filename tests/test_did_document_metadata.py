@@ -142,8 +142,13 @@ class WiringTest(unittest.TestCase):
             WEB, fetcher=lambda url, timeout: {"id": WEB})
         self.assertEqual(result.did_document_metadata, {})
 
-    def test_the_two_judged_keys_are_the_two_the_build_reads(self):
-        self.assertEqual(didmod.JUDGED_DOCUMENT_METADATA, ("equivalentId", "canonicalId"))
+    def test_the_judged_keys_are_the_ones_7_1_3_defines(self):
+        # Round 89 judged the two equivalence keys; round 90 added the timestamps,
+        # `deactivated` and the two version strings. The list is the spec's 7.1.3
+        # common properties, not a build-specific subset.
+        self.assertEqual(didmod.JUDGED_DOCUMENT_METADATA,
+                         ("created", "updated", "deactivated", "nextUpdate",
+                          "versionId", "nextVersionId", "equivalentId", "canonicalId"))
 
 
 if __name__ == "__main__":
