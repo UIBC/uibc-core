@@ -1360,6 +1360,7 @@ docs/RELEASE-PINS.md
 docs/REPORTED-RECONCILE.md
 docs/REPRODUCE.md
 docs/REPRODUCTION.md
+docs/RESEAL.md
 docs/RESIDENT-ID-NUMBER.md
 docs/RESILIENCE-COMPARISON.md
 docs/RESILIENCE.md
@@ -2119,6 +2120,7 @@ governance/protocol-versions.json
 governance/published-identities.json
 governance/releases.json
 governance/reproductions.json
+governance/reseal-run.json
 governance/standards.json
 governance/supply-report.json
 governance/tasks.json
@@ -2591,6 +2593,7 @@ tests/test_repro_axis.py
 tests/test_repro_axis_gate.py
 tests/test_reproduce.py
 tests/test_reproduce_gate_guard.py
+tests/test_reseal.py
 tests/test_resilience_compare.py
 tests/test_resolve_generated.py
 tests/test_revocation_delta.py
@@ -3065,6 +3068,7 @@ tools/replay_bundle.py
 tools/report_lint.py
 tools/repro_axis.py
 tools/reproduce_gate.py
+tools/reseal.py
 tools/resilience_compare.py
 tools/resolve_generated.py
 tools/result_status.py
@@ -3276,6 +3280,7 @@ uibc_core/refused_flag_reconcile.py
 uibc_core/release_gate.py
 uibc_core/release_identity.py
 uibc_core/reported_reconcile.py
+uibc_core/reseal.py
 uibc_core/revocation_delta.py
 uibc_core/revocation_list.py
 uibc_core/row_note_reconcile.py
