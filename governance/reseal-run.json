@@ -1,23 +1,64 @@
 {
   "artifacts": {
-    "docs/ACCESSIBILITY.md": "8a3cd999db2b6d4166c7201d89c6b7c157292dd48c9582a43ad62a15776ef199",
+    "docs/ACCESSIBILITY.md": "5f160a87d5b55b02a8f19a4fe75a18cb45996bdcb4ba8de46aeb1d3ef133d69f",
     "docs/BUNDLE-TAMPER.md": "673276b8387969af328722184dcff22bb216c51964902ab55cb37a3643f5b3a4",
-    "docs/ECOSYSTEM.md": "aa8aeeba26a01aacfa6a4033d306e76556b6cb751a682d471e1891852660e693",
-    "docs/EVIDENCE-INDEX.md": "c5f4d47c5ea3981cc125a977937a9d7fcd55cbc48f620592e117701a19157ae0",
+    "docs/ECOSYSTEM.md": "33f9fc9d67d1dec0f843c4729c043e29fe71c9121249cc00ff951f5bfaf8dabe",
+    "docs/EVIDENCE-INDEX.md": "27bc32d086b5451f68dd81b4c101ffbd13e9485719be05798b7cd3c63a0b8608",
+    "docs/I18N-DRIFT.md": "4e96c94e8b51971c6cd79a37b2e50a8a81c03df57e2080761a61540d486e1f31",
     "docs/MOATS-AND-STAGES.md": "9ffddc7e7b53501c39ac40d08bbf26d7f1e17b22a45e3a89490aa7f5c7acea99",
-    "docs/OBSERVABILITY.md": "ae67598a217872f422479c2f8c57f003f44cad155723b94da70a1d3da9d58292",
-    "docs/PORTABILITY.md": "4f304b8c182a2dc57cd3526f46f72eef4d415cfbb75eb79d13275cd2d7c7e69e",
-    "docs/bundle-tamper.json": "3b42c6aeae82e24976c8d2955813590fd0bc0119c279a0eaf8c68d3041998cda",
-    "governance/access-report.json": "7f62cebb971eaacb4a56f4aba58dd0200de44a27322811092885c3ddc5b382f3",
-    "governance/econ-report.json": "630fac81af8e373b46cad7c249009cb61a534b93d8f73d38603d96483d388b67",
-    "governance/event-log.json": "c42cf2a147fe7bd48b09d0b2bf5287846982e509f128fd6ee1ad2902c042deb5",
-    "governance/export-bundle.json": "5e8df81929f21b938630b4463b59e17d20b8df4a6103a574b0dff0ce27fe4566",
-    "governance/observability-report.json": "f692f910a89e3d68091edd0a69c08cd0b8753daeffb8945be88e022a9288d6b3",
-    "governance/portability-report.json": "70e8ee79b511321f1b752eb18fc02231abd89a680d9ad37c168d68b427195ab0"
+    "docs/OBSERVABILITY.md": "cde1f78a33320a81ebc781ef27ae1551068a823304104eb8ca55bb8591e9e289",
+    "docs/PORTABILITY.md": "3100b9985eee9380ef5eec821b0e781e59f7c620fe836043cc08affbc240b190",
+    "docs/bundle-tamper.json": "54718c53ec337ca706b314e34ff707c4f6d013d1a105a7f297fd5a506f46b0d3",
+    "governance/access-report.json": "0acf10386f15c52367b875c474f6485f614cf3f77ee2e7651bea94d5a4e4d137",
+    "governance/econ-report.json": "052f628b6c987953827c92d708d076d5b6b9f828e0b801f540cecc054a6478fc",
+    "governance/event-log.json": "8e8ceb2e11b3281ea46e7636a7a1f17d038e8979dacfee379f87f20745330002",
+    "governance/export-bundle.json": "348f5f6b03ae3141fffd71eb9b50c380e7d297559a97ac9aeda18490d7a6fc14",
+    "governance/observability-report.json": "31529efbaccfc71e527be1db99678da5b28ae0c90ba69abd51021e24dc4ccf17",
+    "governance/portability-report.json": "2db2a58a7fe7e200f57fa8496e297f3a54dd0027f9f09ba0e646a88740beb0cd",
+    "governance/transparency-log.json": "00b96c5f9f9a40da0ce1f4e4285c3911d1938ff61539199173b0bdf57caec854",
+    "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4"
   },
   "converged": true,
+  "declared": {
+    "access": [
+      "governance/access-report.json",
+      "docs/ACCESSIBILITY.md",
+      "docs/I18N-DRIFT.md"
+    ],
+    "econ": [
+      "governance/econ-report.json",
+      "docs/ECOSYSTEM.md"
+    ],
+    "index": [
+      "docs/EVIDENCE-INDEX.md"
+    ],
+    "moat": [
+      "docs/MOATS-AND-STAGES.md"
+    ],
+    "observability": [
+      "governance/event-log.json",
+      "governance/observability-report.json",
+      "docs/OBSERVABILITY.md"
+    ],
+    "portability": [
+      "governance/export-bundle.json",
+      "governance/portability-report.json",
+      "docs/PORTABILITY.md"
+    ],
+    "tamper": [
+      "docs/bundle-tamper.json",
+      "docs/BUNDLE-TAMPER.md"
+    ],
+    "transparency": [
+      "governance/transparency-log.json",
+      "governance/transparency-report.json"
+    ]
+  },
   "drift": [],
-  "note": "Running the ordered producers a second time must leave the tree where the first run left it. A file in `drift` is a producer that depends on being run last; a file in `artifacts` is one this sequence is responsible for.",
+  "not_proved": {
+    "transparency": "append-only: wiping the log would delete the history it exists to keep, so it is checked by convergence only"
+  },
+  "note": "Running the ordered producers a second time must leave the tree where the first run left it. A file in `drift` is a producer that depends on being run last; a file in `artifacts` is one this sequence is responsible for. `proved` names the steps whose declared outputs were taken away and rebuilt byte for byte; `not_proved` says why a step was not wiped.",
   "order": [
     "econ",
     "access",
@@ -29,5 +70,14 @@
     "index"
   ],
   "passes": 3,
+  "proved": [
+    "econ",
+    "access",
+    "moat",
+    "observability",
+    "tamper",
+    "portability",
+    "index"
+  ],
   "schema": "uibc-reseal-run/v1"
 }
