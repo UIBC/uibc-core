@@ -37,10 +37,10 @@
  },
  "ours": {
   "repo": "UIBC/uibc-core",
-  "commit": "820acf6677a07ce44578d6de88286ec91d1a7a41",
+  "commit": "83dadb8c8bdbc90a4f2470c26dbd43c227c8b2d1",
   "code_files": 2832,
   "test_files": 508,
-  "test_text_kb": 2311,
+  "test_text_kb": 2316,
   "test_hits": {
    "fuzz": 2,
    "mutation_testing": 12,
