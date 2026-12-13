@@ -2,18 +2,18 @@
   "artifacts": {
     "docs/ACCESSIBILITY.md": "8a3cd999db2b6d4166c7201d89c6b7c157292dd48c9582a43ad62a15776ef199",
     "docs/BUNDLE-TAMPER.md": "673276b8387969af328722184dcff22bb216c51964902ab55cb37a3643f5b3a4",
-    "docs/ECOSYSTEM.md": "440b1ea9108541b3acd334cf6ee937604c403f242257dd575cf47fd9c5603cfe",
-    "docs/EVIDENCE-INDEX.md": "b51aa5b720cda2ee140aa0c899f4a74a9c36d028e00564003539dac62ccd0666",
+    "docs/ECOSYSTEM.md": "4c62ad150c15c5216c607520b729aec9ceeb0912e6d86eac7293dbd87b3140d9",
+    "docs/EVIDENCE-INDEX.md": "95d18e0ebd208c72e31fc0afe265ee84aa20752b6e615b388aa0527cd419b615",
     "docs/MOATS-AND-STAGES.md": "9ffddc7e7b53501c39ac40d08bbf26d7f1e17b22a45e3a89490aa7f5c7acea99",
-    "docs/OBSERVABILITY.md": "cde1f78a33320a81ebc781ef27ae1551068a823304104eb8ca55bb8591e9e289",
-    "docs/PORTABILITY.md": "3100b9985eee9380ef5eec821b0e781e59f7c620fe836043cc08affbc240b190",
-    "docs/bundle-tamper.json": "8adb39135652c0dbca14e315429136a8fb6d6694b64338ed5ce951e609ce5eb9",
+    "docs/OBSERVABILITY.md": "ae67598a217872f422479c2f8c57f003f44cad155723b94da70a1d3da9d58292",
+    "docs/PORTABILITY.md": "4f304b8c182a2dc57cd3526f46f72eef4d415cfbb75eb79d13275cd2d7c7e69e",
+    "docs/bundle-tamper.json": "29dc3e7385f89be044e2fd5030a18070a3282aa51e337e02c26df6947c71096e",
     "governance/access-report.json": "7f62cebb971eaacb4a56f4aba58dd0200de44a27322811092885c3ddc5b382f3",
-    "governance/econ-report.json": "bd8d737deb746905176812b4d9918757309db3e3094a6967b3cf08a75978bd86",
-    "governance/event-log.json": "19d63931120acbe118a331f6f37b75e8a51764e40abbfdbfb6c07815f261a1d1",
-    "governance/export-bundle.json": "da8a5de20a8f41a7e419f3bcc415d434e2e0ddcffc698870ba787736018d931b",
-    "governance/observability-report.json": "3c21f07251d6ad4ce185ae018018bfff705a2c814895d3f858365329f661104e",
-    "governance/portability-report.json": "6f1d6ccc9c9e9b631a22ebf187b264734cbc39901930b97361321b11e489b4a5"
+    "governance/econ-report.json": "599a3e09cc1f82581be332ab113e3e0f85a65acfe433d9bcd6f8649fe417d4f5",
+    "governance/event-log.json": "6c6204ab11f008def57c51a600c6036e1d10675a8878118069775003b346893b",
+    "governance/export-bundle.json": "3b0af95a1f3a5557f952b0fec7d4196ca4dceb32817be3813cf215efe4d2e7c3",
+    "governance/observability-report.json": "c3ee36e67087cdd07d9695054acbf1779fc0fbeab5e3eddb1df547c49a342d78",
+    "governance/portability-report.json": "6becc0650bf198fc2fbf15f2e81075951b0c9e4240309c19b6d2d5fefaf1f1c2"
   },
   "converged": true,
   "drift": [],
@@ -28,6 +28,6 @@
     "transparency",
     "index"
   ],
-  "passes": 3,
+  "passes": 2,
   "schema": "uibc-reseal-run/v1"
 }

@@ -56,6 +56,8 @@ __all__ = [
     "split_did_url",
     "resolve_method_id",
     "verification_method_ids",
+    "RELATIONSHIPS",
+    "relationship_methods",
     "did_wba_url",
     "did_webvh_url",
     "resolve",
@@ -752,28 +754,107 @@ def _resolve_document(did, timeout=10, fetcher=None, endpoint=None, with_result=
         % (method, ", ".join("did:" + m for m in SUPPORTED_METHODS + did_cn.METHODS)))
 
 
-def document_ed25519_key(document, fragment=None):
+
+#: DID Core's five verification relationships. Table "DID document properties" marks
+#: each as not required, so a document can declare a key and never say what it may be
+#: used for -- and a consumer that ignores the relationships will happily verify a
+#: signature with a key the document only approved for key agreement.
+RELATIONSHIPS = ("authentication", "assertionMethod", "keyAgreement",
+                 "capabilityInvocation", "capabilityDelegation")
+
+
+def relationship_methods(document, purpose):
+    """The methods a verification relationship names, split by how it names them.
+
+    DID Core: "this method is *only* approved for authentication, it may not be used
+    for any other proof purpose". The property "MUST be a set of one or more
+    verification methods. Each verification method MAY be embedded or referenced" --
+    so an entry is either a full method map or a DID URL pointing into
+    `verificationMethod`. A reference that points at nothing is a defect in the
+    document, not a key, and it comes back in `dangling` to be named rather than
+    silently dropped.
+
+    Returns `{"declared": bool, "ids": [...], "embedded": [maps], "dangling": [...]}`.
+    """
+    if purpose not in RELATIONSHIPS:
+        raise DIDError("%r is not a verification relationship; one of: %s"
+                       % (purpose, ", ".join(RELATIONSHIPS)))
+    if not isinstance(document, dict):
+        raise DIDError("DID document must be an object")
+    if purpose not in document:
+        return {"declared": False, "ids": [], "embedded": [], "dangling": []}
+    subject = document.get("id")
+    if not isinstance(subject, str):
+        raise DIDError("DID document has no string id")
+    entries = document.get(purpose)
+    if isinstance(entries, (str, dict)):
+        entries = [entries]
+    if not isinstance(entries, list) or not entries:
+        raise DIDError("%r must be a set of one or more verification methods, got %r"
+                       % (purpose, entries))
+    known = verification_method_ids(document)
+    ids, embedded, dangling = [], [], []
+    for entry in entries:
+        if isinstance(entry, dict):
+            kid = entry.get("id")
+            if not isinstance(kid, str) or not kid:
+                raise DIDError("%r holds an embedded method with no id" % (purpose,))
+            embedded.append(entry)
+            ids.append(resolve_method_id(subject, kid))
+            continue
+        if isinstance(entry, str) and entry:
+            kid = resolve_method_id(subject, entry)
+            ids.append(kid)
+            if known and kid not in known:
+                dangling.append(kid)
+            continue
+        raise DIDError("%r holds %r, which is neither a method map nor a DID URL"
+                       % (purpose, entry))
+    return {"declared": True, "ids": ids, "embedded": embedded, "dangling": dangling}
+
+
+def document_ed25519_key(document, fragment=None, purpose=None):
     """Return (public_key_bytes, verification_method_id) from a DID document.
 
     The returned id is absolute: a relative `#key-1` is resolved against the document
     id, because a caller comparing it against a seal's `kid` needs the name the DID
     actually has. With `fragment`, only that method is considered -- a DID URL that
     names `#key-2` must not quietly return `#key-1`.
+
+    With `purpose` (one of `RELATIONSHIPS`), only methods that relationship names are
+    considered. Without it the old behaviour stands -- every method in the document --
+    because that is what every existing caller does, and the widening is opt-in.
     """
     if not isinstance(document, dict):
         raise DIDError("DID document must be an object")
     methods = document.get("verificationMethod")
     if isinstance(methods, dict):
         methods = [methods]
+    if methods is None:
+        methods = []
     if not isinstance(methods, list):
-        raise DIDError("DID document has no verificationMethod array")
+        raise DIDError("DID document's verificationMethod is not an array")
     subject = document.get("id")
+    allowed = None
+    if purpose is not None:
+        named = relationship_methods(document, purpose)
+        if not named["declared"]:
+            raise DIDError("the document declares no %r relationship, so no key here is "
+                           "approved for %s; listing a key is not approving a purpose"
+                           % (purpose, purpose))
+        if named["dangling"]:
+            raise DIDError("%r references %s, which verificationMethod does not declare"
+                           % (purpose, ", ".join(named["dangling"])))
+        allowed = set(named["ids"])
+        methods = list(methods) + list(named["embedded"])
     candidates = 0
     for method in methods:
         if not isinstance(method, dict):
             continue
         raw_kid = method.get("id")
         kid = resolve_method_id(subject, raw_kid) if isinstance(raw_kid, str) else raw_kid
+        if allowed is not None and kid not in allowed:
+            continue
         if fragment is not None and (not isinstance(kid, str)
                                      or not kid.endswith("#" + fragment)):
             continue
@@ -797,20 +878,28 @@ def document_ed25519_key(document, fragment=None):
                 return bytes.fromhex(hex_key), kid
             except ValueError:
                 continue
-    if fragment is not None and candidates:
-        raise DIDError("the fragment %r names %d method(s), none of which carry a usable "
-                       "Ed25519 key" % (fragment, candidates))
+    if candidates and (purpose is not None or fragment is not None):
+        why = ("the %r relationship" % (purpose,) if purpose is not None
+               else "the fragment %r" % (fragment,))
+        raise DIDError("%s names %d method(s), none of which carry a usable Ed25519 key"
+                       % (why, candidates))
     if fragment is not None:
         raise DIDError("the fragment %r names no verification method in this document"
                        % (fragment,))
     raise DIDError("no usable Ed25519 verification method in DID document")
 
 
-def resolve_ed25519_key(did, timeout=10, fetcher=None, endpoint=None):
-    """Resolve a DID (or DID URL with a fragment) and return (public_key, kid)."""
+def resolve_ed25519_key(did, timeout=10, fetcher=None, endpoint=None, purpose=None):
+    """Resolve a DID (or DID URL with a fragment) and return (public_key, kid).
+
+    `purpose` restricts the key to one verification relationship, so a caller that
+    means "the key that may authenticate this DID" cannot be handed a key the document
+    listed only for key agreement.
+    """
     base, fragment = split_did_url(did)
     return document_ed25519_key(resolve(did, timeout=timeout, fetcher=fetcher,
-                                        endpoint=endpoint), fragment=fragment)
+                                        endpoint=endpoint), fragment=fragment,
+                                purpose=purpose)
 
 
 def verify_seal_with_did(did, identity, manifest, sig_b64, lifecycle=None,
