@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 from uibc_core import reseal as R  # noqa: E402
 
 PY = sys.executable
+MAX_PASSES = 3
 
 # Producers before consumers, every time. The reason is in each comment, because
 # the comment is the only thing a reader has to check against reality.
@@ -62,27 +63,40 @@ STEPS = [
 def main(argv):
     if "--run" in argv:
         log = print
-        first, after_first = R.run_pass(HERE, STEPS, log=log)
-        failed = [r for r in first if r["rc"] != 0]
-        if failed:
-            doc = R.receipt_doc(first, [], after_first, STEPS)
-            doc["converged"] = False
-            R.write_receipt(HERE, doc)
-            print("RESEAL FAIL: %s returned %d (%s)"
-                  % (failed[0]["name"], failed[0]["rc"], failed[0]["tail"]))
-            return 1
-        second, after_second = R.run_pass(HERE, STEPS, log=lambda *_: None)
-        drift = R.moved(after_first, after_second)
-        doc = R.receipt_doc(first, drift, after_second, STEPS)
+        before = R.tree_digests(HERE)
+        passes, history = 0, []
+        # A merged tree can need more than two passes: the first pass repairs what
+        # the merge left behind, and only then does a steady pass mean anything. The
+        # number is bounded and recorded, because "run it until it stops moving" with
+        # no bound is a way to never fail.
+        while passes < MAX_PASSES:
+            passes += 1
+            runs, after = R.run_pass(HERE, STEPS, log=log if passes == 1 else (lambda *_: None))
+            failed = [r for r in runs if r["rc"] != 0]
+            if failed:
+                doc = R.receipt_doc(runs, [], after, STEPS)
+                doc["converged"] = False
+                doc["passes"] = passes
+                R.write_receipt(HERE, doc)
+                print("RESEAL FAIL: %s returned %d (%s)"
+                      % (failed[0]["name"], failed[0]["rc"], failed[0]["tail"]))
+                return 1
+            history = runs
+            moved = R.moved(before, after)
+            before = after
+            if not moved:
+                break
+        doc = R.receipt_doc(history, [] if not moved else moved, before, STEPS)
+        doc["passes"] = passes
         R.write_receipt(HERE, doc)
-        if drift:
-            print("RESEAL DID NOT CONVERGE: %d file(s) moved on the second run -- a producer "
-                  "that depends on being run last" % len(drift))
-            for rel in drift[:8]:
+        if moved:
+            print("RESEAL DID NOT CONVERGE after %d passes: %d file(s) still move on every "
+                  "run -- a producer that depends on being run last" % (passes, len(moved)))
+            for rel in moved[:8]:
                 print("  DRIFT %s" % rel)
             return 1
-        print("RESEAL CONVERGED: %d steps, %d artefact(s) named in %s"
-              % (len(STEPS), len(doc["artifacts"]), R.RECEIPT))
+        print("RESEAL CONVERGED: %d step(s), %d pass(es), %d artefact(s) named in %s"
+              % (len(STEPS), passes, len(doc["artifacts"]), R.RECEIPT))
         return 0
 
     if "--check" in argv:

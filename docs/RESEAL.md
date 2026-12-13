@@ -16,7 +16,7 @@ final commits, the tamper corpus describing an export bundle a later gate had
 rewritten, and the portability report naming a bundle digest that no longer
 existed. Every one of them was a producer that ran before the thing it reads.
 
-    python tools/reseal.py --run      # run the sequence, then prove it converges
+    python tools/reseal.py --run      # run it until it stops moving (<=3 passes)
     python tools/reseal.py --check    # does the receipt still describe this tree?
 
 ## What is claimed, and what is measured
@@ -27,8 +27,12 @@ the graph is **measured**: the tree is hashed before and after each producer, an
 the files that moved are the ones that producer wrote. What the run then claims
 is one sentence that can be falsified cheaply:
 
-> Running the whole sequence a second time leaves the tree where the first run
-> left it.
+> Running the whole sequence again leaves the tree where the last run left it.
+
+A merged tree can need more than two passes: the first repairs what the merge
+left behind, and only then does a steady pass mean anything. The number of passes
+is bounded at three and recorded in the receipt, because "run it until it stops
+moving" with no bound is a way of never failing.
 
 A producer that stamps the clock into its output on every run fails that
 sentence. The transparency log failed it the first time this was tried: its head
