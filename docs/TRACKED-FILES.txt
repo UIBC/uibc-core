@@ -2547,6 +2547,7 @@ tests/test_plc_data_fields.py
 tests/test_plc_document.py
 tests/test_plc_rotation_order.py
 tests/test_plc_terminators.py
+tests/test_plc_transforms.py
 tests/test_portability.py
 tests/test_pre_push_hook.py
 tests/test_prepush_obligations.py

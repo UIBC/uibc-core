@@ -160,6 +160,39 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 
 关于夹具只说一句：号本身是公开的，本仓**不主张**它属于谁，也没做任何归属查询。
 
+## 两个"看起来安全"的变换
+
+规范里有两处听起来只是整理工作：标识符"the entire identifier is lower-case (and
+should be normalized to lower-case)"，旧格式创世的转换"is relatively straight-forward"。
+两句话都对，两件事都不是纯整理。
+
+**归一化不偷偷做。** `normalize_identifier()` 把大小写混写的形式降到小写并**明确**告诉
+调用方"改过"，`changed: True`；小写形式则 `changed: False`。它**不**被塞进
+`_split()`：读者悄悄给输入降大小写，等于报出一个调用方从没写过的 DID。验证仍然严格——
+`DID:PLC:` 开头的输入照旧 `INVALID`，要吃小写形式请先自己调归一化。降大小写也不是修复：
+`0`、`1`、`8`、`9` 根本不在 base32 字母表里（`l`、`i` 在），归一化后照样拒。
+
+**转换会废掉签名和标识符。** `from_legacy()` 按规范映射字段
+（`rotationKeys` 依次 `[recoveryKey, signingKey]`、`verificationMethods` 的 `atproto`
+取 `signingKey`、`alsoKnownAs` 取 `at://<handle>`、`services.atproto_pds` 的
+`type` 填 `AtprotoPersonalDataServer`、`prev` 为 `None`、`sig` 原样带上），然后如实报告
+两件后果，不悄悄替换：
+
+* **签名验不过了**——`sig` 覆盖的是旧格式那些字节，转换后是另一些字节；
+* **标识符变了**——DID 是旧字节的摘要，规范自己也说"many `did:plc` identifiers where
+  the DID identifier itself is based on the hash of the old format"。实测：同一份创世，
+  旧格式摘要与转换后摘要不同，所以转换后的形态**不能**顶替日志里的那一条。
+
+返回结构里 `identifier_changed`、`legacy_identifier`、`converted_identifier` 三个字段
+把这件事写成数据，`notes` 三条把上限写明。转换后形态的字段照样过
+`_check_data_fields()`——它是阅读辅助，不是伪造：形状是干净的，证据是旧的。
+
+顺带一条实测（2026-12-13）：`https://atproto.com/.well-known/atproto-did` 返回
+**404 的 Next.js HTML 页**，`https://bsky.social/.well-known/atproto-did` 返回
+**网关错误文本**（`upstream connect error … connection timeout`）。两边都不是 DID 文本，
+所以 handle↔DID 的"解析成功"这一侧本轮**没有**正例读数，本仓继续不判
+（`not_proven` 第 3 条照旧）。
+
 ## 判定上限与"证明了什么"
 
 `verify_operation()` 只有三件事同时成立才给 `VERIFIED`，并把 `proven` 逐条写出来：

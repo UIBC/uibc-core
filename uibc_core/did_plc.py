@@ -56,6 +56,8 @@ __all__ = [
     "rotation_key_authority",
     "signer_index",
     "rewrite_authority",
+    "normalize_identifier",
+    "from_legacy",
 ]
 
 METHOD = "plc"
@@ -224,6 +226,78 @@ def describe(did):
         "detail": ("a valid identifier segment of %d base32 characters; no operation was "
                    "supplied, so the digest it should equal is not checked, and the directory "
                    "is not queried" % (IDENTIFIER_CHARS,)),
+    }
+
+
+def normalize_identifier(did):
+    """The same identifier in lower case, as the specification says it "should be normalized".
+
+    This is deliberately *not* applied inside `_split`: the specification describes the
+    identifier as lower-case, and a reader that silently lower-cases what it is handed
+    reports a DID its caller never wrote. So verification stays strict and this function
+    exists for callers that want the normalized spelling explicitly -- the same shape
+    round 73 took with `NotComparable`: make the transformation a named step instead of
+    a hidden one.
+    """
+    if not isinstance(did, str):
+        raise PlcError("an identifier is a string")
+    lowered = did.lower()
+    _split(lowered)  # raises if the lowered form is not a well-shaped identifier
+    if lowered != did:
+        return {"did": lowered, "changed": True,
+                "note": "the input was not lower case; the specification says it should be "
+                        "normalized, so this is the normalized spelling"}
+    return {"did": lowered, "changed": False,
+            "note": "already lower case; normalization changed nothing"}
+
+
+def from_legacy(operation):
+    """Convert a legacy `create` genesis to the regular operation shape -- for reading.
+
+    The specification says the conversion "is relatively straight-forward", and lists
+    the field mapping. Two things are true afterwards and both are worth saying out loud:
+
+    * the **signature no longer verifies**, because the signed bytes are the legacy ones
+      and `sig` covers them; a converted operation is a reading aid, never something to
+      verify against;
+    * the **identifier no longer matches**, because the identifier hashes the old bytes
+      ("there exist many `did:plc` identifiers where the DID identifier itself is based
+      on the hash of the old format"). Re-hashing the converted form gives a different
+      DID, and that difference is exactly why the legacy format is supported at all.
+
+    So this returns the converted operation plus the two facts, rather than quietly
+    swapping one form for the other.
+    """
+    if not isinstance(operation, dict) or operation.get("type") != "create":
+        raise PlcError("only a legacy 'create' genesis can be converted")
+    for field in ("signingKey", "recoveryKey", "handle", "service"):
+        if field not in operation:
+            raise PlcError("the legacy genesis carries no %r" % (field,))
+    converted = {
+        "type": "plc_operation",
+        "rotationKeys": [operation["recoveryKey"], operation["signingKey"]],
+        "verificationMethods": {"atproto": operation["signingKey"]},
+        "alsoKnownAs": ["at://" + str(operation["handle"])],
+        "services": {"atproto_pds": {"type": "AtprotoPersonalDataServer",
+                                     "endpoint": str(operation["service"])}},
+        "prev": None,
+        "sig": operation.get("sig"),
+    }
+    legacy_id = identifier_from_operation(operation)
+    converted_id = identifier_from_operation(converted)
+    return {
+        "operation": converted,
+        "legacy_identifier": legacy_id,
+        "converted_identifier": converted_id,
+        "identifier_changed": legacy_id != converted_id,
+        "notes": [
+            "the signature will not verify on the converted operation: sig covers the "
+            "legacy bytes, and the converted form is different bytes",
+            "the identifier is the digest of the legacy bytes; converting and re-hashing "
+            "gives a different DID, so the converted form cannot stand in for the log entry",
+            "which of recoveryKey and signingKey may sign what is registry policy; both "
+            "are listed here as rotation keys",
+        ],
     }
 
 
