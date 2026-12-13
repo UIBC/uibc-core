@@ -1228,6 +1228,7 @@ docs/DID-SERVICES.md
 docs/DID-URL-DEREFERENCE.md
 docs/DID-URL-PARAMETERS.md
 docs/DID-URL-VERSION-PARAMETERS.md
+docs/DID-URL-VERSION-SELECTION.md
 docs/DID-URL.md
 docs/DID-WEB-BYTES.md
 docs/DID-WEB-PROBE.json
@@ -2436,6 +2437,7 @@ tests/test_did_web_hardening.py
 tests/test_did_web_policy.py
 tests/test_did_web_probe.py
 tests/test_did_webvh.py
+tests/test_did_webvh_versions.py
 tests/test_differential_report.py
 tests/test_discipline_docs.py
 tests/test_doc_claims.py

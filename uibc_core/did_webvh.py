@@ -358,6 +358,10 @@ def verify_log(text, did_string, witness=None):
 
     return {
         "document": versions[-1]["state"],
+        # Every version, not just the last one. `verify_log` already builds this list
+        # while walking the chain; throwing it away was the reason a `?versionId=`
+        # request had nothing to select from.
+        "history": versions,
         "versions": len(versions),
         "latest": versions[-1],
         "scid": scid,

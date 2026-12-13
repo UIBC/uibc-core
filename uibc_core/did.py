@@ -1257,7 +1257,83 @@ _VERSION_REASONS = {
 }
 
 
-def unavailable_parameter_problem(parts):
+#: The methods whose resolution hands back a version history this build can select
+#: from. `did:webvh` is the only one: its `did.jsonl` *is* the history (see
+#: `did_webvh.verify_log`). Every other method here has exactly one version, the
+#: current one, which is not a history.
+VERSIONED_METHODS = ("webvh",)
+
+
+class VersionNotFound(DIDError):
+    """A version selector that the log does not contain."""
+
+
+def select_version(history, version_id=None, version_time=None):
+    """The entry a version selector picks out of a verified history, or raise.
+
+    3.2.1 leaves the shape of `versionId` to the method ("the version ID could be
+    sequential, or a UUID, or method-specific"), so the comparison is the opaque
+    string the log carries -- not a number parsed out of it. `versionTime` names
+    "the DID document that was valid for a DID at a certain time", which is the
+    latest entry whose `versionTime` is at or before the requested instant: a
+    document stays valid until the next entry replaces it.
+    """
+    if not history:
+        raise VersionNotFound("the history is empty")
+    if version_id is not None:
+        for entry in history:
+            if entry["versionId"] == version_id:
+                return entry
+        raise VersionNotFound(
+            "no version has versionId %r; the log carries %d version(s): %s"
+            % (version_id, len(history), ", ".join(e["versionId"] for e in history)))
+    if version_time is None:
+        raise VersionNotFound("no version selector was given")
+    # Both sides are UTC-normalised XML datetimes of fixed width (the same rule 3.2.1
+    # applies to the parameter, and the one `verify_log` enforces on every entry), so
+    # the string order is the time order.
+    chosen = None
+    for entry in history:
+        if entry["versionTime"] <= version_time:
+            chosen = entry
+    if chosen is None:
+        raise VersionNotFound(
+            "no version was valid at or before %s; the earliest version in the log is "
+            "%s (%s)" % (version_time, history[0]["versionId"], history[0]["versionTime"]))
+    return chosen
+
+
+def _version_selector(parts):
+    """Which version this DID URL asks for, or None. Only one of the two, by design."""
+    if "versionId" in parts.parameters:
+        return "versionId", _pct_decode(parts.parameters["versionId"])
+    if "versionTime" in parts.parameters:
+        return "versionTime", parts.parameters["versionTime"]
+    return None
+
+
+def _selected_version(parts, timeout=10, fetcher=None, endpoint=None):
+    """The `(state, versionId)` a version selector picks, from a verified history."""
+    method, _ident = parse(parts.did)
+    result = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
+                               endpoint=endpoint, with_result=True)
+    history = result.get("history") if isinstance(result, dict) else None
+    if not history:
+        raise VersionNotFound(
+            "the %s method hands back no version history: 3.2.1 leaves versions to "
+            "the method, and this build can only select one where the method keeps "
+            "them" % (method,))
+    selector = _version_selector(parts)
+    version_id, version_time = (None, None)
+    if selector[0] == "versionId":
+        version_id = selector[1]
+    else:
+        version_time = selector[1]
+    entry = select_version(history, version_id=version_id, version_time=version_time)
+    return entry["state"], entry["versionId"]
+
+
+def unavailable_parameter_problem(parts, versioned=False):
     """Why this DID URL asks for something this build cannot produce, or None.
 
     "Adding a DID parameter to a DID URL means that the parameter becomes part of
@@ -1268,6 +1344,10 @@ def unavailable_parameter_problem(parts):
     """
     asked = [name for name in UNAVAILABLE_PARAMETERS if name in parts.parameters]
     if not asked:
+        return None
+    if versioned and asked in (["versionId"], ["versionTime"]):
+        # A method that does keep versions can answer one of these; `hl` still cannot
+        # be checked, and two selectors at once still have no rule to combine them.
         return None
     if len(asked) > 1:
         # Two selectors that the spec does not order: 3.2.1 gives no rule for
@@ -1293,9 +1373,25 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
     except DIDError:
         parts = None
     if parts is not None:
-        problem = unavailable_parameter_problem(parts)
+        method, _ident = parse(parts.did)
+        versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
+        problem = unavailable_parameter_problem(parts, versioned)
         if problem:
             raise DIDError("%s: %s" % (did, problem))
+        if versioned:
+            # A version this build can select wins over "the current one": the
+            # parameter is part of the identifier, so the current document is not
+            # what was asked for.
+            state, version_id = _selected_version(parts, timeout=timeout,
+                                                  fetcher=fetcher, endpoint=endpoint)
+            if parts.fragment is not None:
+                wanted = parts.did + "#" + parts.fragment
+                if wanted not in verification_method_ids(state):
+                    raise DIDError(
+                        "version %s does not declare %r (it declares: %s)"
+                        % (version_id, wanted,
+                           ", ".join(verification_method_ids(state)) or "none"))
+            return state
     base, fragment = split_did_url(did)
     document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
                                 endpoint=endpoint, with_result=with_result)
@@ -1623,27 +1719,41 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
     if parts.path:
         raise DIDError("the DID URL %r carries a path: a path names a resource under "
                        "a service, and resolving does not dereference one" % (did,))
-    problem = unavailable_parameter_problem(parts)
+    method, _ident = parse(parts.did)
+    versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
+    problem = unavailable_parameter_problem(parts, versioned)
     if problem:
         return DIDRepresentationResult(did, error="notFound", detail=problem,
                                        did_document_metadata=did_document_metadata)
+    selected = None
+    if versioned:
+        try:
+            selected, _version_id = _selected_version(parts, timeout=timeout,
+                                                     fetcher=fetcher,
+                                                     endpoint=endpoint)
+        except DIDError as exc:
+            return DIDRepresentationResult(did, error="notFound", detail=str(exc),
+                                           did_document_metadata=did_document_metadata)
     try:
         media_type = _representation_media_type(accept)
     except _RepresentationNotSupported as exc:
         return DIDRepresentationResult(did, error="representationNotSupported",
                                        detail=str(exc),
                                        did_document_metadata=did_document_metadata)
-    try:
-        document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
-                                     endpoint=endpoint)
-    except UnsupportedMethod as exc:
-        return DIDRepresentationResult(did, error="notFound", detail=str(exc),
-                                       did_document_metadata=did_document_metadata)
-    except (urllib.error.URLError, OSError) as exc:
-        return DIDRepresentationResult(
-            did, error="notFound",
-            detail="the document could not be obtained: %s" % exc,
-            did_document_metadata=did_document_metadata)
+    if selected is not None:
+        document = selected
+    else:
+        try:
+            document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
+                                         endpoint=endpoint)
+        except UnsupportedMethod as exc:
+            return DIDRepresentationResult(did, error="notFound", detail=str(exc),
+                                           did_document_metadata=did_document_metadata)
+        except (urllib.error.URLError, OSError) as exc:
+            return DIDRepresentationResult(
+                did, error="notFound",
+                detail="the document could not be obtained: %s" % exc,
+                did_document_metadata=did_document_metadata)
     if parts.fragment is not None:
         wanted = parts.did + "#" + parts.fragment
         if wanted not in verification_method_ids(document):
@@ -1800,13 +1910,22 @@ def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
     except DIDError as exc:
         return DIDDereferenceResult(url, error="invalidDidUrl", detail=str(exc))
     media_type = accept
-    problem = unavailable_parameter_problem(parts)
+    method, _ident = parse(parts.did)
+    versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
+    problem = unavailable_parameter_problem(parts, versioned)
     if problem:
         return DIDDereferenceResult(url, error="notFound", detail=problem)
     try:
-        document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
-                                     endpoint=endpoint)
+        if versioned:
+            document, _version_id = _selected_version(parts, timeout=timeout,
+                                                     fetcher=fetcher,
+                                                     endpoint=endpoint)
+        else:
+            document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
+                                         endpoint=endpoint)
     except UnsupportedMethod as exc:
+        return DIDDereferenceResult(url, error="notFound", detail=str(exc))
+    except VersionNotFound as exc:
         return DIDDereferenceResult(url, error="notFound", detail=str(exc))
     except (urllib.error.URLError, OSError) as exc:
         return DIDDereferenceResult(
@@ -1935,9 +2054,25 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
         # identifier, which is perfectly well formed.
         raise DIDError("the DID URL %r carries a path: a path names a resource under "
                        "a service, and resolving does not dereference one" % (did,))
-    problem = unavailable_parameter_problem(did_url(did))
+    parts = did_url(did)
+    method, _ident = parse(parts.did)
+    versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
+    problem = unavailable_parameter_problem(parts, versioned)
     if problem:
         return DIDResolutionResult(did, error="notFound", detail=problem)
+    if versioned:
+        try:
+            state, version_id = _selected_version(parts, timeout=timeout,
+                                                  fetcher=fetcher, endpoint=endpoint)
+        except DIDError as exc:
+            return DIDResolutionResult(did, error="notFound", detail=str(exc))
+        if fragment is not None and (base + "#" + fragment) not in verification_method_ids(state):
+            return DIDResolutionResult(
+                did, error="notFound",
+                detail="version %s does not declare %r"
+                       % (version_id, base + "#" + fragment))
+        return DIDResolutionResult(did, did_document=state,
+                                   did_document_metadata={"versionId": version_id})
     try:
         _representation(accept)
     except _RepresentationNotSupported as exc:
