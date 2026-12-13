@@ -107,11 +107,12 @@
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: rebuild after re-running refs at main); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-13 (round 64: conformance cases now carry an origin row (machine, kind, digest); A9 reads it instead of calling the ledger absent); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-13 (round 64: conformance cases now carry an origin row (machine, kind, digest); A9 reads it instead of calling the ledger absent); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-13 (round 64: cases carry an origin row; the cal-date probe receipt is regenerated and written with LF so one probe makes one file on any machine); append-only cannot be claimed across it",
     "WITNESS_NONE: no second party has recorded a tree head"
   ],
-  "resets": 105,
-  "root": "df6652d88ae139fe39600c2e954506a23b49ca3d6e76aa6ae7f16ddea84c2e63",
-  "sth": "22eb7abc57257cd03feb7b6ee299760971002ef17c75d490b2c438bc40afc65f",
+  "resets": 106,
+  "root": "44ea53d683b630c8dd081732fe03fe569f88d1a9ae8497d6a133364bfdcca554",
+  "sth": "470adadd51d13aff4ef11ac75f9bc17324f3e6bf6ea5e74a67a94157d6164901",
   "witness_established": false,
   "witnesses": 0
 }

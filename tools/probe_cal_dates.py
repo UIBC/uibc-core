@@ -82,11 +82,17 @@ def main():
           % (len(srcs), len(hits), justified))
     for h in gated:
         print("  %(file)s:%(line)d %(op)s [%(gate)s]  %(code)s" % h)
-    json.dump({"accepted_by_string_order": wrong_order,
-               "refused_by_cal_date": caught,
-               "sites": gated,
-               "justified": justified},
-              open(work / "tools/out/cal_date_probe.json", "w"), indent=1)
+    # newline="\n" on purpose: this file is committed and its bytes are sealed
+    # into the outsider receipt. Text mode writes CRLF on Windows and LF elsewhere,
+    # so the same probe would produce two different receipts depending on which
+    # machine ran it -- and neither channel could match the other's file.
+    with open(work / "tools/out/cal_date_probe.json", "w", encoding="utf-8",
+              newline="\n") as fh:
+        json.dump({"accepted_by_string_order": wrong_order,
+                   "refused_by_cal_date": caught,
+                   "sites": gated,
+                   "justified": justified},
+                  fh, indent=1)
 
 
 if __name__ != "__main__":

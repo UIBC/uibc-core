@@ -82,3 +82,18 @@ def test_the_runner_reports_the_same_readings():
     assert "cal-date accepts 1" in out
     assert "probe scanned" in out and "string-ordered date sites" in out
     assert out.strip().endswith("OK")
+
+def test_the_committed_probe_receipt_is_what_the_probe_writes():
+    """A committed receipt that its own producer no longer reproduces is a lie.
+
+    The file stayed at its v30 bytes for thirty rounds while the sources it counts
+    line numbers in moved, so a full suite run rewrote it and the outsider check
+    then reported DRIFT on a tree nobody had edited.
+    """
+    path = ROOT / "tools" / "out" / "cal_date_probe.json"
+    before = path.read_bytes()
+    subprocess.run([sys.executable, "tools/probe_cal_dates.py"],
+                   cwd=ROOT, capture_output=True, text=True, check=True)
+    after = path.read_bytes()
+    assert after == before
+    assert b"\r\n" not in after
