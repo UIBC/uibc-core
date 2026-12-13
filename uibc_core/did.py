@@ -1087,7 +1087,10 @@ def jsonld_context_problem(document):
     terms the @context does not define are still there afterwards -- 6.3.2 asks
     conforming consumers to "drop all terms from a DID document that are not defined
     via the @context", and doing that needs a JSON-LD processor this build does not
-    have. That is why `application/did+ld+json` is still not a representation this
+    have. `resolve_representation()` therefore produces a JSON-LD stream only when
+    6.3.1's requirement is met, and refuses that Media Type otherwise.
+
+    That is why `application/did+ld+json` is still not a representation this
     build *returns*; it is only a representation it can now refuse to misread.
     """
     if not isinstance(document, dict):
@@ -1469,6 +1472,149 @@ class DIDResolutionResult:
             self.did, self.ok, self.error)
 
 
+#: 7.1: "The resolve function returns the DID document in its abstract form (a map). The
+#: resolveRepresentation function returns a byte stream ... in the corresponding
+#: representation." 6.3 names two media types for a DID document, and 6.3.1 requires the
+#: JSON-LD one to carry `@context`, which is why the second is conditional below.
+REPRESENTATION_MEDIA_TYPES = ("application/did+json", "application/did+ld+json")
+JSONLD_MEDIA_TYPE = "application/did+ld+json"
+
+
+def _representation_media_type(accept):
+    """The media type a caller asked for, normalised, or a typed refusal."""
+    if accept is None:
+        return "application/did+json"
+    if not isinstance(accept, str) or not accept.strip():
+        raise DIDError("accept must be a Media Type string, got %r" % (accept,))
+    base = accept.split(";")[0].strip().lower()
+    if base not in REPRESENTATION_MEDIA_TYPES:
+        raise _RepresentationNotSupported(accept, base, supported=REPRESENTATION_MEDIA_TYPES)
+    return base
+
+
+class DIDRepresentationResult:
+    """7.1's resolveRepresentation triple: metadata, a byte stream, document metadata.
+
+    `didResolutionMetadata` "MUST contain a contentType property containing the Media
+    Type of the representation found in the didDocumentStream" whenever
+    resolveRepresentation was called -- so it is set here even when the stream came back
+    empty, and it is not set on a refusal, where there is no stream to describe and
+    claiming a Media Type would describe bytes that do not exist.
+    """
+
+    __slots__ = ("did", "did_document_stream", "did_document_metadata",
+                 "did_resolution_metadata", "content_type")
+
+    def __init__(self, did, stream=None, content_type=None, error=None, detail=None,
+                 did_document_metadata=None):
+        self.did = did
+        self.did_document_stream = stream
+        self.content_type = content_type
+        metadata = {}
+        if content_type:
+            metadata["contentType"] = content_type
+        if error is not None:
+            metadata["error"] = error
+            if detail:
+                metadata["uibcDetail"] = detail
+        self.did_resolution_metadata = metadata
+        if did_document_metadata:
+            problem = document_metadata_problem(did_document_metadata, did)
+            if problem:
+                raise DIDError("%s: %s" % (did, problem))
+        self.did_document_metadata = dict(did_document_metadata or {})
+
+    @property
+    def ok(self):
+        return (self.did_document_stream is not None
+                and "error" not in self.did_resolution_metadata)
+
+    @property
+    def error(self):
+        return self.did_resolution_metadata.get("error")
+
+    def as_dict(self):
+        out = {"didResolutionMetadata": dict(self.did_resolution_metadata),
+               "didDocumentMetadata": dict(self.did_document_metadata)}
+        if self.did_document_stream is not None:
+            out["didDocumentStream"] = self.did_document_stream
+        return out
+
+    def __repr__(self):
+        return "DIDRepresentationResult(did=%r, ok=%r, error=%r)" % (
+            self.did, self.ok, self.error)
+
+
+def _serialise_document(document):
+    """The document as bytes: same map, no whitespace, in the order it was built."""
+    import json
+
+    return json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
+                           accept="application/did+json", did_document_metadata=None):
+    """Return the DID document as a byte stream, the way 7.1's second function does.
+
+    The JSON-LD stream is only produced when the document can actually be one: 6.3.1
+    says "JSON-LD production MUST include the representation-specific @context
+    property", and a document without it would be handed to a consumer as JSON-LD that
+    is not JSON-LD. A caller asking for it on such a document gets
+    `representationNotSupported` naming the reason, not bytes that quietly claim
+    otherwise.
+    """
+    try:
+        parts = did_url(did)
+    except DIDError as exc:
+        return DIDRepresentationResult(did, error="invalidDid", detail=str(exc),
+                                       did_document_metadata=did_document_metadata)
+    if parts.path:
+        raise DIDError("the DID URL %r carries a path: a path names a resource under "
+                       "a service, and resolving does not dereference one" % (did,))
+    try:
+        media_type = _representation_media_type(accept)
+    except _RepresentationNotSupported as exc:
+        return DIDRepresentationResult(did, error="representationNotSupported",
+                                       detail=str(exc),
+                                       did_document_metadata=did_document_metadata)
+    try:
+        document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
+                                     endpoint=endpoint)
+    except UnsupportedMethod as exc:
+        return DIDRepresentationResult(did, error="notFound", detail=str(exc),
+                                       did_document_metadata=did_document_metadata)
+    except (urllib.error.URLError, OSError) as exc:
+        return DIDRepresentationResult(
+            did, error="notFound",
+            detail="the document could not be obtained: %s" % exc,
+            did_document_metadata=did_document_metadata)
+    if parts.fragment is not None:
+        wanted = parts.did + "#" + parts.fragment
+        if wanted not in verification_method_ids(document):
+            return DIDRepresentationResult(
+                did, error="notFound",
+                detail="the DID URL names %r, which the document does not declare "
+                        "(it declares: %s)"
+                        % (wanted, ", ".join(verification_method_ids(document)) or "none"),
+                did_document_metadata=did_document_metadata)
+    if media_type == JSONLD_MEDIA_TYPE:
+        problem = jsonld_context_problem(document)
+        if problem:
+            return DIDRepresentationResult(
+                did, error="representationNotSupported",
+                detail="the document cannot be a JSON-LD stream: %s" % problem,
+                did_document_metadata=did_document_metadata)
+        if "@context" not in document:
+            return DIDRepresentationResult(
+                did, error="representationNotSupported",
+                detail="the document carries no @context, and 6.3.1 requires one in "
+                       "JSON-LD production",
+                did_document_metadata=did_document_metadata)
+    return DIDRepresentationResult(did, stream=_serialise_document(document),
+                                   content_type=media_type,
+                                   did_document_metadata=did_document_metadata)
+
+
 def _representation(accept):
     """Normalise `accept` and refuse a representation this build cannot produce."""
     if accept is None:
@@ -1482,11 +1628,13 @@ def _representation(accept):
 
 
 class _RepresentationNotSupported(DIDError):
-    """Raised inside resolve_with_metadata so the error can become a code."""
+    """Raised where a refusal has to become the `representationNotSupported` code."""
 
-    def __init__(self, asked, base):
-        super().__init__("this build resolves to a data model; it cannot return %r "
-                         "(supported: %s)" % (asked, ", ".join(RESOLVE_REPRESENTATIONS)))
+    def __init__(self, asked, base, supported=None, why=None):
+        supported = RESOLVE_REPRESENTATIONS if supported is None else supported
+        msg = why or ("this build resolves to a data model; it cannot return %r "
+                      "(supported: %s)" % (asked, ", ".join(supported)))
+        super().__init__(msg)
         self.asked = asked
         self.base = base
 
