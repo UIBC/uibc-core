@@ -163,8 +163,11 @@ def cases(base):
 
 def _run(cmd, cwd=None, timeout=180):
     try:
+        # Without an explicit encoding the reader's UTF-8 output is decoded with the console
+        # codepage (cp936 here) and the child is counted as crashed: the page then records 0/11
+        # on Windows and 11/11 on Linux, so the committed artefact is platform-specific.
         proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
-                              timeout=timeout)
+                              encoding="utf-8", errors="replace", timeout=timeout)
     except (OSError, subprocess.SubprocessError) as exc:
         return None, str(exc)
     return proc.returncode, proc.stdout + proc.stderr
