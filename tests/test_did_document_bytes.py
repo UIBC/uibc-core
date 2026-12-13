@@ -19,6 +19,12 @@ from uibc_core import did as didmod
 URL = "https://alice.example/.well-known/did.json"
 GOOD = b'{"id": "did:web:alice.example"}'
 
+#: The same document with the entry 6.3.1 makes mandatory for the JSON-LD
+#: representation. Round 88 turned that from an unchecked entry into a checked one,
+#: so the media-type test below uses a document that can legally be served as LD;
+#: the refusal itself is `tests/test_did_jsonld_context.py`'s business.
+GOOD_LD = b'{"@context": ["https://www.w3.org/ns/did/v1"], "id": "did:web:alice.example"}'
+
 
 class ContentTypeTest(unittest.TestCase):
     def test_a_did_json_document_is_accepted(self):
@@ -26,9 +32,19 @@ class ContentTypeTest(unittest.TestCase):
                          {"id": "did:web:alice.example"})
 
     def test_the_json_ld_serialisation_is_accepted(self):
+        # A document that can be the JSON-LD representation: 6.3.1 wants the
+        # @context entry, and since round 88 an LD response without it is refused.
         self.assertEqual(
-            didmod._parse_document(GOOD, "application/did+ld+json", URL)["id"],
+            didmod._parse_document(GOOD_LD, "application/did+ld+json", URL)["id"],
             "did:web:alice.example")
+
+    def test_the_json_ld_media_type_no_longer_accepts_any_json_at_all(self):
+        # The line this round moved: these same bytes are fine as JSON and not fine
+        # as JSON-LD.
+        with self.assertRaises(didmod.DIDError):
+            didmod._parse_document(GOOD, "application/did+ld+json", URL)
+        self.assertEqual(didmod._parse_document(GOOD, "application/did+json", URL),
+                         {"id": "did:web:alice.example"})
 
     def test_plain_json_is_accepted_because_hosts_send_it(self):
         self.assertEqual(didmod._parse_document(GOOD, "application/json", URL)["id"],

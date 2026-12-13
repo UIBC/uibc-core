@@ -42,7 +42,7 @@ Scanned 80 embedded entries for material that must not travel: **CLEAN**. The ru
 
 | component | state | blocked by |
 |---|---|---|
-| UIBC-Core | **NOT_MET** | alternative_implementation |
+| UIBC-Core | **NOT_MET** | io_spec, alternative_implementation |
 | AITB | **NOT_MET** | alternative_implementation |
 | Evidence-Engine | **NOT_MET** | alternative_implementation |
 | ORB | **NOT_MET** | io_spec, data_format, api, compatibility, alternative_implementation, conformance_tests, migration_method |

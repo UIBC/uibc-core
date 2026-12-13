@@ -61,6 +61,9 @@ __all__ = [
     "did_web_response",
     "DOCUMENT_CONTENT_TYPES",
     "document_content_type_problem",
+    "jsonld_context_problem",
+    "DID_JSONLD_CONTEXT",
+    "JSONLD_CONTENT_TYPE",
     "resolve_with_metadata",
     "DIDResolutionResult",
     "DID_RESOLUTION_ERRORS",
@@ -1047,6 +1050,59 @@ def _fetch_bytes(url, timeout):
 DOCUMENT_CONTENT_TYPES = ("application/did+json", "application/did+ld+json",
                          "application/json")
 
+#: The one `@context` value DID Core names, and the only member of the JSON-LD
+#: representation's vocabulary this build can actually check.
+DID_JSONLD_CONTEXT = "https://www.w3.org/ns/did/v1"
+
+#: The media type that obliges the `@context` rule (6.3.1) rather than merely
+#: allowing it: the same bytes under `application/did+json` are a JSON
+#: representation, where `@context` is not required at all.
+JSONLD_CONTENT_TYPE = "application/did+ld+json"
+
+
+def jsonld_context_problem(document):
+    """Why this document cannot be the JSON-LD representation, or None if it can.
+
+    DID Core 6.3.1: "JSON-LD production MUST include the representation-specific
+    @context entry. The serialized value of @context MUST be the JSON String
+    https://www.w3.org/ns/did/v1, or a JSON Array where the first item is the JSON
+    String https://www.w3.org/ns/did/v1".
+
+    Note that this property, unlike `alsoKnownAs`, may be a single string -- the spec
+    says so outright, and refusing one would reject Examples 22 and 24. What may not
+    happen is a layered array whose *first* item is something else: that document
+    claims a different vocabulary first, and a reader that keeps the W3C terms anyway
+    is reading terms into it that it did not claim.
+
+    This is the syntactic half of 6.3.1 only. It does not expand the document, so
+    terms the @context does not define are still there afterwards -- 6.3.2 asks
+    conforming consumers to "drop all terms from a DID document that are not defined
+    via the @context", and doing that needs a JSON-LD processor this build does not
+    have. That is why `application/did+ld+json` is still not a representation this
+    build *returns*; it is only a representation it can now refuse to misread.
+    """
+    if not isinstance(document, dict):
+        return "the document is a %s, not a JSON object" % (type(document).__name__,)
+    if "@context" not in document:
+        return ("the document carries no @context: 6.3.1 makes the entry mandatory in "
+                "the JSON-LD representation")
+    value = document["@context"]
+    if isinstance(value, str):
+        if value != DID_JSONLD_CONTEXT:
+            return ("@context is %r, and 6.3.1 allows the single string %r or an array "
+                    "starting with it" % (value, DID_JSONLD_CONTEXT))
+        return None
+    if isinstance(value, list):
+        if not value:
+            return "@context is an empty array: 6.3.1 requires a first item"
+        if value[0] != DID_JSONLD_CONTEXT:
+            return ("@context is an array whose first item is %r: 6.3.1 requires the "
+                    "first item to be %r, and a layered context puts that one first"
+                    % (value[0], DID_JSONLD_CONTEXT))
+        return None
+    return ("@context is a %s: 6.3.1 allows a JSON String or a JSON Array"
+            % (type(value).__name__,))
+
 
 def document_content_type_problem(content_type):
     """Return why a Content-Type is not a DID document's, or None when it is fine."""
@@ -1090,6 +1146,11 @@ def _parse_document(body, content_type, url, size_checked=False):
         raise DIDError("document at %s is a %s, and DID Core 6.1 requires all entries "
                        "of a DID document to be included in the root JSON Object"
                        % (url, type(document).__name__))
+    if str(content_type).split(";")[0].strip().lower() == JSONLD_CONTENT_TYPE:
+        problem = jsonld_context_problem(document)
+        if problem:
+            raise DIDError("document at %s is served as %s, so 6.3.1 applies: %s"
+                           % (url, JSONLD_CONTENT_TYPE, problem))
     return document
 
 
@@ -1108,7 +1169,24 @@ def did_web_response(did, timeout=10):
         "bytes": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
         "body": body,
+        "context_problem": _context_problem_of_bytes(body, content_type),
     }
+
+
+def _context_problem_of_bytes(body, content_type):
+    """The 6.3.1 verdict on a body, only when its media type asks for it.
+
+    A probe records bytes it may have refused, so this cannot raise: a document that
+    is not JSON at all has no @context to judge, and the caller already has
+    `_parse_document` for the harder verdict.
+    """
+    if str(content_type).split(";")[0].strip().lower() != JSONLD_CONTENT_TYPE:
+        return None
+    try:
+        document = json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return jsonld_context_problem(document)
 
 
 def _wba_e1_profile(did):

@@ -1215,6 +1215,7 @@ docs/DEPRECATION.md
 docs/DIAGNOSTICS.md
 docs/DID-ALSO-KNOWN-AS.md
 docs/DID-ETHR.md
+docs/DID-JSONLD-CONTEXT.md
 docs/DID-KEY-TYPES.md
 docs/DID-LANDSCAPE.md
 docs/DID-METHOD-OWNERSHIP.md
@@ -2406,6 +2407,7 @@ tests/test_did_cn_live_form.py
 tests/test_did_document_bytes.py
 tests/test_did_ethr.py
 tests/test_did_host_resolution.py
+tests/test_did_jsonld_context.py
 tests/test_did_jwk.py
 tests/test_did_key_types.py
 tests/test_did_method_ownership.py
