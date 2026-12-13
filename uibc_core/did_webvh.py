@@ -277,6 +277,16 @@ def verify_log(text, did_string, witness=None):
         prior_parameters = parameters
         parameters = dict(parameters)
         parameters.update(incoming)
+        # "A deactivated DID is no longer subject to updates" -- so an entry after a
+        # deactivated one is not a later version, it is a contradiction.
+        if parameters.get("deactivated") is True and index != 1 and \
+                prior_parameters.get("deactivated") is True:
+            raise WebVHError("entry %d follows a deactivated entry; a deactivated DID "
+                             "is no longer subject to updates" % index)
+        claimed_deactivated = incoming.get("deactivated")
+        if claimed_deactivated is not None and not isinstance(claimed_deactivated, bool):
+            raise WebVHError("entry %d deactivated is %r; the specification types it as "
+                             "a JSON boolean" % (index, claimed_deactivated))
         if "scid" in incoming and index != 1:
             raise WebVHError("entry %d sets scid; it MUST appear only in the first entry"
                              % index)
@@ -335,7 +345,8 @@ def verify_log(text, did_string, witness=None):
             witness_config = incoming.get("witness") or {}
 
         versions.append({"versionId": version_id, "versionTime": entry.get("versionTime"),
-                         "state": state})
+                         "state": state,
+                         "deactivated": bool(parameters.get("deactivated") is True)})
         previous_version_id = version_id
 
     scid = parameters.get("scid")
@@ -363,6 +374,7 @@ def verify_log(text, did_string, witness=None):
         # request had nothing to select from.
         "history": versions,
         "versions": len(versions),
+        "deactivated": bool(versions[-1]["deactivated"]),
         "latest": versions[-1],
         "scid": scid,
         "parameters": parameters,

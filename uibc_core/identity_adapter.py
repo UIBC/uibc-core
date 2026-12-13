@@ -237,6 +237,12 @@ class DIDAdapter(IdentityAdapter):
                             "y" if witness["checked_entries"] == 1 else "ies"))
             else:
                 note += "; no witness threshold declared in this log"
+            if result.get("deactivated"):
+                # The log verifies; the DID is retired. Saying INVALID would call the
+                # evidence bad, which it is not -- so the state stays VERIFIED and the
+                # retirement is named.
+                note += ("; the DID is deactivated, so per the method specification no "
+                         "DIDDoc is returned")
             return IdentityRecord(identifier, self.name, "VERIFIED",
                                   key_material=key, document_sha256=digest,
                                   notes=note)

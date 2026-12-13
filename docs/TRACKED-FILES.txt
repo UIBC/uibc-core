@@ -1455,6 +1455,7 @@ docs/VERIFIER-NETWORK.md
 docs/VERIFIER-NETWORK.zh-CN.md
 docs/VERIFIER-PROBE-LOG.txt
 docs/VERIFY-ENDPOINT.md
+docs/WEBVH-DEACTIVATION.md
 docs/WITNESSES.md
 docs/ZERO-INSTALL.md
 docs/adoption-guide.md
@@ -2439,6 +2440,7 @@ tests/test_did_web_hardening.py
 tests/test_did_web_policy.py
 tests/test_did_web_probe.py
 tests/test_did_webvh.py
+tests/test_did_webvh_deactivation.py
 tests/test_did_webvh_versions.py
 tests/test_differential_report.py
 tests/test_discipline_docs.py

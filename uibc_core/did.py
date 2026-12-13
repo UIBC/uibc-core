@@ -1336,7 +1336,12 @@ def _version_selector(parts):
 
 
 def _selected_version(parts, timeout=10, fetcher=None, endpoint=None):
-    """The `(state, versionId)` a version selector picks, from a verified history."""
+    """What a version selector picks: `(state, versionId, version_deactivated,
+    did_deactivated)`.
+
+    Two flags, not one: a *prior* version of a deactivated DID is still resolvable and
+    the specification only requires the flag in the metadata, while the deactivated
+    version itself may not have its document returned at all."""
     method, _ident = parse(parts.did)
     result = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
                                endpoint=endpoint, with_result=True)
@@ -1370,7 +1375,8 @@ def _selected_version(parts, timeout=10, fetcher=None, endpoint=None):
         raise VersionNotFound(
             "the %s method named version %s but handed back no state for it"
             % (method, entry["versionId"]))
-    return state, entry["versionId"]
+    return (state, entry["versionId"], bool(entry.get("deactivated")),
+            bool(result.get("deactivated")))
 
 
 def unavailable_parameter_problem(parts, versioned=False, method=None):
@@ -1429,8 +1435,15 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
             # A version this build can select wins over "the current one": the
             # parameter is part of the identifier, so the current document is not
             # what was asked for.
-            state, version_id = _selected_version(parts, timeout=timeout,
-                                                  fetcher=fetcher, endpoint=endpoint)
+            state, version_id, version_deactivated, _did_deactivated = _selected_version(
+                parts, timeout=timeout, fetcher=fetcher, endpoint=endpoint)
+            if version_deactivated:
+                # did:webvh: "a resolver MUST NOT return the DIDDoc" for a deactivated
+                # DID. `resolve` hands back a document or nothing, so this is a raise;
+                # `resolve_with_metadata` carries the flag in document metadata.
+                raise DIDError(
+                    "version %s is deactivated: a resolver MUST NOT return the DIDDoc "
+                    "of a deactivated DID" % (version_id,))
             if parts.fragment is not None:
                 wanted = parts.did + "#" + parts.fragment
                 if wanted not in verification_method_ids(state):
@@ -1440,8 +1453,22 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
                            ", ".join(verification_method_ids(state)) or "none"))
             return state
     base, fragment = split_did_url(did)
+    # A caller that wants a document still has to be told "deactivated", and only the
+    # method's result carries that: so the versioned methods are always asked for their
+    # result here, and the document is unwrapped below when that is what was wanted.
+    base_method, _ident = parse(base)
     document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
-                                endpoint=endpoint, with_result=with_result)
+                                endpoint=endpoint,
+                                with_result=with_result or base_method in VERSIONED_METHODS)
+    if isinstance(document, dict) and "document" in document:
+        # `with_result=True` asked for the method's evidence, not for a document, so a
+        # deactivated DID still hands its verification result back. Only a caller that
+        # asked for a document is refused one.
+        if document.get("deactivated") and not with_result:
+            raise DIDError("%s is deactivated: a resolver MUST NOT return its DIDDoc"
+                           % (base,))
+        if not with_result:
+            document = document["document"]
     if fragment is not None:
         inner = document["document"] if with_result else document
         wanted = base + "#" + fragment
@@ -1775,9 +1802,15 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
     selected = None
     if versioned:
         try:
-            selected, _version_id = _selected_version(parts, timeout=timeout,
-                                                     fetcher=fetcher,
-                                                     endpoint=endpoint)
+            selected, _version_id, version_deactivated, _did_deactivated = \
+                _selected_version(parts, timeout=timeout, fetcher=fetcher,
+                                  endpoint=endpoint)
+            if version_deactivated:
+                return DIDRepresentationResult(
+                    did, error="notFound",
+                    detail="the selected version is deactivated, so no DIDDoc may be "
+                           "returned and there is no document to represent",
+                    did_document_metadata=did_document_metadata)
         except DIDError as exc:
             return DIDRepresentationResult(did, error="notFound", detail=str(exc),
                                            did_document_metadata=did_document_metadata)
@@ -1792,7 +1825,8 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
     else:
         try:
             document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
-                                         endpoint=endpoint)
+                                        endpoint=endpoint,
+                                        with_result=method in VERSIONED_METHODS)
         except UnsupportedMethod as exc:
             return DIDRepresentationResult(did, error="notFound", detail=str(exc),
                                            did_document_metadata=did_document_metadata)
@@ -1801,6 +1835,14 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
                 did, error="notFound",
                 detail="the document could not be obtained: %s" % exc,
                 did_document_metadata=did_document_metadata)
+        if isinstance(document, dict) and "document" in document:
+            if document.get("deactivated"):
+                return DIDRepresentationResult(
+                    did, error="notFound",
+                    detail="the DID is deactivated, so no DIDDoc may be returned and "
+                           "there is no document to represent",
+                    did_document_metadata=did_document_metadata)
+            document = document["document"]
     if parts.fragment is not None:
         wanted = parts.did + "#" + parts.fragment
         if wanted not in verification_method_ids(document):
@@ -1964,12 +2006,25 @@ def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
         return DIDDereferenceResult(url, error="notFound", detail=problem)
     try:
         if versioned:
-            document, _version_id = _selected_version(parts, timeout=timeout,
-                                                     fetcher=fetcher,
-                                                     endpoint=endpoint)
+            document, version_id, version_deactivated, _did_deactivated = \
+                _selected_version(parts, timeout=timeout, fetcher=fetcher,
+                                  endpoint=endpoint)
+            if version_deactivated:
+                return DIDDereferenceResult(
+                    url, error="notFound",
+                    detail="version %s is deactivated: no DIDDoc may be returned, so "
+                           "there is nothing to dereference into" % (version_id,))
         else:
             document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
-                                         endpoint=endpoint)
+                                        endpoint=endpoint,
+                                        with_result=method in VERSIONED_METHODS)
+            if isinstance(document, dict) and "document" in document:
+                if document.get("deactivated"):
+                    return DIDDereferenceResult(
+                        url, error="notFound",
+                        detail="the DID is deactivated: no DIDDoc may be returned, so "
+                               "there is nothing to dereference into")
+                document = document["document"]
     except (UnsupportedMethod, DIDRefused) as exc:
         return DIDDereferenceResult(url, error="notFound", detail=str(exc))
     except VersionNotFound as exc:
@@ -2109,8 +2164,8 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
         return DIDResolutionResult(did, error="notFound", detail=problem)
     if versioned:
         try:
-            state, version_id = _selected_version(parts, timeout=timeout,
-                                                  fetcher=fetcher, endpoint=endpoint)
+            state, version_id, version_deactivated, did_deactivated = _selected_version(
+                parts, timeout=timeout, fetcher=fetcher, endpoint=endpoint)
         except DIDError as exc:
             return DIDResolutionResult(did, error="notFound", detail=str(exc))
         if fragment is not None and (base + "#" + fragment) not in verification_method_ids(state):
@@ -2118,6 +2173,15 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
                 did, error="notFound",
                 detail="version %s does not declare %r"
                        % (version_id, base + "#" + fragment))
+        if did_deactivated:
+            # "When such a DID is resolved in this way, the DID Resolution Metadata MUST
+            # include the property name and value `deactivated: true`" -- for any version
+            # of a deactivated DID. Whether a *document* comes back is a separate
+            # question: a prior version's document is still the answer to "what did
+            # version 1 say", and the deactivated one's is not.
+            return DIDResolutionResult(
+                did, did_document=None if version_deactivated else state,
+                did_document_metadata={"versionId": version_id, "deactivated": True})
         return DIDResolutionResult(did, did_document=state,
                                    did_document_metadata={"versionId": version_id})
     try:
@@ -2126,13 +2190,25 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
         return DIDResolutionResult(did, error="representationNotSupported",
                                    detail=str(exc))
     try:
+        # `with_result` is asked for where a method can say more than "here is a
+        # document" -- did:webvh says whether the DID is deactivated, and that flag
+        # decides whether a document may be returned at all.
+        method_of_base, _ident = parse(base)
         document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
-                                     endpoint=endpoint)
+                                     endpoint=endpoint,
+                                     with_result=method_of_base in VERSIONED_METHODS)
     except (UnsupportedMethod, DIDRefused) as exc:
         return DIDResolutionResult(did, error="notFound", detail=str(exc))
     except (urllib.error.URLError, OSError) as exc:
         return DIDResolutionResult(did, error="notFound",
                                    detail="the document could not be obtained: %s" % exc)
+    if isinstance(document, dict) and "document" in document:
+        if document.get("deactivated"):
+            # did:webvh: a resolver MUST NOT return the DIDDoc of a deactivated DID and
+            # MUST include `deactivated: true` in the resolution metadata. No error is
+            # claimed: the DID was found, and found to be retired.
+            return DIDResolutionResult(did, did_document_metadata={"deactivated": True})
+        document = document["document"]
     if fragment is not None:
         wanted = base + "#" + fragment
         if wanted not in verification_method_ids(document):
