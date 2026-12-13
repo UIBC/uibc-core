@@ -28,6 +28,6 @@
     "transparency",
     "index"
   ],
-  "passes": 1,
+  "passes": 2,
   "schema": "uibc-reseal-run/v1"
 }
