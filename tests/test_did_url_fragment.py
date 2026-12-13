@@ -17,6 +17,18 @@ from uibc_core import did as didmod
 from uibc_core.did import DIDError
 
 
+def _owned(document):
+    """Fill in the controller DID Core requires on every verification method.
+
+    The fixtures below were written before this build read that property, so they
+    omitted it; the omission is exactly what the new rule refuses, and the fix
+    belongs in the fixture rather than in the rule.
+    """
+    for method in document.get("verificationMethod", []):
+        method.setdefault("controller", document["id"])
+    return document
+
+
 def _document(subject="did:web:example.com", ids=("#key-1",), extra=None):
     methods = []
     for kid in ids:
@@ -25,7 +37,7 @@ def _document(subject="did:web:example.com", ids=("#key-1",), extra=None):
     document = {"id": subject, "verificationMethod": methods}
     if extra:
         document.update(extra)
-    return document
+    return _owned(document)
 
 
 class TestTheSplit(unittest.TestCase):
@@ -110,6 +122,7 @@ class TestTheFragmentSelectsTheKeyItNames(unittest.TestCase):
                  "publicKeyMultibase": ed},
             ],
         }
+        _owned(self.document)
 
     def test_without_a_fragment_the_first_usable_key_wins(self):
         key, kid = didmod.document_ed25519_key(self.document)
@@ -136,11 +149,11 @@ class TestTheFragmentSelectsTheKeyItNames(unittest.TestCase):
 
         def fetcher(url, timeout):
             calls.append(url)
-            return {"id": "did:web:example.com",
-                    "verificationMethod": [{"id": "#key-2",
-                                            "type": "Ed25519VerificationKey2020",
-                                            "publicKeyMultibase":
-                                                "z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp"}]}
+            return _owned({"id": "did:web:example.com",
+                           "verificationMethod": [{"id": "#key-2",
+                                                   "type": "Ed25519VerificationKey2020",
+                                                   "publicKeyMultibase":
+                                                       "z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp"}]})
 
         document = didmod.resolve("did:web:example.com#key-2", fetcher=fetcher)
         self.assertEqual(document["id"], "did:web:example.com")
@@ -149,9 +162,9 @@ class TestTheFragmentSelectsTheKeyItNames(unittest.TestCase):
 
     def test_resolve_refuses_a_fragment_the_document_does_not_declare(self):
         def fetcher(url, timeout):
-            return {"id": "did:web:example.com",
-                    "verificationMethod": [{"id": "#key-1", "type": "Ed25519",
-                                            "publicKeyMultibase": "z6MkiT"}]}
+            return _owned({"id": "did:web:example.com",
+                           "verificationMethod": [{"id": "#key-1", "type": "Ed25519",
+                                                   "publicKeyMultibase": "z6MkiT"}]})
 
         with self.assertRaises(DIDError) as caught:
             didmod.resolve("did:web:example.com#key-2", fetcher=fetcher)
@@ -159,13 +172,13 @@ class TestTheFragmentSelectsTheKeyItNames(unittest.TestCase):
 
     def test_resolve_ed25519_key_carries_the_fragment_through(self):
         def fetcher(url, timeout):
-            return {"id": "did:web:example.com",
-                    "verificationMethod": [
-                        {"id": "#key-1", "type": "Ed25519",
-                         "publicKeyMultibase": "z6MkiT"},
-                        {"id": "#key-2", "type": "Ed25519",
-                         "publicKeyMultibase":
-                             "z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp"}]}
+            return _owned({"id": "did:web:example.com",
+                           "verificationMethod": [
+                               {"id": "#key-1", "type": "Ed25519",
+                                "publicKeyMultibase": "z6MkiT"},
+                               {"id": "#key-2", "type": "Ed25519",
+                                "publicKeyMultibase":
+                                    "z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp"}]})
 
         key, kid = didmod.resolve_ed25519_key("did:web:example.com#key-2", fetcher=fetcher)
         self.assertEqual(kid, "did:web:example.com#key-2")
