@@ -41,13 +41,13 @@
       "added": "2026-12-13",
       "id": "event-log",
       "path": "governance/event-log.json",
-      "sha256": "dfd27fc6e99e53c1e2430bcafde5a5dfb410e9072458d7107c7a9eca660082ce"
+      "sha256": "eb7616254db98b32d7acfe531c5b05a8bb24184dee16d46cfbb670b7faac7b12"
     },
     {
       "added": "2026-12-13",
       "id": "observability-report",
       "path": "governance/observability-report.json",
-      "sha256": "25b44b65d31cd6ea757fee76d075ad16c9b4dedbfb07d14ce64b70446f4ca9b2"
+      "sha256": "11b1f8fbd75ca8dd6f88cbc00b74abb16c9f80c0a5c93f7e53df2c56368b3099"
     },
     {
       "added": "2026-12-13",
@@ -65,9 +65,9 @@
   "history": [
     {
       "algorithm": "rfc6962-sha256",
-      "created": "2026-12-13T00:28:24+00:00",
+      "created": "2026-12-13T00:48:11+00:00",
       "prev": "",
-      "root": "44ea53d683b630c8dd081732fe03fe569f88d1a9ae8497d6a133364bfdcca554",
+      "root": "492a42b850c0c4ba954dccd252e401d7bf4553634d0b229a5b49ce8fb5dd8c66",
       "size": 10
     }
   ],
@@ -78,57 +78,57 @@
     "competitor-parity": [
       "40ecd7d7962a02f3898ead3c7559f062a5767262ad4f48c24d4ec01f180915bb",
       "693f5103a75abecfd325e80f5cac55cff0ea90dd857593a59f4d0dc2cb95e57c",
-      "806df41f8b98178cb809b3425e15c9f1d0243354d82a1ef970eeb46771d7f656",
+      "400d33b00bb35b88f81644b68ae68c085938bc0999010a7f66bd8502469049cc",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "event-log": [
-      "5fe1f66ca66213be4264889ce62e9cbb5683efa60e815b7555f38243876a62ed",
+      "1a1859c4dc300028b474640b3f2450d7558f30dd99e9336944a36da52ba72ff0",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
       "2c99273d0afa6e2622db8686b4f3fee43d726d4156feaece801ccbb16e7ce2a4",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "export-bundle": [
       "a07f4ebd92420323431521d4bb6b09b530602672d4104f2f05c4aa8062d7baab",
-      "cb906833494180dcb72093658e720dc7c196e4044d70bfd9020e726b8c403f66"
+      "329eb97b6f5d49c1fd14c38df2214f66aa549e011e021478182646668f5e95f6"
     ],
     "observability-report": [
-      "7a3307853eb0b1011900a55b0eea88ff0e836389322b4aff64a341256e261464",
+      "2b4ce9f645f1ab112cf03fffd9e5618e12e07b2ffa9cd0f233404d88815e609e",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
       "2c99273d0afa6e2622db8686b4f3fee43d726d4156feaece801ccbb16e7ce2a4",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "pilot-report": [
       "8806d733074329a6db40563352aede0301f26dfda61c0d9d7e0d98dd6cd86619",
-      "c80b340c967c130d09b870b9ba561e08ddfbf8eed3ccb07e37119f31c112ff7d",
+      "b4d49ea90be751c049c5fec9ead5baead6f9bc953d68c8c52a836ba9b6954e23",
       "2c99273d0afa6e2622db8686b4f3fee43d726d4156feaece801ccbb16e7ce2a4",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "portability-report": [
       "2979601812696e9f668df114c372727b2aec7f93fca41366d8d1c70e4dfd993a",
-      "cb906833494180dcb72093658e720dc7c196e4044d70bfd9020e726b8c403f66"
+      "329eb97b6f5d49c1fd14c38df2214f66aa549e011e021478182646668f5e95f6"
     ],
     "refs-report": [
       "f85914191bdaaa5490c5cfef8b1f4e5040ba95274e54b780ae070cc65ed5f8f8",
       "693f5103a75abecfd325e80f5cac55cff0ea90dd857593a59f4d0dc2cb95e57c",
-      "806df41f8b98178cb809b3425e15c9f1d0243354d82a1ef970eeb46771d7f656",
+      "400d33b00bb35b88f81644b68ae68c085938bc0999010a7f66bd8502469049cc",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "sbom": [
       "c0aff4f33baa886618ea4575ab4ca6cdebebd03a1c959eb13a0f958fedb31c59",
-      "c80b340c967c130d09b870b9ba561e08ddfbf8eed3ccb07e37119f31c112ff7d",
+      "b4d49ea90be751c049c5fec9ead5baead6f9bc953d68c8c52a836ba9b6954e23",
       "2c99273d0afa6e2622db8686b4f3fee43d726d4156feaece801ccbb16e7ce2a4",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "verifier-network": [
       "3a78be9a629e056ebec177ebba1205196dc1301f2d3149e0b0756fe0e83adf43",
       "016f51a0e3535ef3fa7d6ab5087291a7208eeea940f56349e0f1a92c09792840",
-      "806df41f8b98178cb809b3425e15c9f1d0243354d82a1ef970eeb46771d7f656",
+      "400d33b00bb35b88f81644b68ae68c085938bc0999010a7f66bd8502469049cc",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ],
     "verifier-probe": [
       "625847ca129ca6ec3b05ebc350d2b3a14ae85ff4e83bb78060befa3b23108965",
       "016f51a0e3535ef3fa7d6ab5087291a7208eeea940f56349e0f1a92c09792840",
-      "806df41f8b98178cb809b3425e15c9f1d0243354d82a1ef970eeb46771d7f656",
+      "400d33b00bb35b88f81644b68ae68c085938bc0999010a7f66bd8502469049cc",
       "a92bcbfc14fc7aa973b0b98f5b045db8b8a833405b5f0a4aae90b9fd605c58e3"
     ]
   },
@@ -1404,13 +1404,25 @@
       },
       "dropped_heads": 1,
       "why": "round 64: cases carry an origin row; the cal-date probe receipt is regenerated and written with LF so one probe makes one file on any machine"
+    },
+    {
+      "at": "2026-12-13",
+      "dropped_head": {
+        "algorithm": "rfc6962-sha256",
+        "created": "2026-12-13T00:28:24+00:00",
+        "prev": "",
+        "root": "44ea53d683b630c8dd081732fe03fe569f88d1a9ae8497d6a133364bfdcca554",
+        "size": 10
+      },
+      "dropped_heads": 1,
+      "why": "round 64 follow-up: rebuild the log over the merged tree (case origins + regenerated cal-date probe)"
     }
   ],
   "sth": {
     "algorithm": "rfc6962-sha256",
-    "created": "2026-12-13T00:28:24+00:00",
+    "created": "2026-12-13T00:48:11+00:00",
     "prev": "",
-    "root": "44ea53d683b630c8dd081732fe03fe569f88d1a9ae8497d6a133364bfdcca554",
+    "root": "492a42b850c0c4ba954dccd252e401d7bf4553634d0b229a5b49ce8fb5dd8c66",
     "size": 10
   }
 }
