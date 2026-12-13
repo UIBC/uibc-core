@@ -1261,7 +1261,25 @@ _VERSION_REASONS = {
 #: from. `did:webvh` is the only one: its `did.jsonl` *is* the history (see
 #: `did_webvh.verify_log`). Every other method here has exactly one version, the
 #: current one, which is not a history.
-VERSIONED_METHODS = ("webvh",)
+VERSIONED_METHODS = ("webvh", "plc")
+
+#: The versioned methods whose history also carries a time per version. `did:webvh`
+#: does: `versionTime` is a signed field of every entry. `did:plc` does not: its
+#: operations carry no `createdAt` at all in the published log (see `docs/PLC.md`),
+#: and the times the directory records live in audit metadata, which is not part of
+#: the signed bytes -- so a time selector there would be answered from data nobody
+#: signed.
+VERSION_TIME_METHODS = ("webvh",)
+
+
+class DIDRefused(DIDError):
+    """The method refuses this identifier, for a reason it can state.
+
+    Not `notFound` by accident and not `invalidDid` by excuse: a DID retired by a
+    tombstone, or a log that does not verify, is a DID that is well formed and
+    still has no document. The four resolution functions report it as `notFound`
+    with the reason in the detail.
+    """
 
 
 class VersionNotFound(DIDError):
@@ -1294,7 +1312,12 @@ def select_version(history, version_id=None, version_time=None):
     # the string order is the time order.
     chosen = None
     for entry in history:
-        if entry["versionTime"] <= version_time:
+        # An entry with no `versionTime` cannot be ordered in time at all. Comparing
+        # it would either crash or silently treat "no time recorded" as a time.
+        stamp = entry.get("versionTime")
+        if stamp is None:
+            continue
+        if stamp <= version_time:
             chosen = entry
     if chosen is None:
         raise VersionNotFound(
@@ -1330,10 +1353,24 @@ def _selected_version(parts, timeout=10, fetcher=None, endpoint=None):
     else:
         version_time = selector[1]
     entry = select_version(history, version_id=version_id, version_time=version_time)
-    return entry["state"], entry["versionId"]
+    state = entry.get("state")
+    if state is None and method == "plc":
+        # `did:plc` hands back the CIDs and renders the document for the version that
+        # was asked for: rendering every prefix up front would verify each signature
+        # once per version it precedes, and only one version is ever wanted.
+        from . import did_plc  # local import: it imports this module lazily too
+        rendered = did_plc.document_for_version(
+            parts.did, result["operations"], entry["versionId"],
+            published_cids=result.get("published_cids"))
+        state = rendered["document"]
+    if state is None:
+        raise VersionNotFound(
+            "the %s method named version %s but handed back no state for it"
+            % (method, entry["versionId"]))
+    return state, entry["versionId"]
 
 
-def unavailable_parameter_problem(parts, versioned=False):
+def unavailable_parameter_problem(parts, versioned=False, method=None):
     """Why this DID URL asks for something this build cannot produce, or None.
 
     "Adding a DID parameter to a DID URL means that the parameter becomes part of
@@ -1345,10 +1382,17 @@ def unavailable_parameter_problem(parts, versioned=False):
     asked = [name for name in UNAVAILABLE_PARAMETERS if name in parts.parameters]
     if not asked:
         return None
-    if versioned and asked in (["versionId"], ["versionTime"]):
-        # A method that does keep versions can answer one of these; `hl` still cannot
-        # be checked, and two selectors at once still have no rule to combine them.
+    if versioned and asked == ["versionId"]:
+        # A method that does keep versions can answer this one. `hl` still cannot be
+        # checked, and two selectors at once still have no rule to combine them.
         return None
+    if versioned and asked == ["versionTime"]:
+        if method in VERSION_TIME_METHODS:
+            return None
+        return ("the %s method's log records no time in its signed bytes: the times the "
+                "directory keeps are audit metadata beside the operation, so 3.2.1's "
+                "'the DID document that was valid at a certain time' cannot be answered "
+                "from what a stranger can check" % (method,))
     if len(asked) > 1:
         # Two selectors that the spec does not order: 3.2.1 gives no rule for
         # "versionId 1 at versionTime T", so picking one would be this build's
@@ -1375,7 +1419,7 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
     if parts is not None:
         method, _ident = parse(parts.did)
         versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
-        problem = unavailable_parameter_problem(parts, versioned)
+        problem = unavailable_parameter_problem(parts, versioned, method)
         if problem:
             raise DIDError("%s: %s" % (did, problem))
         if versioned:
@@ -1721,7 +1765,7 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
                        "a service, and resolving does not dereference one" % (did,))
     method, _ident = parse(parts.did)
     versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
-    problem = unavailable_parameter_problem(parts, versioned)
+    problem = unavailable_parameter_problem(parts, versioned, method)
     if problem:
         return DIDRepresentationResult(did, error="notFound", detail=problem,
                                        did_document_metadata=did_document_metadata)
@@ -1912,7 +1956,7 @@ def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
     media_type = accept
     method, _ident = parse(parts.did)
     versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
-    problem = unavailable_parameter_problem(parts, versioned)
+    problem = unavailable_parameter_problem(parts, versioned, method)
     if problem:
         return DIDDereferenceResult(url, error="notFound", detail=problem)
     try:
@@ -1923,7 +1967,7 @@ def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
         else:
             document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
                                          endpoint=endpoint)
-    except UnsupportedMethod as exc:
+    except (UnsupportedMethod, DIDRefused) as exc:
         return DIDDereferenceResult(url, error="notFound", detail=str(exc))
     except VersionNotFound as exc:
         return DIDDereferenceResult(url, error="notFound", detail=str(exc))
@@ -2057,7 +2101,7 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
     parts = did_url(did)
     method, _ident = parse(parts.did)
     versioned = method in VERSIONED_METHODS and _version_selector(parts) is not None
-    problem = unavailable_parameter_problem(parts, versioned)
+    problem = unavailable_parameter_problem(parts, versioned, method)
     if problem:
         return DIDResolutionResult(did, error="notFound", detail=problem)
     if versioned:
@@ -2081,7 +2125,7 @@ def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=N
     try:
         document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
                                      endpoint=endpoint)
-    except UnsupportedMethod as exc:
+    except (UnsupportedMethod, DIDRefused) as exc:
         return DIDResolutionResult(did, error="notFound", detail=str(exc))
     except (urllib.error.URLError, OSError) as exc:
         return DIDResolutionResult(did, error="notFound",
@@ -2159,6 +2203,16 @@ def _resolve_document(did, timeout=10, fetcher=None, endpoint=None, with_result=
                                "specification requires DataIntegrityProof/"
                                "eddsa-jcs-2022")
         return document
+    if method == "plc":
+        from . import did_plc  # local import: it imports this module's helpers
+        try:
+            result = did_plc.resolve(did, timeout=timeout, fetcher=fetcher,
+                                     endpoint=endpoint)
+        except did_plc.PlcError as exc:
+            # A retired DID, a log that does not verify, an unreadable payload: each
+            # is a stated refusal, and each surfaces as `notFound` with that reason.
+            raise DIDRefused(str(exc))
+        return result if with_result else result["document"]
     if method == "webvh":
         from . import did_webvh  # local import: it imports this module's helpers
         url = did_webvh.did_webvh_url(did)

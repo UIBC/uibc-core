@@ -60,6 +60,11 @@ __all__ = [
     "from_legacy",
     "handle_syntax",
     "handle_registration_note",
+    "DEFAULT_ENDPOINT",
+    "AUDIT_PATH",
+    "audit_url",
+    "resolve",
+    "document_for_version",
 ]
 
 METHOD = "plc"
@@ -1107,3 +1112,136 @@ def log_is_a_chain(operations, did=None):
     if verdict["state"] != "VERIFIED":
         verdict["position"] = verdict["steps"][-1]["position"] if verdict["steps"] else 0
     return verdict
+
+# --------------------------------------------------------------------------- #
+# Reading the log from the directory, and reading one version out of it
+# --------------------------------------------------------------------------- #
+import json
+import urllib.error
+import urllib.request
+
+#: The directory the method names. Not defaulted anywhere else in this build: a
+#: caller that wants a different one says so.
+DEFAULT_ENDPOINT = "https://plc.directory"
+
+#: The audit path the fixture in `tests/fixtures/plc_log.json` came from. The bare
+#: path answered 503 to a request with no `User-Agent`; the audit form is what a
+#: stranger can read without an account.
+AUDIT_PATH = "/log/audit"
+
+
+def audit_url(did, endpoint=None):
+    """The URL whose JSON is this DID's published operation log."""
+    endpoint = (endpoint or DEFAULT_ENDPOINT).rstrip("/")
+    return "%s/%s%s" % (endpoint, did, AUDIT_PATH)
+
+
+def _split_payload(payload):
+    """`(operations, published_cids)` from an audit payload or a bare log.
+
+    Two shapes arrive in practice and both are accepted, because guessing wrong
+    would silently compare against nothing: the audit form (`[{cid, operation}]`,
+    registry metadata beside the signed bytes) and a bare list of operations
+    (no registry metadata, so the CIDs are recomputed rather than compared).
+    A payload of neither shape is refused rather than read generously.
+    """
+    if isinstance(payload, dict) and "entries" in payload:
+        payload = payload["entries"]
+    if not isinstance(payload, list) or not payload:
+        raise PlcError("a did:plc log is a non-empty list, or a list of {cid, operation}")
+    operations = []
+    cids = []
+    for index, entry in enumerate(payload):
+        if isinstance(entry, dict) and "operation" in entry:
+            operation = entry["operation"]
+            cid = entry.get("cid")
+            if not isinstance(cid, str) or not cid:
+                raise PlcError("audit entry %d carries no cid, so its bytes cannot be "
+                               "compared with the published one" % index)
+            cids.append(cid)
+        elif isinstance(entry, dict):
+            operation = entry
+            cids.append(None)
+        else:
+            raise PlcError("log entry %d is not an object" % index)
+        operations.append(operation)
+    published = None if any(c is None for c in cids) else cids
+    return operations, published
+
+
+def resolve(did, timeout=10, fetcher=None, endpoint=None):
+    """Fetch this DID's log, verify it, render the current document.
+
+    The return value is the same shape `did_webvh.resolve` uses -- `document`,
+    `history`, and the verdict it actually checked -- so the selector in
+    `uibc_core.did` reads one contract instead of two. `history` here carries the
+    CID of each operation as its `versionId` and **no** `state`: rendering every
+    prefix eagerly would verify each signature once per version it precedes, and
+    only one version is ever asked for.
+    """
+    _split(did)  # raises unless this is `did:plc:` + 24 valid characters
+    url = audit_url(did, endpoint)
+    if not url.startswith("https://"):
+        raise PlcError("did:plc must be read over https, not %r" % (url,))
+    from . import did as _did  # local import: did imports this module lazily too
+
+    _did.assert_public_host(url)
+    payload = (fetcher or _fetch_json)(url, timeout)
+    operations, published = _split_payload(payload)
+    verdict = verify_log(did, operations, published_cids=published)
+    if verdict["state"] != "VERIFIED":
+        raise PlcError("the published log does not verify: %s" % verdict["detail"])
+    if verdict["tombstoned"]:
+        raise PlcError("this DID was retired by a tombstone; a tombstone clears the data "
+                       "fields, so there is no document to render")
+    rendered = document(did, operations)
+    history = [{"versionId": step["cid"], "versionTime": None, "state": None}
+               for step in verdict["steps"]]
+    return {"document": rendered["document"], "history": history,
+            "operations": operations, "published_cids": published,
+            "verification": {k: verdict[k] for k in
+                             ("state", "detail", "operations", "tombstoned", "proven",
+                              "not_checked")},
+            "notes": rendered["notes"], "not_checked": rendered["not_checked"],
+            "url": url}
+
+
+def _fetch_json(url, timeout=10):
+    """`fetcher(url, timeout)` for callers that inject nothing."""
+    request = urllib.request.Request(url, headers={"User-Agent": "uibc-core"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise PlcError("the log at %s could not be read: %s" % (url, exc))
+
+
+def document_for_version(did, operations, version_id, published_cids=None):
+    """Render the document as it stood at one operation, or refuse with a reason.
+
+    The version id is the CID of the operation, because that is what the
+    specification calls a version: "each operation referencing a prior version of
+    the identity state by hash", and the hash of an operation is its CID. It is
+    compared as an opaque string -- a CID is not a number and truncating one
+    matches different bytes.
+    """
+    verdict = verify_log(did, operations, published_cids=published_cids)
+    if verdict["state"] != "VERIFIED":
+        raise PlcError("the log does not verify, so no version of it can be named: %s"
+                       % verdict["detail"])
+    cids = [step["cid"] for step in verdict["steps"]]
+    try:
+        position = cids.index(version_id)
+    except ValueError:
+        raise PlcError(
+            "no operation in this log has cid %r; the log carries %d operation(s): %s"
+            % (version_id, len(cids), ", ".join(cids)))
+    step = verdict["steps"][position]
+    if step["type"] == "tombstone":
+        raise PlcError(
+            "version %s is the tombstone: it clears the data fields and retires the "
+            "DID, so there is no document at that version" % (version_id,))
+    rendered = document(did, operations[:position + 1])
+    return {"document": rendered["document"], "notes": rendered["notes"],
+            "not_checked": rendered["not_checked"], "versionId": version_id,
+            "position": position, "type": step["type"]}

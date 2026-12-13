@@ -1352,6 +1352,7 @@ docs/PERF-LOG.md
 docs/PERFORMANCE.md
 docs/PILOTS.md
 docs/PILOTS.zh-CN.md
+docs/PLC-RESOLUTION.md
 docs/PLC.md
 docs/PORTABILITY.md
 docs/PORTABILITY.zh-CN.md
@@ -2585,6 +2586,7 @@ tests/test_plc_authority.py
 tests/test_plc_data_fields.py
 tests/test_plc_document.py
 tests/test_plc_handle_syntax.py
+tests/test_plc_resolution.py
 tests/test_plc_rotation_order.py
 tests/test_plc_terminators.py
 tests/test_plc_transforms.py
