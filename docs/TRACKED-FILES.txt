@@ -2219,6 +2219,7 @@ tests/fixtures/neutral-anchor/anchor.json
 tests/fixtures/neutral-anchor/timestamps/anchor.tsr
 tests/fixtures/neutral-anchor/timestamps/ca.pem
 tests/fixtures/p384-rfc6979.json
+tests/fixtures/plc_document.json
 tests/fixtures/plc_log.json
 tests/stress_test.py
 tests/test_a2a_adapter.py
@@ -2543,6 +2544,7 @@ tests/test_platform_matrix.py
 tests/test_platform_suite_readings.py
 tests/test_plc_authority.py
 tests/test_plc_data_fields.py
+tests/test_plc_document.py
 tests/test_plc_rotation_order.py
 tests/test_plc_terminators.py
 tests/test_portability.py

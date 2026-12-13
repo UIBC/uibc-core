@@ -52,6 +52,7 @@ __all__ = [
     "describe",
     "verify_operation",
     "verify_log",
+    "document",
     "rotation_key_authority",
     "signer_index",
     "rewrite_authority",
@@ -829,6 +830,100 @@ def verify_log(did, operations, published_cids=None):
     if tombstoned:
         result["proven"].append("the log ends with a tombstone signed by a key in force before it")
     return result
+
+
+#: the two suite contexts the registry adds for the key types this module can read;
+#: the observed order, from the document `plc.directory` serves for the fixture DID
+_CONTEXT_DID = "https://www.w3.org/ns/did/v1"
+_CONTEXT_MULTIKEY = "https://w3id.org/security/multikey/v1"
+_CONTEXT_SUITE = {
+    "secp256k1": "https://w3id.org/security/suites/secp256k1-2019/v1",
+    "p256": "https://w3id.org/security/suites/ecdsa-2019/v1",
+}
+
+
+def _key_curve_for_render(key_did):
+    """The curve name this build knows for a did:key, or None when it knows none."""
+    from .did import DIDError, KEY_TYPES, _multibase_decode, parse
+
+    try:
+        _method, ident = parse(key_did)
+        prefix, _raw = _multibase_decode(ident)
+    except (DIDError, ValueError, TypeError):
+        return None
+    entry = KEY_TYPES.get(prefix)
+    return entry[0] if entry else None
+
+
+def document(did, operations):
+    """Render the DID document the registry would serve, from the log's last state.
+
+    Two things are checked before anything is rendered: the log must verify
+    (`verify_log`), and the last operation must not be a tombstone -- a retired DID
+    has no document to render. Then the data fields are placed as the public registry
+    places them, which is a reading rather than a guess: every id, type string and
+    context URI below was taken from the document `plc.directory` serves for
+    `did:plc:ewvi7nxzyoun6zhxrhs64oiz` and stored as `tests/fixtures/plc_document.json`,
+    and the test compares this output with that file, field for field.
+
+    Two asymmetries worth naming, both observed rather than invented: a
+    `verificationMethod` id carries the whole DID while a `service` id carries only
+    `#name`; and `rotationKeys` appear nowhere, as the specification says
+    ("not included in DID document").
+    """
+    verdict = verify_log(did, operations)
+    if verdict["state"] != "VERIFIED":
+        raise PlcError("cannot render a document from a log that does not verify: %s"
+                       % verdict["detail"])
+    if verdict["tombstoned"]:
+        raise PlcError("this DID was retired by a tombstone; a tombstone clears the data "
+                       "fields, so there is no document to render")
+    last = operations[-1]
+    notes = []
+    if last.get("type") == "create":
+        also = ["at://" + str(last.get("handle"))]
+        services = {"atproto_pds": {"type": "AtprotoPersonalDataServer",
+                                    "endpoint": str(last.get("service"))}}
+        methods = {}
+        methods["atproto"] = str(last.get("signingKey"))
+        notes.append("the legacy genesis carries no service type string; "
+                     "'AtprotoPersonalDataServer' is filled in from the atproto description")
+    else:
+        also = list(last.get("alsoKnownAs") or [])
+        methods = dict(last.get("verificationMethods") or {})
+        services = dict(last.get("services") or {})
+
+    curves = [(_key_curve_for_render(key)) for key in methods.values()]
+    context = [_CONTEXT_DID, _CONTEXT_MULTIKEY]
+    for name in ("secp256k1", "p256"):
+        if name in curves:
+            context.append(_CONTEXT_SUITE[name])
+    for curve in curves:
+        if curve not in _CONTEXT_SUITE:
+            notes.append("a verificationMethod key is of type %r, whose suite context the "
+                         "registry was not observed to add here; none is rendered" % (curve,))
+            break
+
+    rendered = {
+        "@context": context,
+        "id": did,
+        "alsoKnownAs": also,
+        "verificationMethod": [
+            {"id": did + "#" + name,
+             "type": "Multikey",
+             "controller": did,
+             "publicKeyMultibase": key[len("did:key:"):] if key.startswith("did:key:") else key}
+            for name, key in methods.items()
+        ],
+        "service": [
+            {"id": "#" + name, "type": entry["type"], "serviceEndpoint": entry["endpoint"]}
+            for name, entry in services.items()
+        ],
+    }
+    return {"document": rendered, "notes": notes,
+            "not_checked": ["that this identifier is the one the registry serves: only the "
+                            "offline log is read here",
+                            "that any alsoKnownAs handle resolves back to this DID"]}
 
 
 def log_is_a_chain(operations, did=None):

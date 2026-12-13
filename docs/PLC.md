@@ -28,6 +28,7 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 大小上限 | 一条操作 DAG-CBOR 后不得超过 7500 字节 | `MAX_OPERATION_BYTES` |
 | rotationKeys 列表 | 1–5 把、不得重复；每次走的每一步报出 `signer_index`（谁的排位签的） | `MAX_ROTATION_KEYS` / `rotation_key_authority()` / `signer_index()` |
 | 数据字段类型 | `verificationMethods` 是 id→**任意语法合法 `did:key`** 的映射；`alsoKnownAs` 是 URI 字符串列表；`services` 是 id→带 `type`/`endpoint` 字符串的映射 | `_check_data_fields()` / `_did_key_syntax()` |
+| DID 文档 | 从日志末状态渲染文档，与注册表**实际服务的那一份逐字段相同** | `document()`（对照 `tests/fixtures/plc_document.json`） |
 
 ## 日志级校验：权限不能由被校验的操作自己说
 
@@ -113,6 +114,31 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 读数：公开那 4 条操作的 `advisories` 是 **空**——真实日志不违反任何 SHOULD，这条是实测不是假设。
 
 `tests/test_plc_data_fields.py` 19 条。红先验：把这一轮的模块改动 `git stash` 掉再跑，**19 条全红**；恢复后 19 条全绿。
+
+## 第 77 轮：把 DOM 渲染出来，与注册表服务的那一份逐字段比
+
+规范说这份状态 "is sufficient to render a valid DID document"，但没说**渲染后的形状**：上下文列表写哪几个 URI、`verificationMethod` 的 id 带不带 DID、`service` 的 id 带不带。这些只能读别人的输出。
+
+做法：取 `plc.directory/did:plc:ewvi7nxzyoun6zhxrhs64oiz` 的文档（796 字节，2026-12-13，带 `User-Agent`），存成 `tests/fixtures/plc_document.json`；`document(did, operations)` 从日志末状态渲染，测试断言**结构性相等**：`plc.document(...)["document"] == fixture`，键序不同也算相等（JSON 对象比较），字段多一个少一个就红。
+
+四处是读出来的，不是设计出来的：
+
+| 读出来的事实 | 说明 |
+|---|---|
+| 上下文四个、按序 | `did/v1` → `multikey/v1` → `secp256k1-2019` → `ecdsa-2019`；后两个**按实际键型**加：只有 secp256k1 键时**不加** ecdsa 上下文（测试钉住） |
+| `verificationMethod.id` 带整个 DID | `did:plc:…#atproto` |
+| `service.id` **不带** DID | 只有 `#atproto_pds`——同一份文档里两种 id 写法，这是注册表的行为，照抄不改 |
+| `publicKeyMultibase` 去掉前缀 | `did:key:zQ3sh…` → `zQ3sh…` |
+| `rotationKeys` 一个字都不出现 | 规范原文 "not included in DID document"：控制身份的钥匙故意不公开；测试在整份文档文本里搜它 |
+
+两个判定点：
+
+1. **无效日志不渲染**。`document()` 先跑 `verify_log()`，不 `VERIFIED` 就抛，而不是渲染一份"看起来像"的文档。被墓碑注销的日志也抛——规范说墓碑 "clears all of the data fields"，没有数据就没有文档；说"没有"和"渲染一份空的"是两件事。
+2. **旧格式创世的服务类型是补的**。旧字节只有 `service` 一个 URL，没有 `type` 字符串；渲染时填 `AtprotoPersonalDataServer`，并在 `notes` 里写明这是补的，不冒充操作自带的字段。
+
+本版命名不了的键型（例如 Ed25519 `verificationMethods`）照出条目，但**不加**它没有观测到的 suite 上下文，并写一条 note——不猜。
+
+`tests/test_plc_document.py` 13 条。红先验：把模块改动 `git stash` 掉跑，**13 条全红**；恢复后 13 条全绿。PLC 家族合计 **106 条**。
 
 ## 两处只有做出来才知道的细节
 
