@@ -2072,6 +2072,7 @@ governance/autonomy/grants.json
 governance/autonomy/ledger.json
 governance/board-manifest.json
 governance/build-evidence.json
+governance/case-origins.json
 governance/claims-report.json
 governance/claims.json
 governance/components.json
@@ -2302,6 +2303,7 @@ tests/test_candidate_score.py
 tests/test_capabilities.py
 tests/test_case_description_reconcile.py
 tests/test_case_digest.py
+tests/test_case_origin.py
 tests/test_certificate.py
 tests/test_chain_second_impl.py
 tests/test_channel.py
@@ -2818,6 +2820,7 @@ tools/build_zipapp.py
 tools/bundle_tamper_check.py
 tools/candidate_scan.py
 tools/capabilities_check.py
+tools/case_origin.py
 tools/check_adoption.py
 tools/check_base_image_pin.py
 tools/check_bid_vectors.py
@@ -3173,6 +3176,7 @@ uibc_core/canonical.py
 uibc_core/capabilities.py
 uibc_core/case_description_reconcile.py
 uibc_core/case_digest.py
+uibc_core/case_origin.py
 uibc_core/certificate.py
 uibc_core/chain.py
 uibc_core/claims.py

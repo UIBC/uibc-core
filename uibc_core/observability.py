@@ -30,6 +30,7 @@ import json
 import os
 import re
 
+from . import case_origin
 from .canonical import hash_obj
 
 # ---------------------------------------------------------------------------
@@ -394,28 +395,41 @@ def evaluate_alerts(root, events=None):
             f"tasks={len(items)} repeated={sorted(set(dup)) or 'none'}",
             "governance/tasks.json"))
 
-    # A9 the test environment is contaminated: the asset audit must be able to
-    # name every asset's origin.
-    data, _, _ = _load(root, "governance/test-assets.json")
-    if not data:
-        out.append(_rule_result("A9_ENV_CONTAMINATION", "UNKNOWN",
-                                "no asset ledger", "governance/test-assets.json"))
+    # A9 the test environment is contaminated: the audit must be able to name
+    # every case's origin. The reading is a digest per case plus the machine that
+    # wrote it; the cases that predate the rule say so instead of guessing.
+    data, _, _ = _load(root, case_origin.LEDGER)
+    if data:
+        reading = case_origin.read(root, data)
+        problems = case_origin.origin_problems(root, data)
+        out.append(_rule_result(
+            "A9_ENV_CONTAMINATION", "ALERT" if problems else "PASS",
+            "cases={cases} digest-verified={digest_verified} "
+            "machine-unknown-before-rule={unknown_before_rule} generated={generated} "
+            "rewritten-since-first-recorded={revised}"
+            .format(**reading),
+            case_origin.LEDGER))
     else:
-        items = data.get("assets") if isinstance(data, dict) else data
-        if not isinstance(items, list) or not items:
-            known = data.get("known") if isinstance(data, dict) else None
-            out.append(_rule_result(
-                "A9_ENV_CONTAMINATION", "UNKNOWN",
-                f"the ledger lists {len(known or [])} pre-rule case(s) and records no "
-                "asset origin, so contamination cannot be tested from it",
-                "governance/test-assets.json"))
+        data, _, _ = _load(root, "governance/test-assets.json")
+        if not data:
+            out.append(_rule_result("A9_ENV_CONTAMINATION", "UNKNOWN",
+                                    "no asset ledger", "governance/test-assets.json"))
         else:
-            no_origin = [a.get("path") or a.get("id") for a in items
-                         if not (a.get("origin") or a.get("source") or a.get("sha256"))]
-            out.append(_rule_result(
-                "A9_ENV_CONTAMINATION", "ALERT" if no_origin else "PASS",
-                f"assets={len(items)} without origin={len(no_origin)}",
-                "governance/test-assets.json"))
+            items = data.get("assets") if isinstance(data, dict) else data
+            if not isinstance(items, list) or not items:
+                known = data.get("known") if isinstance(data, dict) else None
+                out.append(_rule_result(
+                    "A9_ENV_CONTAMINATION", "UNKNOWN",
+                    f"the ledger lists {len(known or [])} pre-rule case(s) and records no "
+                    "asset origin, so contamination cannot be tested from it",
+                    "governance/test-assets.json"))
+            else:
+                no_origin = [a.get("path") or a.get("id") for a in items
+                             if not (a.get("origin") or a.get("source") or a.get("sha256"))]
+                out.append(_rule_result(
+                    "A9_ENV_CONTAMINATION", "ALERT" if no_origin else "PASS",
+                    f"assets={len(items)} without origin={len(no_origin)}",
+                    "governance/test-assets.json"))
 
     return out
 

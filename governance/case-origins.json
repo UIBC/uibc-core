@@ -1,0 +1,412 @@
+{
+  "_note": "Where each conformance case came from. The digest is recomputed every run, so a case that changes after the fact stops matching. Cases that predate the rule carry 'unknown-before-rule' rather than a hostname: the machine is not knowable now, and guessing it would be worse than saying so.",
+  "schema": "uibc-case-origins/v1",
+  "cases": {
+    "01-the-shipped-package-untouched": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "99b8683355acc4b2f4db8ac4395fcaf670669abe27541748368ec853ab7232b1"
+    },
+    "02-a-package-with-its-tree-and-chain-appended": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "a9a5368cca12a575ab9b982e8df7214e69b40ac24a51d380b1634acea0faddb0"
+    },
+    "03-a-package-with-extended-evidence-appended": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "bd5b7b1fc890d1717313d2d8543c4c843ad65cbd880fe55f57fe13214e07f94f"
+    },
+    "04-a-package-with-a-checkpoint-appended": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "d6fd93601222d5043be6b2adfaeda4224f4b2fffe1922ebfd88c546ab6de0eda"
+    },
+    "05-a-package-with-one-more-declared-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "9595eae7b3473e60ead717666725782200bee006867a2f66b1431a06486d3deb"
+    },
+    "06-a-package-sealed-with-ed25519": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "5757a3230d63c334724922d5b4b112ae0304c69ddc7edad48a1b9c09d9d80c7c"
+    },
+    "07-flip-one-byte-in-evidence": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "09b20b8614111a016caabbdfd2e1f3062312620c66c2eaec2fcb7079f60bbf29"
+    },
+    "08-truncate-one-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "9ce4d439228a40294adfc6363cfd48617f15d1a7215a4b747f0e991f226ec3af"
+    },
+    "09-delete-one-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "78ec883f93afb5dbcc48ebc6e5a17f46df967df27a31c489785fd0b82618b7c7"
+    },
+    "10-edit-the-evidence-root": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "f259685a9c45c6c9e9ff60033486de1adc30e215031bb04e85333e82c0ced390"
+    },
+    "11-add-an-undeclared-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "6f1823f2f8ea0d3596dd4c0a6df102df2ddbb6259d523b1c4ca76b4ab3fb9810"
+    },
+    "12-duplicate-a-json-member-name": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "d9e7817e2b1d5df1dab3504095fe538598de589e5eaebb83ca6b2b4a48bc41f3"
+    },
+    "13-impossible-calendar-date": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "958500086f46760e83e778c339cbe72d363c428f10ea20f5149bf85189aa6061"
+    },
+    "14-mismatch-agent-identity": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "184f2945000a3bfaaa539b740b5b4146e9d5a51e742b3aabf26b346d639b8c08"
+    },
+    "15-drop-the-tail-entry-and-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "2c9cd0d42659c22aa4ca3ea3ea8f54b45bface726f5fa21b0031f9c5db2d80b5"
+    },
+    "16-deregister-an-entry-keep-the-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "cb9475916bb2e9c984cf829a0256ffb9f0905e21f8e2cd4330cb995cfdd55f05"
+    },
+    "17-tamper-the-seal": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "55786915c771a61aa5df07333b9b6638f4e81a634efc14bfb82ace760cc972d9"
+    },
+    "18-replace-merkle-root": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "2aac50946e19bfe53f04a6806f1428a207388b517f30c0690d025b54715e6563"
+    },
+    "19-inflate-merkle-size": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "7435918f63277565d154ec070cd3107c09b0f9dc1cf3762fe0531d726201a091"
+    },
+    "20-corrupt-one-inclusion-proof": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "3491630d2fc407811358223326ac4e340b9b1fcd2db1b79f8c8d91595406e14f"
+    },
+    "21-swap-a-proof-index": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "8b5b17fe80bf1d66784350ea3ca10d0b876e02ab797cfa2bca580cdd02b5b6ca"
+    },
+    "22-edit-a-receipt-body": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "1752abb24416d124f24275eec1e66863d7135d6bd294fd42135ed045551c6ef7"
+    },
+    "23-claim-a-genesis-predecessor": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "2b358d18f74a2bca431e13f13abab5288912e120569d4e53c6a9bce2684ed84e"
+    },
+    "24-strip-base64-padding": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "d684d9c60b1bcdda2e9dd90d88cc85075edf251dfd2abb58783ea47aa42ff1ba"
+    },
+    "25-put-a-stray-character-in-base64": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "7d4cc4fb17007e011d6504039544d25a5db136fea100ee2c5e4abe5bf3df7200"
+    },
+    "26-corrupt-an-anchor-inclusion-proof": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "43468ea7292aff6cc3543c11ea8025f3657feb53b0c790c79c1ced68a84942d2"
+    },
+    "27-make-a-leaf-hash-a-non-digest": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "52f29baad4a65b5920d2d4b9c09f9da647e4fef9209362a5d3f8c94a820cdef6"
+    },
+    "28-date-an-anchor-30-february": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "af27b2acfae983717567acef09149806bc3376695b8e9f48ca764d809eaa45e2"
+    },
+    "29-anchor-to-a-root-we-cannot-recompute": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "10390076ef93991d59d5b2b6303e74a6b671e513acbd77bddad095934bd6bf2f"
+    },
+    "30-edit-a-policy-artefact": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "5a61688fa73062de91c95d465d4f4c5feb9a1acd3c93a263de91aec1501399b2"
+    },
+    "31-point-a-policy-digest-at-nothing": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "9cd79921f561cde258c292ddb66dce917363390ab5013d4b6d684e293c212312"
+    },
+    "32-rewrite-index-metadata-content-untouched": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "c9d3be34f0868276c121110fc9af7e10ffc50e4f2b94a2b2e5441eba800365fe"
+    },
+    "33-drop-engine-build-from-the-closure": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "3d2301f92a62945c24effa28b831e81322b4e5b7458c70d4c324cab33bb56148"
+    },
+    "34-truncate-the-lifecycle-log": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "c6da8abe7a4f7a9375c65fbf9035368d2779c03a08c17b86cebaf783ea41f0a2"
+    },
+    "35-declare-a-closure-digest-that-is-not-a-digest": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "b41e0acd28e2c8d749db584313353f0f0bf5030535a361d9b56c0392edac5a9b"
+    },
+    "36-flip-one-bit-in-an-ed25519-signature": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "fe385bbe47d996433c00eec698b6d64801d0525c1ca0fb52e7ad4b1000e60840"
+    },
+    "37-swap-the-bytes-of-two-evidence-files": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "5e190d4faab4c9fbd0c4a31e899ad0fb8ef09737a747d5a2c9c3a67b24ae7a42"
+    },
+    "38-append-one-newline-to-an-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "38cf7a09682dfe2b1281506c2cd8d8c76fcf7a8b5cf9ecfa2331b2410500822b"
+    },
+    "39-give-two-entries-the-same-evidence-id": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "c7c16d48337cdec000c36aedd62a1a8845cab99ce21ca0294c6fab4eea16a5ec"
+    },
+    "40-set-an-evidence-date-to-november-31": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "4d338b1634bd40e307c96923e6238b71c0c3b76304cd3e67a7d1e34a61874dd9"
+    },
+    "41-write-a-timestamp-without-the-z-form": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "4cfa32d8c5789a919f1a9fb7a1d574eb99b4c78e3e56f175699d7100f904114e"
+    },
+    "42-declare-an-evidence-file-that-does-not-exist": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "f21aa7c7fa2e1dceb70bc1ea272d3e5074679acce070722052498c064f98d709"
+    },
+    "43-let-an-index-path-leave-the-evidence-tree": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "7087af7c94289fd2eabe63c6e143b31ebc02d6093b57effdb0f4bbc1ae35af07"
+    },
+    "44-count-one-file-fewer-than-declared": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "218e823be283e35de14f6178385fc0c21b8698ab90f7d2f075a50c7e0c4be50a"
+    },
+    "45-change-the-agent-id-in-identity-json-only": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "667d4b41442ba864979ed8443103ee35b4ab319286499b24fb2f643028a03109"
+    },
+    "46-record-a-lifecycle-event-before-creation": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "4afcd813498af00ca3fd1751e8d8e5ac76d11cd861c19a4d043789b2888dbd97"
+    },
+    "47-upper-case-one-stored-hash": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "6ec8986628cf5003c475586f6f16a2e02d0462f2fff1a2166ac9073d86183323"
+    },
+    "48-truncate-one-stored-hash-to-16-characters": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "e70ec8938ad7cefed60b57b1088acbc58d69acb5a04b99b175bc6247cb9b344b"
+    },
+    "49-declare-the-same-file-twice": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "b4a0d1fb41db470c9d00f43a1f38495bfe9d7d381fd86003102fb7202976960b"
+    },
+    "50-truncate-an-evidence-file-to-zero-bytes": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "e1dbfe7eb1a6a9cfa4761c96f8937286cd890703bdf8be610a708a1742e67b6e"
+    },
+    "51-flip-one-byte-in-the-second-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "8f2cf0369ec8d570a70b758429602a26a95e7b0269763f17d31deea8399247d3"
+    },
+    "52-truncate-the-second-evidence-file": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "fa020167abd6603601ad131df43b90b1b66bf2a547a0b93e3aed96601dda65ab"
+    },
+    "53-set-the-second-entry-to-february-30": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "5a09deef9f151c12331ef8b217b2d91dcadca5506c36762b2ee35b9a0c8a5875"
+    },
+    "54-truncate-the-second-stored-hash-to-40-characters": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "0e91b835478a4b6edb55d754d17a8e1340b7930c26f61cf9d3c5b8ea8bee14d9"
+    },
+    "55-shift-every-merkle-proof-index-by-one": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "3d0bb8bfeae9acc056dac108f2cc707ec0aceb89245bb46747e53502c97a4261"
+    },
+    "56-cut-one-merkle-proof-step": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "c9021b9b5128d7a63393434620364034cff99361ced60ae61357b426f89ae792"
+    },
+    "57-zero-the-back-link-of-the-second-receipt": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "de42559b36a6e15df983fa3db853276c90bce54ddada927586ef8086dfadf306"
+    },
+    "58-swap-the-order-of-the-receipt-chain": {
+      "kind": "authored",
+      "machine": "unknown-before-rule",
+      "recorded": "2026-12-13",
+      "revisions": 1,
+      "digest": "680390150f7d6d31d50d52dc0c76ab835a3c9f2b73466c7ed36b202b901501c6"
+    }
+  }
+}

@@ -100,11 +100,18 @@
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: bytecode cannot move the container fingerprint); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the container receipt lands in the tree); append-only cannot be claimed across it",
     "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the container receipt lands in the tree); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the receipt covers build inputs, not the source); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the receipt covers build inputs, not the source); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: the container receipt lands in the tree); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: rebuild the log on the merged tree so the parity leaf matches what git checks out); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-12 (round 63: rebuild after re-running refs at main); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-13 (round 64: conformance cases now carry an origin row (machine, kind, digest); A9 reads it instead of calling the ledger absent); append-only cannot be claimed across it",
+    "RESET_RECORDED: the log was reset on 2026-12-13 (round 64: conformance cases now carry an origin row (machine, kind, digest); A9 reads it instead of calling the ledger absent); append-only cannot be claimed across it",
     "WITNESS_NONE: no second party has recorded a tree head"
   ],
-  "resets": 98,
-  "root": "eb9dd950f6a0b60cf5d99e973f63e92697e699497b0e48996efa094c8c0d2c2f",
-  "sth": "b5ad415c89c33607e9b6e4caeb2d38564a13362fb6b9d05af91540231b1309d4",
+  "resets": 105,
+  "root": "df6652d88ae139fe39600c2e954506a23b49ca3d6e76aa6ae7f16ddea84c2e63",
+  "sth": "22eb7abc57257cd03feb7b6ee299760971002ef17c75d490b2c438bc40afc65f",
   "witness_established": false,
   "witnesses": 0
 }
