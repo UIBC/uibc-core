@@ -44,6 +44,7 @@ import ipaddress
 import json
 import re
 import socket
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -56,6 +57,10 @@ __all__ = [
     "did_web_url",
     "split_did_url",
     "did_url",
+    "resolve_with_metadata",
+    "DIDResolutionResult",
+    "DID_RESOLUTION_ERRORS",
+    "RESOLVE_REPRESENTATIONS",
     "DidURL",
     "DID_URL_PARAMETERS",
     "service_for_url",
@@ -963,6 +968,138 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
                            "(it declares: %s)"
                            % (wanted, ", ".join(verification_method_ids(inner)) or "none"))
     return document
+
+
+#: The three common error values DID Core 7.1.2 defines for resolution metadata.
+DID_RESOLUTION_ERRORS = ("invalidDid", "notFound", "representationNotSupported")
+
+#: The representations this build can hand back as a data model. JSON-LD is not
+#: one of them: nothing here processes a @context, so claiming
+#: `application/did+ld+json` would promise expansion this build cannot perform.
+RESOLVE_REPRESENTATIONS = ("application/did+json",)
+
+
+class DIDResolutionResult:
+    """The triple DID Core 7.1 makes a resolution return: document and two metadata.
+
+    `did_resolution_metadata` carries `error` when there is an error -- "This
+    property is REQUIRED when there is an error in the resolution process", "The
+    value of this property MUST be a single keyword ASCII string". It carries no
+    `contentType`: that property "MUST NOT be present if the resolve function was
+    called", and this is the resolve function (a data model), not
+    resolveRepresentation (a byte stream).
+    """
+
+    __slots__ = ("did", "did_document", "did_resolution_metadata",
+                 "did_document_metadata")
+
+    def __init__(self, did, did_document=None, error=None, detail=None,
+                 did_document_metadata=None):
+        self.did = did
+        self.did_document = did_document
+        metadata = {}
+        if error is not None:
+            metadata["error"] = error
+            if detail:
+                # Not a DID Core property: the explanation this build needs to make
+                # a refusal actionable, kept under a name the spec does not define
+                # so no consumer mistakes it for a registered value.
+                metadata["uibcDetail"] = detail
+        self.did_resolution_metadata = metadata
+        self.did_document_metadata = dict(did_document_metadata or {})
+
+    @property
+    def ok(self):
+        return self.did_document is not None and "error" not in self.did_resolution_metadata
+
+    @property
+    def error(self):
+        return self.did_resolution_metadata.get("error")
+
+    def as_dict(self):
+        """The 7.1 triple, with `didDocument` omitted when resolution failed."""
+        out = {"didResolutionMetadata": dict(self.did_resolution_metadata),
+               "didDocumentMetadata": dict(self.did_document_metadata)}
+        if self.did_document is not None:
+            out["didDocument"] = self.did_document
+        return out
+
+    def __repr__(self):
+        return "DIDResolutionResult(did=%r, ok=%r, error=%r)" % (
+            self.did, self.ok, self.error)
+
+
+def _representation(accept):
+    """Normalise `accept` and refuse a representation this build cannot produce."""
+    if accept is None:
+        return None
+    if not isinstance(accept, str) or not accept.strip():
+        raise DIDError("accept must be a Media Type string, got %r" % (accept,))
+    base = accept.split(";")[0].strip().lower()
+    if base not in RESOLVE_REPRESENTATIONS:
+        raise _RepresentationNotSupported(accept, base)
+    return base
+
+
+class _RepresentationNotSupported(DIDError):
+    """Raised inside resolve_with_metadata so the error can become a code."""
+
+    def __init__(self, asked, base):
+        super().__init__("this build resolves to a data model; it cannot return %r "
+                         "(supported: %s)" % (asked, ", ".join(RESOLVE_REPRESENTATIONS)))
+        self.asked = asked
+        self.base = base
+
+
+def resolve_with_metadata(did, timeout=10, fetcher=None, endpoint=None, accept=None):
+    """Resolve a DID and report the outcome the way 7.1 says to report it.
+
+    `resolve()` raises; that is fine for a caller that only wants a document and
+    cannot use a partial answer, but it is not what 7.1 describes. This returns the
+    triple, with `error` set to one of the three common values, and raises only for
+    the case the three common values do not cover: a document that *was* obtained
+    and then failed the shape checks. Borrowing `invalidDid` for that would blame
+    the DID string, which is not what went wrong, and `notFound` would deny that
+    anything was found.
+    """
+    try:
+        parts = did_url(did)
+    except DIDError as exc:
+        return DIDResolutionResult(did, error="invalidDid", detail=str(exc))
+    base, fragment = parts.did, parts.fragment
+    if parts.path:
+        # Valid syntax, wrong function: 7.2 dereferences a path, 7.1 resolves a DID.
+        # None of the three common error values says "you called the wrong function",
+        # so this is raised rather than coded. Calling it invalidDid would blame the
+        # identifier, which is perfectly well formed.
+        raise DIDError("the DID URL %r carries a path: a path names a resource under "
+                       "a service, and resolving does not dereference one" % (did,))
+    try:
+        _representation(accept)
+    except _RepresentationNotSupported as exc:
+        return DIDResolutionResult(did, error="representationNotSupported",
+                                   detail=str(exc))
+    try:
+        document = _resolve_document(base, timeout=timeout, fetcher=fetcher,
+                                     endpoint=endpoint)
+    except UnsupportedMethod as exc:
+        return DIDResolutionResult(did, error="notFound", detail=str(exc))
+    except (urllib.error.URLError, OSError) as exc:
+        return DIDResolutionResult(did, error="notFound",
+                                   detail="the document could not be obtained: %s" % exc)
+    if fragment is not None:
+        wanted = base + "#" + fragment
+        if wanted not in verification_method_ids(document):
+            return DIDResolutionResult(
+                did, error="notFound",
+                detail="the DID URL names %r, which the document does not declare "
+                        "(it declares: %s)"
+                        % (wanted, ", ".join(verification_method_ids(document)) or "none"))
+    return DIDResolutionResult(did, did_document=document, did_document_metadata={})
+    # `did_document_metadata` is empty on purpose: 7.1.3 says `created` and
+    # `updated` SHOULD be present, and no resolution rule in this build knows a
+    # creation time. An empty object says "nothing recorded"; a made-up timestamp
+    # would say something false.
 
 
 def _resolve_document(did, timeout=10, fetcher=None, endpoint=None, with_result=False):
