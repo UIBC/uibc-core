@@ -28,9 +28,9 @@ The bundle carries **80 files** in **303243 bytes**, 80 embedded verbatim and 0 
 | reader | language | passed |
 |---|---|---|
 | `tools/read_bundle.py` | python | yes |
-| `tools/verify_bundle.mjs` | node | not run |
+| `tools/verify_bundle.mjs` | node | yes |
 
-Agreement: **UNKNOWN**. Both readers use only their language's standard library, so a bundle can be checked on a machine that has never installed this package. It is still one operator running two programs — which is why the criterion above stays PARTIAL.
+Agreement: **AGREE**. Both readers use only their language's standard library, so a bundle can be checked on a machine that has never installed this package. It is still one operator running two programs — which is why the criterion above stays PARTIAL.
 
 ## Taking the data back
 
@@ -80,7 +80,7 @@ Independent implementations that ran the conformance suite: **0**. Every recorde
 | criterion | state | gap |
 |---|---|---|
 | the user can export their data in full | **MET** | export endpoint is a CLI and a JSON file, not a hosted service |
-| a third party can parse the export | **PARTIAL** | the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened; the standalone readers did not both pass, so even the self-check is weaker than the Python one |
+| a third party can parse the export | **PARTIAL** | the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened |
 | an alternative implementation can take over the core | **NOT_MET** | no second implementation by a second organisation has run the conformance suite; a receiving-side import path now exists and is rehearsed, which makes a takeover possible to attempt, not done |
 | historical evidence still verifies, or is marked unverifiable | **MET** | every entry keeps first_verified apart from revalidations, so a re-check cannot be relabelled as the original run; entries carried by reference cannot be re-verified offline |
 | leaving does not require anyone's permission | **MET** | the archive is a file, not a hosted export, and running the verifier still wants Python 3.9+; the numbers inside can be checked with sha256sum and nothing else |

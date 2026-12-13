@@ -16,12 +16,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "digest-removed",
@@ -30,12 +30,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "seal-field-dropped",
@@ -44,12 +44,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "stamp-rewritten",
@@ -58,12 +58,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "content-edited",
@@ -72,12 +72,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "seal-sha-flipped",
@@ -86,12 +86,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "content-null",
@@ -100,12 +100,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "duplicate-path",
@@ -114,12 +114,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "revalidation-undated",
@@ -128,12 +128,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "unknown-kind",
@@ -142,12 +142,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "reference-with-content",
@@ -156,12 +156,12 @@
       "verdicts": {
         "verify_bundle (python package)": "rejected",
         "read_bundle.py (python stdlib)": "rejected",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "rejected",
+        "import_bundle.mjs (node stdlib)": "rejected"
       },
-      "caught_by": 2,
+      "caught_by": 4,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "reserialised",
@@ -170,12 +170,12 @@
       "verdicts": {
         "verify_bundle (python package)": "accepted",
         "read_bundle.py (python stdlib)": "accepted",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "accepted",
+        "import_bundle.mjs (node stdlib)": "accepted"
       },
       "caught_by": null,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "non-ascii-content",
@@ -184,12 +184,12 @@
       "verdicts": {
         "verify_bundle (python package)": "accepted",
         "read_bundle.py (python stdlib)": "accepted",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "accepted",
+        "import_bundle.mjs (node stdlib)": "accepted"
       },
       "caught_by": null,
       "readers": 4,
-      "ok": false
+      "ok": true
     },
     {
       "id": "revalidation-appended",
@@ -198,121 +198,22 @@
       "verdicts": {
         "verify_bundle (python package)": "accepted",
         "read_bundle.py (python stdlib)": "accepted",
-        "verify_bundle.mjs (node stdlib)": "not run",
-        "import_bundle.mjs (node stdlib)": "not run"
+        "verify_bundle.mjs (node stdlib)": "accepted",
+        "import_bundle.mjs (node stdlib)": "accepted"
       },
       "caught_by": null,
       "readers": 4,
-      "ok": false
+      "ok": true
     }
   ],
   "summary": {
     "cases": 14,
     "reject_expected": 11,
     "accept_expected": 3,
-    "detected_by_every_reader": 0,
-    "accepted_by_every_reader": 0,
-    "problems": [
-      {
-        "case": "digest-flipped",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "digest-removed",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "seal-field-dropped",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "stamp-rewritten",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "content-edited",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "seal-sha-flipped",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "content-null",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "duplicate-path",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "revalidation-undated",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "unknown-kind",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "reference-with-content",
-        "missed_by": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "reserialised",
-        "false_positive": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "non-ascii-content",
-        "false_positive": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      },
-      {
-        "case": "revalidation-appended",
-        "false_positive": [
-          "verify_bundle.mjs (node stdlib)",
-          "import_bundle.mjs (node stdlib)"
-        ]
-      }
-    ],
-    "state": "PROBLEM"
+    "detected_by_every_reader": 11,
+    "accepted_by_every_reader": 3,
+    "problems": [],
+    "state": "OK"
   },
   "note": "Every case is derived from this tree's bundle at run time and every reader runs as a separate process. Same operator throughout: this shows the format is tamper-evident to four programs, not that an outsider has tried to break it."
 }
