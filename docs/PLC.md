@@ -28,6 +28,7 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 大小上限 | 一条操作 DAG-CBOR 后不得超过 7500 字节 | `MAX_OPERATION_BYTES` |
 | rotationKeys 列表 | 1–5 把、不得重复；每次走的每一步报出 `signer_index`（谁的排位签的） | `MAX_ROTATION_KEYS` / `rotation_key_authority()` / `signer_index()` |
 | 数据字段类型 | `verificationMethods` 是 id→**任意语法合法 `did:key`** 的映射；`alsoKnownAs` 是 URI 字符串列表；`services` 是 id→带 `type`/`endpoint` 字符串的映射 | `_check_data_fields()` / `_did_key_syntax()` |
+| DID 文档 | 从日志末状态渲染文档，与注册表**实际服务的那一份逐字段相同** | `document()`（对照 `tests/fixtures/plc_document.json`） |
 
 ## 日志级校验：权限不能由被校验的操作自己说
 
@@ -114,6 +115,31 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 
 `tests/test_plc_data_fields.py` 19 条。红先验：把这一轮的模块改动 `git stash` 掉再跑，**19 条全红**；恢复后 19 条全绿。
 
+## 第 77 轮：把 DOM 渲染出来，与注册表服务的那一份逐字段比
+
+规范说这份状态 "is sufficient to render a valid DID document"，但没说**渲染后的形状**：上下文列表写哪几个 URI、`verificationMethod` 的 id 带不带 DID、`service` 的 id 带不带。这些只能读别人的输出。
+
+做法：取 `plc.directory/did:plc:ewvi7nxzyoun6zhxrhs64oiz` 的文档（796 字节，2026-12-13，带 `User-Agent`），存成 `tests/fixtures/plc_document.json`；`document(did, operations)` 从日志末状态渲染，测试断言**结构性相等**：`plc.document(...)["document"] == fixture`，键序不同也算相等（JSON 对象比较），字段多一个少一个就红。
+
+四处是读出来的，不是设计出来的：
+
+| 读出来的事实 | 说明 |
+|---|---|
+| 上下文四个、按序 | `did/v1` → `multikey/v1` → `secp256k1-2019` → `ecdsa-2019`；后两个**按实际键型**加：只有 secp256k1 键时**不加** ecdsa 上下文（测试钉住） |
+| `verificationMethod.id` 带整个 DID | `did:plc:…#atproto` |
+| `service.id` **不带** DID | 只有 `#atproto_pds`——同一份文档里两种 id 写法，这是注册表的行为，照抄不改 |
+| `publicKeyMultibase` 去掉前缀 | `did:key:zQ3sh…` → `zQ3sh…` |
+| `rotationKeys` 一个字都不出现 | 规范原文 "not included in DID document"：控制身份的钥匙故意不公开；测试在整份文档文本里搜它 |
+
+两个判定点：
+
+1. **无效日志不渲染**。`document()` 先跑 `verify_log()`，不 `VERIFIED` 就抛，而不是渲染一份"看起来像"的文档。被墓碑注销的日志也抛——规范说墓碑 "clears all of the data fields"，没有数据就没有文档；说"没有"和"渲染一份空的"是两件事。
+2. **旧格式创世的服务类型是补的**。旧字节只有 `service` 一个 URL，没有 `type` 字符串；渲染时填 `AtprotoPersonalDataServer`，并在 `notes` 里写明这是补的，不冒充操作自带的字段。
+
+本版命名不了的键型（例如 Ed25519 `verificationMethods`）照出条目，但**不加**它没有观测到的 suite 上下文，并写一条 note——不猜。
+
+`tests/test_plc_document.py` 13 条。红先验：把模块改动 `git stash` 掉跑，**13 条全红**；恢复后 13 条全绿。PLC 家族合计 **106 条**。
+
 ## 两处只有做出来才知道的细节
 
 1. **标识符哈希的是含 `sig` 的操作，签名哈希的是不含 `sig` 的。** 两种读法都试过，只有这一种能复现公开值；写进模块文档字符串与 `docs/PLC.md`，不靠记忆。
@@ -133,6 +159,39 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 四条全过：CID 逐位复现、`prev` 首尾相接、签名全部验过；`log_is_a_chain()` 返回 `VERIFIED`。
 
 关于夹具只说一句：号本身是公开的，本仓**不主张**它属于谁，也没做任何归属查询。
+
+## 两个"看起来安全"的变换
+
+规范里有两处听起来只是整理工作：标识符"the entire identifier is lower-case (and
+should be normalized to lower-case)"，旧格式创世的转换"is relatively straight-forward"。
+两句话都对，两件事都不是纯整理。
+
+**归一化不偷偷做。** `normalize_identifier()` 把大小写混写的形式降到小写并**明确**告诉
+调用方"改过"，`changed: True`；小写形式则 `changed: False`。它**不**被塞进
+`_split()`：读者悄悄给输入降大小写，等于报出一个调用方从没写过的 DID。验证仍然严格——
+`DID:PLC:` 开头的输入照旧 `INVALID`，要吃小写形式请先自己调归一化。降大小写也不是修复：
+`0`、`1`、`8`、`9` 根本不在 base32 字母表里（`l`、`i` 在），归一化后照样拒。
+
+**转换会废掉签名和标识符。** `from_legacy()` 按规范映射字段
+（`rotationKeys` 依次 `[recoveryKey, signingKey]`、`verificationMethods` 的 `atproto`
+取 `signingKey`、`alsoKnownAs` 取 `at://<handle>`、`services.atproto_pds` 的
+`type` 填 `AtprotoPersonalDataServer`、`prev` 为 `None`、`sig` 原样带上），然后如实报告
+两件后果，不悄悄替换：
+
+* **签名验不过了**——`sig` 覆盖的是旧格式那些字节，转换后是另一些字节；
+* **标识符变了**——DID 是旧字节的摘要，规范自己也说"many `did:plc` identifiers where
+  the DID identifier itself is based on the hash of the old format"。实测：同一份创世，
+  旧格式摘要与转换后摘要不同，所以转换后的形态**不能**顶替日志里的那一条。
+
+返回结构里 `identifier_changed`、`legacy_identifier`、`converted_identifier` 三个字段
+把这件事写成数据，`notes` 三条把上限写明。转换后形态的字段照样过
+`_check_data_fields()`——它是阅读辅助，不是伪造：形状是干净的，证据是旧的。
+
+顺带一条实测（2026-12-13）：`https://atproto.com/.well-known/atproto-did` 返回
+**404 的 Next.js HTML 页**，`https://bsky.social/.well-known/atproto-did` 返回
+**网关错误文本**（`upstream connect error … connection timeout`）。两边都不是 DID 文本，
+所以 handle↔DID 的"解析成功"这一侧本轮**没有**正例读数，本仓继续不判
+（`not_proven` 第 3 条照旧）。
 
 ## 判定上限与"证明了什么"
 

@@ -52,9 +52,12 @@ __all__ = [
     "describe",
     "verify_operation",
     "verify_log",
+    "document",
     "rotation_key_authority",
     "signer_index",
     "rewrite_authority",
+    "normalize_identifier",
+    "from_legacy",
 ]
 
 METHOD = "plc"
@@ -223,6 +226,78 @@ def describe(did):
         "detail": ("a valid identifier segment of %d base32 characters; no operation was "
                    "supplied, so the digest it should equal is not checked, and the directory "
                    "is not queried" % (IDENTIFIER_CHARS,)),
+    }
+
+
+def normalize_identifier(did):
+    """The same identifier in lower case, as the specification says it "should be normalized".
+
+    This is deliberately *not* applied inside `_split`: the specification describes the
+    identifier as lower-case, and a reader that silently lower-cases what it is handed
+    reports a DID its caller never wrote. So verification stays strict and this function
+    exists for callers that want the normalized spelling explicitly -- the same shape
+    round 73 took with `NotComparable`: make the transformation a named step instead of
+    a hidden one.
+    """
+    if not isinstance(did, str):
+        raise PlcError("an identifier is a string")
+    lowered = did.lower()
+    _split(lowered)  # raises if the lowered form is not a well-shaped identifier
+    if lowered != did:
+        return {"did": lowered, "changed": True,
+                "note": "the input was not lower case; the specification says it should be "
+                        "normalized, so this is the normalized spelling"}
+    return {"did": lowered, "changed": False,
+            "note": "already lower case; normalization changed nothing"}
+
+
+def from_legacy(operation):
+    """Convert a legacy `create` genesis to the regular operation shape -- for reading.
+
+    The specification says the conversion "is relatively straight-forward", and lists
+    the field mapping. Two things are true afterwards and both are worth saying out loud:
+
+    * the **signature no longer verifies**, because the signed bytes are the legacy ones
+      and `sig` covers them; a converted operation is a reading aid, never something to
+      verify against;
+    * the **identifier no longer matches**, because the identifier hashes the old bytes
+      ("there exist many `did:plc` identifiers where the DID identifier itself is based
+      on the hash of the old format"). Re-hashing the converted form gives a different
+      DID, and that difference is exactly why the legacy format is supported at all.
+
+    So this returns the converted operation plus the two facts, rather than quietly
+    swapping one form for the other.
+    """
+    if not isinstance(operation, dict) or operation.get("type") != "create":
+        raise PlcError("only a legacy 'create' genesis can be converted")
+    for field in ("signingKey", "recoveryKey", "handle", "service"):
+        if field not in operation:
+            raise PlcError("the legacy genesis carries no %r" % (field,))
+    converted = {
+        "type": "plc_operation",
+        "rotationKeys": [operation["recoveryKey"], operation["signingKey"]],
+        "verificationMethods": {"atproto": operation["signingKey"]},
+        "alsoKnownAs": ["at://" + str(operation["handle"])],
+        "services": {"atproto_pds": {"type": "AtprotoPersonalDataServer",
+                                     "endpoint": str(operation["service"])}},
+        "prev": None,
+        "sig": operation.get("sig"),
+    }
+    legacy_id = identifier_from_operation(operation)
+    converted_id = identifier_from_operation(converted)
+    return {
+        "operation": converted,
+        "legacy_identifier": legacy_id,
+        "converted_identifier": converted_id,
+        "identifier_changed": legacy_id != converted_id,
+        "notes": [
+            "the signature will not verify on the converted operation: sig covers the "
+            "legacy bytes, and the converted form is different bytes",
+            "the identifier is the digest of the legacy bytes; converting and re-hashing "
+            "gives a different DID, so the converted form cannot stand in for the log entry",
+            "which of recoveryKey and signingKey may sign what is registry policy; both "
+            "are listed here as rotation keys",
+        ],
     }
 
 
@@ -829,6 +904,100 @@ def verify_log(did, operations, published_cids=None):
     if tombstoned:
         result["proven"].append("the log ends with a tombstone signed by a key in force before it")
     return result
+
+
+#: the two suite contexts the registry adds for the key types this module can read;
+#: the observed order, from the document `plc.directory` serves for the fixture DID
+_CONTEXT_DID = "https://www.w3.org/ns/did/v1"
+_CONTEXT_MULTIKEY = "https://w3id.org/security/multikey/v1"
+_CONTEXT_SUITE = {
+    "secp256k1": "https://w3id.org/security/suites/secp256k1-2019/v1",
+    "p256": "https://w3id.org/security/suites/ecdsa-2019/v1",
+}
+
+
+def _key_curve_for_render(key_did):
+    """The curve name this build knows for a did:key, or None when it knows none."""
+    from .did import DIDError, KEY_TYPES, _multibase_decode, parse
+
+    try:
+        _method, ident = parse(key_did)
+        prefix, _raw = _multibase_decode(ident)
+    except (DIDError, ValueError, TypeError):
+        return None
+    entry = KEY_TYPES.get(prefix)
+    return entry[0] if entry else None
+
+
+def document(did, operations):
+    """Render the DID document the registry would serve, from the log's last state.
+
+    Two things are checked before anything is rendered: the log must verify
+    (`verify_log`), and the last operation must not be a tombstone -- a retired DID
+    has no document to render. Then the data fields are placed as the public registry
+    places them, which is a reading rather than a guess: every id, type string and
+    context URI below was taken from the document `plc.directory` serves for
+    `did:plc:ewvi7nxzyoun6zhxrhs64oiz` and stored as `tests/fixtures/plc_document.json`,
+    and the test compares this output with that file, field for field.
+
+    Two asymmetries worth naming, both observed rather than invented: a
+    `verificationMethod` id carries the whole DID while a `service` id carries only
+    `#name`; and `rotationKeys` appear nowhere, as the specification says
+    ("not included in DID document").
+    """
+    verdict = verify_log(did, operations)
+    if verdict["state"] != "VERIFIED":
+        raise PlcError("cannot render a document from a log that does not verify: %s"
+                       % verdict["detail"])
+    if verdict["tombstoned"]:
+        raise PlcError("this DID was retired by a tombstone; a tombstone clears the data "
+                       "fields, so there is no document to render")
+    last = operations[-1]
+    notes = []
+    if last.get("type") == "create":
+        also = ["at://" + str(last.get("handle"))]
+        services = {"atproto_pds": {"type": "AtprotoPersonalDataServer",
+                                    "endpoint": str(last.get("service"))}}
+        methods = {}
+        methods["atproto"] = str(last.get("signingKey"))
+        notes.append("the legacy genesis carries no service type string; "
+                     "'AtprotoPersonalDataServer' is filled in from the atproto description")
+    else:
+        also = list(last.get("alsoKnownAs") or [])
+        methods = dict(last.get("verificationMethods") or {})
+        services = dict(last.get("services") or {})
+
+    curves = [(_key_curve_for_render(key)) for key in methods.values()]
+    context = [_CONTEXT_DID, _CONTEXT_MULTIKEY]
+    for name in ("secp256k1", "p256"):
+        if name in curves:
+            context.append(_CONTEXT_SUITE[name])
+    for curve in curves:
+        if curve not in _CONTEXT_SUITE:
+            notes.append("a verificationMethod key is of type %r, whose suite context the "
+                         "registry was not observed to add here; none is rendered" % (curve,))
+            break
+
+    rendered = {
+        "@context": context,
+        "id": did,
+        "alsoKnownAs": also,
+        "verificationMethod": [
+            {"id": did + "#" + name,
+             "type": "Multikey",
+             "controller": did,
+             "publicKeyMultibase": key[len("did:key:"):] if key.startswith("did:key:") else key}
+            for name, key in methods.items()
+        ],
+        "service": [
+            {"id": "#" + name, "type": entry["type"], "serviceEndpoint": entry["endpoint"]}
+            for name, entry in services.items()
+        ],
+    }
+    return {"document": rendered, "notes": notes,
+            "not_checked": ["that this identifier is the one the registry serves: only the "
+                            "offline log is read here",
+                            "that any alsoKnownAs handle resolves back to this DID"]}
 
 
 def log_is_a_chain(operations, did=None):
