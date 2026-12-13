@@ -1050,7 +1050,19 @@ def document(did, operations):
     if verdict["tombstoned"]:
         raise PlcError("this DID was retired by a tombstone; a tombstone clears the data "
                        "fields, so there is no document to render")
-    last = operations[-1]
+    return _render_state(did, operations[-1])
+
+
+def _render_state(did, last):
+    """Render one state's document from the operation that ends it.
+
+    Split out of `document` so a caller that already has a verified log does not
+    verify it again per version: the state after operation *i* is that operation's
+    own data fields (every `plc_operation` carries its full `verificationMethods`,
+    `alsoKnownAs` and `services`, so a prefix renders exactly the same document as
+    its last operation does). Nothing about the output changes -- `document` calls
+    this with the last operation, which is the same object it rendered before.
+    """
     notes = []
     if last.get("type") == "create":
         also = ["at://" + str(last.get("handle"))]
@@ -1194,11 +1206,15 @@ def resolve(did, timeout=10, fetcher=None, endpoint=None):
     if verdict["tombstoned"]:
         raise PlcError("this DID was retired by a tombstone; a tombstone clears the data "
                        "fields, so there is no document to render")
-    rendered = document(did, operations)
+    # The walk above already proved the log; rendering the last state from the
+    # operation that ends it is the same document `document()` would produce, minus
+    # the second walk it would have to do to say so again.
+    rendered = _render_state(did, operations[-1])
     history = [{"versionId": step["cid"], "versionTime": None, "state": None}
                for step in verdict["steps"]]
     return {"document": rendered["document"], "history": history,
             "operations": operations, "published_cids": published,
+            "verdict": verdict,
             "verification": {k: verdict[k] for k in
                              ("state", "detail", "operations", "tombstoned", "proven",
                               "not_checked")},
@@ -1216,7 +1232,7 @@ def _fetch_json(url, timeout=10):
         raise PlcError("the log at %s could not be read: %s" % (url, exc))
 
 
-def document_for_version(did, operations, version_id, published_cids=None):
+def document_for_version(did, operations, version_id, published_cids=None, verdict=None):
     """Render the document as it stood at one operation, or refuse with a reason.
 
     The version id is the CID of the operation, because that is what the
@@ -1225,7 +1241,8 @@ def document_for_version(did, operations, version_id, published_cids=None):
     compared as an opaque string -- a CID is not a number and truncating one
     matches different bytes.
     """
-    verdict = verify_log(did, operations, published_cids=published_cids)
+    if verdict is None:
+        verdict = verify_log(did, operations, published_cids=published_cids)
     if verdict["state"] != "VERIFIED":
         raise PlcError("the log does not verify, so no version of it can be named: %s"
                        % verdict["detail"])
@@ -1241,7 +1258,12 @@ def document_for_version(did, operations, version_id, published_cids=None):
         raise PlcError(
             "version %s is the tombstone: it clears the data fields and retires the "
             "DID, so there is no document at that version" % (version_id,))
-    rendered = document(did, operations[:position + 1])
+    # The log was verified once, above. Rendering the prefix through `document()`
+    # would verify it a second time for every version asked for -- the rounds that
+    # came before this one did exactly that, and the cost grew with the square of
+    # the log's length. The state after operation *i* is operation *i*'s own data
+    # fields, so the prefix's document is `_render_state` of that one operation.
+    rendered = _render_state(did, operations[position])
     return {"document": rendered["document"], "notes": rendered["notes"],
             "not_checked": rendered["not_checked"], "versionId": version_id,
             "position": position, "type": step["type"]}

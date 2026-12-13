@@ -1361,7 +1361,10 @@ def _selected_version(parts, timeout=10, fetcher=None, endpoint=None):
         from . import did_plc  # local import: it imports this module lazily too
         rendered = did_plc.document_for_version(
             parts.did, result["operations"], entry["versionId"],
-            published_cids=result.get("published_cids"))
+            published_cids=result.get("published_cids"),
+            # the log was already verified for this request: handing the verdict over
+            # keeps a version selection at one verification of the log, not two
+            verdict=result.get("verdict"))
         state = rendered["document"]
     if state is None:
         raise VersionNotFound(
