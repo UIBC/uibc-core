@@ -166,9 +166,11 @@
       "requirements": {
         "io_spec": {
           "requirement": "input and output specification",
-          "state": "MISSING",
-          "evidence": [],
-          "reason": "docs/API-SCOPE.md is not in the tree"
+          "state": "MET",
+          "evidence": [
+            "docs/API-SCOPE.md"
+          ],
+          "reason": ""
         },
         "data_format": {
           "requirement": "data format",
@@ -219,7 +221,6 @@
       },
       "state": "NOT_MET",
       "blocked_by": [
-        "io_spec",
         "alternative_implementation"
       ]
     },
