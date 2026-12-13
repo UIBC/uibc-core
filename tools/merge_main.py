@@ -70,25 +70,92 @@ def generated():
     return paths
 
 
+def supports_write_tree(cwd=None):
+    """Does this git have `merge-tree --write-tree` (2.38 and later)?
+
+    Before 2.38 `git merge-tree` is the three-argument form only, and asking for
+    `--write-tree` prints its usage line and exits 129. That answer used to be read
+    as "no conflicts", which is the one thing a merge check must never say wrongly.
+    """
+    rc, _out = git(["merge-tree", "--write-tree", "HEAD", "HEAD"], cwd)
+    return rc == 0
+
+
+def _trial_merge_conflicts(rev, cwd=None):
+    """Conflicts from a real merge in a throwaway worktree, for old gits.
+
+    `merge-tree --write-tree` cannot be used here, and the three-argument form
+    prints a combined diff whose "changed in both" sections cannot tell a clean
+    change from a conflicted one without re-implementing merge. So do the merge
+    git would do, in a detached worktree of its own, and read the unmerged paths
+    out of that worktree's index. Nothing in the caller's worktree is touched.
+    """
+    import shutil
+    import tempfile
+
+    sha_rc, sha_out = git(["rev-parse", rev], cwd)
+    if sha_rc != 0:
+        raise SystemExit("cannot resolve %s: %s" % (rev, sha_out.strip()))
+    sha = sha_out.strip()
+    tmp = tempfile.mkdtemp(prefix="merge-main-")
+    added = False
+    try:
+        rc, out = git(["worktree", "add", "--detach", "-q", tmp, "HEAD"], cwd)
+        if rc != 0:
+            raise SystemExit("cannot open a trial worktree: %s" % out.strip())
+        added = True
+        rc, merge_out = git(["merge", "--no-commit", "--no-ff", sha], tmp)
+        if rc == 0:
+            git(["merge", "--abort"], tmp)
+            return []
+        rc, out = git(["diff", "--name-only", "--diff-filter=U"], tmp)
+        if rc != 0:
+            raise SystemExit("trial merge left no readable index: %s" % out.strip())
+        paths = [line.strip() for line in out.splitlines() if line.strip()]
+        if not paths:
+            # A merge that failed for a reason other than content conflicts says
+            # nothing about conflicts; saying "none" here would be a false clean,
+            # so the failure git gave is carried up rather than swallowed.
+            raise SystemExit("trial merge failed without naming a conflicted path: %s"
+                             % merge_out.strip()[:400])
+        return paths
+    finally:
+        if added:
+            git(["merge", "--abort"], tmp)
+            git(["worktree", "remove", "--force", tmp], cwd)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def conflict_paths(rev="FETCH_HEAD", cwd=None):
     """Paths that would conflict, read out of git without touching the worktree.
 
     `git merge-tree --write-tree --name-only` prints the merged tree, then the
     conflicted paths, then a blank line and prose. Exit 0 means the merge is
     clean and the list is empty.
+
+    Where the installed git predates `--write-tree`, the same question is answered
+    by a trial merge in a worktree of its own (`_trial_merge_conflicts`). Either
+    way an answer that cannot be read raises instead of reporting a clean merge:
+    git 2.34 prints "usage: git merge-tree ..." and exits 129, and round 91 found
+    four tests in tests/test_merge_main.py that had been passing "no conflicts"
+    off that usage line.
     """
+    if not supports_write_tree(cwd):
+        return _trial_merge_conflicts(rev, cwd)
     rc, out = git(["merge-tree", "--write-tree", "--name-only", "HEAD", rev], cwd)
     if rc == 0:
         return []
-    lines = out.splitlines()
-    if not lines:
-        raise SystemExit("merge-tree said %d and printed nothing" % rc)
-    paths = []
-    for line in lines[1:]:
-        if not line.strip():
-            break
-        paths.append(line.strip())
-    return paths
+    if rc == 1:
+        lines = out.splitlines()
+        if not lines:
+            raise SystemExit("merge-tree said 1 and printed nothing")
+        paths = []
+        for line in lines[1:]:
+            if not line.strip():
+                break
+            paths.append(line.strip())
+        return paths
+    raise SystemExit("merge-tree said %d: %s" % (rc, out.strip()[:400]))
 
 
 def partition(paths, derived=None):

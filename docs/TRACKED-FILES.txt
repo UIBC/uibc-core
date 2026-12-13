@@ -1296,6 +1296,7 @@ docs/MANIFEST-EXPECTATION-RECONCILE.md
 docs/MANIFEST-PATH-PREFIX-RECONCILE.md
 docs/MANIFEST-SCHEMA.md
 docs/MANIFEST-SCOPE.md
+docs/MERGE-CONFLICT-CHECK.md
 docs/MERGE-QUEUE.md
 docs/MERGE.md
 docs/METAMORPHIC.md
@@ -2521,6 +2522,7 @@ tests/test_mcp_server.py
 tests/test_measured_facts_are_pinned.py
 tests/test_memory.py
 tests/test_memory_fixtures.py
+tests/test_merge_conflict_check.py
 tests/test_merge_main.py
 tests/test_merkle_consistency.py
 tests/test_metamorphic.py
