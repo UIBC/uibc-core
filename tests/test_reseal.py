@@ -184,6 +184,26 @@ def test_an_excuse_without_a_reason_is_a_problem(tmp_path):
     assert any("excused without a reason" in p for p in R.receipt_problems(str(tmp_path), doc))
 
 
+def test_no_named_artefact_carries_windows_line_endings():
+    """git stores and checks out LF (`.gitattributes`); a receipt computed over a
+    CRLF working copy names bytes no checkout can have. Round 66 hit exactly that
+    on the transparency log: `receipt names ... as f334bafc1def, the tree has
+    ee913644dfa4`."""
+    path = os.path.join(_ROOT, *R.RECEIPT.split("/"))
+    if not os.path.exists(path):
+        import pytest
+        pytest.skip("no reseal receipt in this tree yet")
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    bad = []
+    for rel in sorted(doc.get("artifacts") or {}):
+        full = os.path.join(_ROOT, *rel.split("/"))
+        with open(full, "rb") as fh:
+            if b"\r\n" in fh.read():
+                bad.append(rel)
+    assert bad == []
+
+
 def test_the_repository_receipt_matches_this_tree():
     path = os.path.join(_ROOT, *R.RECEIPT.split("/"))
     if not os.path.exists(path):

@@ -138,7 +138,14 @@ def build(rewrite_reason=None):
     doc = {"algorithm": T.ALGORITHM, "entries": entries, "sth": head,
            "history": history, "proofs": proofs, "rewrites": rewrites,
            "maintainers": sorted({m for m in (old.get("maintainers") or ["audit-20261208"])})}
-    with open(LOG, "w", encoding="utf-8") as f:
+    # `newline="\n"`: git stores this file LF and checks it out LF on every
+    # platform (`.gitattributes`: `* text=auto eol=lf`). Writing it in text mode
+    # on Windows produced CRLF on disk, which git then silently normalised on
+    # commit -- so a reseal receipt computed over the working copy named bytes
+    # that no checkout could ever have. Round 66 found this on a Linux runner:
+    # `receipt names governance/transparency-log.json as f334bafc1def, the tree
+    # has ee913644dfa4`.
+    with open(LOG, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, indent=2, sort_keys=True)
         f.write("\n")
     print("written: governance/transparency-log.json  entries=%d root=%s"
@@ -201,7 +208,7 @@ def check(verbose=True):
         "witness_established": not wgaps,
         "gaps": gaps + wgaps,
     }
-    with open(REPORT, "w", encoding="utf-8") as f:
+    with open(REPORT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=2, sort_keys=True)
         f.write("\n")
     for g in summary["gaps"]:
