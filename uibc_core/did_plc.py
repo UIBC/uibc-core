@@ -36,6 +36,7 @@ published values; only this one reproduces them.
 """
 import base64
 import hashlib
+import re
 
 __all__ = [
     "ALPHABET",
@@ -393,7 +394,8 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
     `genesis=False`, and then the identifier is not compared.
     """
     result = {"did": did, "state": "INVALID", "detail": "", "proven": [],
-              "not_proven": list(SPEC["not_checked"]), "cid": None, "signer": None}
+              "not_proven": list(SPEC["not_checked"]), "cid": None, "signer": None,
+              "advisories": []}
     try:
         if genesis:
             _split(did)
@@ -409,11 +411,13 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
         if size > MAX_OPERATION_BYTES:
             raise PlcError("this operation encodes to %d bytes, over the specification's %d-byte "
                            "cap" % (size, MAX_OPERATION_BYTES))
+        advisories = _check_data_fields(operation, 0)
         cid = operation_cid(operation)
     except PlcError as exc:
         result["detail"] = str(exc)
         return result
     result["cid"] = cid
+    result["advisories"] = advisories
 
     if genesis and identifier_from_operation(operation) != did:
         result["detail"] = ("the genesis digest gives %s, not %s: the operation in hand is "
@@ -575,6 +579,107 @@ def _check_shape(operation, position):
     return kind
 
 
+#: a URI scheme, loosely: `at://handle`, `https://…`, `did:web:…` is not one of these
+_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.\-]*://", re.IGNORECASE)
+
+
+def _did_key_syntax(value, where):
+    """Refuse a non-did:key; return an advisory when this build cannot derive the key.
+
+    The specification says `verificationMethods` keys "can be any syntactically-valid
+    `did:key`", which is deliberately weaker than the rotation-key rule (secp256k1 and
+    P-256 only). So a well-formed key of a type this build does not implement is
+    reported, not refused -- a format check must not become a capability check.
+    """
+    from .did import DIDError, KEY_TYPES, _multibase_decode, parse
+
+    if not isinstance(value, str) or not value.startswith("did:key:"):
+        raise PlcError("%s is not a did:key string: %r" % (where, value))
+    try:
+        _method, ident = parse(value)
+        prefix, _raw = _multibase_decode(ident)
+    except DIDError as exc:
+        raise PlcError("%s is not a syntactically valid did:key: %s" % (where, exc)) from None
+    if prefix not in KEY_TYPES:
+        return ("%s uses multicodec prefix %s, a key type this build does not derive"
+                % (where, prefix.hex()))
+    return None
+
+
+def _check_data_fields(operation, position):
+    """The four data fields' shapes; the specification's "should"s come back as advisories.
+
+    Must-violations raise. "Should"-violations are collected, because a SHOULD is not a
+    MUST and refusing on one is how a verifier starts rejecting logs a registry
+    accepted -- the mirror image of the false refusals rounds 73 and 74 fixed.
+    """
+    advisories = []
+    where = "operation %d" % position
+    kind = operation.get("type")
+    if kind == "plc_tombstone":
+        return advisories
+    if kind == "create":
+        handle = operation.get("handle")
+        if not isinstance(handle, str) or not handle:
+            raise PlcError("%s's handle is not a string" % where)
+        if "://" in handle:
+            raise PlcError("%s's handle %r carries a scheme; the legacy genesis stores a "
+                           "bare handle" % (where, handle))
+        service = operation.get("service")
+        if not isinstance(service, str) or not service:
+            raise PlcError("%s's service is not a string" % where)
+        if _SCHEME_RE.match(service) is None:
+            raise PlcError("%s's service %r is not a URL" % (where, service))
+        if not service.lower().startswith(("http://", "https://")):
+            advisories.append("%s's service %r is not http(s), which the atproto PDS "
+                              "entry is described as" % (where, service))
+        return advisories
+
+    methods = operation.get("verificationMethods")
+    if not isinstance(methods, dict):
+        raise PlcError("%s's verificationMethods is not a map of ids to did:key strings"
+                       % where)
+    for name, key in methods.items():
+        if not isinstance(name, str) or not name:
+            raise PlcError("%s's verificationMethods holds a non-string id %r" % (where, name))
+        note = _did_key_syntax(key, "%s's verificationMethods[%r]" % (where, name))
+        if note is not None:
+            advisories.append(note)
+        if "#" in name:
+            advisories.append("%s's verificationMethods id %r carries a '#', which the "
+                              "specification says is added when rendering" % (where, name))
+
+    aka = operation.get("alsoKnownAs")
+    if not isinstance(aka, list):
+        raise PlcError("%s's alsoKnownAs is not a list of URIs" % where)
+    for uri in aka:
+        if not isinstance(uri, str) or not uri:
+            raise PlcError("%s's alsoKnownAs holds a non-string entry %r" % (where, uri))
+        if _SCHEME_RE.match(uri) is None:
+            advisories.append("%s's alsoKnownAs entry %r has no scheme, so it is a string "
+                              "and not a URI" % (where, uri))
+
+    services = operation.get("services")
+    if not isinstance(services, dict):
+        raise PlcError("%s's services is not a map of ids to service objects" % where)
+    for name, entry in services.items():
+        if not isinstance(name, str) or not name:
+            raise PlcError("%s's services holds a non-string id %r" % (where, name))
+        if not isinstance(entry, dict):
+            raise PlcError("%s's services[%r] is not a map with 'type' and 'endpoint'"
+                           % (where, name))
+        for field in ("type", "endpoint"):
+            if not isinstance(entry.get(field), str) or not entry.get(field):
+                raise PlcError("%s's services[%r] has no %r string" % (where, name, field))
+        if not entry["endpoint"].lower().startswith(("http://", "https://")):
+            advisories.append("%s's services[%r] endpoint %r is not an http(s) URL"
+                              % (where, name, entry["endpoint"]))
+        if "#" in name:
+            advisories.append("%s's services id %r carries a '#', which the specification "
+                              "says is added when rendering" % (where, name))
+    return advisories
+
+
 def _verify_under(key_did, signature, digest):
     """True if this signature verifies under this key; refusals propagate as False only
     for 'wrong key', never for 'unreadable bytes'."""
@@ -608,7 +713,12 @@ def verify_log(did, operations, published_cids=None):
     * a tombstone is a legitimate last operation -- it clears the data and retires
       the DID -- and nothing may follow it;
     * an operation repeated in the log is not a chain;
-    * an operation over 7500 DAG-CBOR bytes is refused, as the specification says.
+    * an operation over 7500 DAG-CBOR bytes is refused, as the specification says;
+    * `verificationMethods` is a map of ids to syntactically valid `did:key` strings,
+      `alsoKnownAs` a list of URI strings, and `services` a map of ids to objects with
+      `type` and `endpoint` strings -- the types the specification names, refused when
+      they are not those types, and the specification's "should"s reported as
+      `advisories` rather than refused.
 
     Not applied, and named in the result: the 72-hour clock in the recovery window (its
     timestamps are registry metadata, not signed bytes -- see `rewrite_authority`, which
@@ -618,7 +728,7 @@ def verify_log(did, operations, published_cids=None):
     specification gives the list is visible rather than flattened away.
     """
     result = {"did": did, "state": "INVALID", "detail": "", "operations": 0, "steps": [],
-              "rotation_keys": None, "tombstoned": False,
+              "rotation_keys": None, "tombstoned": False, "advisories": [],
               "not_checked": list(SPEC["not_checked"])}
     if not isinstance(operations, list) or not operations:
         result["detail"] = "an operation log is a non-empty list"
@@ -635,6 +745,7 @@ def verify_log(did, operations, published_cids=None):
             if tombstoned:
                 raise PlcError("operation %d follows a tombstone; the log ends there" % index)
             kind_field = _check_shape(operation, index)
+            step["advisories"] = _check_data_fields(operation, index)
             if kind_field == "plc_tombstone" and index == 0:
                 raise PlcError("a log begins with a tombstone, which retires a DID that "
                                "must already exist")
@@ -700,6 +811,7 @@ def verify_log(did, operations, published_cids=None):
     result["operations"] = len(operations)
     result["rotation_keys"] = state_keys
     result["tombstoned"] = tombstoned
+    result["advisories"] = [note for step in result["steps"] for note in step["advisories"]]
     result["detail"] = ("a log of %d operations: genesis first, every prev link matched, every "
                         "signature verified under the keys in force at that point%s"
                         % (len(operations),
@@ -711,6 +823,8 @@ def verify_log(did, operations, published_cids=None):
         "each signature is under a key that held authority before the operation",
         "rotation authority moved only through an operation whose rotationKeys changed",
         "no operation in the log lists more than five rotation keys or the same key twice",
+        "each operation's verificationMethods, alsoKnownAs and services are the types the "
+        "specification names (did:key strings, URI strings, maps with type and endpoint)",
     ]
     if tombstoned:
         result["proven"].append("the log ends with a tombstone signed by a key in force before it")

@@ -27,6 +27,7 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 旧格式创世 | `create` + `signingKey`/`recoveryKey`/`handle`/`service`，规范要求校验方必须支持（很多既有 DID 的标识符哈希的是这版字节） | `authority_keys()` |
 | 大小上限 | 一条操作 DAG-CBOR 后不得超过 7500 字节 | `MAX_OPERATION_BYTES` |
 | rotationKeys 列表 | 1–5 把、不得重复；每次走的每一步报出 `signer_index`（谁的排位签的） | `MAX_ROTATION_KEYS` / `rotation_key_authority()` / `signer_index()` |
+| 数据字段类型 | `verificationMethods` 是 id→**任意语法合法 `did:key`** 的映射；`alsoKnownAs` 是 URI 字符串列表；`services` 是 id→带 `type`/`endpoint` 字符串的映射 | `_check_data_fields()` / `_did_key_syntax()` |
 
 ## 日志级校验：权限不能由被校验的操作自己说
 
@@ -83,6 +84,35 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 `verify_log()` 的每一步现在多一个 `signer_index`。夹具那 4 条操作是**第 2 把**签的，于是读数是 `{1}`——这是读数，不是假设。
 
 `tests/test_plc_rotation_order.py` 15 条。红先验过：把这一轮的模块改动 `git stash` 掉再跑，**13 条红**；恢复后 15 条全绿。其中一条专门防我自己：`test_five_rotation_keys_still_pass`——只测"6 把被拒"不测"5 把通过"，等于允许一个 off-by-one 把合法日志判成非法。
+
+## 第 76 轮：四个数据字段的"类型"与"应该"的分界
+
+规范逐个给了类型：
+
+> `verificationMethods` (map with string keys and values): maps services to public keys, stored in `did:key` encoding. The service id strings should not include a `#` prefix …
+> `alsoKnownAs` (array of strings): priority-ordered list of URIs …
+> `services` (map with string keys; values are maps with `type` and `endpoint` string fields) …
+> - `handle` (string): single value, indicating atproto handle, instead of `alsoKnownAs`. bare handle, with no `at://` prefix
+
+此前 `_check_shape()` 只问**字段在不在**，不问是什么。于是这些都能验成 `VERIFIED`：`services` 写成 `"https://pds.test"`；`services` 里那个条目只有 `type`、没有 `endpoint`；`verificationMethods` 写成列表；`verificationMethods` 的值写 `"ssh-rsa AAAAB3"`；`alsoKnownAs` 写成裸字符串；旧格式创世的 `handle` 写成 `at://alice.test`。
+
+现在这些是拒，并报出是**哪个字段、哪个 id**：
+
+| 字段 | 必须 | 只是 advisory（规范用的词是 should） |
+|---|---|---|
+| `verificationMethods` | 是映射；值是**语法合法**的 `did:key`（可解析、multicodec 前缀与长度对得上） | 前缀是本版不推导的键型；id 带 `#` |
+| `alsoKnownAs` | 列表，每项非空字符串 | 某项没有 scheme（只是字符串，不是 URI） |
+| `services` | 是映射；每个值带 `type`、`endpoint` 两个字符串 | id 带 `#`；`endpoint` 不是 http(s) |
+| 旧格式 `handle` / `service` | `handle` 是**裸 handle**（带 `://` 即拒）；`service` 是一个 URL | `service` 不是 http(s) |
+
+两个判断值得单独说：
+
+1. **`verificationMethods` 的键可以是任意语法合法的 `did:key`**。规范的措辞是 *"whereas `verificationMethods` keys can be any syntactically-valid `did:key`"*——这比 rotation key（只 secp256k1 / P-256）宽。所以一条 Ed25519 的 `atproto` 键必须通过，本测试里就有一条 `did:key:z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp` 在验。反过来，**本版推导不了**的键型（前缀不在表里）给 advisory 而不是拒——格式检查不能变成能力检查。
+2. **SHOULD 不拒，但也不吞**。服务 id 的 `#` 前缘、非 http(s) 的 endpoint、没有 scheme 的别名，都是规范用 "should" 或描述性语言写的。把 SHOULD 判成拒，等于让校验方拒掉注册表收过的日志——第 73、74 轮修的是**误拒**，这一轮不能自己再造一批。所以它们进 `advisories`：`verify_operation()` 与 `verify_log()` 都返回这个字段，日志里逐条带位置（`operation 0 …`）。
+
+读数：公开那 4 条操作的 `advisories` 是 **空**——真实日志不违反任何 SHOULD，这条是实测不是假设。
+
+`tests/test_plc_data_fields.py` 19 条。红先验：把这一轮的模块改动 `git stash` 掉再跑，**19 条全红**；恢复后 19 条全绿。
 
 ## 两处只有做出来才知道的细节
 
