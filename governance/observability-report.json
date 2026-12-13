@@ -41,7 +41,7 @@
       "component": "Evidence Engine",
       "record": "docs/refs-report.json",
       "present": true,
-      "sha256": "f501b02249e819c76003c59cd099137fbf515a320572207e5841b5e8d3b4ecab"
+      "sha256": "14853d0f8402c966614c7edef1b7a19730509d08ceb67571856b4bacf495175c"
     },
     {
       "component": "ORB",
@@ -104,7 +104,7 @@
       "rule": "A9_ENV_CONTAMINATION",
       "state": "PASS",
       "detail": "cases=58 digest-verified=58 machine-unknown-before-rule=58 generated=0 rewritten-since-first-recorded=0",
-      "evidence": "governance\\case-origins.json"
+      "evidence": "governance/case-origins.json"
     }
   ],
   "trends": {
@@ -170,7 +170,7 @@
     {
       "test": "S6_PERMISSION_ISOLATION",
       "ok": true,
-      "detail": "no secret material in the log; file mode is not meaningful on Windows"
+      "detail": "mode=0o644 secret=False"
     },
     {
       "test": "S7_DEGRADED_REPORTED",

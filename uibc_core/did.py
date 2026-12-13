@@ -67,6 +67,10 @@ __all__ = [
     "resolve_with_metadata",
     "DIDResolutionResult",
     "DID_RESOLUTION_ERRORS",
+    "JUDGED_DOCUMENT_METADATA",
+    "equivalent_ids",
+    "canonical_id",
+    "document_metadata_problem",
     "RESOLVE_REPRESENTATIONS",
     "DidURL",
     "DID_URL_PARAMETERS",
@@ -1254,6 +1258,105 @@ DID_RESOLUTION_ERRORS = ("invalidDid", "notFound", "representationNotSupported")
 RESOLVE_REPRESENTATIONS = ("application/did+json",)
 
 
+#: The DID document metadata properties this build can judge at all. The rest are
+#: either about fields no did:web resolver can know (versionId, nextUpdate) or
+#: about timestamps this build would have to invent.
+JUDGED_DOCUMENT_METADATA = ("equivalentId", "canonicalId")
+
+
+def _same_method(did, other, property_name):
+    """7.1.3: both properties must be produced by, and a form of, the same method."""
+    if other == did:
+        return None
+    method, other_method = parse(did)[0], parse(other)[0]
+    if method != other_method:
+        return ("%s names %r, produced by did:%s, and 7.1.3 requires a form of the "
+                "same DID method as the id %r (did:%s): cross-method equivalence is "
+                "what alsoKnownAs is for, and it is a weaker claim (9.14)"
+                % (property_name, other, other_method, did, method))
+    return None
+
+
+def equivalent_ids(document_metadata, did):
+    """The DID method's alternative forms of this DID, checked against 7.1.3.
+
+    "If present, the value MUST be a set where each item is a string that conforms
+    to the rules in Section 3.1 DID Syntax" -- a set, so not a single string, which
+    is the shape most resolvers emit.
+
+    "Each equivalentId DID value MUST be produced by, and a form of, the same DID
+    method as the id property value." That is the sharp one: it is the difference
+    between this and `alsoKnownAs` (9.14: "a much stronger form of equivalence
+    because the equivalence MUST be guaranteed by the governing DID method"), and a
+    `did:plc` value offered as an alternative form of a `did:web` is not a weaker
+    claim about the same subject -- it is a claim the property cannot make.
+    """
+    if not isinstance(document_metadata, dict):
+        raise DIDError("DID document metadata must be a map")
+    if "equivalentId" not in document_metadata:
+        return ()
+    claimed = document_metadata["equivalentId"]
+    if isinstance(claimed, str):
+        raise DIDError("equivalentId is %r: 7.1.3 requires a set, and a single string "
+                       "is what canonicalId is for" % (claimed,))
+    if not isinstance(claimed, list):
+        raise DIDError("equivalentId is a %s, and 7.1.3 requires a set"
+                       % (type(claimed).__name__,))
+    ids = []
+    for item in claimed:
+        if not isinstance(item, str):
+            raise DIDError("an equivalentId entry is %r, not a string"
+                           % (type(item).__name__,))
+        parse(item)
+        problem = _same_method(did, item, "equivalentId")
+        if problem:
+            raise DIDError(problem)
+        if item in ids:
+            raise DIDError("equivalentId names %r twice: a set does not carry the same "
+                           "item twice" % (item,))
+        ids.append(item)
+    return tuple(ids)
+
+
+def canonical_id(document_metadata, did):
+    """The method's canonical form of this DID, or None, checked against 7.1.3."""
+    if not isinstance(document_metadata, dict):
+        raise DIDError("DID document metadata must be a map")
+    if "canonicalId" not in document_metadata:
+        return None
+    claimed = document_metadata["canonicalId"]
+    if isinstance(claimed, list):
+        raise DIDError("canonicalId is a set: 7.1.3 says it is associated with a "
+                       "single value rather than a set, which is equivalentId's job")
+    if not isinstance(claimed, str):
+        raise DIDError("canonicalId is a %s, and 7.1.3 requires a string"
+                       % (type(claimed).__name__,))
+    parse(claimed)
+    problem = _same_method(did, claimed, "canonicalId")
+    if problem:
+        raise DIDError(problem)
+    return claimed
+
+
+def document_metadata_problem(document_metadata, did):
+    """Why this DID document metadata cannot be read as 7.1.3 metadata, or None.
+
+    Only the two keys this build can judge are judged; an absent key is not a fault,
+    because both properties are MAY. Unknown keys are not a fault either -- the
+    registry is open, and refusing a method's own extension would refuse documents
+    the spec allows.
+    """
+    if not isinstance(document_metadata, dict):
+        return "DID document metadata is a %s, and 7.3 requires a map" % (
+            type(document_metadata).__name__,)
+    try:
+        equivalent_ids(document_metadata, did)
+        canonical_id(document_metadata, did)
+    except DIDError as exc:
+        return str(exc)
+    return None
+
+
 class DIDResolutionResult:
     """The triple DID Core 7.1 makes a resolution return: document and two metadata.
 
@@ -1281,6 +1384,12 @@ class DIDResolutionResult:
                 # so no consumer mistakes it for a registered value.
                 metadata["uibcDetail"] = detail
         self.did_resolution_metadata = metadata
+        if did_document_metadata:
+            # A method can hand its own metadata in; this build still refuses the two
+            # keys it can judge when they are wrong, rather than passing them on.
+            problem = document_metadata_problem(did_document_metadata, did)
+            if problem:
+                raise DIDError("%s: %s" % (did, problem))
         self.did_document_metadata = dict(did_document_metadata or {})
 
     @property
