@@ -1225,6 +1225,7 @@ docs/DID-RELATIONSHIPS.md
 docs/DID-RESOLUTION-METADATA.md
 docs/DID-RESOLVE-REPRESENTATION.md
 docs/DID-SERVICES.md
+docs/DID-URL-DEREFERENCE.md
 docs/DID-URL-PARAMETERS.md
 docs/DID-URL.md
 docs/DID-WEB-BYTES.md
@@ -2409,6 +2410,7 @@ tests/test_did_also_known_as.py
 tests/test_did_bid.py
 tests/test_did_cn.py
 tests/test_did_cn_live_form.py
+tests/test_did_dereference.py
 tests/test_did_document_bytes.py
 tests/test_did_document_metadata.py
 tests/test_did_ethr.py

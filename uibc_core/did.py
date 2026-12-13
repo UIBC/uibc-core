@@ -1615,6 +1615,220 @@ def resolve_representation(did, timeout=10, fetcher=None, endpoint=None,
                                    did_document_metadata=did_document_metadata)
 
 
+#: 7.2.2 defines exactly two common error values for dereferencing. `invalidDid` and
+#: `representationNotSupported` belong to 7.1.2 and are not borrowed here: a DID URL
+#: that does not parse is `invalidDidUrl`, and anything that cannot be dereferenced is
+#: `notFound`. A caller asking for a Media Type this build cannot produce raises,
+#: because no code in 7.2.2 says "the Media Type you asked for is not available".
+DEREFERENCING_ERRORS = ("invalidDidUrl", "notFound")
+
+
+class DIDDereferenceResult:
+    """7.2's triple: dereferencingMetadata, contentStream, contentMetadata.
+
+    "If the dereferencing is unsuccessful, this value MUST be empty" (contentStream)
+    and "this output MUST be an empty metadata structure" (contentMetadata), so a
+    failure carries no stream and empty content metadata rather than a half-filled
+    answer. `contentType` is set only where a Media Type actually describes the
+    stream: DID Core 6.3 names types for *DID documents*, and none for a bare
+    verification method or service entry, so those come back without one instead of
+    with a type this build invented.
+    """
+
+    __slots__ = ("did_url", "content_stream", "content_metadata",
+                 "dereferencing_metadata", "content_type")
+
+    def __init__(self, did_url, content_stream=None, content_type=None, error=None,
+                 detail=None, content_metadata=None):
+        self.did_url = did_url
+        self.content_stream = content_stream
+        self.content_type = content_type
+        metadata = {}
+        if content_type:
+            metadata["contentType"] = content_type
+        if error is not None:
+            metadata["error"] = error
+            if detail:
+                metadata["uibcDetail"] = detail
+        self.dereferencing_metadata = metadata
+        self.content_metadata = dict(content_metadata or {}) if content_stream is not None else {}
+
+    @property
+    def ok(self):
+        return (self.content_stream is not None
+                and "error" not in self.dereferencing_metadata)
+
+    @property
+    def error(self):
+        return self.dereferencing_metadata.get("error")
+
+    def as_dict(self):
+        out = {"dereferencingMetadata": dict(self.dereferencing_metadata),
+               "contentMetadata": dict(self.content_metadata)}
+        if self.content_stream is not None:
+            out["contentStream"] = self.content_stream
+        return out
+
+    def __repr__(self):
+        return "DIDDereferenceResult(did_url=%r, ok=%r, error=%r)" % (
+            self.did_url, self.ok, self.error)
+
+
+def _entry_map(document, wanted, property_name):
+    """The raw entry of `property_name` whose absolute id is `wanted`, id made absolute.
+
+    The entry comes back as authored except for its `id`: a `#key-1` handed to a
+    caller that never saw this document names nothing on its own, and DID Core
+    resolves relative ids against the document id anyway, so the absolute form is
+    the same entry read correctly rather than a different one.
+    """
+    subject = document.get("id")
+    if not isinstance(subject, str):
+        return None
+    entries = document.get(property_name)
+    if isinstance(entries, dict):
+        entries = [entries]
+    if not isinstance(entries, list):
+        return None
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            continue
+        if resolve_method_id(subject, entry["id"]) == wanted:
+            out = dict(entry)
+            out["id"] = wanted
+            return out
+    return None
+
+
+def _method_map(document, wanted):
+    """The raw verification method map whose id resolves to `wanted`, or None."""
+    subject = document.get("id")
+    methods = document.get("verificationMethod")
+    if isinstance(methods, dict):
+        methods = [methods]
+    if not isinstance(methods, list) or not isinstance(subject, str):
+        return None
+    for method in methods:
+        if not isinstance(method, dict) or not isinstance(method.get("id"), str):
+            continue
+        if resolve_method_id(subject, method["id"]) == wanted:
+            return method
+    return None
+
+
+def dereference(url, accept="application/did+json", timeout=10, fetcher=None,
+                endpoint=None, resource_fetcher=None):
+    """Dereference a DID URL into a resource, the way 7.2 defines the third function.
+
+    Three outcomes, and the spec's own words for each:
+
+    - no path and no service parameter: the resource is the DID document itself, so
+      the stream is the document in the representation `accept` names (the same
+      conditional JSON-LD rule as `resolve_representation`);
+    - a fragment naming a verification method or a service: the stream is that
+      entry, taken from the document that was just resolved;
+    - a `?service=` parameter: 3.2.1 says the `service` parameter "Identifies a
+      service from the DID document by service ID", and `relativeRef` names a
+      resource "at a service endpoint". That resource is outside the document, so it
+      comes from `resource_fetcher(target_url, timeout)` and returns
+      `(body, content_type)`; with no such fetcher wired the answer is `notFound`
+      with the reason, not a silent success.
+
+    A path alone stays `notFound`. 3.2 Path: "path semantics can be specified by
+    DID Methods" -- there is no method-independent rule to apply, and inventing one
+    (say, "take the first service") would answer a question the spec leaves to the
+    method.
+    """
+    try:
+        parts = did_url(url)
+    except DIDError as exc:
+        return DIDDereferenceResult(url, error="invalidDidUrl", detail=str(exc))
+    media_type = accept
+    try:
+        document = _resolve_document(parts.did, timeout=timeout, fetcher=fetcher,
+                                     endpoint=endpoint)
+    except UnsupportedMethod as exc:
+        return DIDDereferenceResult(url, error="notFound", detail=str(exc))
+    except (urllib.error.URLError, OSError) as exc:
+        return DIDDereferenceResult(
+            url, error="notFound",
+            detail="the DID document could not be obtained: %s" % exc)
+    if "service" in parts.parameters:
+        try:
+            service = service_for_url(document, url)
+        except DIDError as exc:
+            return DIDDereferenceResult(url, error="notFound", detail=str(exc))
+        endpoints = service["serviceEndpoint"]
+        if len(endpoints) != 1:
+            return DIDDereferenceResult(
+                url, error="notFound",
+                detail="service %r offers %d endpoints; without a selected endpoint "
+                       "there is no address to dereference the reference against"
+                       % (service["id"], len(endpoints)))
+        target = str(endpoints[0])
+        if "relativeRef" in parts.parameters:
+            target = urllib.parse.urljoin(
+                target, _pct_decode(parts.parameters["relativeRef"]))
+        if parts.fragment:
+            target = target + "#" + parts.fragment
+        if resource_fetcher is None:
+            return DIDDereferenceResult(
+                url, error="notFound",
+                detail="%s names a resource outside the DID document, and no "
+                       "resource fetcher is wired" % (target,))
+        try:
+            fetched = resource_fetcher(target, timeout)
+        except (urllib.error.URLError, OSError) as exc:
+            return DIDDereferenceResult(
+                url, error="notFound",
+                detail="the resource at %s could not be obtained: %s" % (target, exc))
+        body, content_type = fetched[0], fetched[1]
+        if isinstance(body, str):
+            body = body.encode("utf-8")
+        return DIDDereferenceResult(url, content_stream=body,
+                                   content_type=content_type)
+    if "relativeRef" in parts.parameters:
+        # 3.2.1: relativeRef names a resource "at a service endpoint, which is
+        # selected ... by using the service parameter". No service, no endpoint.
+        return DIDDereferenceResult(
+            url, error="notFound",
+            detail="%r carries relativeRef but no service parameter: the reference has "
+                   "to be resolved against a service endpoint, and none is named"
+                   % (url,))
+    if parts.path:
+        return DIDDereferenceResult(
+            url, error="notFound",
+            detail="%r carries a path, and 3.2 Path leaves path semantics to the DID "
+                   "method: this build has no method-independent rule to apply"
+                   % (parts.path,))
+    if parts.fragment:
+        wanted = parts.did + "#" + parts.fragment
+        entry = _entry_map(document, wanted, "verificationMethod")
+        if entry is None:
+            entry = _entry_map(document, wanted, "service")
+        if entry is not None:
+            return DIDDereferenceResult(
+                url, content_stream=_serialise_document(entry))
+        return DIDDereferenceResult(
+            url, error="notFound",
+            detail="the fragment names %r, which is neither a verification method nor "
+                   "a service of the document" % (wanted,))
+    try:
+        base = _representation_media_type(media_type)
+    except _RepresentationNotSupported as exc:
+        raise DIDError("dereference: %s" % exc)
+    if base == JSONLD_MEDIA_TYPE:
+        problem = jsonld_context_problem(document)
+        if problem:
+            raise DIDError("dereference: the document cannot be a JSON-LD stream: %s"
+                           % problem)
+        if "@context" not in document:
+            raise DIDError("dereference: the document carries no @context, and 6.3.1 "
+                           "requires one in JSON-LD production")
+    return DIDDereferenceResult(url, content_stream=_serialise_document(document),
+                               content_type=base)
+
+
 def _representation(accept):
     """Normalise `accept` and refuse a representation this build cannot produce."""
     if accept is None:
