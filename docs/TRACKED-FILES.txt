@@ -1216,7 +1216,9 @@ docs/DIAGNOSTICS.md
 docs/DID-ETHR.md
 docs/DID-KEY-TYPES.md
 docs/DID-LANDSCAPE.md
+docs/DID-METHOD-OWNERSHIP.md
 docs/DID-RELATIONSHIPS.md
+docs/DID-SERVICES.md
 docs/DID-URL.md
 docs/DIDCN-PROBE.md
 docs/DIDCN-RECHECK-20261212.md
@@ -2398,10 +2400,12 @@ tests/test_did_ethr.py
 tests/test_did_host_resolution.py
 tests/test_did_jwk.py
 tests/test_did_key_types.py
+tests/test_did_method_ownership.py
 tests/test_did_peer.py
 tests/test_did_pkh.py
 tests/test_did_plc.py
 tests/test_did_relationships.py
+tests/test_did_services.py
 tests/test_did_url_fragment.py
 tests/test_did_wba.py
 tests/test_did_web_hardening.py

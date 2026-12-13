@@ -165,6 +165,7 @@ class TestDidWeb(unittest.TestCase):
             "verificationMethod": [{
                 "id": "did:web:example.com#k",
                 "type": "JsonWebKey2020",
+                "controller": "did:web:example.com",
                 "publicKeyJwk": {
                     "kty": "OKP", "crv": "Ed25519",
                     "x": base64.urlsafe_b64encode(pub).decode().rstrip("="),

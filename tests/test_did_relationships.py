@@ -24,9 +24,9 @@ def _doc(**relationships):
     document = {"id": SUBJECT,
                 "verificationMethod": [
                     {"id": "#agree", "type": "X25519KeyAgreementKey2020",
-                     "publicKeyMultibase": "z6LSh"},
+                     "controller": SUBJECT, "publicKeyMultibase": "z6LSh"},
                     {"id": "#sign", "type": "Ed25519VerificationKey2020",
-                     "publicKeyMultibase": ED}]}
+                     "controller": SUBJECT, "publicKeyMultibase": ED}]}
     document.update(relationships)
     return document
 
@@ -120,8 +120,10 @@ class TestThePurposeRestrictsTheKey(unittest.TestCase):
 
     def test_purpose_and_fragment_combine(self):
         document = {"id": SUBJECT, "verificationMethod": [
-            {"id": "#one", "type": "Ed25519VerificationKey2020", "publicKeyMultibase": ED},
-            {"id": "#two", "type": "Ed25519VerificationKey2020", "publicKeyMultibase": ED}],
+            {"id": "#one", "type": "Ed25519VerificationKey2020", "controller": SUBJECT,
+             "publicKeyMultibase": ED},
+            {"id": "#two", "type": "Ed25519VerificationKey2020", "controller": SUBJECT,
+             "publicKeyMultibase": ED}],
             "assertionMethod": ["#two"]}
         key, kid = didmod.document_ed25519_key(document, fragment="two",
                                               purpose="assertionMethod")
@@ -130,8 +132,10 @@ class TestThePurposeRestrictsTheKey(unittest.TestCase):
 
     def test_a_fragment_outside_the_named_relationship_is_refused(self):
         document = {"id": SUBJECT, "verificationMethod": [
-            {"id": "#one", "type": "Ed25519VerificationKey2020", "publicKeyMultibase": ED},
-            {"id": "#two", "type": "Ed25519VerificationKey2020", "publicKeyMultibase": ED}],
+            {"id": "#one", "type": "Ed25519VerificationKey2020", "controller": SUBJECT,
+             "publicKeyMultibase": ED},
+            {"id": "#two", "type": "Ed25519VerificationKey2020", "controller": SUBJECT,
+             "publicKeyMultibase": ED}],
             "assertionMethod": ["#two"]}
         with self.assertRaises(DIDError):
             didmod.document_ed25519_key(document, fragment="one",
