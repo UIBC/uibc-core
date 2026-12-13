@@ -26,6 +26,8 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 | 墓碑 | 合法地结束一条日志：清空数据并注销该 DID，其后不得再有操作 | `verify_log()` 的 `tombstoned` |
 | 旧格式创世 | `create` + `signingKey`/`recoveryKey`/`handle`/`service`，规范要求校验方必须支持（很多既有 DID 的标识符哈希的是这版字节） | `authority_keys()` |
 | 大小上限 | 一条操作 DAG-CBOR 后不得超过 7500 字节 | `MAX_OPERATION_BYTES` |
+| rotationKeys 列表 | 1–5 把、不得重复；每次走的每一步报出 `signer_index`（谁的排位签的） | `MAX_ROTATION_KEYS` / `rotation_key_authority()` / `signer_index()` |
+| 数据字段类型 | `verificationMethods` 是 id→**任意语法合法 `did:key`** 的映射；`alsoKnownAs` 是 URI 字符串列表；`services` 是 id→带 `type`/`endpoint` 字符串的映射 | `_check_data_fields()` / `_did_key_syntax()` |
 
 ## 日志级校验：权限不能由被校验的操作自己说
 
@@ -54,6 +56,63 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 3. **7500 字节上限**。规范原文：*"As an anti-abuse mechanism, operations have a maximum size when encoded as DAG-CBOR. The current limit is 7500 bytes."* 此前只写在纸上，没有任何一处检查。现在 `verify_operation()` 与 `verify_log()` 都拒超限，并报出实际字节数。
 
 `tests/test_plc_terminators.py` 17 条覆盖这三块，其中"刚好 7500 以下仍然通过"这一条是用来防我自己：只测拒、不测准，很容易把合法的大操作一起拒掉。
+
+## 第 75 轮：列表上限、去重、以及"谁排第几"
+
+规范把三件事写在同一句里：
+
+> `rotationKeys` (array of strings): priority-ordered list of public keys in `did:key` encoding. must include least 1 key and at most 5 keys, with no duplication.
+
+此前一句都没接：`_check_shape` 只问"是不是非空、是不是 `did:key:z…` 列表"。于是一条**列 6 把钥匙**的操作、或**同一把钥匙列两遍**的操作，照样能验成 `VERIFIED`。这两样都不是策略问题——注册表说过它不会接受这样的日志。
+
+现在 `MAX_ROTATION_KEYS = 5`，`rotation_key_authority()` 与 `_check_shape()` 都拒超过 5 把、都拒重复，并把重复的那把**点名**；`verify_operation()` 与 `verify_log()` 报的是同一句话，两种入口不会对同一个列表给出不同判决。
+
+第二件事是排位。规范写：
+
+> Keys are listed in the `rotationKeys` field of operations in order of descending authority.
+> … The PLC server will accept this recovery operation as long as … the key used for the signature has a lower index in the `rotationKeys` array than the key that signed the to-be-invalidated operation
+
+"低索引=高权限"这条不是修辞，它是 72 小时恢复窗口的判据。现在做到了两半里的**一半**：
+
+| 半条规则 | 能不能从字节判 | 怎么判 |
+|---|---|---|
+| 恢复操作必须由**排位更高**的那把钥匙签（`index` 更小） | 能——两把钥匙都在在任列表里，签名能定位到位置 | `rewrite_authority()`，给 `allowed: True / False`，并把两个排位都写出来 |
+| 必须在被覆盖操作后 **72 小时内** | **不能**——时间戳不在签名覆盖的字节里 | `window_decided: False`，理由写进返回值的 `not_checked` |
+
+第二行是**实测出来的**，不是推的：公开的 4 条操作里，`createdAt` 一条都没有（`tests/test_plc_rotation_order.py` 的最后一条测试就钉住这一点）。时间在注册表的审计元数据里，签名字节只说明"谁写了什么"，不说明"什么时候交的"。所以 `rewrite_authority()` 只判索引，且**明确写着自己没判钟**——把"没判"印成"判了"，比不判更坏。
+
+`verify_log()` 的每一步现在多一个 `signer_index`。夹具那 4 条操作是**第 2 把**签的，于是读数是 `{1}`——这是读数，不是假设。
+
+`tests/test_plc_rotation_order.py` 15 条。红先验过：把这一轮的模块改动 `git stash` 掉再跑，**13 条红**；恢复后 15 条全绿。其中一条专门防我自己：`test_five_rotation_keys_still_pass`——只测"6 把被拒"不测"5 把通过"，等于允许一个 off-by-one 把合法日志判成非法。
+
+## 第 76 轮：四个数据字段的"类型"与"应该"的分界
+
+规范逐个给了类型：
+
+> `verificationMethods` (map with string keys and values): maps services to public keys, stored in `did:key` encoding. The service id strings should not include a `#` prefix …
+> `alsoKnownAs` (array of strings): priority-ordered list of URIs …
+> `services` (map with string keys; values are maps with `type` and `endpoint` string fields) …
+> - `handle` (string): single value, indicating atproto handle, instead of `alsoKnownAs`. bare handle, with no `at://` prefix
+
+此前 `_check_shape()` 只问**字段在不在**，不问是什么。于是这些都能验成 `VERIFIED`：`services` 写成 `"https://pds.test"`；`services` 里那个条目只有 `type`、没有 `endpoint`；`verificationMethods` 写成列表；`verificationMethods` 的值写 `"ssh-rsa AAAAB3"`；`alsoKnownAs` 写成裸字符串；旧格式创世的 `handle` 写成 `at://alice.test`。
+
+现在这些是拒，并报出是**哪个字段、哪个 id**：
+
+| 字段 | 必须 | 只是 advisory（规范用的词是 should） |
+|---|---|---|
+| `verificationMethods` | 是映射；值是**语法合法**的 `did:key`（可解析、multicodec 前缀与长度对得上） | 前缀是本版不推导的键型；id 带 `#` |
+| `alsoKnownAs` | 列表，每项非空字符串 | 某项没有 scheme（只是字符串，不是 URI） |
+| `services` | 是映射；每个值带 `type`、`endpoint` 两个字符串 | id 带 `#`；`endpoint` 不是 http(s) |
+| 旧格式 `handle` / `service` | `handle` 是**裸 handle**（带 `://` 即拒）；`service` 是一个 URL | `service` 不是 http(s) |
+
+两个判断值得单独说：
+
+1. **`verificationMethods` 的键可以是任意语法合法的 `did:key`**。规范的措辞是 *"whereas `verificationMethods` keys can be any syntactically-valid `did:key`"*——这比 rotation key（只 secp256k1 / P-256）宽。所以一条 Ed25519 的 `atproto` 键必须通过，本测试里就有一条 `did:key:z6MkiTBz1ymuepAQ4HEHYSF1H8quG5GLVVQR3djdX3mDooWp` 在验。反过来，**本版推导不了**的键型（前缀不在表里）给 advisory 而不是拒——格式检查不能变成能力检查。
+2. **SHOULD 不拒，但也不吞**。服务 id 的 `#` 前缘、非 http(s) 的 endpoint、没有 scheme 的别名，都是规范用 "should" 或描述性语言写的。把 SHOULD 判成拒，等于让校验方拒掉注册表收过的日志——第 73、74 轮修的是**误拒**，这一轮不能自己再造一批。所以它们进 `advisories`：`verify_operation()` 与 `verify_log()` 都返回这个字段，日志里逐条带位置（`operation 0 …`）。
+
+读数：公开那 4 条操作的 `advisories` 是 **空**——真实日志不违反任何 SHOULD，这条是实测不是假设。
+
+`tests/test_plc_data_fields.py` 19 条。红先验：把这一轮的模块改动 `git stash` 掉再跑，**19 条全红**；恢复后 19 条全绿。
 
 ## 两处只有做出来才知道的细节
 
@@ -88,7 +147,7 @@ did:plc:<base32(SHA-256(DAG-CBOR(创世操作)))[:24]>
 - 目录服务器**有没有接受**这条操作（注册表的事实）；
 - 交出来的日志**是不是整条日志**：服务器扣下后段，留下的前缀照样验得过；
 - 任何 handle / `at://` 名字**是否解析**到这个 DID；
-- rotationKeys 的**排序规则**（第一把权限最高）没有施加：日志校验接受"当时在任"的任一把，不只第一把；
+- 恢复窗口的**72 小时这一半**没有判：时间戳在注册表审计元数据里，不在签名覆盖的字节里；索引那一半由 `rewrite_authority()` 判（`window_decided: False`）；
 - 旧格式创世的**两把钥匙各能签什么**（`signingKey` 与 `recoveryKey` 的分工是注册表策略，字节里没有）。
 
 "签名时那把钥匙是否在任"已从这张表里**移出**——单条操作判不了，`verify_log()` 按上一状态判得了。

@@ -36,6 +36,7 @@ published values; only this one reproduces them.
 """
 import base64
 import hashlib
+import re
 
 __all__ = [
     "ALPHABET",
@@ -50,7 +51,10 @@ __all__ = [
     "is_identifier",
     "describe",
     "verify_operation",
+    "verify_log",
     "rotation_key_authority",
+    "signer_index",
+    "rewrite_authority",
 ]
 
 METHOD = "plc"
@@ -58,6 +62,9 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz234567"
 IDENTIFIER_CHARS = 24
 PREFIX = "did:plc:"
 DID_LENGTH = len(PREFIX) + IDENTIFIER_CHARS
+#: the specification caps the list: "must include least 1 key and at most 5 keys, with
+#: no duplication" -- before this round nothing in the repository checked either half.
+MAX_ROTATION_KEYS = 5
 
 #: The seven states this repository speaks elsewhere are narrowed here on purpose:
 #: a DID whose operation is in hand can be *verified* as self-consistent, and a DID
@@ -78,8 +85,9 @@ SPEC = {
         "that the log handed over is the whole log: a server that withholds later "
         "operations leaves a prefix that still verifies",
         "that any handle or at:// name resolves to this DID",
-        "the ordering rule among rotation keys (the first is highest authority): a "
-        "walk accepts any key in force, not only the first",
+        "the 72-hour clock in the recovery window: the timestamps that half of the rule "
+        "needs live in the registry's audit metadata, not in the signed operation bytes, "
+        "so only the key-index half is decided (see rewrite_authority)",
         "which of a legacy genesis's signingKey and recoveryKey may sign which "
         "operation: both are keys of that identity, and the split is registry policy",
     ),
@@ -218,15 +226,113 @@ def describe(did):
     }
 
 
+def _repeated_key(keys):
+    """The first key that appears more than once, or None."""
+    seen = set()
+    for key in keys:
+        if key in seen:
+            return key
+        seen.add(key)
+    return None
+
+
 def rotation_key_authority(operation):
-    """Rotation keys in the order the specification gives them: descending authority."""
+    """Rotation keys in the order the specification gives them: descending authority.
+
+    The list is not merely "non-empty": the specification caps it at five entries and
+    forbids duplication ("must include least 1 key and at most 5 keys, with no
+    duplication"). Both halves are refused here, because a six-key list is not a
+    policy question -- it is a log the registry says it never accepted.
+    """
     keys = operation.get("rotationKeys")
     if not isinstance(keys, list) or not keys:
         raise PlcError("the operation lists no rotationKeys")
+    if len(keys) > MAX_ROTATION_KEYS:
+        raise PlcError("the operation lists %d rotation keys; the specification allows "
+                       "at most %d" % (len(keys), MAX_ROTATION_KEYS))
     for key in keys:
         if not isinstance(key, str) or not key.startswith("did:key:z"):
             raise PlcError("rotation keys are did:key strings; %r is not" % (key,))
+    repeated = _repeated_key(keys)
+    if repeated is not None:
+        raise PlcError("the operation lists %s twice; rotationKeys carry no duplicates"
+                       % repeated)
     return keys
+
+
+def signer_index(keys, operation):
+    """Which key of the list signed this operation, by position; None if none does.
+
+    The position matters because the specification ranks the list: "Keys are listed in
+    the `rotationKeys` field of operations in order of descending authority". None is
+    returned rather than -1, so "no key here signed this" stays distinguishable from
+    "the first key signed this".
+    """
+    if not isinstance(keys, list) or not keys:
+        return None
+    try:
+        signature = _decode_signature(operation.get("sig"))
+        digest = unsigned_digest(operation)
+    except PlcError:
+        return None
+    for index, key in enumerate(keys):
+        if _verify_under(key, signature, digest):
+            return index
+    return None
+
+
+def rewrite_authority(state_keys, invalidated, recovery):
+    """Whether this recovery operation may rewrite that one: the index half of the rule.
+
+    The specification (Key Rotation & Account Recovery) accepts a recovery operation
+    when the key that signs it "has a lower index in the `rotationKeys` array than the
+    key that signed the to-be-invalidated operation". A lower index is higher authority,
+    so the rule says: only a key ranked above the one that wrote the history can
+    clobber it.
+
+    The other half of the same rule -- "within 72hrs of the to-be-invalidated
+    operation" -- is **not decidable from the bytes**: operations in the audit log carry
+    no `createdAt` (checked against the public 4-operation log in
+    `tests/fixtures/plc_log.json`), the timestamps live in the registry's audit
+    metadata, and signed bytes say nothing about when they were submitted. So
+    `allowed` is True/False on the index rule alone, and `window_decided` stays False
+    so no caller can read this as "inside 72 hours".
+
+    `allowed` is None when either operation cannot be matched to a key in force: an
+    unreadable input is not a refusal, and saying False would launder it as one.
+    """
+    verdict = {"allowed": None, "invalidated_index": None, "recovery_index": None,
+               "window_decided": False, "reason": "", "not_checked": [
+                   "that the recovery operation was submitted within 72 hours of the one "
+                   "it rewrites: the timestamps are registry metadata, not signed bytes",
+                   "that the registry accepted either operation",
+               ]}
+    if not isinstance(state_keys, list) or not state_keys:
+        verdict["reason"] = "no rotation key in force was supplied, so no ranking exists"
+        return verdict
+    if not isinstance(invalidated, dict) or not isinstance(recovery, dict):
+        verdict["reason"] = "both operations must be objects"
+        return verdict
+    invalidated_at = signer_index(state_keys, invalidated)
+    recovery_at = signer_index(state_keys, recovery)
+    verdict["invalidated_index"] = invalidated_at
+    verdict["recovery_index"] = recovery_at
+    if invalidated_at is None or recovery_at is None:
+        verdict["reason"] = ("the %s operation's signature verifies under none of the keys "
+                             "in force, so its rank is unknown"
+                             % ("invalidated" if invalidated_at is None else "recovery"))
+        return verdict
+    if recovery_at < invalidated_at:
+        verdict["allowed"] = True
+        verdict["reason"] = ("key %d signed the recovery and key %d signed the operation it "
+                             "rewrites; rank %d is above rank %d"
+                             % (recovery_at, invalidated_at, recovery_at, invalidated_at))
+    else:
+        verdict["allowed"] = False
+        verdict["reason"] = ("key %d signed the recovery but key %d signed the operation it "
+                             "rewrites; a recovery key must rank above the one it clobbers"
+                             % (recovery_at, invalidated_at))
+    return verdict
 
 
 def _decode_signature(text):
@@ -288,7 +394,8 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
     `genesis=False`, and then the identifier is not compared.
     """
     result = {"did": did, "state": "INVALID", "detail": "", "proven": [],
-              "not_proven": list(SPEC["not_checked"]), "cid": None, "signer": None}
+              "not_proven": list(SPEC["not_checked"]), "cid": None, "signer": None,
+              "advisories": []}
     try:
         if genesis:
             _split(did)
@@ -304,11 +411,13 @@ def verify_operation(did, operation, published_cid=None, genesis=True):
         if size > MAX_OPERATION_BYTES:
             raise PlcError("this operation encodes to %d bytes, over the specification's %d-byte "
                            "cap" % (size, MAX_OPERATION_BYTES))
+        advisories = _check_data_fields(operation, 0)
         cid = operation_cid(operation)
     except PlcError as exc:
         result["detail"] = str(exc)
         return result
     result["cid"] = cid
+    result["advisories"] = advisories
 
     if genesis and identifier_from_operation(operation) != did:
         result["detail"] = ("the genesis digest gives %s, not %s: the operation in hand is "
@@ -455,12 +564,120 @@ def _check_shape(operation, position):
         if not isinstance(key, str) or not key.startswith("did:key:z"):
             raise PlcError("operation %d lists a rotation key that is not a did:key; "
                            "rotationKeys must be a list of did:key strings" % position)
+    if len(keys) > MAX_ROTATION_KEYS:
+        raise PlcError("operation %d lists %d rotation keys; the specification allows at most "
+                       "%d" % (position, len(keys), MAX_ROTATION_KEYS))
+    repeated = _repeated_key(keys)
+    if repeated is not None:
+        raise PlcError("operation %d lists %s twice; rotationKeys carry no duplicates"
+                       % (position, repeated))
     if position and operation.get("prev") is None:
         raise PlcError("operation %d carries no 'prev'" % position)
     if not position and operation.get("prev") is not None:
         raise PlcError("operation %d is a genesis carrying a prev; a log's first operation "
                        "has none" % position)
     return kind
+
+
+#: a URI scheme, loosely: `at://handle`, `https://…`, `did:web:…` is not one of these
+_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.\-]*://", re.IGNORECASE)
+
+
+def _did_key_syntax(value, where):
+    """Refuse a non-did:key; return an advisory when this build cannot derive the key.
+
+    The specification says `verificationMethods` keys "can be any syntactically-valid
+    `did:key`", which is deliberately weaker than the rotation-key rule (secp256k1 and
+    P-256 only). So a well-formed key of a type this build does not implement is
+    reported, not refused -- a format check must not become a capability check.
+    """
+    from .did import DIDError, KEY_TYPES, _multibase_decode, parse
+
+    if not isinstance(value, str) or not value.startswith("did:key:"):
+        raise PlcError("%s is not a did:key string: %r" % (where, value))
+    try:
+        _method, ident = parse(value)
+        prefix, _raw = _multibase_decode(ident)
+    except DIDError as exc:
+        raise PlcError("%s is not a syntactically valid did:key: %s" % (where, exc)) from None
+    if prefix not in KEY_TYPES:
+        return ("%s uses multicodec prefix %s, a key type this build does not derive"
+                % (where, prefix.hex()))
+    return None
+
+
+def _check_data_fields(operation, position):
+    """The four data fields' shapes; the specification's "should"s come back as advisories.
+
+    Must-violations raise. "Should"-violations are collected, because a SHOULD is not a
+    MUST and refusing on one is how a verifier starts rejecting logs a registry
+    accepted -- the mirror image of the false refusals rounds 73 and 74 fixed.
+    """
+    advisories = []
+    where = "operation %d" % position
+    kind = operation.get("type")
+    if kind == "plc_tombstone":
+        return advisories
+    if kind == "create":
+        handle = operation.get("handle")
+        if not isinstance(handle, str) or not handle:
+            raise PlcError("%s's handle is not a string" % where)
+        if "://" in handle:
+            raise PlcError("%s's handle %r carries a scheme; the legacy genesis stores a "
+                           "bare handle" % (where, handle))
+        service = operation.get("service")
+        if not isinstance(service, str) or not service:
+            raise PlcError("%s's service is not a string" % where)
+        if _SCHEME_RE.match(service) is None:
+            raise PlcError("%s's service %r is not a URL" % (where, service))
+        if not service.lower().startswith(("http://", "https://")):
+            advisories.append("%s's service %r is not http(s), which the atproto PDS "
+                              "entry is described as" % (where, service))
+        return advisories
+
+    methods = operation.get("verificationMethods")
+    if not isinstance(methods, dict):
+        raise PlcError("%s's verificationMethods is not a map of ids to did:key strings"
+                       % where)
+    for name, key in methods.items():
+        if not isinstance(name, str) or not name:
+            raise PlcError("%s's verificationMethods holds a non-string id %r" % (where, name))
+        note = _did_key_syntax(key, "%s's verificationMethods[%r]" % (where, name))
+        if note is not None:
+            advisories.append(note)
+        if "#" in name:
+            advisories.append("%s's verificationMethods id %r carries a '#', which the "
+                              "specification says is added when rendering" % (where, name))
+
+    aka = operation.get("alsoKnownAs")
+    if not isinstance(aka, list):
+        raise PlcError("%s's alsoKnownAs is not a list of URIs" % where)
+    for uri in aka:
+        if not isinstance(uri, str) or not uri:
+            raise PlcError("%s's alsoKnownAs holds a non-string entry %r" % (where, uri))
+        if _SCHEME_RE.match(uri) is None:
+            advisories.append("%s's alsoKnownAs entry %r has no scheme, so it is a string "
+                              "and not a URI" % (where, uri))
+
+    services = operation.get("services")
+    if not isinstance(services, dict):
+        raise PlcError("%s's services is not a map of ids to service objects" % where)
+    for name, entry in services.items():
+        if not isinstance(name, str) or not name:
+            raise PlcError("%s's services holds a non-string id %r" % (where, name))
+        if not isinstance(entry, dict):
+            raise PlcError("%s's services[%r] is not a map with 'type' and 'endpoint'"
+                           % (where, name))
+        for field in ("type", "endpoint"):
+            if not isinstance(entry.get(field), str) or not entry.get(field):
+                raise PlcError("%s's services[%r] has no %r string" % (where, name, field))
+        if not entry["endpoint"].lower().startswith(("http://", "https://")):
+            advisories.append("%s's services[%r] endpoint %r is not an http(s) URL"
+                              % (where, name, entry["endpoint"]))
+        if "#" in name:
+            advisories.append("%s's services id %r carries a '#', which the specification "
+                              "says is added when rendering" % (where, name))
+    return advisories
 
 
 def _verify_under(key_did, signature, digest):
@@ -496,15 +713,22 @@ def verify_log(did, operations, published_cids=None):
     * a tombstone is a legitimate last operation -- it clears the data and retires
       the DID -- and nothing may follow it;
     * an operation repeated in the log is not a chain;
-    * an operation over 7500 DAG-CBOR bytes is refused, as the specification says.
+    * an operation over 7500 DAG-CBOR bytes is refused, as the specification says;
+    * `verificationMethods` is a map of ids to syntactically valid `did:key` strings,
+      `alsoKnownAs` a list of URI strings, and `services` a map of ids to objects with
+      `type` and `endpoint` strings -- the types the specification names, refused when
+      they are not those types, and the specification's "should"s reported as
+      `advisories` rather than refused.
 
-    Not applied, and named in the result: the ordering rule among rotation keys
-    (first = highest authority) is a registry convention, and this walker accepts
-    any key in force; which of a legacy genesis's two keys may sign what is policy,
-    not bytes; and whether the log handed over is the whole log.
+    Not applied, and named in the result: the 72-hour clock in the recovery window (its
+    timestamps are registry metadata, not signed bytes -- see `rewrite_authority`, which
+    decides the index half and reports the clock as undecided); which of a legacy
+    genesis's two keys may sign what, policy rather than bytes; and whether the log
+    handed over is the whole log. Each step reports `signer_index`, so the ranking the
+    specification gives the list is visible rather than flattened away.
     """
     result = {"did": did, "state": "INVALID", "detail": "", "operations": 0, "steps": [],
-              "rotation_keys": None, "tombstoned": False,
+              "rotation_keys": None, "tombstoned": False, "advisories": [],
               "not_checked": list(SPEC["not_checked"])}
     if not isinstance(operations, list) or not operations:
         result["detail"] = "an operation log is a non-empty list"
@@ -515,11 +739,13 @@ def verify_log(did, operations, published_cids=None):
     seen_cids = set()
     tombstoned = False
     for index, operation in enumerate(operations):
-        step = {"position": index, "type": None, "cid": None, "signer": None}
+        step = {"position": index, "type": None, "cid": None, "signer": None,
+                "signer_index": None}
         try:
             if tombstoned:
                 raise PlcError("operation %d follows a tombstone; the log ends there" % index)
             kind_field = _check_shape(operation, index)
+            step["advisories"] = _check_data_fields(operation, index)
             if kind_field == "plc_tombstone" and index == 0:
                 raise PlcError("a log begins with a tombstone, which retires a DID that "
                                "must already exist")
@@ -545,9 +771,11 @@ def verify_log(did, operations, published_cids=None):
             if not isinstance(authority, list) or not authority:
                 raise PlcError("operation %d has no rotation key in force before it" % index)
             signer = None
-            for key in authority:
+            signer_rank = None
+            for rank, key in enumerate(authority):
                 if _verify_under(key, signature, digest):
                     signer = key
+                    signer_rank = rank
                     break
             if signer is None:
                 raise PlcError("operation %d's signature verifies under none of the %d keys in "
@@ -567,6 +795,9 @@ def verify_log(did, operations, published_cids=None):
                 state_keys = authority_keys(operation)
             step["type"] = kind
             step["signer"] = signer
+            # the rank is worth reporting: the specification ranks the list, and a caller
+            # asking "could a higher authority key rewrite this?" needs the position
+            step["signer_index"] = signer_rank
         except PlcError as exc:
             step["detail"] = str(exc)
             result["steps"].append(step)
@@ -580,6 +811,7 @@ def verify_log(did, operations, published_cids=None):
     result["operations"] = len(operations)
     result["rotation_keys"] = state_keys
     result["tombstoned"] = tombstoned
+    result["advisories"] = [note for step in result["steps"] for note in step["advisories"]]
     result["detail"] = ("a log of %d operations: genesis first, every prev link matched, every "
                         "signature verified under the keys in force at that point%s"
                         % (len(operations),
@@ -590,6 +822,9 @@ def verify_log(did, operations, published_cids=None):
         "each operation's CID is reproduced from its own bytes",
         "each signature is under a key that held authority before the operation",
         "rotation authority moved only through an operation whose rotationKeys changed",
+        "no operation in the log lists more than five rotation keys or the same key twice",
+        "each operation's verificationMethods, alsoKnownAs and services are the types the "
+        "specification names (did:key strings, URI strings, maps with type and endpoint)",
     ]
     if tombstoned:
         result["proven"].append("the log ends with a tombstone signed by a key in force before it")

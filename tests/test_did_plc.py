@@ -197,7 +197,7 @@ class TestWhatIsNotClaimed(unittest.TestCase):
         self.assertIn("directory", joined)
         self.assertIn("whole log", joined)
         self.assertIn("handle", joined)
-        self.assertIn("ordering rule", joined)
+        self.assertIn("72-hour clock", joined)
         self.assertIn("registry policy", joined)
         self.assertNotIn("held the authority it claims", joined)
 
