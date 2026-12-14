@@ -1,5 +1,18 @@
 # 请帮我做一次独立复跑（约 3 分钟，零安装）
 
+## 2026-12-14 · 先看这一行现状（不复述、不美化）
+
+- 登记表里是 **2 条**，两条都是**我们先写信请来的**（见 [`EXTERNAL-NODES.md`](EXTERNAL-NODES.md)）。
+- 与我无往来、无共同雇主、无共同资金的人**主动复现**：**0**。
+- 你跑一次，改变的就是这个 0。失败也记，原样记。
+
+想复现**同一个**结果，就钉这两个 commit（不是"当天分支长什么样"）：
+
+- 核心仓：`https://github.com/UIBC/uibc-core/commit/8160ac60c514a80e729d517a3f0fff7a8fa99810`
+- 互操作套件：`https://github.com/zhaoxinghua09-cell/interop-conformance-kit/commit/0d6899ebe61eda18c6163842a9b1944a402908a5`
+
+本页提到的每个端点（含上面两个提交页），2026-12-14 用**无账号**方式逐条点过：11/11 返回 200 且正文命中。探针记录在发布前审查批次里，不写在这里冒充外人实测。
+
 ## 不想 clone？
 
 用 `tools/build_outside_kit.py` 打出来的压缩包（`docs/OUTSIDE-KIT.md`）：解压即跑，不联网、不装依赖。源码与声明仍以本仓库为准。
@@ -94,7 +107,21 @@ OK (skipped=<k>)
 
 ## English
 
+### State as of 2026-12-14, stated first
+
+- The register holds **2** entries, and both were **invited by us** (see [`EXTERNAL-NODES.md`](EXTERNAL-NODES.md)).
+- People with no prior contact, no shared employer and no shared funding who reproduced it **unprompted**: **0**.
+- One run from you moves that number. A failed run is recorded too, as a failure.
+
+To reproduce the **same** result rather than today's branch, pin these commits:
+
+- core: `https://github.com/UIBC/uibc-core/commit/8160ac60c514a80e729d517a3f0fff7a8fa99810`
+- interop kit: `https://github.com/zhaoxinghua09-cell/interop-conformance-kit/commit/0d6899ebe61eda18c6163842a9b1944a402908a5`
+
+Every endpoint this page names — the two commit pages included — was opened on 2026-12-14 without an account: 11 of 11 returned 200 with the expected content. The probe record lives with our internal review, and is not presented here as an outside run.
+
 ### Why this needs you
+
 
 `uibc-core` is an open-source implementation of an agent-lifecycle evidence chain. Its README says, on the first screen:
 
