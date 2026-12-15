@@ -5,7 +5,7 @@
     "docs/ECOSYSTEM.md": "168515242532c2d900b3ea78a7a1091f01505490113f9893da90a2c1fc7a2354",
     "docs/EVIDENCE-INDEX.md": "702cbc9b4f1fe1f2830b2db3f26de7c2c7fb7c87dcb1a123769b732ad7e612ff",
     "docs/I18N-DRIFT.md": "4e96c94e8b51971c6cd79a37b2e50a8a81c03df57e2080761a61540d486e1f31",
-    "docs/MOATS-AND-STAGES.md": "8ea0e6f831e95d7169e8b5f466830590ed4fbffa12fefde45bc6262cb93553e0",
+    "docs/MOATS-AND-STAGES.md": "f26b4681949788391a9b5f9330e5e7deb241bec2345a9cd216662e64f1e39fc1",
     "docs/OBSERVABILITY.md": "ae67598a217872f422479c2f8c57f003f44cad155723b94da70a1d3da9d58292",
     "docs/PORTABILITY.md": "3100b9985eee9380ef5eec821b0e781e59f7c620fe836043cc08affbc240b190",
     "docs/bundle-tamper.json": "2b8c00f8e32c80d73fc14465d1a5ecebb9aba89d2e69a517103a288d30864aa8",
@@ -15,7 +15,7 @@
     "governance/export-bundle.json": "784af2a21545009973299ffed01b03dd0e2dac3f547b62c08d4b89877306dd25",
     "governance/observability-report.json": "eda1e43649504311470fb471a451275768ce4ea02b2dde8c1d72ad12cdfe73fc",
     "governance/portability-report.json": "f99ac08e86e621cf023dc8a685d98d8b064f68fce0b6f34ab2baa9b920d09796",
-    "governance/transparency-log.json": "1758e522ea58faebe34407a7489b8d6b548510bb9d5bb4193ceb7f18c038a350",
+    "governance/transparency-log.json": "155c58046224368f8b48b316ffffb343f2a9004b9c5e109c10fefe11bd9202b5",
     "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4"
   },
   "converged": true,
