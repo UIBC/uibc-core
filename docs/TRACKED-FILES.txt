@@ -1367,6 +1367,7 @@ docs/READOUT.md
 docs/REASON-COVERAGE.md
 docs/REASON-LOCATOR.md
 docs/RECEIPT-FORMAT.md
+docs/RECORD-CONTRACT-BENCHMARK.md
 docs/REFS-DIRECT.md
 docs/REFUSED-FLAG-RECONCILE.md
 docs/REGISTRY-CENSUS.json
@@ -2067,6 +2068,15 @@ fixtures/migrated.uibc/identity.json
 fixtures/migrated.uibc/lifecycle.json
 fixtures/migrated.uibc/manifest.json
 fixtures/migrated.uibc/signatures/seal.json
+fixtures/rec734/README.md
+fixtures/rec734/check-failed.json
+fixtures/rec734/check-not-run.json
+fixtures/rec734/clean-proceed.json
+fixtures/rec734/expected.json
+fixtures/rec734/human-correction-original.json
+fixtures/rec734/human-correction-v2.json
+fixtures/rec734/negative-control-scope-drop.json
+fixtures/rec734/stale-evidence.json
 fixtures/reordered.uibc/evidence/files/action-log.txt
 fixtures/reordered.uibc/evidence/files/run-summary.txt
 fixtures/reordered.uibc/evidence/index.json
@@ -2211,6 +2221,7 @@ robots.txt
 sbom.spdx.json
 schema.jsonld
 schemas/case-record.schema.json
+schemas/recommendation-record.schema.json
 schemas/verification-result.schema.json
 server.json
 sitemap.xml
@@ -2615,6 +2626,7 @@ tests/test_readout.py
 tests/test_realrun_dependencies.py
 tests/test_reason_coverage.py
 tests/test_reason_locator.py
+tests/test_rec734_fixtures.py
 tests/test_receipt_node_parity.py
 tests/test_receipt_view.py
 tests/test_recheck.py
@@ -3102,6 +3114,7 @@ tools/push_safe.py
 tools/quick_report.py
 tools/quote_audit.py
 tools/read_bundle.py
+tools/rec734_check.py
 tools/recheck.py
 tools/redteam_robustness.py
 tools/redteam_scale.py
