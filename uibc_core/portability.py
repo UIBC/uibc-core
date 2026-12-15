@@ -306,7 +306,7 @@ SUBSTITUTION_REQUIREMENTS = {
 COMPONENT_EVIDENCE = {
     "UIBC-Core": {
         "present": True,
-        "io_spec": "docs/API-SCOPE.md", "data_format": "schemas",
+        "io_spec": "docs/api-scope.md", "data_format": "schemas",
         "api": "docs/api-scope.md", "compatibility": "docs/COMPATIBILITY.md",
         "conformance_tests": "conformance", "migration_method": "docs/MIGRATION-RESULTS.md"},
     "AITB": {
