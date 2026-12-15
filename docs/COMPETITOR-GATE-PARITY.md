@@ -1,6 +1,6 @@
 # 竞品门禁对照：外人能在仓库里复跑什么
 
-审计日期 2026-12-10（这一天重新取 tarball、重新计分；日期由 `--refresh` 盖章，`--check` 拒绝早于计分器最后改动日的日期）。41 个 DID 解析/驱动/工具仓库，全部按 **固定 commit** 取 tarball，
+审计日期 2026-12-16（这一天重新取 tarball、重新计分；日期由 `--refresh` 盖章，`--check` 拒绝早于计分器最后改动日的日期）。41 个 DID 解析/驱动/工具仓库，全部按 **固定 commit** 取 tarball，
 记录 tarball 的 sha256，用同一组正则计数，分数由原始计数机械重算（`tools/competitor_gate_parity.py --check`）。
 本表量的是**仓库内可被外人复跑的证据**，不是团队能力：计数为 0 只说明"在其源码文本里检索不到"，不说明"他们没做过"。
 
@@ -37,7 +37,7 @@
 | `hyperledger/indy-vdr` | 254 | 54 | 174 | 1 | 0 | 1 | 1 | 0 | 3 |
 | `ontio/ontology-did` | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `sphereon-opensource/ssi-sdk` | 1448 | 260 | 3678 | 1 | 0 | 1 | 1 | 1 | 4 |
-| `spruceid/didkit` | 132 | 10 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `spruceid/didkit` | 135 | 10 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `spruceid/ssi` | 448 | 59 | 424 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `transmute-industries/sidetree.js` | 500 | 82 | 101 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `uport-project/ethr-did` | 17 | 4 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |

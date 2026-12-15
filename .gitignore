@@ -29,6 +29,7 @@ logs*.zip
 *.egg-info/
 examples/sample-owner.key
 tools/out/_mc/
+tools/out/parity-cache/
 
 # measurement scratch: re-measure clones live here, never in the tree
 /work/
