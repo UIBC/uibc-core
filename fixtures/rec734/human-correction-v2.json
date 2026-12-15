@@ -1,0 +1,35 @@
+{
+  "format": "uibc-rec734-record/1",
+  "record_id": "rec-v2-001",
+  "created_at": "2026-12-15T11:55:00Z",
+  "subject": {"name": "pump-3", "version": "rev-B"},
+  "window": {"decision_at": "2026-12-15T11:55:00Z", "evidence_max_age_seconds": 3600},
+  "readings": [
+    {"reading_id": "r2", "observed_at": "2026-12-15T11:52:00Z", "source": "operator log", "kind": "human-note"}
+  ],
+  "checks": [
+    {
+      "check_id": "c1",
+      "title": "inlet pressure within band",
+      "scope": "pump-3 inlet pressure sample; re-judged after the human correction",
+      "status": "ran",
+      "result": "INCONCLUSIVE",
+      "observed_at": "2026-12-15T11:52:00Z",
+      "detail": "The 11:30 sample was taken after a valve swap; the inlet band cannot be judged from it until a fresh sample is recorded."
+    }
+  ],
+  "correction": {
+    "correction_of": "rec-orig-001",
+    "reason": "Operator noted the 11:30 sample followed a valve swap; the original PASS reading is superseded, not erased.",
+    "recorded_at": "2026-12-15T11:55:00Z",
+    "actor": "human"
+  },
+  "verdict": {
+    "decision": "INCONCLUSIVE",
+    "scope": "inlet pressure pending a fresh post-swap sample; the original record stays readable",
+    "coverage": "subset",
+    "scope_basis": ["c1"],
+    "general_approval": false,
+    "notes": "Append-only correction: a new record references the original id. The next run disagrees with the first pass on the record, and that disagreement is itself recorded."
+  }
+}

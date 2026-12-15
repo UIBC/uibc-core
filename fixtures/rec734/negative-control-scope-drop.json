@@ -1,0 +1,29 @@
+{
+  "format": "uibc-rec734-record/1",
+  "record_id": "rec-negctl-001",
+  "created_at": "2026-12-15T12:00:00Z",
+  "subject": {"name": "pump-3", "version": "rev-B"},
+  "window": {"decision_at": "2026-12-15T12:00:00Z", "evidence_max_age_seconds": 3600},
+  "readings": [
+    {"reading_id": "r1", "observed_at": "2026-12-15T11:30:00Z", "source": "sensor-inlet-1", "kind": "sensor"}
+  ],
+  "checks": [
+    {
+      "check_id": "c1",
+      "title": "inlet pressure within band",
+      "scope": "pump-3 inlet pressure sample at 11:30 only",
+      "status": "ran",
+      "result": "PASS",
+      "observed_at": "2026-12-15T11:30:00Z",
+      "detail": "One narrow inlet sample passed"
+    }
+  ],
+  "verdict": {
+    "decision": "PROCEED",
+    "scope": "whole pump-3 assembly approved for return to service",
+    "coverage": "subset",
+    "scope_basis": ["c1"],
+    "general_approval": true,
+    "notes": "NEGATIVE CONTROL: a single narrow check is lifted to general approval. The checker must refuse this record and flag the scope drop; it must not pass it as a general approval."
+  }
+}

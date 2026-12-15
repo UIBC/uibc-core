@@ -1,0 +1,36 @@
+{
+  "bundle": "fixtures/rec734",
+  "schema": "schemas/recommendation-record.schema.json",
+  "replay": "python tools/rec734_check.py",
+  "cases": {
+    "clean-proceed": {
+      "file": "clean-proceed.json",
+      "expected": {"decision": "PROCEED", "general_approval": false, "flags": []}
+    },
+    "stale-evidence": {
+      "file": "stale-evidence.json",
+      "expected": {"decision": "HOLD", "general_approval": false, "flags": ["stale_evidence"]}
+    },
+    "check-not-run": {
+      "file": "check-not-run.json",
+      "expected": {"decision": "INCONCLUSIVE", "general_approval": false, "flags": ["check_not_run"]}
+    },
+    "check-failed": {
+      "file": "check-failed.json",
+      "expected": {"decision": "REFUSE", "general_approval": false, "flags": ["check_failed"]}
+    },
+    "human-correction-original": {
+      "file": "human-correction-original.json",
+      "expected": {"decision": "PROCEED", "general_approval": false, "flags": []}
+    },
+    "human-correction-v2": {
+      "file": "human-correction-v2.json",
+      "corrects": "human-correction-original.json",
+      "expected": {"decision": "INCONCLUSIVE", "general_approval": false, "flags": []}
+    },
+    "negative-control-scope-drop": {
+      "file": "negative-control-scope-drop.json",
+      "expected": {"decision": "PROCEED", "general_approval": false, "flags": ["general_approval_overclaim", "narrow_check_read_as_general", "scope_drop"]}
+    }
+  }
+}

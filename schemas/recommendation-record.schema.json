@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zhaoxinghua09-cell/uibc-core/schemas/recommendation-record.schema.json",
+  "title": "UIBC maintenance recommendation evidence record",
+  "description": "One maintenance recommendation with its evidence readings, per-check outcomes, and a verdict whose scope travels with the decision. This is the record-contract surface proposed in AssetOpsBench issue #734: a second run on the same bytes must reproduce the same verdict; a human correction is appended as a new record that references the original, and the original is never rewritten. A verdict here is a scoped reading of what was checked - it is not a statement of operational readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "record_id", "created_at", "subject", "window", "readings", "checks", "verdict"],
+  "properties": {
+    "format": {"const": "uibc-rec734-record/1"},
+    "record_id": {"type": "string", "minLength": 1, "description": "Stable identifier for this record. A correction record repeats its own new id and references the original through `correction.correction_of`."},
+    "created_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_at", "evidence_max_age_seconds"],
+      "properties": {
+        "decision_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "evidence_max_age_seconds": {"type": "integer", "minimum": 1, "description": "A reading older than this relative to `decision_at` is stale for this record and cannot support a PROCEED verdict."}
+      }
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reading_id", "observed_at", "source", "kind"],
+        "properties": {
+          "reading_id": {"type": "string", "minLength": 1},
+          "observed_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+          "source": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["sensor", "snapshot", "human-note", "record"]},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "title", "scope", "status", "result"],
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "scope": {"type": "string", "minLength": 1, "description": "The boundary of what this check actually covers. Narrow scope is stated here; it must not be widened at the verdict level."},
+          "status": {"enum": ["ran", "not_run", "skipped", "failed", "error"], "description": "ran = executed; not_run = never executed; skipped = deliberately out of scope for this record; failed = executed and did not pass; error = the check could not read its input. not_run, skipped and error are distinct from failed and must not be reported as a pass."},
+          "result": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "ERROR", "NOT_RUN"]},
+          "observed_at": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "scope", "coverage", "scope_basis", "general_approval"],
+      "properties": {
+        "decision": {"enum": ["PROCEED", "HOLD", "REFUSE", "INCONCLUSIVE"], "description": "PROCEED only when every basis check ran and passed on fresh evidence; HOLD for a time-bound or incomplete picture; REFUSE for a failed check or an unusable input; INCONCLUSIVE when the record cannot yet reach either side."},
+        "scope": {"type": "string", "minLength": 1, "description": "What the decision covers. Must stay inside the union of the basis checks' scopes; quoting a bare decision without this scope is a misquote."},
+        "coverage": {"enum": ["whole_subject", "subset"], "description": "Whether the basis covers the whole subject or only a subset. A subset check can support a scoped PROCEED but never general approval."},
+        "scope_basis": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "description": "Check ids the decision rests on. Every listed id must exist in `checks`."},
+        "general_approval": {"type": "boolean", "description": "True only when coverage is whole_subject and every basis check ran, passed, and rests on fresh evidence. A single narrow check must not set this true."},
+        "notes": {"type": "string"}
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correction_of", "reason", "recorded_at", "actor"],
+      "properties": {
+        "correction_of": {"type": "string", "minLength": 1, "description": "record_id of the record this one corrects. The original record is preserved byte-for-byte; this record is appended, not an edit."},
+        "reason": {"type": "string", "minLength": 1},
+        "recorded_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "actor": {"enum": ["human", "agent"]}
+      }
+    },
+    "record_digest": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$", "description": "SHA-256 over the JCS canonical bytes of this record, excluding this field. Recomputed by the checker; absent on input is allowed."}
+  },
+  "$comment": "Cross-field rules the schema subset cannot express: (1) every `scope_basis` id resolves to a check; (2) a stale reading (observed_at older than decision_at minus evidence_max_age_seconds) rules out PROCEED; (3) a check with status not_run/skipped/error must carry result NOT_RUN/INCONCLUSIVE/ERROR respectively and cannot support PROCEED or general_approval; (4) a failed check rules out PROCEED and general_approval, and the failing check id must appear in the verdict reason trail; (5) general_approval=true requires all basis checks ran/PASS on fresh evidence and a scope covering the whole subject; (6) a correction record references an existing original whose bytes are unchanged; (7) replaying the same bytes reproduces the same decision, basis and flags."
+}

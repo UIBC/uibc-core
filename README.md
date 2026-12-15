@@ -457,6 +457,10 @@ python independent_verifier/cross_check.py  # 独立第二实现交叉核验（7
 ```
 fixtures-v041/   current. v0.4.1 Ed25519 packages, three pinning modes, RESULTS.json.
                  This is the set the one-command reproducer compares against.
+fixtures/rec734/ maintenance recommendation evidence records: four failure modes
+                 (stale evidence, not-run check, failed check, append-only correction)
+                 plus the scope-drop negative control; replay with
+                 `python tools/rec734_check.py`. See fixtures/rec734/README.md.
 fixtures/        archive. v0.3.0 HMAC-era packages, kept byte-identical as a record.
 ```
 

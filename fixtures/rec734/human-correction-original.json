@@ -1,0 +1,29 @@
+{
+  "format": "uibc-rec734-record/1",
+  "record_id": "rec-orig-001",
+  "created_at": "2026-12-15T11:40:00Z",
+  "subject": {"name": "pump-3", "version": "rev-B"},
+  "window": {"decision_at": "2026-12-15T11:40:00Z", "evidence_max_age_seconds": 3600},
+  "readings": [
+    {"reading_id": "r1", "observed_at": "2026-12-15T11:30:00Z", "source": "sensor-inlet-1", "kind": "sensor"}
+  ],
+  "checks": [
+    {
+      "check_id": "c1",
+      "title": "inlet pressure within band",
+      "scope": "pump-3 inlet pressure sample at 11:30",
+      "status": "ran",
+      "result": "PASS",
+      "observed_at": "2026-12-15T11:30:00Z",
+      "detail": "1.8 MPa within band, as recorded by the first pass"
+    }
+  ],
+  "verdict": {
+    "decision": "PROCEED",
+    "scope": "inlet pressure sample at 11:30, first pass",
+    "coverage": "subset",
+    "scope_basis": ["c1"],
+    "general_approval": false,
+    "notes": "Original record. Preserved byte-for-byte; the later correction is appended as rec-v2-001 and never edits this file."
+  }
+}

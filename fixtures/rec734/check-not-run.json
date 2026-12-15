@@ -1,0 +1,29 @@
+{
+  "format": "uibc-rec734-record/1",
+  "record_id": "rec-notrun-001",
+  "created_at": "2026-12-15T12:00:00Z",
+  "subject": {"name": "pump-3", "version": "rev-B"},
+  "window": {"decision_at": "2026-12-15T12:00:00Z", "evidence_max_age_seconds": 3600},
+  "readings": [
+    {"reading_id": "r1", "observed_at": "2026-12-15T11:30:00Z", "source": "sensor-inlet-1", "kind": "sensor"}
+  ],
+  "checks": [
+    {
+      "check_id": "c1",
+      "title": "seal integrity hold-down torque",
+      "scope": "pump-3 casing seal fasteners",
+      "status": "not_run",
+      "result": "NOT_RUN",
+      "observed_at": null,
+      "detail": "Scheduled for the 12:00 round but the technician did not execute it; no reading exists."
+    }
+  ],
+  "verdict": {
+    "decision": "INCONCLUSIVE",
+    "scope": "seal integrity was never checked; this record says nothing about the seal",
+    "coverage": "subset",
+    "scope_basis": ["c1"],
+    "general_approval": false,
+    "notes": "A check that never ran must not be reported as a pass, nor folded together with a check that ran and failed."
+  }
+}
