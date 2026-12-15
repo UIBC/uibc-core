@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-15T11:07:52Z",
- "tree_sha256": "02ced9a808ca4f87053b742b495498225b016b0c881c17070269a3eaf3388896",
+ "generated_at": "2026-12-15T13:18:12Z",
+ "tree_sha256": "ec987aff55e965334e646c0f526279ac8c7879080b38551284664b9b23a834c1",
  "files_hashed": 3376,
- "content_sha256": "86ff86023435733924bf1bc79240f230900aa377b95d54081c1c783b6e8e7953",
+ "content_sha256": "30933c7fa3b4c754f18530978b8b36a26ae0595cd6df073b7a81f84a56df4d2e",
  "content_files": 3376,
- "content_lf_sha256": "c6b193d97e42c4aa696ed22edda0aff8439ebe7cb627f3b17787efe54be4998c",
+ "content_lf_sha256": "3d5c286f389257a86fd1b009eb1315a2afc3fa249c5954511718181991c4f0db",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "c6fd35cc75b73aa63259908cf63c595caacd72fdc65de22cc627a6182e36a35f",
+  "sha256": "a8a27464f871821ed83fb51748675e16b4fb3fbcf15d62f6d7bbe752b5857d57",
   "entries": 3376
  },
  "files_manifest_lf": {
@@ -1380,7 +1380,7 @@
   "docs/REASON-COVERAGE.md": "0d3e87a97374cac9c19660999b4c0d757d6a8b6d7c484aca5e5d4296d58d7c65",
   "docs/REASON-LOCATOR.md": "c53aee2a091e94a037a97cbbf18d6a9fc57fc92305a605ff0c306802a8f47000",
   "docs/RECEIPT-FORMAT.md": "8f770a5b403bd8175b20f04a916518d79824133131a92279a6bb71b488f1baad",
-  "docs/RECORD-CONTRACT-BENCHMARK.md": "9eed91817d9c0108d3ae4562ca5493d4d96f56254a64c16a8f3ea5d0db472b3f",
+  "docs/RECORD-CONTRACT-BENCHMARK.md": "271a086c5e03b36dd6fedd3f11ccf91b1616e970d26124e415ec6c1e049f7493",
   "docs/REFS-DIRECT.md": "25baa162622cb32d7fc82caccbb54273d3d1d2b159e08713a0fea543cce89c97",
   "docs/REFUSED-FLAG-RECONCILE.md": "b58b53aeceeafdcf032b52430f80d3578e1ef441dfd95ae5bb05ab02b13bc276",
   "docs/REGISTRY-CENSUS.json": "9e54594963b1b35ddc5c1a1b4b0418432f67366844b6ff21fc70ea14ee951612",
@@ -2902,7 +2902,7 @@
   "tools/check_branch_policy.py": "436c037ec4bb16e4a31034023cacef44b14cfd3399f96064ea8a2cbeccf8df9a",
   "tools/check_channel.py": "b9dac2b301b9a649ae8f645258f2067970317360401ad7f685bd6b43542ae33a",
   "tools/check_citation_scope.py": "18614ec3bc2a1891083179a3236504021bcdfb34c4caf842b5d517833dbafe4b",
-  "tools/check_citations.py": "411ae099ed43d83efd39620f65c803f7b5ea12b6d97a7c23addcd4e1704b9e6c",
+  "tools/check_citations.py": "9484c56ed18b0a40bee7c29e0d0b39c3a18772e055d04dc010e429a75a29270d",
   "tools/check_combinations.py": "5dac0e03e57fd425671d74695754f4b9fb4c721b1ada95e26b8b7b3841959fd5",
   "tools/check_competitor_vectors.py": "3179cedd8f3715bdf183eb51b5b42c0b4a642f677cbe51ed90dc41296a08de73",
   "tools/check_competitors.py": "7a0aff1661435e186605d9a9792f3ae889531cc81c1fad2f96bf166094dd200a",
@@ -3051,7 +3051,7 @@
   "tools/out/anchor_open-tsa.tsr": "ecb6a2961b8341108935c9e4818ab93ccf74533da2c23e514e700418ad134f95",
   "tools/out/anchor_open-tsa_ca.pem": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "tools/out/cal_date_probe.json": "a72d8fa6eebafa6cc87f860db144848281b97261111bc38a709ef5cafd3dff5a",
-  "tools/out/citations_result.json": "0a2a8f8174c50107a127472fa5dd8021194356e9f25ee44037d188be42ce296f",
+  "tools/out/citations_result.json": "7f02e193b8743251b9cfd9fa5c8ba6dfa84a4825ba275c2341303fec7e658ebb",
   "tools/out/composition_result.json": "8a81550ce4c4080f39bf346cdf2bf257f319dbeb80fd2e1cdbb6e580cf35bc51",
   "tools/out/cose_sign1_result.json": "78ce96a2081945b17e371ee582fa20642f217588eeecfe95dd5eaafb464dfa61",
   "tools/out/coverage_latency.json": "9510c0d4d0547ce8990293e8fbc754de259b5047dad2a89e373fdc918642efbc",
@@ -3500,9 +3500,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 3.5,
+   "seconds": 3.2,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 2.04s"
+   "tail": "45 passed in 1.86s"
   }
  ],
  "ok": true
