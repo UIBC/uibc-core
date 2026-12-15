@@ -15,7 +15,7 @@
     "governance/export-bundle.json": "eb51af830537d91cee334b6c45d5107fdbff1d46c11316a863091b02235f057a",
     "governance/observability-report.json": "b2e15c70005e98968304f999c1441499f29c67294dbeb8ec3777fa477996a8ce",
     "governance/portability-report.json": "3ca0c7c0aa06ece1479f284bd326a8ed864ff31ddef43516182afd0d360a1ef6",
-    "governance/transparency-log.json": "39925744ff8f15e7924f37b669ea20f8f0c079600178aba663be8c812365ffa4",
+    "governance/transparency-log.json": "5ccafe00453356ca00c06d844c1b4f72a4b0998e7fb429429aca82baae1bc763",
     "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4"
   },
   "converged": true,

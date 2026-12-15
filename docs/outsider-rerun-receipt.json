@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-15T08:24:06Z",
- "tree_sha256": "3615c657137e4a4264a7ab5fa67f62a048c5a566a33214a97a681e3ac6cccee4",
+ "generated_at": "2026-12-15T11:07:52Z",
+ "tree_sha256": "02ced9a808ca4f87053b742b495498225b016b0c881c17070269a3eaf3388896",
  "files_hashed": 3376,
- "content_sha256": "16cb9aa16ce4531eabd55569e3af8dce0f50cfe04a29bb16b4693ea4bf5c8851",
+ "content_sha256": "86ff86023435733924bf1bc79240f230900aa377b95d54081c1c783b6e8e7953",
  "content_files": 3376,
- "content_lf_sha256": "07c3c40a85d511ecac679b189bd4e63a665d40d57ef649666b8f82f798f38137",
+ "content_lf_sha256": "c6b193d97e42c4aa696ed22edda0aff8439ebe7cb627f3b17787efe54be4998c",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "fdc2b5dc952ff9065a075f40f8d49cecbcfc19a8d83345b5b2786c155c3cc8b5",
+  "sha256": "c6fd35cc75b73aa63259908cf63c595caacd72fdc65de22cc627a6182e36a35f",
   "entries": 3376
  },
  "files_manifest_lf": {
@@ -1175,7 +1175,7 @@
   "docs/COMPETITOR-EVIDENCE-LINES.md": "88ab30f5e61921a17d3955e25a6e13b4f9f5c3cd58685382455303cf967cdf93",
   "docs/COMPETITOR-EVIDENCE.md": "483f66014e26a0a9f150951dd89c371ddeaeb9f17917d7a9f5f3823fc1465c0c",
   "docs/COMPETITOR-FACTS.json": "bdfe4337070c681e17ab1fcfd7e3b1011a4dd1e79d50ab87a72ead2c99207ffe",
-  "docs/COMPETITOR-GATE-PARITY.md": "a080a3bc7dc21c21b528971be1889f8f6ba22e514dacc07a49e7fd9ed11e65ba",
+  "docs/COMPETITOR-GATE-PARITY.md": "2f8b6cd74c1293c6ebeec7950b5ed664a88c085e858052a9f0e76dcfee044721",
   "docs/COMPETITOR-GATE-PARITY.svg": "941209769e92d920bbf7812e45a9967b6d84a07d58f91cfc4dcbf2721e263982",
   "docs/COMPETITOR-REALRUN.md": "67117f90d04bdc83561fe5f260a13c6e97a3316bc46d392d311e85da2a6d782b",
   "docs/COMPETITORS.json": "bbc4df86a393aafb462769d2d28052e08e958e9de5a0c4647b0b37d722a4bdb3",
@@ -1505,7 +1505,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "f3d6001334ee4e72c2ac6ef75e9b26d0ddded434abdde7b68b241c2573099552",
-  "docs/competitor-parity.json": "28aa1003cd9efc1a8518b55e7b57013b54346f5dd46e63b2863d94e474059e54",
+  "docs/competitor-parity.json": "8882a6a987edb31c269785702d1e0028540ab487e98c9326f467ebabc892964e",
   "docs/competitor-realrun.json": "89c3138d7284c50a4165be36ed4f850ca93f72cbde5d2dd2bc2f7dd61cdf4e56",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -2163,12 +2163,12 @@
   "governance/published-identities.json": "c1ac22f49667608755eb921bb56cb4b0efbc625d6383d72f82cfbc45f8dfad1f",
   "governance/releases.json": "053755f58eb2409adb269f682d9a38d98b1fb93691d0231e3c126ac7851e4a1b",
   "governance/reproductions.json": "8f6c42840ca5acdf733eef5902e4434a863a1425a85652865ccd325731d8a6f0",
-  "governance/reseal-run.json": "66d8d1e1ffb682c8871bc2337c81a8ec5836362ab833774d438d716e0964d5e7",
+  "governance/reseal-run.json": "63932997f11a352f2866ea5d8cbbe6f419321599458d92e577d5af8dc5cfae48",
   "governance/standards.json": "b71d89403e8e3b8f5f44ac2fb785b82ce47fb84fe76cebab2d9b05e3f8672e71",
   "governance/supply-report.json": "49f751a633e0b6ff7750875eb00f60f1be51c36e773b19ee820161f7fc8771d9",
   "governance/tasks.json": "1b2e94f569abffa7da3da716532c9f44f07f18064102f5e944a4e7d2a9ac6644",
   "governance/test-assets.json": "38a3e5d7ca3683f9552e14befb277cd67ce3ad78f0f2dbc866c81fdf4bb04350",
-  "governance/transparency-log.json": "39925744ff8f15e7924f37b669ea20f8f0c079600178aba663be8c812365ffa4",
+  "governance/transparency-log.json": "5ccafe00453356ca00c06d844c1b4f72a4b0998e7fb429429aca82baae1bc763",
   "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4",
   "governance/trials.json": "d0ba4fec487d845a78cf011c50d81a5c08b0e7d5cc2178ed47785e9313cf41ca",
   "governance/verifier-network-report.json": "b2e0388f4db24f08759df1b12c95ac9ca086476d255f5bae2da6cd5facd243e8",
@@ -3423,18 +3423,27 @@
   "user_site": "off",
   "pythonpath": "",
   "distributions": [
+   "GitPython==3.2.1",
+   "PySocks==1.7.1",
    "Pygments==2.21.0",
    "asn1crypto==1.5.1",
    "cffi==2.1.1",
    "cryptography==51.0.1",
+   "gitdb==4.0.12",
    "iniconfig==2.3.1",
+   "opentimestamps-client==0.8.0",
+   "opentimestamps==0.5.0",
    "packaging==26.4",
+   "platformdirs==4.15.1",
    "pluggy==1.7.0",
    "pycparser==3.12",
+   "pycryptodomex==3.24.2",
    "pytest==9.2.0",
-   "securesystemslib==1.6.0"
+   "python-bitcoinlib==0.12.2",
+   "securesystemslib==1.6.0",
+   "smmap==5.0.3"
   ],
-  "distributions_sha256": "4e865fc911db39a5bf84e5800393d404f8fc63e7058264eafd2617b780451de7",
+  "distributions_sha256": "8aa26297f31328bb34b9fe9c21116a166e626d247b8d0b76002360bf1eba1546",
   "note": "no tokens, no cloud credentials, nothing from the author's shell; the hash seed and the user site directory are pinned so that another machine's state cannot decide the outcome"
  },
  "steps": [
@@ -3463,7 +3472,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3491,9 +3500,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 3.1,
+   "seconds": 3.5,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 1.84s"
+   "tail": "45 passed in 2.04s"
   }
  ],
  "ok": true
