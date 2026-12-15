@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-15T13:18:12Z",
- "tree_sha256": "ec987aff55e965334e646c0f526279ac8c7879080b38551284664b9b23a834c1",
+ "generated_at": "2026-12-15T13:32:03Z",
+ "tree_sha256": "b1a7aa4ef2095e85465b3b19ea6251d26cc459bee75559ef8dd0b1d0aa820a2f",
  "files_hashed": 3376,
- "content_sha256": "30933c7fa3b4c754f18530978b8b36a26ae0595cd6df073b7a81f84a56df4d2e",
+ "content_sha256": "1abef035b7b23339b101fbcb2db6bd22e12a8a272bb6a656e4ac39d8124dd047",
  "content_files": 3376,
- "content_lf_sha256": "3d5c286f389257a86fd1b009eb1315a2afc3fa249c5954511718181991c4f0db",
+ "content_lf_sha256": "c62cd646e92bd0cfe2c134073a2dfbbab73e339cac42ea3c64c1403c538b9c4d",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "a8a27464f871821ed83fb51748675e16b4fb3fbcf15d62f6d7bbe752b5857d57",
+  "sha256": "bca0c1cb87b36eaec8d98aa20d0e2b80735ba7a82f8f8f00d039420dc78bbc3d",
   "entries": 3376
  },
  "files_manifest_lf": {
@@ -2163,7 +2163,7 @@
   "governance/published-identities.json": "c1ac22f49667608755eb921bb56cb4b0efbc625d6383d72f82cfbc45f8dfad1f",
   "governance/releases.json": "053755f58eb2409adb269f682d9a38d98b1fb93691d0231e3c126ac7851e4a1b",
   "governance/reproductions.json": "8f6c42840ca5acdf733eef5902e4434a863a1425a85652865ccd325731d8a6f0",
-  "governance/reseal-run.json": "63932997f11a352f2866ea5d8cbbe6f419321599458d92e577d5af8dc5cfae48",
+  "governance/reseal-run.json": "1d2d759b90d591a52cc95923d174d6b7ada721a8871c5c0dfe84916b13c96b80",
   "governance/standards.json": "b71d89403e8e3b8f5f44ac2fb785b82ce47fb84fe76cebab2d9b05e3f8672e71",
   "governance/supply-report.json": "49f751a633e0b6ff7750875eb00f60f1be51c36e773b19ee820161f7fc8771d9",
   "governance/tasks.json": "1b2e94f569abffa7da3da716532c9f44f07f18064102f5e944a4e7d2a9ac6644",
@@ -3500,9 +3500,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 3.2,
+   "seconds": 3.3,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 1.86s"
+   "tail": "45 passed in 1.90s"
   }
  ],
  "ok": true
