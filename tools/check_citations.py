@@ -69,6 +69,10 @@ URLS = [
     ("ISO/IEC 24970 标准页", "https://www.iso.org/standard/88723.html"),
     ("IMDRF PCCP N90", "https://www.imdrf.org/sites/default/files/2026-08/IMDRF%20SaMD%20WG%20N90%20FINAL%20Essential%20Principles%20and%20Content%20PCCPs.pdf"),
     ("AER-1 公开语料", "https://zambo.dev/aer1/corpus.json"),
+    ("in-toto Statement v1", "https://raw.githubusercontent.com/in-toto/attestation/main/spec/v1/statement.md"),
+    ("in-toto ResourceDescriptor", "https://raw.githubusercontent.com/in-toto/attestation/main/spec/v1/resource_descriptor.md"),
+    ("in-toto Predicate layer", "https://raw.githubusercontent.com/in-toto/attestation/main/spec/v1/predicate.md"),
+    ("SLSA Provenance v1", "https://slsa.dev/spec/v1.0/provenance"),
 ]
 
 
