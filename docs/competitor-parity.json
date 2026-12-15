@@ -1,5 +1,5 @@
 {
- "audited_at": "2026-12-16",
+ "audited_at": "2026-12-15",
  "method": {
   "fetcher": "codeload tar.gz at pinned commit, sha256 of the tarball recorded",
   "patterns": {
@@ -2515,5 +2515,5 @@
   "honest": 1,
   "ceiling": 5
  },
- "measured_at": "2026-12-15T18:00:06Z"
+ "measured_at": "2026-12-15T23:06:55Z"
 }
