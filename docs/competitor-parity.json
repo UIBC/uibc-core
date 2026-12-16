@@ -1,5 +1,5 @@
 {
- "audited_at": "2026-12-10",
+ "audited_at": "2026-12-15",
  "method": {
   "fetcher": "codeload tar.gz at pinned commit, sha256 of the tarball recorded",
   "patterns": {
@@ -37,8 +37,8 @@
  },
  "ours": {
   "repo": "UIBC/uibc-core",
-  "commit": "47de76fae9c1bd91d870b4be6b91549573300164",
-  "code_files": 2878,
+  "commit": "de036a622aca285a060dd571a800f82a95904de6",
+  "code_files": 2879,
   "test_files": 524,
   "test_text_kb": 2421,
   "test_hits": {
@@ -52,14 +52,14 @@
    "falsification": 65
   },
   "nontest_hits": {
-   "fuzz": 31,
-   "mutation_testing": 82,
+   "fuzz": 32,
+   "mutation_testing": 78,
    "property_based": 7,
    "bit_level": 11,
-   "address_derive": 242,
+   "address_derive": 243,
    "exit_code_gate": 91,
-   "reject_assertion": 3713,
-   "falsification": 221
+   "reject_assertion": 3706,
+   "falsification": 216
   },
   "dims": {
    "D1": 2,
@@ -80,8 +80,8 @@
   {
    "repo": "WeBankBlockchain/WeIdentity",
    "sha": "2f8e4b5a7e208790af7e2697b061550c91560e98",
-   "tarball_sha256": "c1667cabf48267be6d3adcb612faf56be1e9e6c2dcc60db7de0970df900d8bcb",
-   "tarball_bytes": 5169271,
+   "tarball_sha256": "162115036e043630d6194cdbdc34930b3e1f1e92a8fb1644c78009bf6dd63b76",
+   "tarball_bytes": 5169269,
    "code_files": 290,
    "test_files": 97,
    "test_lines": 16574,
@@ -115,13 +115,13 @@
     "address_derive": [],
     "exit_code_gate": [],
     "reject_assertion": [
-     "src/test/java/com/webank/weid/full/credentialpojo/TestCreateCredentialPojo.java",
-     "src/test/java/com/webank/weid/full/credentialpojo/TestCreateSelectiveCredential.java",
-     "src/test/java/com/webank/weid/full/weid/TestSetService.java"
+     "src/test/java/com/webank/weid/full/auth/TestAddIssuerIntoIssuerType.java",
+     "src/test/java/com/webank/weid/full/auth/TestQueryAuthorityIssuerInfo.java",
+     "src/test/java/com/webank/weid/full/auth/TestRegisterAuthorityIssuer.java"
     ],
     "falsification": [
-     "src/test/java/com/webank/weid/full/credentialpojo/TestCreateCredentialPojo.java",
      "src/test/java/com/webank/weid/full/cpt/TestRegisterCptArgsWithId.java",
+     "src/test/java/com/webank/weid/full/credentialpojo/TestCreateCredentialPojo.java",
      "src/test/java/com/webank/weid/full/evidence/TestCreateEvidence.java"
     ]
    },
@@ -138,8 +138,8 @@
   {
    "repo": "caict-4iot-dev/uni-registrar-driver-did-bid",
    "sha": "68f69ec419c0f23c1a7faf95dd8d73aeb5ff30a4",
-   "tarball_sha256": "e6d56e97cc8d67f92695d6f17fd2110c0f07d377930a2c19c37332c5411e4605",
-   "tarball_bytes": 13169,
+   "tarball_sha256": "8e4c4463c638d59bb94cd4e2e5cff3d6bf8a0f9c7d955c363ce5c4dce643b715",
+   "tarball_bytes": 13179,
    "code_files": 10,
    "test_files": 0,
    "test_lines": 0,
@@ -188,8 +188,8 @@
   {
    "repo": "caict-4iot-dev/uni-resolver-driver-did-bid",
    "sha": "5a933656eb9631bc65ba535f4bb69aa893d79a79",
-   "tarball_sha256": "9f02daf93c5d2fe932e97f4ba99db801fea1a0ace7661540d7565e9e50c517b4",
-   "tarball_bytes": 12276,
+   "tarball_sha256": "7c3bf5e82f294aa2e7970afc1722e08e24710cd7e3596037d407156a8b01db38",
+   "tarball_bytes": 12275,
    "code_files": 4,
    "test_files": 0,
    "test_lines": 0,
@@ -238,8 +238,8 @@
   {
    "repo": "ceramicnetwork/js-did",
    "sha": "def0a5fed152a42ffeef87bafb4619816f9954f6",
-   "tarball_sha256": "94f5e8974f8030c8b56ea114afc66fbee49e370a5e8374a3a1f2af2513f0eaaa",
-   "tarball_bytes": 437936,
+   "tarball_sha256": "a6661774da7ca0018b562f89b4a7ff9d7602d39d7bcc38f0ffa12673657f0c8b",
+   "tarball_bytes": 437896,
    "code_files": 307,
    "test_files": 36,
    "test_lines": 3406,
@@ -277,9 +277,9 @@
     ],
     "exit_code_gate": [],
     "reject_assertion": [
+     "packages/codecs/test/binary.test.ts",
      "packages/did-session/test/lib.test.ts",
-     "packages/siwx/src/siwx-message.test.ts",
-     "packages/siwx/src/__tests__/ethereum-messages.test.ts"
+     "packages/dids/test/jws-verification-behavior.test.ts"
     ],
     "falsification": []
    },
@@ -300,8 +300,8 @@
   {
    "repo": "decentralized-identity/did-jwt",
    "sha": "63663c1f40b4d6dd0d510847acfe5ae5ad230fd2",
-   "tarball_sha256": "bcc1284e11c9cf244f77746300f1d8e4fcdd3b1c02919a80b51c06700ca1cc45",
-   "tarball_bytes": 146903,
+   "tarball_sha256": "32503c1410a171329eff098e83615e730119525b9a4be014db404cd590e2b273",
+   "tarball_bytes": 146821,
    "code_files": 64,
    "test_files": 18,
    "test_lines": 5182,
@@ -333,15 +333,15 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
+     "src/__tests__/didkey.test.ts",
      "src/__tests__/EdDSASigner.test.ts",
-     "src/__tests__/xc20pEncryption.test.ts",
-     "src/__tests__/VerifierAlgorithm.test.ts"
+     "src/__tests__/ES256KSigner.test.ts"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "src/__tests__/EdDSASigner.test.ts",
-     "src/__tests__/xc20pEncryption.test.ts",
-     "src/__tests__/VerifierAlgorithm.test.ts"
+     "src/__tests__/ConditionalAlgorithm.test.ts",
+     "src/__tests__/ConditionalAlgorithmResolverHelper.ts",
+     "src/__tests__/EdDSASigner.test.ts"
     ],
     "falsification": []
    },
@@ -362,8 +362,8 @@
   {
    "repo": "decentralized-identity/did-resolver",
    "sha": "005411b26ac3002aa4f501673ee4e2ecc96b2a71",
-   "tarball_sha256": "9e643b02a61540583d3052dd9accde4e8651782fda87f63ac53f2d5809944eab",
-   "tarball_bytes": 50148,
+   "tarball_sha256": "2fec537f2f9300e935318dca611a86fd7f7e10abce3fb12592fe3b612c40bdfb",
+   "tarball_bytes": 50141,
    "code_files": 14,
    "test_files": 1,
    "test_lines": 644,
@@ -418,8 +418,8 @@
   {
    "repo": "decentralized-identity/ethr-did-resolver",
    "sha": "6e0bd47702495d259674c6a53e8be3037069dcc1",
-   "tarball_sha256": "29608bc5b49406a3571c470fdf260d29f525b1cd46a1cadabafa5c08fa412d5d",
-   "tarball_bytes": 332063,
+   "tarball_sha256": "822cae47a850f45294944d3748bd18a4504227f1b08b2da51c02a0b2b9d6b28c",
+   "tarball_bytes": 331155,
    "code_files": 120,
    "test_files": 44,
    "test_lines": 28879,
@@ -451,20 +451,20 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "packages/ethr-did-resolver/src/__tests__/resolver.regression.test.ts",
      "examples/ethr-7702/test/batched-updates.test.ts",
-     "examples/ethr-7702/test/simple-update.test.ts"
+     "examples/ethr-7702/test/simple-update.test.ts",
+     "packages/ethr-did-resolver/src/__tests__/resolver.regression.test.ts"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "packages/ethr-did-registry/src/__tests__/testUtils.ts",
-     "packages/ethr-did-resolver/src/__tests__/config.test.ts",
-     "packages/ethr-did-resolver/src/__tests__/networks.integration.test.ts"
+     "examples/ethr-7702/test/cross-chain-sync.test.ts",
+     "examples/ethr-7702/test/delegation-lifecycle.test.ts",
+     "examples/ethr-7702/test/edge-cases.test.ts"
     ],
     "falsification": [
+     "examples/ethr-7702/test/delegation-lifecycle.test.ts",
      "packages/ethr-did-registry/src/__tests__/delegation.test.ts",
-     "packages/ethr-did-registry/src/__tests__/registry.test.ts",
-     "examples/ethr-7702/test/delegation-lifecycle.test.ts"
+     "packages/ethr-did-registry/src/__tests__/registry.test.ts"
     ]
    },
    "dims": {
@@ -484,8 +484,8 @@
   {
    "repo": "decentralized-identity/ion",
    "sha": "424ec87dda60c89c0b3c4e46c274eff3124fe484",
-   "tarball_sha256": "276c6bb8d8b55eafc5ad1fad04824b11fb97602f8f96d34e00f3183ae93ea349",
-   "tarball_bytes": 2677171,
+   "tarball_sha256": "5a03e8dd5f5bf67e820b9836b715f0e2de54939ead052ea3854da07fb2120cc7",
+   "tarball_bytes": 2676945,
    "code_files": 67,
    "test_files": 4,
    "test_lines": 64,
@@ -540,8 +540,8 @@
   {
    "repo": "decentralized-identity/sidetree-core",
    "sha": "bb4bb16d23838cc02bbde0b4ac634e0491ae85fd",
-   "tarball_sha256": "4f8b1b17472376685e6ccd46e580f29b4aa9a869a69d3eeee8c1485e2c586b67",
-   "tarball_bytes": 2916815,
+   "tarball_sha256": "ea96f698b38a637601a37223af92a5fb00d594a86b534384808b4ef53fb026f1",
+   "tarball_bytes": 2914907,
    "code_files": 62,
    "test_files": 21,
    "test_lines": 1325,
@@ -579,7 +579,7 @@
     "reject_assertion": [
      "docs/spec/json-web-signatures.md",
      "docs/spec/pof.md",
-     "docs/spec/resolution.md"
+     "docs/spec/processing.md"
     ],
     "falsification": []
    },
@@ -600,8 +600,8 @@
   {
    "repo": "decentralized-identity/universal-resolver",
    "sha": "99838d52a7a6c7424bf8c895d03d317dcd8cdb3a",
-   "tarball_sha256": "507aa5db7df0bd4b80e1f8dd188e23e158f96b84910fff791450924786e3d21b",
-   "tarball_bytes": 558922,
+   "tarball_sha256": "3baf0959b2f08a4586aef0d33ee05a1c76351efb82f751dfdd866bbc9a886ef3",
+   "tarball_bytes": 558701,
    "code_files": 155,
    "test_files": 20,
    "test_lines": 752,
@@ -636,8 +636,8 @@
     "exit_code_gate": [],
     "reject_assertion": [
      "ci/pr-check/test/application-yml.test.ts",
-     "ci/pr-check/test/dot-env.test.ts",
-     "ci/pr-check/test/cli.test.ts"
+     "ci/pr-check/test/cli.test.ts",
+     "ci/pr-check/test/dot-env.test.ts"
     ],
     "falsification": []
    },
@@ -654,8 +654,8 @@
   {
    "repo": "decentralized-identity/veramo",
    "sha": "ac953d9a28db1faa57266636de7c4ed891bf1b0b",
-   "tarball_sha256": "f9c459de87ee87518528d59884f7cbf68f09a730349760f340f1750785ac4385",
-   "tarball_bytes": 929905,
+   "tarball_sha256": "2fec599e1dce73f546359beb3a463cdc9b4c1a68b889aefb3756933746e9262f",
+   "tarball_bytes": 929874,
    "code_files": 576,
    "test_files": 99,
    "test_lines": 21034,
@@ -687,22 +687,22 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "__tests__/shared/ethrDidFlowSigned.ts",
-     "__tests__/shared/didCommWithEthrDidFlow.ts",
+     "packages/credential-ld/src/__tests__/golden-compat.test.ts",
+     "packages/credential-ld/src/__tests__/jws-detached-signature.test.ts",
      "packages/credential-w3c/src/__tests__/message-handler.test.ts"
     ],
     "exit_code_gate": [
      "__tests__/fixtures/esm-smoke.mjs"
     ],
     "reject_assertion": [
-     "__tests__/mediation.test.ts",
-     "__tests__/shared/keyManager.ts",
-     "__tests__/shared/verifiableDataJWT.ts"
+     "packages/cli/src/__tests__/objectCreator.test.ts",
+     "packages/core/src/__tests__/agent.subscriber.test.ts",
+     "packages/core/src/__tests__/agent.test.ts"
     ],
     "falsification": [
-     "__tests__/shared/didCommWithEthrDidFlow.ts",
+     "packages/did-resolver/src/__tests__/integration.test.ts",
      "__tests__/shared/credentialStatus.ts",
-     "__tests__/shared/verifiableDataLD.ts"
+     "__tests__/shared/didCommWithEthrDidFlow.ts"
     ]
    },
    "dims": {
@@ -722,8 +722,8 @@
   {
    "repo": "digitalbazaar/did-io",
    "sha": "940555f002fbf69e081e4db5b44b3cd9e0234404",
-   "tarball_sha256": "a3dfe9be622d5938959dab396dfe7b36e06dd331d5b9c59eeca4859a53ad437b",
-   "tarball_bytes": 13408,
+   "tarball_sha256": "e4b3b821dfd518bf01b18fdff3ac69abdab925ca2486eb8474c7171cdf2720be",
+   "tarball_bytes": 13416,
    "code_files": 14,
    "test_files": 3,
    "test_lines": 280,
@@ -772,8 +772,8 @@
   {
    "repo": "docknetwork/sdk",
    "sha": "1eadcdc7a9c1dd7a28a2df5ff2b3b969a51427a6",
-   "tarball_sha256": "6370e574113a06f88f3e6deccf68706a70f5d78a7549f7a97a581752fd624d4e",
-   "tarball_bytes": 864936,
+   "tarball_sha256": "ade65d4b41942949e380a5acdc3e9377e1b1f3b612f9d84e26f9a597017f7303",
+   "tarball_bytes": 865071,
    "code_files": 670,
    "test_files": 119,
    "test_lines": 15950,
@@ -807,20 +807,20 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "packages/credential-sdk/tests/pex-utils.test.js",
-     "packages/credential-sdk/tests/document.test.js",
-     "packages/credential-sdk/tests/base-x.test.js"
+     "packages/credential-sdk/tests/base-x.test.js",
+     "packages/credential-sdk/tests/claim-deduction.test.js",
+     "packages/credential-sdk/tests/did.test.js"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
      "packages/ap2/tests/mandates.test.js",
-     "packages/ap2/tests/utils.test.js",
-     "packages/ap2/tests/receipts.test.js"
+     "packages/ap2/tests/receipts.test.js",
+     "packages/ap2/tests/utils.test.js"
     ],
     "falsification": [
+     "packages/credential-sdk/tests/claim-deduction.test.js",
      "packages/credential-sdk/tests/schema.test.js",
-     "packages/credential-sdk/tests/serialize.test.js",
-     "packages/credential-sdk/tests/claim-deduction.test.js"
+     "packages/credential-sdk/tests/serialize.test.js"
     ]
    },
    "dims": {
@@ -840,8 +840,8 @@
   {
    "repo": "hyperledger/aries-cloudagent-python",
    "sha": "daf7ff8d208a56bbfe5f66d879c638b2d2fb4a77",
-   "tarball_sha256": "8cadfa637d62bf93f38b71a9ae22d606c4b79d9ed157f90f098bf4142517b5ac",
-   "tarball_bytes": 17256075,
+   "tarball_sha256": "d9b62dc82a0ce7cf19dad0521200dfc572bf037341d5e67b1f36c0c65f7ef4f3",
+   "tarball_bytes": 17269080,
    "code_files": 1820,
    "test_files": 698,
    "test_lines": 135271,
@@ -869,28 +869,28 @@
    },
    "test_hit_examples": {
     "fuzz": [
-     "acapy_agent/protocols/present_proof/dif/tests/test_data.py",
+     "acapy_agent/anoncreds/tests/mock_objects.py",
      "acapy_agent/ledger/merkel_validation/tests/test_data.py",
-     "acapy_agent/vc/vc_di/tests/test_prove.py"
+     "acapy_agent/protocols/present_proof/dif/tests/test_data.py"
     ],
     "mutation_testing": [],
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "acapy_agent/protocols/coordinate_mediation/v1_0/tests/test_mediation_manager.py",
-     "acapy_agent/protocols/coordinate_mediation/v1_0/handlers/tests/test_mediation_grant_handler.py",
-     "acapy_agent/messaging/tests/test_valid.py"
+     "acapy_agent/anoncreds/default/legacy_indy/tests/test_recover.py",
+     "acapy_agent/anoncreds/default/legacy_indy/tests/test_registry.py",
+     "acapy_agent/connections/models/diddoc/tests/test_diddoc.py"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "acapy_agent/protocols/present_proof/dif/tests/test_jsonpath_guard.py",
-     "acapy_agent/protocols/didexchange/v1_0/tests/test_manager.py",
-     "acapy_agent/protocols/didexchange/v1_0/tests/test_routes.py"
+     "acapy_agent/admin/tests/test_admin_server.py",
+     "acapy_agent/admin/tests/test_oauth_validator.py",
+     "acapy_agent/anoncreds/revocation/tests/test_event_storage.py"
     ],
     "falsification": [
-     "acapy_agent/messaging/decorators/tests/test_attach_decorator.py",
+     "acapy_agent/config/tests/test_argparse.py",
      "acapy_agent/database_manager/databases/sqlite_normalized/tests/test_sqlite_generic.py",
-     "acapy_agent/database_manager/databases/sqlite_normalized/tests/test_sqlite_normalized_with_wql.py"
+     "acapy_agent/database_manager/databases/sqlite_normalized/tests/test_sqlite_generic_with_wql.py"
     ]
    },
    "dims": {
@@ -906,8 +906,8 @@
   {
    "repo": "hyperledger/aries-framework-go",
    "sha": "64dd8acc07506884f480719f7d9d960447d9a5ac",
-   "tarball_sha256": "28c247dd6134e065efa836d82ab84404ec9d1dbef1b862bdd7dd5bed9462a64c",
-   "tarball_bytes": 2090418,
+   "tarball_sha256": "eadfd93c9b9caa6782afcb2e769829223f77d20efbb563a85e9609568d80b86e",
+   "tarball_bytes": 2089972,
    "code_files": 1389,
    "test_files": 125,
    "test_lines": 29257,
@@ -968,8 +968,8 @@
   {
    "repo": "hyperledger/indy-sdk",
    "sha": "2d47f2ff1ca62563f0f85e52cc9378f133ad8a0d",
-   "tarball_sha256": "768eadeb1bd39367ffcdd2bd084d1975ba4e8fd3cb322367ca9abaf95676d125",
-   "tarball_bytes": 52688186,
+   "tarball_sha256": "9eb287768e2906035661c6aa9b383ff4e71da8f683fbbe93d06691ce8d4183b7",
+   "tarball_bytes": 2288271,
    "code_files": 1566,
    "test_files": 416,
    "test_lines": 42814,
@@ -998,27 +998,27 @@
    "test_hit_examples": {
     "fuzz": [],
     "mutation_testing": [
-     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/VcxApiTest.java",
-     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/ProofApiTest.java",
-     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/WalletApiTest.java"
+     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/ConnectionApiTest.java",
+     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/CredentialApiTest.java",
+     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/CredentialDefApiTest.java"
     ],
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "wrappers/rust/tests/did.rs",
-     "wrappers/rust/tests/utils/b58.rs",
-     "wrappers/java/src/test/java/org/hyperledger/indy/sdk/IndyIntegrationTest.java"
+     "libindy/tests/anoncreds.rs",
+     "libindy/tests/crypto.rs",
+     "libindy/tests/did.rs"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "libnullpay/tests/payments.rs",
-     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/ProofApiTest.java",
-     "vcx/wrappers/java/src/test/java/com/evernym/sdk/vcx/DisclosedProofApiTest.java"
+     "libindy/tests/anoncreds_demos.rs",
+     "libindy/tests/ledger.rs",
+     "libindy/tests/payments.rs"
     ],
     "falsification": [
+     "libindy/tests/pool.rs",
      "wrappers/nodejs/test/index.js",
-     "wrappers/python/tests/crypto/test_pack_message.py",
-     "libindy/tests/pool.rs"
+     "wrappers/python/tests/crypto/test_pack_message.py"
     ]
    },
    "dims": {
@@ -1034,8 +1034,8 @@
   {
    "repo": "hyperledger/indy-vdr",
    "sha": "e4902fcd5638efb0aaded3a854a56e077f8b32f3",
-   "tarball_sha256": "862aff2938161c8a04ead4bbf94a44a50d0387b750454d64fe4438ef8c08ec9a",
-   "tarball_bytes": 331439,
+   "tarball_sha256": "b9d7f9d7fbf6b2332a4d631e7d3a468a5c9189d92238c3738246bf583bc44fa5",
+   "tarball_bytes": 331508,
    "code_files": 254,
    "test_files": 54,
    "test_lines": 5401,
@@ -1072,9 +1072,9 @@
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "libindy_vdr/tests/nym.rs",
+     "libindy_vdr/tests/attrib.rs",
      "libindy_vdr/tests/author_agreement.rs",
-     "libindy_vdr/tests/get_txn.rs"
+     "libindy_vdr/tests/genesis.rs"
     ],
     "falsification": []
    },
@@ -1091,8 +1091,8 @@
   {
    "repo": "ontio/ontology-did",
    "sha": "9902c8f80f0610080008ddf0eb151dabb6340f2a",
-   "tarball_sha256": "dafedb46c972be90e9f993f9af2d9bf2ee00d94a71ab7a7f7a167d80f5fe2468",
-   "tarball_bytes": 1774459,
+   "tarball_sha256": "5e91ae29619f3cdad6a3a8c66e7b2aafd9b2b39ba91bf82e7ab0b0f45901e91f",
+   "tarball_bytes": 1774212,
    "code_files": 25,
    "test_files": 0,
    "test_lines": 0,
@@ -1141,8 +1141,8 @@
   {
    "repo": "sphereon-opensource/ssi-sdk",
    "sha": "4f8b21c24659259843b4b802e4a68a635989a590",
-   "tarball_sha256": "e70a5d24a89faf1750c388fc794a687fc86bd3226a26b8db080e7a6d43b98fab",
-   "tarball_bytes": 8654837,
+   "tarball_sha256": "a13afec15bd33462b3105eae86942519052a92c5a01cbf37dff09df61b0e45f0",
+   "tarball_bytes": 2501257,
    "code_files": 1448,
    "test_files": 260,
    "test_lines": 39379,
@@ -1170,27 +1170,27 @@
    },
    "test_hit_examples": {
     "fuzz": [
-     "packages/kms-rest/__tests__/mocks.ts",
-     "packages/kms-rest-client/__tests__/shared/kmsRestClientAgentLogic.ts",
-     "packages/kms-rest-client/__tests__/shared/mocks.ts"
+     "packages/data-store/src/__tests__/digitalCredential.entities.test.ts",
+     "packages/data-store/src/__tests__/digitalCredential.store.test.ts",
+     "packages/kms-rest/__tests__/mocks.ts"
     ],
     "mutation_testing": [],
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "packages/credential-vcdm-jsonld-provider/src/__tests__/issue-verify-flow.test.ts",
+     "packages/credential-vcdm/src/__tests__/message-handler.test.ts",
      "packages/credential-vcdm-jsonld-provider/src/__tests__/diwala.test.ts",
-     "packages/credential-vcdm-jsonld-provider/src/__tests__/mocks.ts"
+     "packages/credential-vcdm-jsonld-provider/src/__tests__/issue-verify-flow.test.ts"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "packages/sd-jwt/src/__tests__/sd-jwt-dc-itb.test.ts",
-     "packages/sd-jwt/src/__tests__/sd-jwt-vc.test.ts",
-     "packages/sd-jwt/src/__tests__/sd-jwt-vcdm2.test.ts"
+     "packages/contact-manager/__tests__/shared/contactManagerAgentLogic.ts",
+     "packages/credential-design-manager/__tests__/shared/credentialDesignManagerAgentLogic.ts",
+     "packages/credential-store/__tests__/shared/credentialStoreAgentLogic.ts"
     ],
     "falsification": [
-     "packages/sd-jwt/src/__tests__/sd-jwt-dc-itb.test.ts",
-     "packages/linked-vp/src/__tests__/shared/linkedVPManagerAgentLogic.ts"
+     "packages/linked-vp/src/__tests__/shared/linkedVPManagerAgentLogic.ts",
+     "packages/sd-jwt/src/__tests__/sd-jwt-dc-itb.test.ts"
     ]
    },
    "dims": {
@@ -1210,12 +1210,12 @@
   {
    "repo": "spruceid/didkit",
    "sha": "57a3b45111f8b1003ef1a50cf7cf21c81cd59cb1",
-   "tarball_sha256": "aabba57944bcacef9bc4af1b2f86983bcf1ca771458e0db1376d6879e663dafb",
-   "tarball_bytes": 546076,
-   "code_files": 132,
+   "tarball_sha256": "0d6a43b58e554bbcfb09f3ecefb2fc7763680eca66e9ec69ceb1dcb5d531471f",
+   "tarball_bytes": 151903,
+   "code_files": 135,
    "test_files": 10,
    "test_lines": 1139,
-   "code_lines": 15627,
+   "code_lines": 15592,
    "test_text_kb": 41,
    "test_hits": {
     "fuzz": 0,
@@ -1264,8 +1264,8 @@
   {
    "repo": "spruceid/ssi",
    "sha": "726f49e7fefbb726ff41deba331428088bfa782d",
-   "tarball_sha256": "73e217f694c8972072191ababfcc6b25f4916bc9300b9bd33e774300300ac4d9",
-   "tarball_bytes": 777082,
+   "tarball_sha256": "78f940bd9704ff5827ec6c3b278f51671e31a51ca39eb1ee0f3fa956c14fae55",
+   "tarball_bytes": 666566,
    "code_files": 448,
    "test_files": 59,
    "test_lines": 5806,
@@ -1293,22 +1293,22 @@
    },
    "test_hit_examples": {
     "fuzz": [
-     "tests/rsa2048-2020-08-25.json",
-     "crates/claims/crates/data-integrity/tests/multi_proof_credential.json"
+     "crates/claims/crates/data-integrity/tests/multi_proof_credential.json",
+     "tests/rsa2048-2020-08-25.json"
     ],
     "mutation_testing": [],
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "tests/did-example-foo.json",
-     "tests/did-key-uniresolver-resp.json",
-     "tests/did-example-bar.json"
+     "crates/dids/core/tests/document.rs",
+     "crates/dids/core/tests/resolve.rs",
+     "crates/dids/core/tests/vectors/did-example-bar.json"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "tests/ucan-v0.9.0-invalid.json",
      "crates/dids/core/tests/document.rs",
-     "crates/dids/methods/test/src/main.rs"
+     "crates/dids/methods/test/src/main.rs",
+     "tests/ucan-v0.9.0-invalid.json"
     ],
     "falsification": []
    },
@@ -1325,8 +1325,8 @@
   {
    "repo": "transmute-industries/sidetree.js",
    "sha": "0b17eb9ed7aa787230bfdeaff92cc7eca05d0e7e",
-   "tarball_sha256": "af6ff03f24ea57a6e6d9a1b8aaa462673c27b83038c0ae783d3a5dcbd69c7a10",
-   "tarball_bytes": 13343791,
+   "tarball_sha256": "a5326a1c5f8d38b161385065386bbd7f0747c2681d7a1acb16e142d9877219d5",
+   "tarball_bytes": 2065232,
    "code_files": 500,
    "test_files": 82,
    "test_lines": 3320,
@@ -1382,8 +1382,8 @@
   {
    "repo": "uport-project/ethr-did",
    "sha": "4bbd2ef539ba532731508198e5828657c169ff66",
-   "tarball_sha256": "444be8a6bc9d1bdd00245a6b87f6a5cbfa1d33b05b7b7babd0cf40bd5f317caa",
-   "tarball_bytes": 187343,
+   "tarball_sha256": "d908a503bf0f39aef9b39f2ba81df0c60e24c3d80b1f74e175ce1f19454dba6d",
+   "tarball_bytes": 178681,
    "code_files": 17,
    "test_files": 4,
    "test_lines": 1183,
@@ -1442,8 +1442,8 @@
   {
    "repo": "w3c-ccg/did-method-key",
    "sha": "2cc490c38c5aacf58497a87fc0cf8794668bf716",
-   "tarball_sha256": "bc3af779f36c375ddf73e8c4719ec93c2c99cb0299a3f4114ad4e608f768597d",
-   "tarball_bytes": 19847,
+   "tarball_sha256": "2db9d60d8c3f23da53ca89a3caab86a4c15c14c68a434f8c600208eb2894e962",
+   "tarball_bytes": 4359,
    "code_files": 4,
    "test_files": 0,
    "test_lines": 0,
@@ -1492,8 +1492,8 @@
   {
    "repo": "w3c-ccg/did-test-suite",
    "sha": "addafb08c84ef3c4dd4a596ebe71f164daa4ceab",
-   "tarball_sha256": "194d0663fb6f82c394080e1b547b5da7012b370583294ad2b9aba93c61f9e93d",
-   "tarball_bytes": 16852,
+   "tarball_sha256": "b64c4c2077452687ab0f37295f8ef43fee959d26b0b0e64f9553c19bd2270b2b",
+   "tarball_bytes": 10500,
    "code_files": 21,
    "test_files": 12,
    "test_lines": 690,
@@ -1530,8 +1530,8 @@
     "exit_code_gate": [],
     "reject_assertion": [
      "test/latest/10-identifier.js",
-     "test/latest/util.js",
-     "test/latest/20-document.js"
+     "test/latest/20-document.js",
+     "test/latest/testTitles.json"
     ],
     "falsification": []
    },
@@ -1584,8 +1584,8 @@
     "reject_assertion": [],
     "falsification": []
    },
-   "tarball_sha256": "415ad57262300e186b52cdb4d29a9fcc61e12943b3ebd12879acdc8425b4fbd7",
-   "tarball_bytes": 1318336,
+   "tarball_sha256": "9a74d3f2f9f2777fd9855f214232db14026d49e82b5b4722382b3e4df8f56dcc",
+   "tarball_bytes": 248415,
    "dims": {
     "D1": 0,
     "D2": 0,
@@ -1633,12 +1633,12 @@
     "exit_code_gate": [],
     "reject_assertion": [
      "tests/core/protocol-authorization.spec.ts",
-     "tests/jose/jws/general.spec.ts",
+     "tests/event-log/event-log.spec.ts",
      "tests/features/author-delegated-grant.spec.ts"
     ],
     "falsification": [
      "tests/features/author-delegated-grant.spec.ts",
-     "tests/features/permissions.spec.ts",
+     "tests/features/owner-delegated-grant.spec.ts",
      "tests/features/owner-signature.spec.ts"
     ]
    },
@@ -1692,20 +1692,20 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "x/did/tests/deactivate_diddoc_test.go",
-     "x/did/tests/create_diddoc_test.go",
-     "x/did/tests/setup/utils.go"
+     "tests/integration/cli_diddoc_test.go",
+     "tests/upgrade/integration/v2/generated/pre/create - diddoc/diddoc_indy_ed255192018.json",
+     "tests/upgrade/integration/v2/generated/pre/create - diddoc/diddoc_uuid_ed255192018.json"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "x/oracle/client/tests/suite.go",
-     "x/did/tests/deactivate_diddoc_test.go",
-     "x/did/tests/update_diddoc_test.go"
+     "tests/integration/cli_diddoc_negative_test.go",
+     "tests/integration/cli_diddoc_pricing_negative_test.go",
+     "tests/integration/cli_resource_negative_test.go"
     ],
     "falsification": [
-     "x/did/tests/update_diddoc_test.go",
-     "x/resource/tests/create_resource_test.go",
-     "tests/integration/query_convert_test.go"
+     "tests/integration/cli_defi_negative_test.go",
+     "tests/integration/cli_diddoc_pricing_negative_test.go",
+     "tests/integration/cli_resource_pricing_negative_test.go"
     ]
    },
    "tarball_sha256": "f3c6e29351b2cc564058a3f99b1b087d28751eac63bc1a029d9b9ce8e07ac83a",
@@ -1758,14 +1758,14 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "cjs/tests/utils.test.ts",
      "cjs/tests/signer.test.ts",
+     "cjs/tests/utils.test.ts",
      "cjs/tests/modules/did.test.ts"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "cjs/tests/utils.test.ts",
      "cjs/tests/signer.test.ts",
+     "cjs/tests/utils.test.ts",
      "cjs/tests/modules/did.test.ts"
     ],
     "falsification": [
@@ -1829,9 +1829,9 @@
      "pallets/pallet-bonded-coins/src/tests/transactions/mint_into.rs"
     ],
     "falsification": [
-     "pallets/did/src/tests/deposit.rs",
-     "pallets/did/src/tests/delete.rs",
-     "pallets/did/src/tests/manage_keys.rs"
+     "integration-tests/chopsticks/src/tests/switchPallet/pause/sendRelayToken/index.test.ts",
+     "integration-tests/chopsticks/src/tests/switchPallet/pause/switchEkilts/index.test.ts",
+     "integration-tests/chopsticks/src/tests/switchPallet/pause/switchKilts/index.test.ts"
     ]
    },
    "tarball_sha256": "3fd65577ca7b009824dc1818c0683e290c6720cb19700393f0f4dff4c08d051e",
@@ -1884,14 +1884,14 @@
     "address_derive": [],
     "exit_code_gate": [],
     "reject_assertion": [
-     "identity_stronghold/src/tests/test_jwk_storage.rs",
-     "identity_iota_core/tests/e2e/common.rs",
-     "bindings/wasm/identity_wasm/tests/key_id_storage.ts"
+     "bindings/grpc/tests/api/domain_linkage.rs",
+     "bindings/grpc/tests/api/helpers.rs",
+     "bindings/wasm/identity_wasm/tests/core.ts"
     ],
     "falsification": [
-     "identity_stronghold/src/tests/test_jwk_storage.rs",
-     "identity_iota_core/tests/e2e/identity.rs",
-     "bindings/wasm/identity_wasm/tests/resolver.ts"
+     "bindings/wasm/identity_wasm/tests/jwk_storage.ts",
+     "bindings/wasm/identity_wasm/tests/resolver.ts",
+     "identity_iota_core/tests/e2e/identity.rs"
     ]
    },
    "tarball_sha256": "dcb1bd428d89213e9fe01ce136567dd3dfb4cdf76be764fd6a70c62e6f2a608e",
@@ -1995,8 +1995,8 @@
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "test/testDocumentLoader.js",
      "test/10-verify.spec.js",
+     "test/testDocumentLoader.js",
      "test/contexts/index.js"
     ],
     "falsification": [
@@ -2049,20 +2049,20 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "packages/vc.js/src/__tests__/did-key/__fixtures__/controllers.ts",
-     "packages/vc.js/src/vc-ld/__tests__/Ed25519Signature2018.digitalbazaar/__fixtures__/key.json",
-     "packages/vc.js/src/vc-ld/__tests__/Ed25519Signature2018.digitalbazaar/__fixtures__/controller.json"
+     "packages/ed25519-key-pair/src/__tests__/Ed25519VerificationKey2018.test.ts",
+     "packages/ed25519-key-pair/src/__tests__/jose.interop.test.ts",
+     "packages/ed25519-key-pair/src/__tests__/ld-key-pair.conformance.test.ts"
     ],
     "exit_code_gate": [],
     "reject_assertion": [
-     "packages/vc.js/src/__tests__/jose-vc-jwt/transmute-issue-jose-verify.test.ts",
-     "packages/vc.js/src/__tests__/jose-vc-jwt/generate-signatures.test.ts",
-     "packages/vc.js/src/checkCredential/checkDate.test.ts"
+     "packages/ed25519-signature-2018/src/__tests__/dates/suiteConstructor.test.ts",
+     "packages/linked-data-proof/src/__tests__/1-comparison.test.ts",
+     "packages/vc-status-rl-2020/src/__tests__/integration.test.ts"
     ],
     "falsification": [
-     "packages/vc.js/src/__tests__/presentations-tests/presentation-request-1.test.ts",
-     "packages/vc.js/src/__tests__/presentations-tests/presentation-request-0.test.ts",
-     "packages/vc.js/src/vc-jwt/__tests__/aud-and-nonce/aud.test.ts"
+     "packages/compressable-bitstring/src/Bitstring.test.ts",
+     "packages/ed25519-signature-2018/src/__tests__/fuzz.credential.test.ts",
+     "packages/ed25519-signature-2018/src/__tests__/term-drop.test.ts"
     ]
    },
    "tarball_sha256": "b310526a391510186d2ce672da8fb7eb47ba1b8dd979bd949ffc2c4dc941547b",
@@ -2117,8 +2117,8 @@
     "address_derive": [],
     "exit_code_gate": [],
     "reject_assertion": [
-     "test/registry/AlastriaPresentationRegistry.js",
-     "test/registry/AlastriaCredentialRegistry.js"
+     "test/registry/AlastriaCredentialRegistry.js",
+     "test/registry/AlastriaPresentationRegistry.js"
     ],
     "falsification": [
      "test/alastriaIdentityIssuer.js"
@@ -2230,17 +2230,17 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "packages/core/src/storage/__tests__/recordEncoding.test.ts",
-     "packages/core/src/storage/__tests__/__fixtures__/records/DidRecord.withDidDocument.json",
-     "packages/core/src/storage/migration/__tests__/__fixtures__/alice-8-dids-0.3.json"
+     "packages/anoncreds/src/formats/__tests__/anoncreds-format-services.test.ts",
+     "packages/askar/src/kms/__tests__/AskarKeyManagementService.test.ts",
+     "packages/core/src/crypto/__tests__/__fixtures__/didJwsz6Mkf.ts"
     ],
     "exit_code_gate": [
      "tests/setup.ts"
     ],
     "reject_assertion": [
-     "tests/setup.ts",
-     "tests/e2e-vc2-format-matrix.e2e.test.ts",
-     "packages/core/src/agent/context/__tests__/DefaultAgentContextProvider.test.ts"
+     "packages/anoncreds/src/anoncreds-rs/__tests__/AnonCredsRsHolderService.test.ts",
+     "packages/anoncreds/src/formats/__tests__/AnonCredsDidCommRevocationNotificationFormatService.test.ts",
+     "packages/anoncreds/src/updates/0.4-0.5/__tests__/w3cCredentialRecordMigration.test.ts"
     ],
     "falsification": [
      "packages/core/src/modules/sd-jwt-vc/__tests__/SdJwtVcService.test.ts",
@@ -2298,23 +2298,23 @@
     "property_based": [],
     "bit_level": [],
     "address_derive": [
-     "hedera/integration/tests/test_hedera_did.py",
+     "cheqd/integration/tests/test_example.py",
      "hedera/hedera/tests/did/test_resolver.py",
-     "cheqd/integration/tests/test_example.py"
+     "hedera/integration/tests/test_hedera_did.py"
     ],
     "exit_code_gate": [
      "test_acapy_version.py",
      "oid4vc/keycloak/e2e/test_wallet.py"
     ],
     "reject_assertion": [
-     "webvh/webvh/resolver/tests/test_resolver.py",
-     "webvh/webvh/did/tests/test_controller_manager.py",
-     "x509_certs/x509_certs/tests/test_routes.py"
+     "cheqd/cheqd/did/tests/test_registrar.py",
+     "cheqd/cheqd/resolver/tests/test_resolver.py",
+     "cheqd/cheqd/tests/test_routes.py"
     ],
     "falsification": [
-     "status_list/status_list/v1_0/tests/test_status_handler.py",
      "oid4vc/auth_server/tests/tenant/test_tenant_deps.py",
-     "oid4vc/auth_server/tests/tenant/services/test_attestation_service.py"
+     "oid4vc/auth_server/tests/tenant/services/test_attestation_service.py",
+     "status_list/status_list/v1_0/tests/test_status_handler.py"
     ]
    },
    "tarball_sha256": "2a29677cfc70cda8ca0b66a479045b6bf948a33c6b93345ee8d03020fc1300c7",
@@ -2367,14 +2367,14 @@
     ],
     "exit_code_gate": [],
     "reject_assertion": [
+     "libs/extended-verification/tests/Verification.service.spec.ts",
      "packages/snap/tests/data/constants.ts",
-     "packages/snap/tests/e2e/createVerifiablePresentation.spec.ts",
      "packages/snap/tests/e2e/createVerifiableCredential.spec.ts"
     ],
     "falsification": [
-     "packages/snap/tests/e2e/createVerifiablePresentation.spec.ts",
-     "packages/snap/tests/e2e/removeTrustedDapp.spec.ts",
-     "packages/snap/tests/e2e/addTrustedDapp.spec.ts"
+     "packages/datamanager/tests/dataManager.spec.ts",
+     "packages/snap/tests/e2e/addTrustedDapp.spec.ts",
+     "packages/snap/tests/e2e/changePermission.spec.ts"
     ]
    },
    "tarball_sha256": "87c2d9235ff7a5966e986eae63a48a8047a1bdfc39734cb66860e6091e9c01ca",
@@ -2478,22 +2478,22 @@
    "test_hit_examples": {
     "fuzz": [],
     "mutation_testing": [
-     "waltid-services/waltid-issuer-api/src/test/kotlin/id/walt/OidcIssuanceTest.kt",
-     "waltid-services/waltid-issuer-api/src/test/kotlin/id/walt/LocalIssuerApiTest.kt"
+     "waltid-services/waltid-issuer-api/src/test/kotlin/id/walt/LocalIssuerApiTest.kt",
+     "waltid-services/waltid-issuer-api/src/test/kotlin/id/walt/OidcIssuanceTest.kt"
     ],
     "property_based": [],
     "bit_level": [],
     "address_derive": [],
     "exit_code_gate": [],
     "reject_assertion": [
-     "waltid-applications/waltid-web-portal2/tests/paymentProxy.test.mjs",
-     "waltid-applications/waltid-web-portal2/utils/ts12Payment.test.ts",
-     "waltid-applications/waltid-wallet-demo-compose/webApp/visual/account.spec.cjs"
+     "build-logic/src/test/kotlin/LicenseePoliciesTest.kt",
+     "build-logic/src/test/kotlin/WalletVisualVerificationTest.kt",
+     "build-logic/src/test/kotlin/X509CertificateGeneratorTest.kt"
     ],
     "falsification": [
      "waltid-applications/waltid-wallet-demo-test-fixtures/visual/test_report.py",
-     "waltid-services/waltid-issuer-api/src/test/kotlin/id/walt/OidcIssuanceTest.kt",
-     "waltid-services/waltid-e2e-tests/src/test/kotlin/PresentationDefinitionPolicyTests.kt"
+     "waltid-services/waltid-e2e-tests/src/test/kotlin/PresentationDefinitionPolicyTests.kt",
+     "waltid-services/waltid-integration-tests/src/test/kotlin/PresentationDefinitionPolicyTests.kt"
     ]
    },
    "tarball_sha256": "101d21d3ec8befe19742dd874029b3b3a420c37d3ee84f8247dc63e2abca0967",
@@ -2515,5 +2515,5 @@
   "honest": 1,
   "ceiling": 5
  },
- "measured_at": "2026-12-10T00:09:10Z"
+ "measured_at": "2026-12-15T23:06:55Z"
 }
