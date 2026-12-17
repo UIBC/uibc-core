@@ -1507,6 +1507,11 @@ docs/decision-kernel-smt-receipt.json
 docs/didcn-probe.json
 docs/didcn-uniqueness.json
 docs/ecosystem-map.html
+docs/evidence-db/README.md
+docs/evidence-db/README.zh-CN.md
+docs/evidence-db/load_evidence.py
+docs/evidence-db/queries.sql
+docs/evidence-db/schema.sql
 docs/evidence/20261126-phase28/README.md
 docs/evidence/20261126-phase28/adversarial_v11.json
 docs/evidence/20261126-phase28/board.html
