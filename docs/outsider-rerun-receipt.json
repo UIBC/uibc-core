@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-17T02:09:50Z",
- "tree_sha256": "c405b063c4a33452e775155c65f6067d59b94281c685fa0679f12584ceb63a63",
+ "generated_at": "2026-12-17T02:41:41Z",
+ "tree_sha256": "dd0885d2f32fc1e9c1e195903505e4fe5250348bc9941752b07c4442406067fd",
  "files_hashed": 3381,
- "content_sha256": "4061557edb87b136c4b49a0f119c50e01dacde66d7e72e625a1ddcfcfa46622e",
+ "content_sha256": "5efac9dd70409e47726e88632ab56f62901fe4a860f42b88a8353d8ba202212b",
  "content_files": 3381,
- "content_lf_sha256": "2c2b91ccc18d42293fd161d947dc0a6e3e288aaa0eeac0db0a9022f193715ce1",
+ "content_lf_sha256": "e9756be1b587348a2cd1cf1381f4bc9486cc935d0de50b5fd2d5c52215a9ae17",
  "delivery": "archive",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "6e65dc370d00d40ef2f8749679f0209a4fea59d99534c57b9a255546f27f73bd",
+  "sha256": "3ad96daf526118aa5a86abc00b8eeaf8d78727d5f3c4575f1608db568ef914ba",
   "entries": 3381
  },
  "files_manifest_lf": {
@@ -1175,7 +1175,7 @@
   "docs/COMPETITOR-EVIDENCE-LINES.md": "88ab30f5e61921a17d3955e25a6e13b4f9f5c3cd58685382455303cf967cdf93",
   "docs/COMPETITOR-EVIDENCE.md": "483f66014e26a0a9f150951dd89c371ddeaeb9f17917d7a9f5f3823fc1465c0c",
   "docs/COMPETITOR-FACTS.json": "bdfe4337070c681e17ab1fcfd7e3b1011a4dd1e79d50ab87a72ead2c99207ffe",
-  "docs/COMPETITOR-GATE-PARITY.md": "2f8b6cd74c1293c6ebeec7950b5ed664a88c085e858052a9f0e76dcfee044721",
+  "docs/COMPETITOR-GATE-PARITY.md": "e95e2b46ced8a2ec8a234b4fd256b2f65e3bde9d0d54da1d233d9a1ad05794c6",
   "docs/COMPETITOR-GATE-PARITY.svg": "941209769e92d920bbf7812e45a9967b6d84a07d58f91cfc4dcbf2721e263982",
   "docs/COMPETITOR-REALRUN.md": "67117f90d04bdc83561fe5f260a13c6e97a3316bc46d392d311e85da2a6d782b",
   "docs/COMPETITORS.json": "bbc4df86a393aafb462769d2d28052e08e958e9de5a0c4647b0b37d722a4bdb3",
@@ -1254,7 +1254,7 @@
   "docs/DISPOSITIONS.md": "360336ee97c80d56673b7308a6548a0070dba88a9c55b90573cb48f006df5bc6",
   "docs/ECOSYSTEM-MAP.md": "970a9c2d34c093197cae2ddd1e176ea1d23fe686f3e1aef474cf9006447a5507",
   "docs/ECOSYSTEM-TRUST.md": "fd54a3a7aab67e76316d1975da133d4140d04f8e3a8e50d78c8158670515ce5c",
-  "docs/ECOSYSTEM.md": "f54fdb6b7fcac9ce0f874dad029230f974cf4427a285a49881f719da3d53824c",
+  "docs/ECOSYSTEM.md": "8e4bd291d1ee32d804bed6f155dac4da56ea641e3c9438562358343fbeb9011c",
   "docs/ECOSYSTEM.zh-CN.md": "1d57088259127bb35e4f7e2686bfffaf0674908bf6f4454c3188122c37b93a1c",
   "docs/ENDPOINT-CENSUS-BOARD.html": "d48e0ee8264f5ffa113d958715e7cd7193a9280da965558573134a8c56787076",
   "docs/ENDPOINT-CENSUS.json": "ec02019a2df7ce08f1b6487c888216afdb68b4039e85316ba5bd7abc54785096",
@@ -1505,7 +1505,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "f3d6001334ee4e72c2ac6ef75e9b26d0ddded434abdde7b68b241c2573099552",
-  "docs/competitor-parity.json": "8882a6a987edb31c269785702d1e0028540ab487e98c9326f467ebabc892964e",
+  "docs/competitor-parity.json": "923c6839a4391dafecf64596529fadd3134b475c2f2c7e219bc89fff36eecf39",
   "docs/competitor-realrun.json": "89c3138d7284c50a4165be36ed4f850ca93f72cbde5d2dd2bc2f7dd61cdf4e56",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -2134,7 +2134,7 @@
   "governance/disputes.json": "0ddc106ba7c0b558598893f10ca42ee5c999a46a29dffed29552d8cbc8a5ff0e",
   "governance/docker/container-run.json": "2feb25a292744175e3c466634b7177d664661c467b47a56db82b4fb89d3eae03",
   "governance/drills.json": "8c609c94a309561cc56c8840575078fb88e4eb0fcf0ea2129a584f2f23625e76",
-  "governance/econ-report.json": "d1f432bf30dae9f08f1beca6d4fc279d1de1333782261ec0b4b2abddfbf5dfca",
+  "governance/econ-report.json": "942294ca7aadcc325aa56f8bd9afa7d3292fbb3763f8a48a5aebcf13cadfc3c8",
   "governance/econ/commercial.json": "08997e9ce145f36c2cc63574ef970c4006bea894d42137c8f907eb3906a7ad9f",
   "governance/econ/contributors.json": "d360cb1390710058d49cb24974353511169e295f154c6e7f7ce2ff0f4d19424f",
   "governance/econ/funding.json": "d0b5c9971d111a055060aaa5ccdfea93d3c1e08b37f9ffe32ca51e8df539279d",
@@ -3521,17 +3521,17 @@
   {
    "step": "tests",
    "cmd": "-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q",
-   "rc": 0,
+   "rc": 1,
    "expect": "passed",
    "asserts": [
     "passed"
    ],
    "missing": [],
-   "ok": true,
-   "seconds": 4.0,
-   "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 3.44s"
+   "ok": false,
+   "seconds": 4.2,
+   "stdout_sha256": "44ce6a4b9d823cd64eb782e947d7051b987a5ad82d9e2d0d7e2c370f7d31a3b6",
+   "tail": "1 failed, 44 passed in 3.55s"
   }
  ],
- "ok": true
+ "ok": false
 }
