@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-18T09:14:39Z",
- "tree_sha256": "5133a4be9904e82a2dc9a61bed3db9102bb0c5c9fe3805aa5824ff3061eb62d2",
+ "generated_at": "2026-12-18T11:14:59Z",
+ "tree_sha256": "9198604548167a9e3e889f62faeab9eb627922d3e2df8c733f332738d8e7595c",
  "files_hashed": 3407,
- "content_sha256": "9323701b9ec1c075c02b4bb7ac55eec88ccddef2dae80a63e8fe4d1b325cff80",
+ "content_sha256": "0da91baa073f6675cb6b1324432d1bc5727c914289bcab108053b136417202bd",
  "content_files": 3407,
- "content_lf_sha256": "cefa25e5b80d21e3cab75f90b7ce7a6ba609d5ef14d0d99dcb3df5a0438e6bbb",
+ "content_lf_sha256": "cd7ceedf92a3f176a58818225b4ae7916623fcd121cb87a390f99d734639cde0",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "495bf9ae16b2d33337ae7224f9c77029f42048c0c7826c079b7f49dc45acba66",
+  "sha256": "7b9937a9252bc1acfa0ef93aef6dbd5ce18a099132814973c95927ab3e3b3f6c",
   "entries": 3407
  },
  "files_manifest_lf": {
@@ -1152,7 +1152,7 @@
   "docs/CASE-DIGEST.md": "e613c533b312c94a3a96904ad8de361d6e005160650b4da3464f68bb232443fb",
   "docs/CHECK-MATRIX.md": "4027ecf43ef52cb8e59b828c6563410efe17c8a77d4c6f5d4f30e1676848c5e7",
   "docs/CHECK-MATRIX.svg": "ff0174fdf26cbdea551a4791b4f89b64756c473791d652384ea824d091e0e096",
-  "docs/CHECKS-REFERENCE.md": "43d965b06bd0638bd063ac2a6cf5a19922c4e5cca4f9e393a6a3ed25ee2a03df",
+  "docs/CHECKS-REFERENCE.md": "bc09b5e7d221c4f05e76c39ee868b51fa05deb15d623e629443b29c2e7d86791",
   "docs/CITATION-REACHABILITY.md": "66d8efac3998b3dadd661ca3b2d62a05605589a0ba904034a9d347c983381601",
   "docs/CITES.md": "857697e4f6bca83c115ced350298ce6b53574b859db5ab39537c895a5f720886",
   "docs/CLAIM-REASONS.json": "316480e48cb47d015c6ec140bdbd7e98760827449f0a52367819f6b4851e5137",
@@ -1175,7 +1175,7 @@
   "docs/COMPETITOR-EVIDENCE-LINES.md": "88ab30f5e61921a17d3955e25a6e13b4f9f5c3cd58685382455303cf967cdf93",
   "docs/COMPETITOR-EVIDENCE.md": "483f66014e26a0a9f150951dd89c371ddeaeb9f17917d7a9f5f3823fc1465c0c",
   "docs/COMPETITOR-FACTS.json": "bdfe4337070c681e17ab1fcfd7e3b1011a4dd1e79d50ab87a72ead2c99207ffe",
-  "docs/COMPETITOR-GATE-PARITY.md": "52f6f7ea2b306acd31a94e0f7f3a60fc926f1f3f1d804842f516d70f7ceb8907",
+  "docs/COMPETITOR-GATE-PARITY.md": "8fc4be6a1c09c2b1ae89b7de3906476e869ffeaf45a9dd07a41cb58022b0371f",
   "docs/COMPETITOR-GATE-PARITY.svg": "941209769e92d920bbf7812e45a9967b6d84a07d58f91cfc4dcbf2721e263982",
   "docs/COMPETITOR-REALRUN.md": "67117f90d04bdc83561fe5f260a13c6e97a3316bc46d392d311e85da2a6d782b",
   "docs/COMPETITORS.json": "bbc4df86a393aafb462769d2d28052e08e958e9de5a0c4647b0b37d722a4bdb3",
@@ -1512,7 +1512,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "f3d6001334ee4e72c2ac6ef75e9b26d0ddded434abdde7b68b241c2573099552",
-  "docs/competitor-parity.json": "2cd1cc43920e4f651363187afbddcc7778a45705851dea6935841b14b01068b3",
+  "docs/competitor-parity.json": "c9d9af0a69a25ad255a98bdf29ad8ffb948050804363ee6de2c9d0536c125cfc",
   "docs/competitor-realrun.json": "89c3138d7284c50a4165be36ed4f850ca93f72cbde5d2dd2bc2f7dd61cdf4e56",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -2782,7 +2782,7 @@
   "tests/test_verify_js.py": "67f2418268f2cf3cc398dd87ab314e1cf4159558f0d26ba987e6356048d2fd5e",
   "tests/test_verify_page_browser.py": "56f999fdc2c601eb321e7690c12c5a4fbcec3302e87814573fbf673988bcd8cb",
   "tests/test_verify_rekor_inclusion.py": "e720b9fe5953b8082b4bc3020014cb708572750f09c12cd2a38d31f65a8ad768",
-  "tests/test_verify_report.py": "7fc7a6cf315242af073353965d1230dc1085ac08664be1056972860bacadc34d",
+  "tests/test_verify_report.py": "fa50b1080a158e5526c88c2256eb2047df77691b9e062f74ac5619a500e58ed9",
   "tests/test_verify_schema_name.py": "1a92d860ad4e442c985cd1d4d98bc9b9a3b6093b0944a079ab433715a758a0a2",
   "tests/test_version_floor.py": "f5a27a8b6a75b1ce284c25826011f8b546e065b508718249283d714ff6fb157f",
   "tests/test_vocabulary.py": "1efb57ce303cf9c707930c6c447dac4ac97a6dfae083b4d2a6f515fdf34e0e42",
@@ -3896,9 +3896,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 5.8,
+   "seconds": 6.2,
    "stdout_sha256": "ecfb06404dbc920c7e69b142bf3abd4916b502631b14d76a01115a6104aee289",
-   "tail": "45 passed in 1.65s"
+   "tail": "45 passed in 1.62s"
   }
  ],
  "ok": true
