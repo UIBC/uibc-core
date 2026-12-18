@@ -1,0 +1,464 @@
+{
+  "schema": "uibc-claim-grade-verify-cases/1",
+  "note": "C0-C5 证据分级骨架。定级按在场证据而非声明；高报/VERIFIED 下限/否证缺键对接在位 claims.py。self-attested/self-run，非外人实测。",
+  "grades": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "falsifier_keys": [
+    "breaks_when",
+    "counterexample",
+    "reproduce",
+    "blame_rule",
+    "revision",
+    "reverify"
+  ],
+  "cases": [
+    {
+      "id": "cg01-idea-only",
+      "claim": {
+        "grade": "C0",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [],
+          "tests": [],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C0",
+      "expect_gaps": [],
+      "basis": "仅想法，无文档证据，定级 C0。"
+    },
+    {
+      "id": "cg02-document-exists",
+      "claim": {
+        "grade": "C1",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C1",
+      "expect_gaps": [],
+      "basis": "文档存在，定级 C1。"
+    },
+    {
+      "id": "cg03-maintainer-tested",
+      "claim": {
+        "grade": "C2",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C2",
+      "expect_gaps": [],
+      "basis": "维护者自测通过，定级 C2。"
+    },
+    {
+      "id": "cg04-external-independent",
+      "claim": {
+        "grade": "C3",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": true,
+              "independent": true
+            }
+          ],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C3",
+      "expect_gaps": [],
+      "basis": "外部独立复现带回执，定级 C3。"
+    },
+    {
+      "id": "cg05-second-implementation",
+      "claim": {
+        "grade": "C4",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": true,
+              "independent": true
+            }
+          ],
+          "implementations": [
+            "impl-a",
+            "impl-b"
+          ],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C4",
+      "expect_gaps": [],
+      "basis": "两套实现对同一向量一致，定级 C4。"
+    },
+    {
+      "id": "cg06-several-orgs-over-time",
+      "claim": {
+        "grade": "C5",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": true,
+              "independent": true
+            }
+          ],
+          "implementations": [
+            "impl-a",
+            "impl-b"
+          ],
+          "organisations": [
+            "org-1",
+            "org-2"
+          ],
+          "months_observed": 12
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C5",
+      "expect_gaps": [],
+      "basis": "多家组织跨 12 个月运行，定级 C5。"
+    },
+    {
+      "id": "cg07-overclaimed",
+      "claim": {
+        "grade": "C4",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C2",
+      "expect_gaps": [
+        "overclaimed"
+      ],
+      "basis": "声明 C4 但证据只到 C2，高报拦截。"
+    },
+    {
+      "id": "cg08-external-not-independent",
+      "claim": {
+        "grade": "C2",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": true,
+              "independent": false
+            }
+          ],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C2",
+      "expect_gaps": [],
+      "basis": "外部复现非独立，不升 C3。"
+    },
+    {
+      "id": "cg09-external-missing-receipt",
+      "claim": {
+        "grade": "C2",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": false,
+              "independent": true
+            }
+          ],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C2",
+      "expect_gaps": [],
+      "basis": "外部复现缺回执，不升 C3。"
+    },
+    {
+      "id": "cg10-orgs-insufficient-duration",
+      "claim": {
+        "grade": "C4",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [
+            {
+              "receipt_present": true,
+              "independent": true
+            }
+          ],
+          "implementations": [
+            "impl-a",
+            "impl-b"
+          ],
+          "organisations": [
+            "org-1",
+            "org-2"
+          ],
+          "months_observed": 6
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C4",
+      "expect_gaps": [],
+      "basis": "组织数够但观察期不足 12 月，停 C4。"
+    },
+    {
+      "id": "cg11-verified-without-test",
+      "claim": {
+        "grade": "C1",
+        "status": "VERIFIED",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "revision": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C1",
+      "expect_gaps": [
+        "verified_without_test"
+      ],
+      "basis": "标 VERIFIED 但证据不足 C2 自测下限。"
+    },
+    {
+      "id": "cg12-falsifier-missing-key",
+      "claim": {
+        "grade": "C2",
+        "status": "INCONCLUSIVE",
+        "evidence": {
+          "docs": [
+            {
+              "present": true
+            }
+          ],
+          "tests": [
+            {
+              "present": true
+            }
+          ],
+          "external_reproductions": [],
+          "implementations": [],
+          "organisations": [],
+          "months_observed": 0
+        },
+        "falsifier": {
+          "breaks_when": "x",
+          "counterexample": "x",
+          "reproduce": "x",
+          "blame_rule": "x",
+          "reverify": "x"
+        }
+      },
+      "expect_ceiling": "C2",
+      "expect_gaps": [
+        "falsifier_missing"
+      ],
+      "basis": "否证六问缺 revision 键。"
+    }
+  ]
+}

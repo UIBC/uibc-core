@@ -1255,6 +1255,7 @@ docs/EXIT-LANDSCAPE.zh-CN.md
 docs/EXPECTED-RECONCILE.md
 docs/EXTERNAL-ANCHOR.md
 docs/EXTERNAL-BASELINES-2026-11-19.md
+docs/EXTERNAL-INCREMENT-CROSSWALK.md
 docs/EXTERNAL-NODE-KIT.md
 docs/EXTERNAL-NODES.md
 docs/EXTERNAL-RUNS.json
@@ -1269,6 +1270,11 @@ docs/FIELD-COVERAGE.md
 docs/FIRST-ANCHOR.md
 docs/FIVE-MINUTE-EVIDENCE.md
 docs/FORGERY-ENVELOPE.md
+docs/FRAMEWORK-COSAI-WS4-CROSSWALK.md
+docs/FRAMEWORK-CROSSWALK-INDEX.md
+docs/FRAMEWORK-EUDI-ARF-CROSSWALK.md
+docs/FRAMEWORK-GLEIF-VLEI-CROSSWALK.md
+docs/FRAMEWORK-NIST-PRINCIPLES-CROSSWALK.md
 docs/GATE-RESULTS.md
 docs/GATE-SCOPE.md
 docs/GLOSSARY.md
@@ -1455,6 +1461,7 @@ docs/VERDICT-VOCABULARY.json
 docs/VERIFIER-NETWORK.md
 docs/VERIFIER-NETWORK.zh-CN.md
 docs/VERIFIER-PROBE-LOG.txt
+docs/VERIFY-BASE-PLAN.md
 docs/VERIFY-ENDPOINT.md
 docs/WEBVH-DEACTIVATION.md
 docs/WITNESSES.md
@@ -2238,6 +2245,8 @@ tests/fixtures/anchor/ots_head.ots
 tests/fixtures/anchor/rekor_entry.json
 tests/fixtures/anchor/rekor_head.json
 tests/fixtures/anchor/rekor_log_pub.pem
+tests/fixtures/capability-comparison-verify-cases.json
+tests/fixtures/claim-grade-verify-cases.json
 tests/fixtures/did-pkh/SHA256SUMS
 tests/fixtures/did-pkh/did_pkh_arweave_7wIU_kY9RAgTJEImkBpiKgVeXrsGV02T-D4dI3ZvSpnn7HSk.jsonld
 tests/fixtures/did-pkh/did_pkh_bip122_000000000019d6689c085ae165831e93_128Lkh3S7CkDTBZ8W7BbpsN3YYizJMp8p6.jsonld
@@ -2250,12 +2259,22 @@ tests/fixtures/did-pkh/did_pkh_tezos_NetXdQprcVkpaWU_tz1TzrmTBSuiVHV2VfMnGRMYvTE
 tests/fixtures/did-pkh/did_pkh_tezos_NetXdQprcVkpaWU_tz2BFTyPeYRzxd5aiBchbXN3WCZhx7BqbMBq.jsonld
 tests/fixtures/did-pkh/did_pkh_tezos_NetXdQprcVkpaWU_tz3agP9LGe2cXmKQyYn6T68BHKjjktDbbSWX.jsonld
 tests/fixtures/ethr-signatures.json
+tests/fixtures/expected-list-reconcile-verify-cases.json
 tests/fixtures/neutral-anchor/anchor.json
 tests/fixtures/neutral-anchor/timestamps/anchor.tsr
 tests/fixtures/neutral-anchor/timestamps/ca.pem
 tests/fixtures/p384-rfc6979.json
+tests/fixtures/phantom-log-verify-cases.json
 tests/fixtures/plc_document.json
 tests/fixtures/plc_log.json
+tests/fixtures/reason-locator-verify-cases.json
+tests/fixtures/reported-code-reconcile-verify-cases.json
+tests/fixtures/row-flag-reconcile-verify-cases.json
+tests/fixtures/row-note-reconcile-verify-cases.json
+tests/fixtures/row-ok-reconcile-verify-cases.json
+tests/fixtures/skipped-list-reconcile-verify-cases.json
+tests/fixtures/state-transition-verify-cases.json
+tests/fixtures/verdict-reconcile-verify-cases.json
 tests/stress_test.py
 tests/test_a2a_adapter.py
 tests/test_aac_emit.py
@@ -2337,6 +2356,7 @@ tests/test_calibration_ceiling.py
 tests/test_candidate_scan.py
 tests/test_candidate_score.py
 tests/test_capabilities.py
+tests/test_capability_comparison_verify.py
 tests/test_case_description_reconcile.py
 tests/test_case_digest.py
 tests/test_case_origin.py
@@ -2350,6 +2370,7 @@ tests/test_check_workflow_scope.py
 tests/test_checks_reference.py
 tests/test_ci_gate_commands.py
 tests/test_ckpt_red_team.py
+tests/test_claim_grade_verify.py
 tests/test_claims.py
 tests/test_claims_against_receipts.py
 tests/test_cli_exit.py
@@ -2473,6 +2494,7 @@ tests/test_evidence_type_vocabulary.py
 tests/test_evolution.py
 tests/test_example_is_reproducible.py
 tests/test_exit_matrix.py
+tests/test_expected_list_reconcile_verify.py
 tests/test_expected_reconcile.py
 tests/test_external_crypto.py
 tests/test_external_node_regression.py
@@ -2592,6 +2614,7 @@ tests/test_parity_sensitivity.py
 tests/test_parity_table.py
 tests/test_participation.py
 tests/test_perf_bench.py
+tests/test_phantom_log_verify.py
 tests/test_pilot.py
 tests/test_pin_resolvability.py
 tests/test_platform_matrix.py
@@ -2626,6 +2649,7 @@ tests/test_readout.py
 tests/test_realrun_dependencies.py
 tests/test_reason_coverage.py
 tests/test_reason_locator.py
+tests/test_reason_locator_verify.py
 tests/test_rec734_fixtures.py
 tests/test_receipt_node_parity.py
 tests/test_receipt_view.py
@@ -2649,6 +2673,7 @@ tests/test_release_pins.py
 tests/test_release_readiness.py
 tests/test_report_schema.py
 tests/test_report_schema_families.py
+tests/test_reported_code_reconcile_verify.py
 tests/test_reported_reconcile.py
 tests/test_repro_axis.py
 tests/test_repro_axis_gate.py
@@ -2664,8 +2689,11 @@ tests/test_revocation_list_corpus.py
 tests/test_revocation_overlay.py
 tests/test_revocation_reasons.py
 tests/test_robustness.py
+tests/test_row_flag_reconcile_verify.py
 tests/test_row_note_reconcile.py
+tests/test_row_note_reconcile_verify.py
 tests/test_row_ok_reconcile.py
+tests/test_row_ok_reconcile_verify.py
 tests/test_rsa_verify.py
 tests/test_ruler_archive.py
 tests/test_run_all_evidence.py
@@ -2683,6 +2711,7 @@ tests/test_serve_verify.py
 tests/test_settlement_boundary.py
 tests/test_single_case_repeat.py
 tests/test_skipped_list_reconcile.py
+tests/test_skipped_list_reconcile_verify.py
 tests/test_sm2.py
 tests/test_snapshot_delta.py
 tests/test_source_check_title_reconcile.py
@@ -2690,6 +2719,7 @@ tests/test_sources.py
 tests/test_stamp_refuses_stale_proof.py
 tests/test_standards_report.py
 tests/test_state_collapse.py
+tests/test_state_transition_verify.py
 tests/test_status_page.py
 tests/test_stranger_competitor_check.py
 tests/test_stranger_own_check.py
@@ -2735,6 +2765,7 @@ tests/test_v15_conformance_corpus.py
 tests/test_v15_symlink_containment.py
 tests/test_vendored_corpus.py
 tests/test_verdict_reconcile.py
+tests/test_verdict_reconcile_verify.py
 tests/test_verifier_network.py
 tests/test_verify_external_node_report.py
 tests/test_verify_js.py

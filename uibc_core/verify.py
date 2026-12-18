@@ -32,6 +32,9 @@ REQUIRED_FILES = ["manifest.json", "identity.json", "lifecycle.json", "evidence/
 # `fixtures/clean.uibc` reads INCONCLUSIVE and exited 1, which is the whole
 # failure this contract exists to prevent -- "cannot judge" reported as "failed".
 # One table, imported by every caller, so there is nothing to disagree with.
+# Terminal verdicts (PASS/FAIL/INCONCLUSIVE) raise the top-level result; the
+# INFO slot is a sidecar observation, not a verdict: it is neither a failure
+# nor a pass, and it must not lift the top-level result toward either.
 EXIT_FOR_RESULT = {
     "PASS": 0,          # VERIFIED
     "FAIL": 1,          # FAILED
@@ -39,7 +42,34 @@ EXIT_FOR_RESULT = {
     "EXPIRED": 4,       # a conclusion whose own window has passed
     "REVOKED": 5,       # a conclusion withdrawn by its issuer
     "ERROR": 6,         # the tool itself is wrong; not a verdict about the input
+    "SKIP": 10,         # check did not apply / did not fire: terminal, not a pass
+    "INFO": 9,          # sidecar: informational observation, not a terminal verdict
 }
+
+# Verdicts that participate in the top-level aggregation, in four-value order.
+# SKIP is a terminal value (the check does not apply / did not fire) but it is
+# not a pass: it sits below INCONCLUSIVE in the escalation order and must never
+# be read as a green. INFO is excluded so an informational check neither caps
+# a package at INCONCLUSIVE nor passes it.
+_TERMINAL_RESULTS = ("PASS", "FAIL", "INCONCLUSIVE", "SKIP")
+
+# Internal non-terminal markers. NOT_CHECKED means a check was looked at but is
+# not yet decided; it never becomes an external verdict, never enters the
+# exit-code table, and is filtered out of the terminal result set. INFO is the
+# D3 sidecar observation. Neither is a pass and neither is a failure.
+#
+# D4 sidecar family (registration only; no firing branch is constructed here):
+#   - STALE: evidence is old but neither expired nor revoked; a sidecar slot.
+#     Non-terminal, does not lift PASS, shares the sidecar counting path; it
+#     carries no own exit code.
+#   - INCOMPLETE: folded into NOT_CHECKED (coverage incomplete / a category not
+#     covered); not a terminal value, no exit code of its own, and never written
+#     as "evidence is false".
+#   - VERIFIED: an identity/credential attestation attribute (independent
+#     witness, chain-head anchored), NOT a verdict on this package. It never
+#     enters the verdict set; a self-run / same-author check must not be recorded
+#     VERIFIED.
+_NON_TERMINAL_MARKERS = ("INFO", "NOT_CHECKED", "STALE")
 
 
 def exit_code(report):
@@ -47,10 +77,31 @@ def exit_code(report):
 
     A verdict that reaches a gate without a line in this table is a tool defect,
     not a pass: the caller is handed the code for ERROR rather than a guess.
+    Non-terminal sidecar markers (INFO, NOT_CHECKED, STALE) share the INFO
+    code 9: they are neither a pass nor a failure and carry no own exit code.
     """
     if not isinstance(report, dict):
         return 6
-    return EXIT_FOR_RESULT.get(str(report.get("result")), 6)
+    result = str(report.get("result"))
+    if result in _NON_TERMINAL_MARKERS:
+        return EXIT_FOR_RESULT["INFO"]
+    return EXIT_FOR_RESULT.get(result, 6)
+
+
+def count_results(checks):
+    """Count check-level verdicts, split by value, without collapsing SKIP into PASS.
+
+    Terminal verdicts are counted under their own value; sidecar / pending
+    markers (INFO, NOT_CHECKED) are counted separately so a caller can prove
+    that a skipped or not-yet-decided check was not quietly read as a pass.
+    """
+    counts = {"PASS": 0, "FAIL": 0, "INCONCLUSIVE": 0, "SKIP": 0,
+              "INFO": 0, "NOT_CHECKED": 0, "STALE": 0,
+              "INCOMPLETE": 0, "VERIFIED": 0}
+    for check in checks:
+        value = str(check.get("result", ""))
+        counts[value] = counts.get(value, 0) + 1
+    return counts
 
 # draft-noa-scitt-ai-agent-receipt-00 Section 3 fixes this vocabulary; adopting
 # it verbatim means a uibc principal_type maps 1:1 into a NOA receipt.
@@ -1396,16 +1447,26 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                        "detail": "package unsigned: evidence chain is internally consistent "
                                  "but provenance is unattested"})
 
-    # Three-valued top-level verdict (seal v0.3): a FAIL anywhere fails the
-    # package; an unresolved INCONCLUSIVE anywhere caps the verdict at
-    # INCONCLUSIVE - PASS is reserved for packages every check resolved.
-    _results = [c["result"] for c in checks]
+    # Terminal verdicts only: a FAIL anywhere fails the package; an unresolved
+    # INCONCLUSIVE anywhere caps the verdict at INCONCLUSIVE; a check that did
+    # not apply / fire (SKIP) sits below INCONCLUSIVE and never lifts the package
+    # to PASS. PASS is reserved for packages every terminal check resolved.
+    # INFO sidecar observations are excluded: an informational check neither
+    # fails a package nor passes it.
+    _results = [c["result"] for c in checks if c["result"] in _TERMINAL_RESULTS]
     if "FAIL" in _results:
         result = "FAIL"
     elif "INCONCLUSIVE" in _results:
         result = "INCONCLUSIVE"
-    else:
+    elif "SKIP" in _results:
+        result = "SKIP"
+    elif _results:
         result = "PASS"
+    else:
+        # No terminal check fired: every check is a sidecar / pending marker.
+        # Not a terminal PASS, not a terminal SKIP; the package is not yet
+        # decided within the observed boundary.
+        result = "NOT_CHECKED"
 
     if assurance == "public-key":
         # An Ed25519 seal carries its own public key, so a plain open-mode
@@ -1488,6 +1549,13 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                       if result == "PASS" else
                       "Violations were detected within the observed evidence boundary."
                       if result == "FAIL" else
+                      "One or more checks did not apply or did not fire; they are neither a "
+                      "pass nor a failure. List each skipped check and its reason."
+                      if result == "SKIP" else
+                      "No terminal check was triggered; the remaining checks are sidecar / "
+                      "not-yet-decided observations and are neither a pass nor a failure. "
+                      "List each pending check and its reason."
+                      if result == "NOT_CHECKED" else
                       "No violation was detected, but verification is incomplete: at "
                       "least one check could not be resolved within the observed "
                       "evidence boundary."),

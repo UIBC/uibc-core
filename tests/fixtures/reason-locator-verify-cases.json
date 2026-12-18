@@ -1,0 +1,334 @@
+{
+  "schema": "uibc-reason-locator-verify-cases/1",
+  "note": "拒绝理由定位骨架。locator 路径/行/子串解析与越界遍历拦截；只定位字节存在，不判理由对错。self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "rl01-locator-resolves",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "chain verifies",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "路径/行/子串全部命中。"
+    },
+    {
+      "id": "rl02-no-such-file",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "src/missing.py",
+            "line": 1,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "no_such_file"
+      ],
+      "basis": "定位文件不存在。"
+    },
+    {
+      "id": "rl03-absolute-path",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "/abs/delegation.py",
+            "line": 1,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "not_repo_relative"
+      ],
+      "basis": "绝对路径拒绝，须仓库相对。"
+    },
+    {
+      "id": "rl04-path-traversal",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "../delegation.py",
+            "line": 1,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "traversal"
+      ],
+      "basis": "路径含上跳遍历，拒绝。"
+    },
+    {
+      "id": "rl05-line-zero",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 0,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "line_invalid"
+      ],
+      "basis": "行号须 1-based。"
+    },
+    {
+      "id": "rl06-line-out-of-range",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 99,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "line_out_of_range"
+      ],
+      "basis": "行号超出文件行数。"
+    },
+    {
+      "id": "rl07-needle-missing",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "nope"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "needle_missing"
+      ],
+      "basis": "子串不在该行。"
+    },
+    {
+      "id": "rl08-needle-empty",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "x",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": ""
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "needle_empty"
+      ],
+      "basis": "needle 为空，无法定位。"
+    },
+    {
+      "id": "rl09-empty-code",
+      "reasons": [
+        {
+          "code": "",
+          "message": "x",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "UNKNOWN",
+      "expect_problems": [
+        "unknown_code"
+      ],
+      "basis": "理由码为空。"
+    },
+    {
+      "id": "rl10-empty-message",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "UNKNOWN",
+      "expect_problems": [
+        "unknown_message"
+      ],
+      "basis": "理由说明为空。"
+    },
+    {
+      "id": "rl11-duplicate-code",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "a",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        },
+        {
+          "code": "R1",
+          "message": "b",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "duplicate_code"
+      ],
+      "basis": "理由码重复。"
+    },
+    {
+      "id": "rl12-partial-resolution",
+      "reasons": [
+        {
+          "code": "R1",
+          "message": "ok",
+          "locator": {
+            "path": "src/delegation.py",
+            "line": 2,
+            "needle": "verify_chain"
+          }
+        },
+        {
+          "code": "R2",
+          "message": "bad",
+          "locator": {
+            "path": "src/missing.py",
+            "line": 1,
+            "needle": "x"
+          }
+        }
+      ],
+      "files": {
+        "src/delegation.py": [
+          "# delegation chain",
+          "def verify_chain():",
+          "    return True"
+        ]
+      },
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "no_such_file"
+      ],
+      "basis": "一条命中、一条缺文件，点名缺项。"
+    }
+  ]
+}

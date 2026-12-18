@@ -1,0 +1,164 @@
+{
+  "schema": "uibc-state-transition-verify-cases/1",
+  "note": "七态迁移状态机骨架。合法/非法转移、证据/复权/理由要求对接在位 trust_state.py；本包不实现签名或符合性判定。self-attested/self-run，非外人实测。",
+  "states": [
+    "VERIFIED",
+    "INVALID",
+    "REVOKED",
+    "EXPIRED",
+    "INCONCLUSIVE",
+    "UNSUPPORTED",
+    "UNRESOLVED"
+  ],
+  "rules": [
+    "no-op",
+    "allowed",
+    "with_evidence",
+    "with_evidence_and_reinstatement",
+    "forbidden"
+  ],
+  "cases": [
+    {
+      "id": "st01-verified-to-invalid",
+      "prior": "VERIFIED",
+      "new": "INVALID",
+      "evidence": [],
+      "reinstated": false,
+      "reason": "evidence defect",
+      "expect_rule": "allowed",
+      "expect_reject": null,
+      "basis": "坏消息下行，无需特别许可。"
+    },
+    {
+      "id": "st02-verified-to-revoked",
+      "prior": "VERIFIED",
+      "new": "REVOKED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": "subject revoked",
+      "expect_rule": "allowed",
+      "expect_reject": null,
+      "basis": "下行到 REVOKED，须陈述理由。"
+    },
+    {
+      "id": "st03-inconclusive-to-verified-with-evidence",
+      "prior": "INCONCLUSIVE",
+      "new": "VERIFIED",
+      "evidence": [
+        "e1"
+      ],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": "with_evidence",
+      "expect_reject": null,
+      "basis": "缺结论状态凭新证据升为已验。"
+    },
+    {
+      "id": "st04-inconclusive-to-verified-no-evidence",
+      "prior": "INCONCLUSIVE",
+      "new": "VERIFIED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": null,
+      "expect_reject": "evidence_required",
+      "basis": "无证据不得升 VERIFIED；重跑不等于重新准入。"
+    },
+    {
+      "id": "st05-revoked-to-verified-no-reinstatement",
+      "prior": "REVOKED",
+      "new": "VERIFIED",
+      "evidence": [
+        "e1"
+      ],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": null,
+      "expect_reject": "reinstatement_required",
+      "basis": "解除撤销是治理行为，须 reinstated=True。"
+    },
+    {
+      "id": "st06-revoked-to-verified-reinstated",
+      "prior": "REVOKED",
+      "new": "VERIFIED",
+      "evidence": [
+        "e1"
+      ],
+      "reinstated": true,
+      "reason": null,
+      "expect_rule": "with_evidence_and_reinstatement",
+      "expect_reject": null,
+      "basis": "证据 + 复权标记齐备方可解除撤销。"
+    },
+    {
+      "id": "st07-invalid-to-verified-forbidden",
+      "prior": "INVALID",
+      "new": "VERIFIED",
+      "evidence": [
+        "e1"
+      ],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": null,
+      "expect_reject": "forbidden",
+      "basis": "INVALID 永不升 VERIFIED；新证据属新工件。"
+    },
+    {
+      "id": "st08-expired-to-verified-with-evidence",
+      "prior": "EXPIRED",
+      "new": "VERIFIED",
+      "evidence": [
+        "e1"
+      ],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": "with_evidence",
+      "expect_reject": null,
+      "basis": "过期后凭新证据重新准入。"
+    },
+    {
+      "id": "st09-inconclusive-to-unresolved",
+      "prior": "INCONCLUSIVE",
+      "new": "UNRESOLVED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": "allowed",
+      "expect_reject": null,
+      "basis": "下行到未决，允许。"
+    },
+    {
+      "id": "st10-unsupported-to-unresolved-lateral",
+      "prior": "UNSUPPORTED",
+      "new": "UNRESOLVED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": null,
+      "expect_rule": "allowed",
+      "expect_reject": null,
+      "basis": "横向移动：方法变得可读，非主体消息，无需证据。"
+    },
+    {
+      "id": "st11-revoked-to-expired",
+      "prior": "REVOKED",
+      "new": "EXPIRED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": "lifetime ended",
+      "expect_rule": "allowed",
+      "expect_reject": null,
+      "basis": "降级集内下行。"
+    },
+    {
+      "id": "st12-verified-to-expired-missing-reason",
+      "prior": "VERIFIED",
+      "new": "EXPIRED",
+      "evidence": [],
+      "reinstated": false,
+      "reason": "",
+      "expect_rule": null,
+      "expect_reject": "reason_required",
+      "basis": "进入 EXPIRED 须陈述理由，空理由拒绝。"
+    }
+  ]
+}

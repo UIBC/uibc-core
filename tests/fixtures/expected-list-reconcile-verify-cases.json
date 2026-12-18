@@ -1,0 +1,290 @@
+{
+  "schema": "uibc-expected-list-reconcile-verify-cases/1",
+  "note": "期望检查项清单对账骨架。行 expected 集合与 manifest 逐案例相等；缺码/多码/陌生 id 点名；self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "el01-equal-sets",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "期望集合完全一致。"
+    },
+    {
+      "id": "el02-missing-code",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "缺一个期望码。"
+    },
+    {
+      "id": "el03-extra-code",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1",
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "多一个陌生码。"
+    },
+    {
+      "id": "el04-missing-and-extra",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1",
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "既缺又多。"
+    },
+    {
+      "id": "el05-empty-equal",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": []
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空对空一致。"
+    },
+    {
+      "id": "el06-stranger-row",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "x9",
+          "expected": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行 id 不在 manifest。"
+    },
+    {
+      "id": "el07-partial-mismatch",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        },
+        {
+          "id": "a2",
+          "expected_checks": [
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1"
+          ]
+        },
+        {
+          "id": "a2",
+          "expected": [
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "仅 a2 不符，点名到行。"
+    },
+    {
+      "id": "el08-order-irrelevant",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E2",
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "顺序不同但集合一致。"
+    },
+    {
+      "id": "el09-row-empty-missing",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": []
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "期望非空但行 expected 为空。"
+    },
+    {
+      "id": "el10-row-extra-over-empty",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "expected": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "期望空但行 expected 非空。"
+    },
+    {
+      "id": "el11-row-missing-id",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "expected": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行缺 id，无法配对。"
+    },
+    {
+      "id": "el12-empty-rows",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空行集，无对账问题。"
+    }
+  ]
+}

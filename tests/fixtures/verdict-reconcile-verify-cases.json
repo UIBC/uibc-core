@@ -1,0 +1,254 @@
+{
+  "schema": "uibc-verdict-reconcile-verify-cases/1",
+  "note": "verdict 对账与失败分化骨架。陌生 id、词表外期望、翻转 verdict 逐一点名；对接在位 verdict_reconcile.py。self-attested/self-run，非外人实测。",
+  "allowed_verdicts": [
+    "FAIL",
+    "INCONCLUSIVE",
+    "PASS"
+  ],
+  "cases": [
+    {
+      "id": "vr01-all-match",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "MATCH",
+      "expect_issues": [],
+      "basis": "行 verdict 与 manifest 期望一致。"
+    },
+    {
+      "id": "vr02-accepted-marked-fail",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL"
+        }
+      ],
+      "expect_status": "MISMATCH",
+      "expect_issues": [
+        "verdict_mismatch"
+      ],
+      "basis": "接受件被标 FAIL，翻转点名（双向值）。"
+    },
+    {
+      "id": "vr03-mutant-marked-pass",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "FAIL"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "MISMATCH",
+      "expect_issues": [
+        "verdict_mismatch"
+      ],
+      "basis": "变异件被标 PASS，翻转点名。"
+    },
+    {
+      "id": "vr04-stranger-row",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "id": "x9",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "STRANGER",
+      "expect_issues": [
+        "stranger_id"
+      ],
+      "basis": "行 id 不在 manifest，陌生行先隔离。"
+    },
+    {
+      "id": "vr05-bad-expect-vocab",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "MAYBE"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "BAD_EXPECT",
+      "expect_issues": [
+        "bad_expected"
+      ],
+      "basis": "manifest 期望在三值词表外。"
+    },
+    {
+      "id": "vr06-row-missing-id",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "STRANGER",
+      "expect_issues": [
+        "stranger_id"
+      ],
+      "basis": "行缺 id，无法对账，记陌生/缺键。"
+    },
+    {
+      "id": "vr07-inconclusive-match",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "INCONCLUSIVE"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "INCONCLUSIVE"
+        }
+      ],
+      "expect_status": "MATCH",
+      "expect_issues": [],
+      "basis": "INCONCLUSIVE 配对一致。"
+    },
+    {
+      "id": "vr08-partial-mismatch",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        },
+        {
+          "id": "a2",
+          "expected_result": "FAIL"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS"
+        },
+        {
+          "id": "a2",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "MISMATCH",
+      "expect_issues": [
+        "verdict_mismatch"
+      ],
+      "basis": "仅 a2 不符，点名到具体行。"
+    },
+    {
+      "id": "vr09-empty-rows",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [],
+      "expect_status": "MATCH",
+      "expect_issues": [],
+      "basis": "无行集；无配对翻转，期望词表合法。"
+    },
+    {
+      "id": "vr10-row-out-of-vocab",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "MAYBE"
+        }
+      ],
+      "expect_status": "ROW_VOCAB",
+      "expect_issues": [
+        "row_out_of_vocab"
+      ],
+      "basis": "行 verdict 不在三值词表。"
+    },
+    {
+      "id": "vr11-attribution-to-hop",
+      "manifest": [
+        {
+          "id": "h1",
+          "expected_result": "FAIL"
+        },
+        {
+          "id": "h2",
+          "expected_result": "PASS"
+        }
+      ],
+      "rows": [
+        {
+          "id": "h1",
+          "verdict": "PASS"
+        },
+        {
+          "id": "h2",
+          "verdict": "FAIL"
+        }
+      ],
+      "expect_status": "MISMATCH",
+      "expect_issues": [
+        "verdict_mismatch"
+      ],
+      "basis": "上游失败被错记到下游；两条分别归因到各自 id。"
+    },
+    {
+      "id": "vr12-missing-expected",
+      "manifest": [
+        {
+          "id": "a1"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS"
+        }
+      ],
+      "expect_status": "BAD_EXPECT",
+      "expect_issues": [
+        "bad_expected"
+      ],
+      "basis": "manifest 缺 expected_result。"
+    }
+  ]
+}

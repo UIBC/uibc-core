@@ -1,0 +1,277 @@
+{
+  "schema": "uibc-row-note-reconcile-verify-cases/1",
+  "note": "诊断 note 对账骨架。note 由 verdict/期望码/拒绝码重算；三类诊断与空 note 一致性；self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "nt01-clean-accepted-empty-note",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "note": ""
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "接受件干净，note 为空。"
+    },
+    {
+      "id": "nt02-accepted-carries-note",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "note": "refused a package that is correct"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "正确接受件不该有 note。"
+    },
+    {
+      "id": "nt03-refused-named-empty-note",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "note": ""
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "拒绝件命中期望，note 为空。"
+    },
+    {
+      "id": "nt04-refused-unnamed-missing-note",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "X9"
+          ],
+          "note": ""
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "拒绝件未命名期望，应填未命名诊断。"
+    },
+    {
+      "id": "nt05-not-refused-broken",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [
+            "E1"
+          ],
+          "note": "did not refuse a package that is broken"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "非拒绝的破坏件，填未拒绝诊断。"
+    },
+    {
+      "id": "nt06-note-non-string",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "note": 123
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "non_string"
+      ],
+      "basis": "note 非字符串。"
+    },
+    {
+      "id": "nt07-stranger-row",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "x9",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "note": ""
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行 id 不在 manifest。"
+    },
+    {
+      "id": "nt08-inconclusive-named-empty",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "INCONCLUSIVE",
+          "reported": [
+            "E1"
+          ],
+          "note": ""
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "拒绝件 INCONCLUSIVE 命中期望，note 为空。"
+    },
+    {
+      "id": "nt09-accepted-failed-note",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "note": "refused a package that is correct"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "接受件被判 FAIL，填误拒诊断。"
+    },
+    {
+      "id": "nt10-refused-unnamed-note-ok",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "X9"
+          ],
+          "note": "refused but did not name an expected check"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "未命名诊断填写正确。"
+    },
+    {
+      "id": "nt11-not-refused-broken-note-ok",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "note": "did not refuse a package that is broken"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "非拒绝破坏件诊断填写正确。"
+    },
+    {
+      "id": "nt12-empty-rows",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空行集，无对账问题。"
+    }
+  ]
+}

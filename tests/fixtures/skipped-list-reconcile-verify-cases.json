@@ -1,0 +1,248 @@
+{
+  "schema": "uibc-skipped-list-reconcile-verify-cases/1",
+  "note": "跳过清单一致性骨架。attack/reason 非空、attack 唯一、不与导出 case 重名；self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "sp01-ok",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-X",
+          "reason": "no check fired"
+        },
+        {
+          "attack": "skip-Y",
+          "reason": "no check fired"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "字段齐、唯一、无重叠。"
+    },
+    {
+      "id": "sp02-missing-reason",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-X",
+          "reason": ""
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "blank"
+      ],
+      "basis": "缺 reason。"
+    },
+    {
+      "id": "sp03-missing-attack",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "",
+          "reason": "no check fired"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "blank"
+      ],
+      "basis": "缺 attack。"
+    },
+    {
+      "id": "sp04-duplicate-attack",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-X",
+          "reason": "reason one"
+        },
+        {
+          "attack": "skip-X",
+          "reason": "reason two"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "duplicates"
+      ],
+      "basis": "skipped 内 attack 重名。"
+    },
+    {
+      "id": "sp05-case-overlap",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "case-A",
+          "reason": "no check fired"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "overlap"
+      ],
+      "basis": "skipped 与导出 case 重名。"
+    },
+    {
+      "id": "sp06-empty-attack-string",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "   ",
+          "reason": "reason"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "blank"
+      ],
+      "basis": "attack 为空白字符。"
+    },
+    {
+      "id": "sp07-empty-skipped",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空 skipped 列表一致。"
+    },
+    {
+      "id": "sp08-one-duplicate-among-many",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-A",
+          "reason": "r1"
+        },
+        {
+          "attack": "skip-B",
+          "reason": "r2"
+        },
+        {
+          "attack": "skip-A",
+          "reason": "r3"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "duplicates"
+      ],
+      "basis": "多条中仅一对重名。"
+    },
+    {
+      "id": "sp09-blank-reason",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-X",
+          "reason": "   "
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "blank"
+      ],
+      "basis": "reason 为空白字符。"
+    },
+    {
+      "id": "sp10-three-clean",
+      "cases": [
+        {
+          "attack": "case-A"
+        },
+        {
+          "attack": "case-B"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "skip-1",
+          "reason": "r1"
+        },
+        {
+          "attack": "skip-2",
+          "reason": "r2"
+        },
+        {
+          "attack": "skip-3",
+          "reason": "r3"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "三行字段齐、唯一、无重叠。"
+    },
+    {
+      "id": "sp11-similar-not-overlap",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "case-A-extra",
+          "reason": "r"
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "近似名但不同，不算重叠。"
+    },
+    {
+      "id": "sp12-both-missing",
+      "cases": [
+        {
+          "attack": "case-A"
+        }
+      ],
+      "skipped": [
+        {
+          "attack": "",
+          "reason": ""
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "blank"
+      ],
+      "basis": "attack 与 reason 都缺。"
+    }
+  ]
+}

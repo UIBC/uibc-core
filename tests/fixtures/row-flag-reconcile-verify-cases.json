@@ -1,0 +1,185 @@
+{
+  "schema": "uibc-row-flag-reconcile-verify-cases/1",
+  "note": "行内 refused 标志与 verdict 对账骨架。布尔类型与一致性关系对接在位 refused_flag_reconcile.py。self-attested/self-run，非外人实测。",
+  "allowed_verdicts": [
+    "FAIL",
+    "INCONCLUSIVE",
+    "PASS"
+  ],
+  "cases": [
+    {
+      "id": "rf01-fail-refused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "refused": true
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "FAIL 行 refused=true，一致。"
+    },
+    {
+      "id": "rf02-pass-not-refused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "refused": false
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "PASS 行 refused=false，一致。"
+    },
+    {
+      "id": "rf03-inconclusive-not-refused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "INCONCLUSIVE",
+          "refused": false
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "INCONCLUSIVE 行 refused=false，一致。"
+    },
+    {
+      "id": "rf04-pass-marked-refused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "refused": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_mismatch"
+      ],
+      "basis": "非 FAIL 被标 refused。"
+    },
+    {
+      "id": "rf05-fail-unrefused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "refused": false
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_mismatch"
+      ],
+      "basis": "FAIL 行未标 refused。"
+    },
+    {
+      "id": "rf06-refused-not-boolean",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "refused": "yes"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_not_boolean"
+      ],
+      "basis": "refused 非布尔。"
+    },
+    {
+      "id": "rf07-partial-mismatch",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "refused": true
+        },
+        {
+          "id": "a2",
+          "verdict": "PASS",
+          "refused": false
+        },
+        {
+          "id": "a3",
+          "verdict": "FAIL",
+          "refused": false
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_mismatch"
+      ],
+      "basis": "仅 a3 不符，点名到行。"
+    },
+    {
+      "id": "rf08-refused-missing",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "refused": null
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_not_boolean"
+      ],
+      "basis": "refused 缺键，视为非布尔。"
+    },
+    {
+      "id": "rf09-fail-refused-again",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "refused": true
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "FAIL 行 refused=true，一致。"
+    },
+    {
+      "id": "rf10-inconclusive-marked-refused",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "INCONCLUSIVE",
+          "refused": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_mismatch"
+      ],
+      "basis": "INCONCLUSIVE 被标 refused。"
+    },
+    {
+      "id": "rf11-verdict-out-of-vocab",
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "MAYBE",
+          "refused": false
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "row_out_of_vocab"
+      ],
+      "basis": "verdict 在三值词表外。"
+    },
+    {
+      "id": "rf12-empty-rows",
+      "rows": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空行集，无对账问题。"
+    }
+  ]
+}

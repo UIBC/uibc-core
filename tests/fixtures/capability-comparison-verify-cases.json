@@ -1,0 +1,709 @@
+{
+  "schema": "uibc-capability-comparison-verify-cases/1",
+  "note": "DEFECT/GAP/UNKNOWN 不可比三态骨架。分类与归因对接在位 capabilities.py；本包不实现声明符合性套件。self-attested/self-run，非外人实测。",
+  "dispositions": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE"
+  ],
+  "fields": [
+    "basis",
+    "evidence",
+    "reproduce",
+    "remediation",
+    "limitations"
+  ],
+  "cases": [
+    {
+      "id": "cc01-shared-clean",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": true,
+        "defects": [],
+        "gaps": []
+      },
+      "basis": "两侧词表、处置、字段、版本一致，共享检查可逐点比对。"
+    },
+    {
+      "id": "cc02-capability-gap-b",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01",
+          "c02"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": false,
+        "defects": [],
+        "gaps": [
+          {
+            "check": "c02",
+            "absent_from": "B",
+            "kind": "CHECK"
+          }
+        ]
+      },
+      "basis": "c02 仅 A 声明，B 沉默属能力缺口，不归责为 defect。"
+    },
+    {
+      "id": "cc03-capability-gap-a",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01",
+          "c03"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": false,
+        "defects": [],
+        "gaps": [
+          {
+            "check": "c03",
+            "absent_from": "A",
+            "kind": "CHECK"
+          }
+        ]
+      },
+      "basis": "c03 仅 B 声明，A 沉默属能力缺口。"
+    },
+    {
+      "id": "cc04-unknown-check-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01",
+          "unknown-x"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "UNKNOWN_CHECK",
+            "detail": "unknown-x"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "两侧词表都不含的检查，分歧无法被沉默解释，记 defect。"
+    },
+    {
+      "id": "cc05-missing-field-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": null,
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "MISSING_FIELD",
+            "detail": "dispositions"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "声明无法读取不是能力缺口；坏输入记 defect。"
+    },
+    {
+      "id": "cc06-no-checks-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "NO_CHECKS"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "不声明任何检查的实现无法被比较，记 defect。"
+    },
+    {
+      "id": "cc07-unknown-disposition-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "WHATEVER"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "UNKNOWN_DISPOSITION",
+            "detail": "WHATEVER"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "处置词表外取值记 defect，不折成合法处置。"
+    },
+    {
+      "id": "cc08-digest-mismatch-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ],
+        "digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "DIGEST_MISMATCH"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "声明在摘要后被改动，摘要不符记 defect。"
+    },
+    {
+      "id": "cc09-spec-version-differs-defect",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.1",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": false,
+        "compatible": false,
+        "defects": [
+          {
+            "code": "SPEC_VERSION_DIFFERS"
+          }
+        ],
+        "gaps": []
+      },
+      "basis": "规格版本不一致，不能在共享词表上直接比对。"
+    },
+    {
+      "id": "cc10-disposition-gap",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": false,
+        "defects": [],
+        "gaps": [
+          {
+            "check": null,
+            "absent_from": "A",
+            "kind": "DISPOSITION",
+            "name": "INCONCLUSIVE"
+          }
+        ]
+      },
+      "basis": "A 缺 INCONCLUSIVE 处置，属声明层能力缺口。"
+    },
+    {
+      "id": "cc11-field-gap",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": false,
+        "defects": [],
+        "gaps": [
+          {
+            "check": null,
+            "absent_from": "B",
+            "kind": "FIELD",
+            "name": "remediation"
+          }
+        ]
+      },
+      "basis": "B 缺 remediation 字段，属声明层能力缺口。"
+    },
+    {
+      "id": "cc12-comparable-not-compatible",
+      "basis_checks": [
+        "c01",
+        "c02",
+        "c03"
+      ],
+      "A": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01",
+          "c02"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "B": {
+        "verifier": "uibc-test",
+        "spec_version": "1.0",
+        "checks": [
+          "c01"
+        ],
+        "dispositions": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE"
+        ],
+        "fields": [
+          "basis",
+          "evidence",
+          "reproduce",
+          "remediation",
+          "limitations"
+        ]
+      },
+      "expect": {
+        "comparable": true,
+        "compatible": false,
+        "defects": [],
+        "gaps": [
+          {
+            "check": "c02",
+            "absent_from": "B",
+            "kind": "CHECK"
+          }
+        ]
+      },
+      "basis": "可在共享检查上比对，但存在可归因缺口，故不兼容到逐点无保留比较。"
+    }
+  ]
+}

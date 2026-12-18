@@ -1,0 +1,337 @@
+{
+  "schema": "uibc-phantom-log-verify-cases/1",
+  "note": "幻影留痕哈希链骨架。seq/链接/摘要重算、幻影计数、空日志不可区分；范围仅内部一致，无签名/见证/外锚。self-attested/self-run，非外人实测。",
+  "decisions": [
+    "ALLOW",
+    "DENY",
+    "HOLD"
+  ],
+  "cases": [
+    {
+      "id": "ph01-valid-chain",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94"
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "ALLOW",
+          "executed": true,
+          "phantom": false,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94",
+          "entry_hash": "ab84ac82f6d186135d91139b830ddf71848271a05bf129e17f2d64a2b8af3e83"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "PASS",
+      "expect_problems": [],
+      "expect_phantom": 1,
+      "basis": "两跳链：seq 连续、链接闭合、摘要重算一致；1 条幻影。"
+    },
+    {
+      "id": "ph02-sequence-gap",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94"
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "ALLOW",
+          "executed": true,
+          "phantom": false,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94",
+          "entry_hash": "451c75d90ebd10693b8e7ac5c77108d896cbd6c9d90d820a43d3b70c6eaece8f"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "FAIL",
+      "expect_problems": [
+        "sequence_gap"
+      ],
+      "expect_phantom": 1,
+      "basis": "seq 跳号，连续性断裂。"
+    },
+    {
+      "id": "ph03-broken-link",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94"
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "ALLOW",
+          "executed": true,
+          "phantom": false,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "abababababababababababababababababababababababababababababababab",
+          "entry_hash": "89cb814309ba2d4d3f1f0df56bcc6a9dc52633f26f38ac5f8d7ed32e0f4981a8"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "FAIL",
+      "expect_problems": [
+        "broken_link"
+      ],
+      "expect_phantom": 1,
+      "basis": "第二跳 prev 与上一跳摘要不符。"
+    },
+    {
+      "id": "ph04-content-edited",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "FAIL",
+      "expect_problems": [
+        "content_edited"
+      ],
+      "expect_phantom": 1,
+      "basis": "条目摘要与正文重算不符（事后改动）。"
+    },
+    {
+      "id": "ph05-unknown-decision",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "MAYBE",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "8dbc192af52f57265f584e462817b2d8bca34d19327b0283110469ed3d55db63"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "FAIL",
+      "expect_problems": [
+        "unknown_decision"
+      ],
+      "expect_phantom": 1,
+      "basis": "决策不在 ALLOW/HOLD/DENY 词表。"
+    },
+    {
+      "id": "ph06-single-valid",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "HOLD",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "38f47db9e64ce870d62bc31f603da667db1417e6f0fec9e9c444869c3a204e55"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "PASS",
+      "expect_problems": [],
+      "expect_phantom": 1,
+      "basis": "单跳链一致。"
+    },
+    {
+      "id": "ph07-phantom-counted",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "PASS",
+      "expect_problems": [],
+      "expect_phantom": 1,
+      "basis": "未执行拦截计入幻影条目。"
+    },
+    {
+      "id": "ph08-executed-not-phantom",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "ALLOW",
+          "executed": true,
+          "phantom": false,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "f1f41210c84f5a21c6b5aa9c26d8660a8368600626d7004c327a26f1991eca59"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "PASS",
+      "expect_problems": [],
+      "expect_phantom": 0,
+      "basis": "已执行动作不计幻影。"
+    },
+    {
+      "id": "ph09-empty-log",
+      "entries": [],
+      "no_log": false,
+      "expect_result": "INCONCLUSIVE",
+      "expect_problems": [
+        "log_empty"
+      ],
+      "expect_phantom": 0,
+      "basis": "日志存在但无条目；空日志与删除日志需外带头才可区分。"
+    },
+    {
+      "id": "ph10-no-log",
+      "entries": null,
+      "no_log": true,
+      "expect_result": "INCONCLUSIVE",
+      "expect_problems": [
+        "no_log"
+      ],
+      "expect_phantom": 0,
+      "basis": "无日志；空与删除不可区分。"
+    },
+    {
+      "id": "ph11-mixed-chain",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis",
+          "entry_hash": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94"
+        },
+        {
+          "seq": 2,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "HOLD",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "e5cd144da14b2b80bc966e4d26ad23c88cce9e1af5fdbc63fe16519d647d6c94",
+          "entry_hash": "667616713aff91d6e2146df0ea6e94e564c2e33343ac5127af594fd66d6bb6d9"
+        },
+        {
+          "seq": 3,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "ALLOW",
+          "executed": true,
+          "phantom": false,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "667616713aff91d6e2146df0ea6e94e564c2e33343ac5127af594fd66d6bb6d9",
+          "entry_hash": "f0e27fcfcabd16c9bce1ebdcbc5203b838bfad10929f3d41675c21e1428a1fd8"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "PASS",
+      "expect_problems": [],
+      "expect_phantom": 2,
+      "basis": "三跳混合：两幻影一执行；链接与摘要一致。"
+    },
+    {
+      "id": "ph12-hash-missing",
+      "entries": [
+        {
+          "seq": 1,
+          "at": "2026-12-17T00:00:00Z",
+          "decision": "DENY",
+          "executed": false,
+          "phantom": true,
+          "rule_id": "R1",
+          "reason": "r",
+          "request_digest": "d1",
+          "subject": "s",
+          "prev": "sha256:genesis"
+        }
+      ],
+      "no_log": false,
+      "expect_result": "FAIL",
+      "expect_problems": [
+        "content_edited"
+      ],
+      "expect_phantom": 1,
+      "basis": "条目缺 entry_hash，无法闭合摘要。"
+    }
+  ]
+}

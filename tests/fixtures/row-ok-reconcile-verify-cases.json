@@ -1,0 +1,283 @@
+{
+  "schema": "uibc-row-ok-reconcile-verify-cases/1",
+  "note": "复合 ok 标志对账骨架。接受/拒绝件分别重算期望 ok；布尔类型与不符点名；self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "ok01-accepted-passes",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "接受件 verdict 非 FAIL、无码，ok=true。"
+    },
+    {
+      "id": "ok02-accepted-marked-not-ok",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "ok": false
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "正确接受件却标 ok=false。"
+    },
+    {
+      "id": "ok03-refused-named-expected",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "拒绝件 FAIL 且命中期望，ok=true。"
+    },
+    {
+      "id": "ok04-refused-marked-not-ok",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "ok": false
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "已拒绝并命中期望，却标 ok=false。"
+    },
+    {
+      "id": "ok05-refused-missed-expected",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [
+            "X9"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "拒绝件未命名期望码，expected_ok=false。"
+    },
+    {
+      "id": "ok06-accepted-carries-code",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [
+            "E1"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "接受件带拒绝码，expected_ok=false。"
+    },
+    {
+      "id": "ok07-ok-non-boolean",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [],
+          "ok": "true"
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "non_boolean"
+      ],
+      "basis": "ok 非布尔。"
+    },
+    {
+      "id": "ok08-stranger-row",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "x9",
+          "verdict": "FAIL",
+          "reported": [
+            "E1"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行 id 不在 manifest。"
+    },
+    {
+      "id": "ok09-refused-inconclusive",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "INCONCLUSIVE",
+          "reported": [
+            "E1"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "拒绝件 INCONCLUSIVE 且命中期望，ok=true。"
+    },
+    {
+      "id": "ok10-refused-verdict-pass",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "PASS",
+          "reported": [
+            "E1"
+          ],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "拒绝件 verdict 却是 PASS，expected_ok=false。"
+    },
+    {
+      "id": "ok11-accepted-verdict-fail",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "verdict": "FAIL",
+          "reported": [],
+          "ok": true
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "mismatch"
+      ],
+      "basis": "接受件 verdict 为 FAIL，expected_ok=false。"
+    },
+    {
+      "id": "ok12-empty-rows",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空行集，无对账问题。"
+    }
+  ]
+}

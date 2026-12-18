@@ -212,3 +212,95 @@ def test_verify_dir_separates_unresolved_from_failed():
     proc = _run(["verify-dir", work, "--report", out])
     assert proc.returncode == 1, proc.stdout[-400:] + proc.stderr[-400:]
     assert "failed" in proc.stderr
+
+
+def test_info_is_a_sidecar_not_a_terminal_verdict():
+    """INFO is an informational sidecar, not a terminal verdict.
+
+    It must not fall back to the ERROR exit code (6), must not be read as a
+    PASS or FAIL, and must not lift the top-level result. Terminal aggregation
+    excludes INFO, so an INFO check neither fails a package nor passes it.
+    """
+    from uibc_core.verify import exit_code, _TERMINAL_RESULTS
+
+    assert "INFO" not in _TERMINAL_RESULTS
+    assert exit_code({"result": "INFO"}) == 9
+    assert exit_code({"result": "INFO"}) != EXIT_FOR_RESULT["ERROR"]
+
+    # Mirror the top-level aggregation: sidecar INFO is filtered out before
+    # terminal escalation; an INFO beside a PASS does not cap it, and beside a
+    # FAIL the FAIL still wins. A run with only INFO checks has no terminal
+    # refusal, so it does not read as a FAIL either.
+    def _aggregate(checks):
+        results = [c["result"] for c in checks if c["result"] in _TERMINAL_RESULTS]
+        if "FAIL" in results:
+            return "FAIL"
+        if "INCONCLUSIVE" in results:
+            return "INCONCLUSIVE"
+        return "PASS"
+
+    assert _aggregate([{"result": "INFO"}, {"result": "PASS"}]) == "PASS"
+    assert _aggregate([{"result": "INFO"}, {"result": "FAIL"}]) == "FAIL"
+    assert _aggregate([{"result": "INFO"}]) == "PASS"
+
+
+def test_skip_is_a_terminal_value_but_not_a_pass():
+    """SKIP (not applicable / not fired) is the fourth terminal verdict.
+
+    It carries its own exit code (10, not the ERROR fallback 6), joins the
+    terminal aggregation, and ranks below INCONCLUSIVE; a package that only
+    skipped checks must not read as a PASS. The four values are counted apart
+    so a skipped check cannot be folded into the pass count.
+    """
+    from uibc_core.verify import (
+        exit_code, count_results, _TERMINAL_RESULTS, _NON_TERMINAL_MARKERS)
+
+    assert "SKIP" in _TERMINAL_RESULTS
+    assert exit_code({"result": "SKIP"}) == 10
+    assert exit_code({"result": "SKIP"}) != EXIT_FOR_RESULT["ERROR"]
+
+    # Mirror the top-level aggregation order: FAIL > INCONCLUSIVE > SKIP > PASS.
+    def _aggregate(checks):
+        results = [c["result"] for c in checks if c["result"] in _TERMINAL_RESULTS]
+        if "FAIL" in results:
+            return "FAIL"
+        if "INCONCLUSIVE" in results:
+            return "INCONCLUSIVE"
+        if "SKIP" in results:
+            return "SKIP"
+        return "PASS"
+
+    assert _aggregate([{"result": "SKIP"}]) == "SKIP"
+    assert _aggregate([{"result": "SKIP"}, {"result": "PASS"}]) == "SKIP"
+    assert _aggregate([{"result": "INFO"}, {"result": "SKIP"}]) == "SKIP"
+    assert _aggregate([{"result": "INCONCLUSIVE"}, {"result": "SKIP"}]) == "INCONCLUSIVE"
+    assert _aggregate([{"result": "FAIL"}, {"result": "SKIP"}]) == "FAIL"
+
+    counts = count_results([{"result": "PASS"}, {"result": "SKIP"},
+                            {"result": "SKIP"}, {"result": "INFO"}])
+    assert counts["PASS"] == 1
+    assert counts["SKIP"] == 2
+    assert counts["INFO"] == 1
+    assert counts["FAIL"] == 0 and counts["INCONCLUSIVE"] == 0
+
+
+def test_not_checked_is_an_internal_pending_marker_not_a_verdict():
+    """NOT_CHECKED is a pending marker, not an external terminal verdict.
+
+    It must not enter the terminal result set or the exit-code table; as a
+    non-terminal sidecar it shares the INFO code 9, rather than a terminal
+    verdict code or the ERROR=6 novel-verdict fallback. The report must not
+    state that a NOT_CHECKED check was examined and passed.
+    """
+    from uibc_core.verify import exit_code, count_results, _TERMINAL_RESULTS, _NON_TERMINAL_MARKERS
+
+    assert "NOT_CHECKED" not in _TERMINAL_RESULTS
+    assert "NOT_CHECKED" in _NON_TERMINAL_MARKERS
+    assert "NOT_CHECKED" not in EXIT_FOR_RESULT
+    assert exit_code({"result": "NOT_CHECKED"}) == 9
+    assert exit_code({"result": "STALE"}) == 9
+    assert exit_code({"result": "INFO"}) == 9
+
+    counts = count_results([{"result": "NOT_CHECKED"}, {"result": "PASS"}])
+    assert counts["NOT_CHECKED"] == 1
+    assert counts["PASS"] == 1

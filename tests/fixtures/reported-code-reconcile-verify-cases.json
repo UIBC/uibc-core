@@ -1,0 +1,276 @@
+{
+  "schema": "uibc-reported-code-reconcile-verify-cases/1",
+  "note": "失败代码集合对账骨架。reported 与 expected 交集、接受件不带拒绝码、陌生 id；附加诊断码允许。self-attested/self-run，非外人实测。",
+  "cases": [
+    {
+      "id": "rc01-hits-expected",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "reported 命中期望码。"
+    },
+    {
+      "id": "rc02-missed-expected",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "missed"
+      ],
+      "basis": "期望非空但 reported 无交集。"
+    },
+    {
+      "id": "rc03-accept-no-code",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": []
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "无期望码且未报拒绝码。"
+    },
+    {
+      "id": "rc04-accept-carries-code",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "refused_accept"
+      ],
+      "basis": "接受件带了拒绝码。"
+    },
+    {
+      "id": "rc05-stranger-row",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "x9",
+          "reported": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行 id 不在 manifest。"
+    },
+    {
+      "id": "rc06-extra-diagnostic-allowed",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "E1",
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "附加诊断码允许，reported 不必是期望子集。"
+    },
+    {
+      "id": "rc07-partial-missed",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        },
+        {
+          "id": "a2",
+          "expected_checks": [
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "E1"
+          ]
+        },
+        {
+          "id": "a2",
+          "reported": [
+            "X9"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "missed"
+      ],
+      "basis": "仅 a2 未命中期望，点名到行。"
+    },
+    {
+      "id": "rc08-hits-one-of-many",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [
+            "E2"
+          ]
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "期望多码，命中其一即可。"
+    },
+    {
+      "id": "rc09-empty-report-ok",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": []
+        }
+      ],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "无期望码且未报码，一致。"
+    },
+    {
+      "id": "rc10-empty-reported-missed",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": []
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "missed"
+      ],
+      "basis": "期望非空但 reported 为空。"
+    },
+    {
+      "id": "rc11-row-missing-id",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "reported": [
+            "E1"
+          ]
+        }
+      ],
+      "expect_verdict": "FAIL",
+      "expect_problems": [
+        "stranger"
+      ],
+      "basis": "行缺 id，无法配对。"
+    },
+    {
+      "id": "rc12-empty-rows",
+      "manifest": [
+        {
+          "id": "a1",
+          "expected_checks": [
+            "E1"
+          ]
+        }
+      ],
+      "rows": [],
+      "expect_verdict": "PASS",
+      "expect_problems": [],
+      "basis": "空行集，无对账问题。"
+    }
+  ]
+}
