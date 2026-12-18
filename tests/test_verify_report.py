@@ -253,7 +253,7 @@ def test_skip_is_a_terminal_value_but_not_a_pass():
     so a skipped check cannot be folded into the pass count.
     """
     from uibc_core.verify import (
-        exit_code, count_results, _TERMINAL_RESULTS, _NON_TERMINAL_MARKERS)
+        exit_code, count_results, _TERMINAL_RESULTS)
 
     assert "SKIP" in _TERMINAL_RESULTS
     assert exit_code({"result": "SKIP"}) == 10
