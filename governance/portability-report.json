@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
   "as_of": "2026-12-09",
-  "bundle_digest": "e469f96d30fb4d49e8c56468ec0f772b225d15f29286c4f453d2b35d62b203d2",
+  "bundle_digest": "0fcb668ea65a7a55e34e53406022a5455f80a3a6038a3f708a27a0417fcfa401",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",
@@ -54,7 +54,7 @@
   },
   "rehearsal": {
     "bundle": "<temp>/bundle.json",
-    "bytes": 303243,
+    "bytes": 294623,
     "files": 80,
     "embedded": 80,
     "not_embedded": 0,
@@ -75,12 +75,16 @@
         "problems": []
       },
       "node": {
-        "ran": false,
-        "ok": null,
-        "detail": "node not installed on this machine"
+        "ran": true,
+        "ok": true,
+        "notes": [
+          "80 entries read in full, 0 by reference only",
+          "bundle dated 2026-12-09, rule v0.5.8, verifier uibc_core.verify"
+        ],
+        "problems": []
       }
     },
-    "agreement": "UNKNOWN",
+    "agreement": "AGREE",
     "operator": "same operator (UIBC); two languages, not two organisations"
   },
   "import_rehearsal": {
@@ -761,9 +765,9 @@
       "state": "PARTIAL",
       "evidence": [
         "<temp>/bundle.json",
-        "standalone readers in two languages: UNKNOWN"
+        "standalone readers in two languages: AGREE"
       ],
-      "gap": "the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened; the standalone readers did not both pass, so even the self-check is weaker than the Python one"
+      "gap": "the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened"
     },
     "TAKEOVER": {
       "question": "an alternative implementation can take over the core",
