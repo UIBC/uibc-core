@@ -312,6 +312,7 @@ def gate(package_dir: str, key: bytes = None,
 
     Exit-code contract (CLI layer):
         ALLOW           -> 0
+        ALLOW_DISPUTED  -> 0   (verify PASS with a valid open dispute; flagged in the receipt)
         DENY            -> 2   (blocking: mirrors poka-yoke hook semantics)
         HOLD            -> 3   (INCONCLUSIVE: human decision required)
 

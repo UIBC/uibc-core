@@ -82,10 +82,13 @@ installed", folding revocation and dispute overlays into one decision:
 ```
 
 Both are printed, because they fail differently: `verify` can be PASS while the gate is
-DENY (a revoked key, a disputed package), and a caller who reads only the verify field
-would miss exactly the case the overlays exist for. Exit code follows the **decision**
-(`ALLOW` → 0, `DENY` → 1). `--no-gate` still exists for debugging the package itself, and
-says so in the record — the weaker answer is labelled weaker.
+DENY (a revoked key) or HOLD (the evidence needed to decide is absent). A caller reading only
+the verify field would miss exactly the case the overlays exist for. The gate returns four
+decision values and its exit code follows the **decision**: `ALLOW` → 0, `ALLOW_DISPUTED` → 0
+(flagged in the receipt), `DENY` → 2, `HOLD` → 3. `--no-gate` still exists for debugging the
+package itself, and says so in the record — the weaker answer is labelled weaker. Full table,
+the `--coverage-max-age` seconds unit and the single-key rotation limitation are in
+`FOUR-DECISION-VALUES.md`.
 
 Negative control: `test_a_tampered_package_is_denied_not_only_failed` flips a byte, then
 asserts `gate.decision == DENY` **and** `verify_result == FAIL`. Two assertions because the

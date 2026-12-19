@@ -734,13 +734,16 @@ def main():
         with open(man_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(man, f, indent=2, sort_keys=True)
         reseal(pkg_c, key_c)
-        verify(pkg_c, state_file=state_file)      # first observation: records the mark
+        # Owner key so every other check passes and this accepted first observation
+        # may establish the S19 baseline (spec 7.6); an unsigned/INCONCLUSIVE package
+        # must not become the remembered head.
+        verify(pkg_c, key=key_c, state_file=state_file)
         man = json.load(open(man_path, encoding="utf-8"))
         man["freshness_head"]["sequence"] = 3     # ...validly signed, but from earlier
         with open(man_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(man, f, indent=2, sort_keys=True)
         reseal(pkg_c, key_c)
-        rep = verify(pkg_c, state_file=state_file)
+        rep = verify(pkg_c, key=key_c, state_file=state_file)
         seen |= {c["id"] for c in rep["checks"]}
         r_verdict, r_first = ref_view(pkg_c, None, rep=rep)
         r_ok = (r_verdict == "FAIL" and r_first == "S19")

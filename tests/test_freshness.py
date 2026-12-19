@@ -6,6 +6,7 @@ look has verified its own memory, not the package.
 """
 import json
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -74,6 +75,16 @@ class TestRecord(unittest.TestCase):
         with open(p, encoding="utf-8") as fh:
             on_disk = json.load(fh)
         self.assertEqual(on_disk["subjects"]["a1"]["head"], "sha256:bb")
+
+    def test_record_refuses_to_replace_marker_with_unplaceable_head(self):
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "state.json")
+        freshness.record(p, "a1", "sha256:aa", sequence=3)
+        for head, sequence in (("sha256:bb", None), ("sha256:bb", 2), ("sha256:bb", 3)):
+            with self.assertRaises(ValueError):
+                freshness.record(p, "a1", head, sequence=sequence)
+        with open(p, encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["subjects"]["a1"]["head"], "sha256:aa")
 
     def test_broken_state_file_is_rejected_not_guessed(self):
         d = tempfile.mkdtemp()
@@ -175,6 +186,31 @@ class TestVerifierIntegration(unittest.TestCase):
         without = {c["id"] for c in verify(pkg)["checks"]}
         self.assertIn("S19", with_state_ids)
         self.assertNotIn("S19", without)
+
+    def test_rejected_package_does_not_set_the_baseline(self):
+        from uibc_core.verify import verify
+
+        pkg = self._demo_package()
+        tmp = tempfile.mkdtemp()
+        bad = os.path.join(tmp, "bad")
+        shutil.copytree(pkg, bad)
+        manifest_path = os.path.join(bad, "manifest.json")
+        with open(manifest_path, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        manifest["evidence_root"] = "0" * 64
+        with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(manifest, fh, indent=1)
+        state = os.path.join(tmp, "state.json")
+        rejected = verify(bad, state_file=state)
+        self.assertEqual(rejected["result"], "FAIL")
+        self.assertFalse(os.path.exists(state),
+                         "a package that failed another check must not become the baseline")
+        first = verify(pkg, state_file=state)
+        s19 = [c for c in first["checks"] if c["id"] == "S19"][0]
+        self.assertEqual(s19["result"], "INCONCLUSIVE")
+        self.assertTrue(os.path.exists(state))
+        second = verify(pkg, state_file=state)
+        self.assertEqual([c for c in second["checks"] if c["id"] == "S19"][0]["result"], "PASS")
 
 
 if __name__ == "__main__":

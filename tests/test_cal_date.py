@@ -60,8 +60,12 @@ def test_the_probe_names_our_own_string_ordered_sites():
     # datetimes, not strings. The probe names it because the variable is called
     # `at`, which is in DATE_NAMES. Renaming the variable would hide the site from
     # the probe, and a probe you can hide from is not a probe.
-    assert files == {"revocation_delta.py", "revocation_list.py", "observability.py"}
-    assert len(hits) == 5
+    # boundary_constraints.py has the same justified shape after its fix:
+    # `_timestamp` parses each bound to an aware datetime before `at < start` or
+    # `start <= at <= end` runs. The probe names it only because the locals are
+    # called `at`, `start` and `end`.
+    assert files == {"boundary_constraints.py", "revocation_delta.py", "revocation_list.py", "observability.py"}
+    assert len(hits) == 7
 
 
 def test_the_probe_does_not_flag_a_module_that_parses_first():

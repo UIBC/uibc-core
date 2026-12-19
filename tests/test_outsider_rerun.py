@@ -17,7 +17,6 @@ Contracts:
 import importlib.util
 import json
 import os
-import pathlib
 
 import pytest
 
@@ -55,7 +54,8 @@ def test_digest_is_stable_and_ignores_its_own_output(tool):
     assert a == b
     assert a[1] > 1000            # a real tree, not an empty walk
     for rel in tool.GENERATED:
-        assert rel.startswith("docs/")
+        assert rel.startswith("docs/") or rel == "governance/five-minute.json"
+    assert "governance/five-minute.json" in tool.GENERATED
 
 
 def test_clean_environment_carries_no_credentials(tool):
@@ -198,44 +198,31 @@ def test_line_endings_are_their_own_condition(tool, tmp_path):
 
 
 def test_a_delivery_difference_is_named_and_not_called_a_blood_edit(tool, tmp_path, monkeypatch, capsys):
-    """Archive bytes vs checkout bytes: same commit, two channels.
+    """LF checkout vs CRLF delivery: same content, two channels.
 
-    This repository stores some blobs with CRLF while `.gitattributes` says
-    `text=auto eol=lf`, so a tarball and a clone hand you different bytes for the
-    same commit. A tree that differs only that way must be reported as DELIVERY
-    MATCH, not as an edit - and the strict digest must still not match.
+    After #807 all tracked text blobs store LF, so a real checkout has no CRLF
+    file to fold (#580's old test scanned the copy and on CI could pick an
+    untracked `.ci-wheels` binary instead). Build the channel difference
+    explicitly: turn one tracked LF file in the copied tree into CRLF. The
+    strict digest must move, the folded content identity must agree, and the
+    verdict must be DELIVERY MATCH with provenance wording - not CONTENT/FAIL.
     """
     _require_full_tree()
     receipt = json.load(open(tool.RECEIPT, encoding="utf-8"))
     copy = tmp_path / "repo"
     tool.copy_tree(str(copy))
-    # Search the tree for a stored blob that still carries CRLF instead of naming
-    # three files and hoping. Measured 2026-12-07: on a tarball of main neither
-    # CHANGELOG.md nor README.md carries CRLF in its first 4 KiB, so the list
-    # always skipped and the assertion below never ran anywhere -- a test that
-    # names a condition and then never reaches it.
-    victim = None
-    for root, dirs, names in os.walk(str(copy)):
-        dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache"))
-        for name in sorted(names):
-            cand = pathlib.Path(root) / name
-            try:
-                head = cand.read_bytes()[:4096]
-            except OSError:
-                continue
-            if b"\r\n" in head:
-                victim = cand
-                break
-        if victim is not None:
-            break
-    if victim is None:
-        pytest.skip("no CRLF blob in this extraction; nothing to fold")
-    victim.write_bytes(victim.read_bytes().replace(b"\r\n", b"\n"))
+    victim = copy / "CHANGELOG.md"
+    original = victim.read_bytes()
+    assert b"\r\n" not in original, "after #807 tracked text is checked out LF"
+    victim.write_bytes(original.replace(b"\n", b"\r\n"))
     monkeypatch.setattr(tool, "HERE", str(copy))
     rc = tool.check()
     out = capsys.readouterr().out
     assert rc == 0, out
     assert "DELIVERY MATCH" in out
+    assert "FAIL DELIVERY" not in out
+    assert "provenance, not a content failure" in out
+    assert "receipt channel" in out
     assert receipt["tree_sha256"] != tool.tree_digest(str(copy))[0]
 
 

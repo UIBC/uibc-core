@@ -38,7 +38,8 @@ EXTRA = [
     "docs/COMPETITOR-GATE-PARITY.svg", "docs/parity-board.html",
     "docs/OUTSIDER-BOARD.html", "docs/OUTSIDER-FILES.txt", "docs/OUTSIDER-RERUN.md",
     "docs/REFS-DIRECT.md", "docs/refs-report.json",
-    "docs/outsider-rerun-receipt.json", "docs/outsider-rerun-receipt.json.ots",
+    "docs/outsider-rerun-receipt.json", "docs/outsider-rerun-receipt.digest",
+    "docs/outsider-rerun-receipt.digest.ots",
     "governance/case-origins.json", "governance/reseal-run.json",
 ]
 

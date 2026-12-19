@@ -10,7 +10,7 @@ hand and written into a ledger - a claim, not a check.
 
 This tool closes that gap:
 
-    python tools/verify_anchor.py --proof docs/outsider-rerun-receipt.json.ots
+    python tools/verify_anchor.py --proof docs/outsider-rerun-receipt.digest.ots
 
 For every BitcoinBlockHeaderAttestation it
 

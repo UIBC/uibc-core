@@ -16,4 +16,39 @@
 - **判器改成页面上报**：`tools/board_check.js` 不再写死 `#sc` / `rows`，改成"页面自己的脚本把哪个元素填成 `SELF-CHECK` 开头的行，那个元素就是判词"，并要求**恰好一处**（两处即两套判据、谁也不权威）。同一支命令现在对两页都适用：`docs/parity-board.html` → `rows=42, verdict=sc, rc=0`；`docs/OUTSIDER-BOARD.html` → `verdict=verdict, rc=0`。退出码补成六档（`0` 通过 / `1` 页面判自己错 / `2` 行数不符 / `3` 有外链 / `4` 缺快照或脚本 / `5` 页面根本不自检）。
 - **页面改成查能查的**：新增"三条摘要互不相同"和"步骤必须四条"两条断言；判词改为 `SELF-CHECK PASS: three digests in 64-hex shape and mutually distinct, ...`——它没有文件可哈希，就不说"验过摘要"，只说"形状对、且互不相同"。改一个字符仍不会被它发现，这一句现在写明了。
 - **测试证明它能失败**：新增 `tests/test_board_selfchecks.py`（7 条）：两页各自 `rc=0`；把 `content_lf_sha256` 抄成 `content_sha256` → `rc=1`（新增的重复摘要检查真能拦）；把某一步 `rc` 改成 `1` → `rc=1` 并指出哪一步；造一页"自己说 PASS 但只渲染 2 行" → `rc=2`；无判词元素 → `rc=5`；加一条外链 → `rc=3`；去掉快照 → `rc=4`。
+## 未发布 — 2026-12-19（#807：跟踪文本统一 LF，固定证据保持字节）
+
+- **行尾基线**：当前 main 上 3,412 个跟踪文件中，`conformance/` 外有 111 个未受 `-text` 保护、未被二进制后缀跳过的文本文件 blob 仍为 CRLF；`conformance/` 的 4 个固定字节文本与 `tests/fixtures/anchor/` 的 2 个 `-text` 令牌前像保留原字节。逐文件分类在任务的 reports/UIBC-807-LINE-ENDINGS-CLASSIFICATION-20261219.json。
+- **改动**：这 111 个文件仅把 CRLF 转成 LF，`git diff --ignore-cr-at-eol` 为空，证明无内容改动。`.gitattributes` 追加 `CITATION.cff text eol=lf`、`CITATION.bib text eol=lf`，不再依赖 `text=auto` 猜。
+- **门禁**：新增 `tests/test_line_endings.py`，遍历 `git ls-files`，任何非 `conformance/`、非 `-text`、非二进制后缀的跟踪文本带 CRLF 就报出文件名；并断言两个 CITATION 文件显式声明 `eol: lf`。
+- **回执**：`tools/outsider_rerun.py` 的 `GENERATED` 增 `governance/five-minute.json`：其 `as_of` 与每项 `seconds` 是测量机器的时钟；七项读数仍由 `tests/test_five_minute_check.py` 断言，判据不放宽。交付单据仍保留时间字段，只是不被树摘要/ outsiders receipt 覆盖。
+- **顺序**：提交内容 → `--inventory-write`（如有增删文件）→ `--run` → `--stamp` → `render_outsider_board --write` → 提交 receipt/digest/proof/page/board → `--check`。本分支基于 main d44f11c6，不混入 #756 的 canonical digest 改造；合并排序时后到的一方需按其分支重新生成派生件。
+## 未发布 — 2026-12-19（#756：被 OTS 证明的字节不再含墙钟和耗时）
+
+- **问题**：`docs/outsider-rerun-receipt.json` 里的 `generated_at`、每步 `seconds` 和 `tail` 是观测数据；同一棵树重跑两次，测量相同但原始文件字节不同，因而被 `.ots` 证明的原始回执不能由重跑复现。修复把两类字节分开：完整原始回执照旧保留全部可读字段；新增 `docs/outsider-rerun-receipt.digest`（一行 canonical digest），只对回执去掉 `generated_at`、每步仅保留 `step/rc/ok/stdout_sha256` 后的规范 JSON 取 sha256。
+- **证明对象迁移**：`--run` 写回执时同步写 canonical digest；`--stamp` 只把 digest 文件提交给 OpenTimestamps，证明写到 `docs/outsider-rerun-receipt.digest.ots`；`--check` 重算 canonical digest 文件的 sha256 并核对证明。旧版对易变原始 JSON 盖的 `docs/outsider-rerun-receipt.json.ots` 退役删除，旧值保留在 git 历史，`--restamp` 仍需显式才替换带区块的证明。
+- **回归**：`tests/test_receipt_canonical_digest.py` 证明同一测量、不同墙钟/耗时/尾行/解释器路径的 canonical digest 一致；`tree_sha256`、`content_lf_sha256`、步骤 `rc/ok` 或 `stdout_sha256` 任一变化则摘要必变。`tests/test_outsider_stamp_guard.py` 与 `tests/test_stamp_refuses_stale_proof.py` 更新为以 canonical digest 文件为证明对象，保留非零退出、foreign proof 和区块保护。
+## 未发布 — 2026-12-19（#580：交付渠道是来源，不是内容失败）
+
+- **问题**：同内容的交付物只因生成回执的机器有没有 `.git`，`--check` 就打印 `FAIL DELIVERY ... receipt names delivery '...', this tree is another one`。虽然退出码已经是 0，但把来源渠道差异写成了失败，与 `content_lf_sha256` 已确认内容一致相矛盾；外部读者按文字判断会以为字节损坏。
+- **改动**：`tools/outsider_rerun.py` 的 `check()` 不再把 delivery-only 差异塞进 `fails`；改为打印 `NOTE DELIVERY: ... content identity agrees ... provenance, not a content failure`。`VERDICT: DELIVERY MATCH` 现在明确写出 receipt channel 与 current channel。严格摘要完全匹配但渠道标签不同的情况在 `OUTSIDER OK` 后追加 `NOTE: delivery provenance differs ...`，内容身份仍按摘要判定。
+- **边界**：不改 `--run` 写入的 `delivery` provenance 标签，不改 `content_sha256` / `content_lf_sha256` / 树摘要的算法，不放宽任何真实内容漂移；负向篡改（内容字节变化）仍是 FAIL。测试 `test_a_delivery_difference_is_named_and_not_called_a_blood_edit` 增加断言：不得出现 `FAIL DELIVERY`，必须说明 provenance 与 channel。
+## 未发布 — 2026-12-19（#911：gate 四态、退出码与单密钥轮换限制写全）
+
+- 新增 `docs/assurance/FOUR-DECISION-VALUES.md`：按 `uibc_core/gate.py` 与 CLI help 写明 `ALLOW`/`ALLOW_DISPUTED`/`DENY`/`HOLD`、退出码 `0/0/2/3`、`HOLD` 的触发条件（无覆盖、过期、畸形或不可验签的撤销/覆盖、dispute 不可判定等）、`--coverage-max-age` 单位是**秒**，以及单 owner key 没有 key set/epoch，跨 epoch 撤销只能 `HOLD + UNVERIFIABLE`，需重配验签者。
+- 更正 `docs/assurance/ADMISSION.md` 的两值叙述与 `DENY` 退出码：实际是四态，`DENY` 为 2、`HOLD` 为 3，`ALLOW` 与 `ALLOW_DISPUTED` 同为 0、由 receipt 的 `decision` 区分；并链接新页。
+- 撤回 `docs/assurance/DECISION-RECEIPT.md` 中英文页里“对手完全没有”的不可验证比较说法；保留“钉住 overlay digest 让 PASS→DENY 可复算”的技术论点。新页同时引用公开的相邻工作 `draft-sirkkavaara-vaara-receipt` 与 `draft-romo-scitt-agentic-commerce-receipts-00`。未改 gate 逻辑/接口，仅文档口径、无新增认证或独立性声明。
+## 未发布 — 2026-12-19（#958：tests/subprocess 编码棘轮，210 → 196）
+
+- 新增 `tools/assert_test_encoding.py`：AST 扫描 `subprocess.run/call/check_call/check_output/Popen` 的 `text=True`/`universal_newlines=True` 且无 `encoding=`（或显式 `encoding=None`）调用；支持 `--max` 预算、`--fail-on-findings`、`--json`。在 main d44f11c6 上实算 `tests/` 为 **210 调用 / 103 文件**，全仓为 329 / 183（与 issue #958 的 329 基线一致）。
+- 先修最高欠债的 `tests/test_portability.py` 全部 14 处 `subprocess.run(..., text=True)`，加显式 `encoding="utf-8"`；`pytest tests/test_portability.py` 43 passed / 1 warning（该模块的 tamper 测试依赖 PATH 上有真实 Node 与 git，单独首跑曾因环境路径不稳后重跑通过；最终全套 43 通过）。
+- CI `lint` 作业新增 `python tools/assert_test_encoding.py --max 196`：当前预算 196 调用 / 102 文件，新增无 encoding 的 text-mode 调用超过预算即红；预算只能随清理下降，到 0 时去掉 `--max` 并改为 `--fail-on-findings`。
+- 新增 `tests/test_assert_test_encoding.py`：检测 `text=True`、`universal_newlines=True`、`subprocess as sp`、`from subprocess import check_output`，忽略显式 encoding 与 `text=False`；验证预算 1 拒绝 2 调用、预算 2 通过；并断言当前仓库测试基线为 196。
+- 边界：只处理 text-mode 且无 encoding 的测试调用，不改被测协议逻辑；`tools/` 下 119 处同类欠债不在本棘轮范围内，未声称已清零。二进制调用、显式 encoding 的调用不受影响。
+## 未发布 — 2026-12-19（S19：被拒包不得写高水位，既有标记不得被不可定位的头覆盖）
+
+- **修复 S19 / `uibc_core.verify`**：S19 原来在 S5/S6 和最终聚合之前就调用 `freshness.record`，导致最终结果为 FAIL 的包也会成为 "last accepted observation"。现在只在所有其他终态检查（除 S19 外的 S0–S18 等）均为 PASS 后写基线；首次观察仍然会写基线（S19 报 INCONCLUSIVE，下一次同头才 PASS），这正是规范 §7.6 的 trust-on-first-use。被拒绝的包不再占用标记，下一次合法包能正常 bootstrap。
+- **`freshness.record` 防覆盖**：对已有 subject 的 marker，先调用 `evaluate`；只有同 head 或可定位的合法推进（更高 sequence，`prev_head` 匹配若提供）才允许替换。不同头无 sequence、sequence 回退、同 sequence 不同 head、`prev_head` 不匹配均抛 `ValueError`，磁盘上的旧 head 保持不变；`Busy` 仍表示并发锁。`record` 新增可选 `prev_head` 参数并透传 verify 的值。
+- **回归**：`tests/test_freshness.py` 增至 18 条：新增拒绝覆盖不可定位/回退/分叉 head，以及“被拒绝包不写基线 → 合法包首次 INCONCLUSIVE 并写入 → 第二次 PASS”。`python -X utf8 -m pytest -q tests/test_freshness.py` → 18 passed。
+- **边界**：只改 S19 本地 freshness 状态机/verify 调用顺序，不改包格式、验签或判定枚举；高水位仍是本地 replay marker，不等于 rollback/freeze 保护。该分支基于 main d44f11c6，未推 main、未发布版本、未关闭 issue。
 
