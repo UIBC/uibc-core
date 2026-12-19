@@ -45,4 +45,10 @@
 - CI `lint` 作业新增 `python tools/assert_test_encoding.py --max 196`：当前预算 196 调用 / 102 文件，新增无 encoding 的 text-mode 调用超过预算即红；预算只能随清理下降，到 0 时去掉 `--max` 并改为 `--fail-on-findings`。
 - 新增 `tests/test_assert_test_encoding.py`：检测 `text=True`、`universal_newlines=True`、`subprocess as sp`、`from subprocess import check_output`，忽略显式 encoding 与 `text=False`；验证预算 1 拒绝 2 调用、预算 2 通过；并断言当前仓库测试基线为 196。
 - 边界：只处理 text-mode 且无 encoding 的测试调用，不改被测协议逻辑；`tools/` 下 119 处同类欠债不在本棘轮范围内，未声称已清零。二进制调用、显式 encoding 的调用不受影响。
+## 未发布 — 2026-12-19（S19：被拒包不得写高水位，既有标记不得被不可定位的头覆盖）
+
+- **修复 S19 / `uibc_core.verify`**：S19 原来在 S5/S6 和最终聚合之前就调用 `freshness.record`，导致最终结果为 FAIL 的包也会成为 "last accepted observation"。现在只在所有其他终态检查（除 S19 外的 S0–S18 等）均为 PASS 后写基线；首次观察仍然会写基线（S19 报 INCONCLUSIVE，下一次同头才 PASS），这正是规范 §7.6 的 trust-on-first-use。被拒绝的包不再占用标记，下一次合法包能正常 bootstrap。
+- **`freshness.record` 防覆盖**：对已有 subject 的 marker，先调用 `evaluate`；只有同 head 或可定位的合法推进（更高 sequence，`prev_head` 匹配若提供）才允许替换。不同头无 sequence、sequence 回退、同 sequence 不同 head、`prev_head` 不匹配均抛 `ValueError`，磁盘上的旧 head 保持不变；`Busy` 仍表示并发锁。`record` 新增可选 `prev_head` 参数并透传 verify 的值。
+- **回归**：`tests/test_freshness.py` 增至 18 条：新增拒绝覆盖不可定位/回退/分叉 head，以及“被拒绝包不写基线 → 合法包首次 INCONCLUSIVE 并写入 → 第二次 PASS”。`python -X utf8 -m pytest -q tests/test_freshness.py` → 18 passed。
+- **边界**：只改 S19 本地 freshness 状态机/verify 调用顺序，不改包格式、验签或判定枚举；高水位仍是本地 replay marker，不等于 rollback/freeze 保护。该分支基于 main d44f11c6，未推 main、未发布版本、未关闭 issue。
 

@@ -103,11 +103,14 @@ def evaluate(state, subject, head, sequence=None, prev_head=None):
     return ("PASS", "advanced from %d to %d" % (last, seq))
 
 
-def record(path, subject, head, sequence=None, accepted_at=None):
+def record(path, subject, head, sequence=None, accepted_at=None, prev_head=None):
     """Remember an observation. Atomic replace so a crash cannot leave half a file.
 
     Refuses (raises Busy) when another writer holds <path>.lock: the observation
     is not lost silently, the caller is told it was not recorded.
+    Refuses (raises ValueError) to replace an existing marker with a head that
+    cannot be placed as the same or a valid later observation: a stored
+    high-water mark is durable, not an overwrite slot for the next caller.
     """
     lock = path + ".lock"
     try:
@@ -117,6 +120,13 @@ def record(path, subject, head, sequence=None, accepted_at=None):
     try:
         os.close(fd_lock)
         state = load(path) if path else empty()
+        existing = state.get("subjects", {}).get(subject)
+        if existing is not None:
+            verdict, detail = evaluate(state, subject, head, sequence=sequence,
+                                       prev_head=prev_head)
+            if verdict != "PASS":
+                raise ValueError(
+                    "refusing to replace the high-water mark for %r: %s" % (subject, detail))
         row = {"head": str(head)}
         if sequence is not None:
             try:

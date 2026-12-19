@@ -1263,6 +1263,9 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
     # about authenticity (that is S6) and nothing about correctness (that is
     # S1-S5 and S8). A first observation is INCONCLUSIVE, never PASS - there is
     # no high-water mark yet, so nothing has been established.
+    s19_record = False
+    s19_subject = s19_head = None
+    s19_sequence = s19_prev_head = None
     if state_file:
         head_field = manifest.get("freshness_head") if isinstance(manifest, dict) else None
         subject = manifest.get("agent_id") if isinstance(manifest, dict) else None
@@ -1301,22 +1304,11 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
             if verdict10 == "PASS" or (verdict10 == "INCONCLUSIVE"
                                         and subject not in state.get("subjects", {})):
                 # A first observation is reported as INCONCLUSIVE because nothing
-                # was compared, but it is remembered - otherwise the high-water
-                # mark could never start and every run would stay unplaceable.
-                try:
-                    freshness.record(state_file, subject, actual_ckpt, sequence=sequence)
-                except freshness.Busy as exc:
-                    # Not a pass and not a failure: this run's observation was not
-                    # recorded, so the next run cannot compare against it. Saying
-                    # which one that is beats pretending the write happened.
-                    checks.append({"id": "S19", "name": "freshness state",
-                                   "result": "INCONCLUSIVE",
-                                   "detail": f"observation not recorded: {exc}"})
-                except Exception as exc:
-                    ok = False
-                    checks.append({"id": "S19", "name": "freshness state",
-                                   "result": "FAIL",
-                                   "detail": f"state file not writable: {exc}"})
+                # was compared, but it may be remembered after all other checks
+                # accept the package (Section 7.6).
+                s19_record = True
+                s19_subject, s19_head = subject, actual_ckpt
+                s19_sequence, s19_prev_head = sequence, prev_head
 
     # S5 evidence root
     if entries and not s4_failures:
@@ -1446,6 +1438,28 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
         checks.append({"id": "S6", "name": "seal signature", "result": "INCONCLUSIVE",
                        "detail": "package unsigned: evidence chain is internally consistent "
                                  "but provenance is unattested"})
+
+    # S19 high-water mark: record only after every other terminal check accepted
+    # the package. Writing it inside the S19 block (before S5/S6 and the final
+    # aggregation) let a package whose outcome was FAIL become the "last accepted"
+    # marker - Section 7.6 forbids that.
+    if s19_record and all(c["result"] == "PASS" for c in checks
+                          if c.get("id") != "S19" and c.get("result") in _TERMINAL_RESULTS):
+        try:
+            freshness.record(state_file, s19_subject, s19_head,
+                             sequence=s19_sequence, prev_head=s19_prev_head)
+        except freshness.Busy as exc:
+            # Not a pass and not a failure: this run's observation was not
+            # recorded, so the next run cannot compare against it. Saying
+            # which one that is beats pretending the write happened.
+            checks.append({"id": "S19", "name": "freshness state",
+                           "result": "INCONCLUSIVE",
+                           "detail": f"observation not recorded: {exc}"})
+        except Exception as exc:
+            ok = False
+            checks.append({"id": "S19", "name": "freshness state",
+                           "result": "FAIL",
+                           "detail": f"state file not writable: {exc}"})
 
     # Terminal verdicts only: a FAIL anywhere fails the package; an unresolved
     # INCONCLUSIVE anywhere caps the verdict at INCONCLUSIVE; a check that did
