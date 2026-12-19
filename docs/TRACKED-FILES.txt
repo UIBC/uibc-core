@@ -1553,8 +1553,9 @@ docs/independent-grade.json
 docs/live-pointer-audit.json
 docs/live-pointer-dispositions.json
 docs/mutant-corpus.json
+docs/outsider-rerun-receipt.digest
+docs/outsider-rerun-receipt.digest.ots
 docs/outsider-rerun-receipt.json
-docs/outsider-rerun-receipt.json.ots
 docs/parity-board.html
 docs/parity-d3-bracket.json
 docs/parity-sensitivity.json
@@ -2652,6 +2653,7 @@ tests/test_reason_coverage.py
 tests/test_reason_locator.py
 tests/test_reason_locator_verify.py
 tests/test_rec734_fixtures.py
+tests/test_receipt_canonical_digest.py
 tests/test_receipt_node_parity.py
 tests/test_receipt_view.py
 tests/test_recheck.py

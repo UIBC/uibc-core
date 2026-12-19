@@ -61,11 +61,56 @@ GENERATED = {"docs/outsider-rerun-receipt.json", "docs/OUTSIDER-RERUN.md",
              # tests/test_five_minute_check.py, but a clock cannot be a stable
              # part of the tree digest.
              "governance/five-minute.json",
-             # The timestamp is taken *of* the receipt, so it cannot be part of it:
-             # otherwise every new proof would invalidate the file it proves.
-             "docs/outsider-rerun-receipt.json.ots"}
+             # The timestamp is taken *of* the canonical digest, not the volatile
+             # receipt file, so neither the digest nor its proof is part of the
+             # tree the digest describes (#756).
+             "docs/outsider-rerun-receipt.digest",
+             "docs/outsider-rerun-receipt.digest.ots"}
 BOARD_HTML = os.path.join(HERE, "docs", "OUTSIDER-BOARD.html")
-OTS = os.path.join(HERE, "docs", "outsider-rerun-receipt.json.ots")
+OTS = os.path.join(HERE, "docs", "outsider-rerun-receipt.digest.ots")
+
+
+def _digest_path():
+    """Canonical digest path next to the current RECEIPT (monkeypatch-friendly)."""
+    root, base = os.path.split(RECEIPT)
+    if base.endswith(".json"):
+        base = base[:-5]
+    return os.path.join(root, base + ".digest")
+
+
+def canonical_receipt(receipt):
+    """The stable part of a receipt: what a rerun must reproduce.
+
+    Keep the measured content and per-step outcome; replace the wall clock and
+    drop per-run durations, human-readable tails, and interpreter-specific
+    command paths. stdout_sha256 already removes timing noise from step output.
+    """
+    stable = json.loads(json.dumps(receipt))
+    stable["generated_at"] = ""
+    stable["steps"] = [
+        {k: step.get(k) for k in ("step", "rc", "ok", "stdout_sha256")}
+        for step in stable.get("steps", []) if isinstance(step, dict)
+    ]
+    return stable
+
+
+def receipt_digest(path=None):
+    """SHA-256 of the canonical, volatile-field-stripped receipt (#756)."""
+    path = path or RECEIPT
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    raw = json.dumps(canonical_receipt(doc), sort_keys=True, separators=(",", ":"),
+                     ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def write_canonical_digest(path=None):
+    """Write the one-line canonical digest that OpenTimestamps attests."""
+    path = path or _digest_path()
+    digest = receipt_digest(RECEIPT)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(digest + "\n")
+    return digest
 
 
 def shown(path):
@@ -682,6 +727,7 @@ def write_receipt(digest, files, results, content=None, content_files=None,
         "ok": all(r["ok"] for r in results) and len(results) == len(STEPS),
     }
     open(RECEIPT, "w", encoding="utf-8", newline="\n").write(json.dumps(receipt, indent=1, ensure_ascii=False) + "\n")
+    write_canonical_digest()
     archive_rel = "conformance/uibc-conformance-0.7.0.zip"
     archive_path = os.path.join(HERE, archive_rel)
     if os.path.exists(archive_path):
@@ -719,9 +765,13 @@ def write_receipt(digest, files, results, content=None, content_files=None,
     page += ["自己按同一规则（去掉秒数、行尾空格、末尾空行）处理后与上面对比：对不上就说明输出真的变了。"
              "这同时管住了「脚本只要印出字样就算过」这条路——字样是被测代码印的，"
              "而印出的整段字节记在收据里，改动测试逻辑就会改掉这段字节。"]
-    page += ["", "**收据还带一枚时间戳**：`docs/outsider-rerun-receipt.json.ots`（OpenTimestamps，同一份字节同时提交给三个日历）。"
-             "它证明的是「这些字节在提交那一刻就已经是这些字节」——不是我们事后补的。核验："
-             "`python tools/anchor_ots.py --verify docs/outsider-rerun-receipt.json`。"
+    page += ["", "**收据还带一枚时间戳**：`docs/outsider-rerun-receipt.digest` 是把回执中的墙钟、耗时和尾行"
+             "剔除后重新计算的 canonical digest；`docs/outsider-rerun-receipt.digest.ots` 是它的 "
+             "OpenTimestamps 证明（同一份摘要字节同时提交给三个日历）。时间戳证明的是「这枚可复现摘要"
+             "在提交那一刻就已经是这枚摘要」；完整原始回执仍保留时间与耗时供人阅读。旧版直接对易变 JSON "
+             "字节盖的 `outsider-rerun-receipt.json.ots` 已退役，历史值留在 git 历史里。核验："
+             "`python tools/outsider_rerun.py --check` 会重算 canonical digest 并核对证明；"
+             "`python tools/anchor_ots.py --verify docs/outsider-rerun-receipt.digest`。"
              "`--verify` 只会印这几个词：`pending_calendar`（日历收下了，区块还没把它记下来）、"
              "`bitcoin_attested`（证明里有区块头证实）、`still_pending_calendar`（升级还没拿到）。"
              "它**不**替你核对区块头，所以 `bitcoin_attested` 之后还要拿证明里算出的 merkle root "
@@ -1014,14 +1064,15 @@ def check_inventory():
 
 
 def proof_carries_block(path=None):
-    """Does this proof already name a Bitcoin block, and does it name this receipt?
+    """Does this proof already name a Bitcoin block, and does it name the canonical digest?
 
     Both halves matter, and neither needs the OpenTimestamps client. The
     serialized `BitcoinBlockHeaderAttestation` tag is eight fixed bytes (a 0x05
     varbytes length prefix then `88960d73d71901`), so its presence answers "was a
-    block ever found for this digest" by reading the file. The receipt's own
-    sha256 is already in there as 32 raw bytes - `check_timestamp` relies on the
-    same fact - so its presence answers "is that block about the bytes on disk".
+    block ever found for this digest" by reading the file. The canonical digest
+    file's sha256 is already in there as 32 raw bytes - `check_timestamp` relies
+    on the same fact - so its presence answers "is that block about the digest on
+    disk".
 
     Returns `(has_block, names_this_receipt)`; a missing proof is `(False, False)`.
     """
@@ -1031,8 +1082,11 @@ def proof_carries_block(path=None):
             raw = f.read()
     except OSError:
         return False, False
-    with open(RECEIPT, "rb") as f:
-        digest = hashlib.sha256(f.read()).digest()
+    try:
+        with open(_digest_path(), "rb") as f:
+            digest = hashlib.sha256(f.read()).digest()
+    except OSError:
+        return False, False
     return BLOCK_TAG in raw, digest in raw
 
 
@@ -1056,6 +1110,7 @@ def stamp_receipt(restamp=False):
     if check(verify_timestamp=False) != 0:
         print("refusing to stamp: the receipt does not match this tree")
         return 1
+    write_canonical_digest()
     has_block, names_this = proof_carries_block()
     if has_block and names_this and not restamp:
         print("refusing to stamp: this proof already carries a Bitcoin block attestation")
@@ -1065,7 +1120,7 @@ def stamp_receipt(restamp=False):
         print("  for the same bytes; pass --restamp if the old block is really unwanted")
         return 1
     proc = subprocess.run([sys.executable, os.path.join(HERE, "tools", "anchor_ots.py"),
-                           "--stamp", RECEIPT, "--json"], cwd=HERE, capture_output=True,
+                           "--stamp", _digest_path(), "--json"], cwd=HERE, capture_output=True,
                           text=True, encoding="utf-8", errors="replace")
     tail = (proc.stdout or proc.stderr or "").strip().splitlines()
     print("\n".join(tail[-6:]))
@@ -1107,7 +1162,7 @@ def stamp_receipt(restamp=False):
 
 
 def check_timestamp():
-    """Is the published proof about *this* receipt? Pending is fine, mismatched is not.
+    """Is the published proof about this receipt's canonical digest?
 
     The binding is checked without the OpenTimestamps client: a proof carries the
     sha256 of the file it was taken of as 32 raw bytes inside it, so looking for
@@ -1126,10 +1181,14 @@ def check_timestamp():
     worth, none of them for anything the author did.
     """
     if not os.path.exists(OTS):
-        print("FAIL no timestamp: docs/outsider-rerun-receipt.json.ots is missing; run --stamp")
+        print("FAIL no timestamp: docs/outsider-rerun-receipt.digest.ots is missing; run --stamp")
         return False
-    with open(RECEIPT, "rb") as f:
-        digest = hashlib.sha256(f.read()).digest()
+    try:
+        with open(_digest_path(), "rb") as f:
+            digest = hashlib.sha256(f.read()).digest()
+    except OSError:
+        print("FAIL no canonical digest file: docs/outsider-rerun-receipt.digest is missing")
+        return False
     with open(OTS, "rb") as f:
         raw = f.read()
     if digest not in raw:
@@ -1137,17 +1196,17 @@ def check_timestamp():
             print("timestamp: none for this receipt - a pull request rewrites the receipt for "
                   "its own tree, and a block proof names bytes that were already committed")
             return True
-        print("FAIL the timestamp proves a different file: stamp the receipt again")
-        print(f"  receipt sha256 {digest.hex()[:16]} does not appear in the proof")
+        print("FAIL the timestamp proves a different canonical digest: stamp the receipt again")
+        print(f"  canonical digest file sha256 {digest.hex()[:16]} does not appear in the proof")
         return False
     try:
         import opentimestamps  # noqa: F401
     except Exception:                                              # noqa: BLE001
-        print("timestamp: proof carries this receipt's digest (client not installed, "
+        print("timestamp: proof carries this receipt's canonical digest (client not installed, "
               "block status not read)")
         return True
     proc = subprocess.run([sys.executable, os.path.join(HERE, "tools", "anchor_ots.py"),
-                           "--verify", RECEIPT, "--proof", OTS, "--json"], cwd=HERE,
+                           "--verify", _digest_path(), "--proof", OTS, "--json"], cwd=HERE,
                           capture_output=True, text=True, encoding="utf-8", errors="replace")
     status = [ln for ln in ((proc.stdout or "") + (proc.stderr or "")).splitlines()
               if ln.startswith("status=")]
@@ -1159,8 +1218,11 @@ def timestamp_summary():
     """What the proof can and cannot say, read from the proof itself."""
     if not os.path.exists(OTS):
         return {"proof_present": False, "proves_this_receipt": False, "status": "missing"}
-    with open(RECEIPT, "rb") as f:
-        digest = hashlib.sha256(f.read()).digest()
+    try:
+        with open(_digest_path(), "rb") as f:
+            digest = hashlib.sha256(f.read()).digest()
+    except OSError:
+        return {"proof_present": True, "proves_this_receipt": False, "status": "no_digest"}
     with open(OTS, "rb") as f:
         raw = f.read()
     proves = digest in raw
