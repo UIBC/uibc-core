@@ -50,11 +50,24 @@ def test_malformed_digest_is_fail():
 def test_repro_match_pass():
     digest = _digest("same")
     anchor = {"input_digest": digest, "output_digest": digest,
-              "artifact_digest": digest, "commit_ref": "b" * 40}
+              "artifact_digest": digest, "commit_ref": "b" * 40,
+              "run_command": "python run.py", "runner_id": "runner-01"}
     actual = {"input_digest": digest, "output_digest": digest,
               "artifact_digest": digest, "commit_ref": "b" * 40}
     checks = ra.check_repro(anchor, actual)
     assert all(c.verdict == PASS for c in checks)
+
+
+def test_repro_rejects_malformed_commit_and_missing_command_or_runner():
+    digest = _digest("same")
+    anchor = {"input_digest": digest, "output_digest": digest,
+              "artifact_digest": digest, "commit_ref": "not-a-commit"}
+    actual = {"input_digest": digest, "output_digest": digest,
+              "artifact_digest": digest, "commit_ref": "not-a-commit"}
+    checks = ra.check_repro(anchor, actual)
+    assert any(c.verdict == FAIL and c.name == "repro:commit" for c in checks)
+    assert any(c.verdict == UNKNOWN and c.name == "repro:run_command" for c in checks)
+    assert any(c.verdict == UNKNOWN and c.name == "repro:runner_id" for c in checks)
 
 
 def test_repro_drift_is_fail():

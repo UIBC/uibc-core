@@ -33,8 +33,8 @@ digests re-derive with any standard JCS verifier.
 from __future__ import annotations
 
 import hashlib
-import json
 
+from .canonical import hash_obj
 from .release_gate import FAIL, PASS, UNKNOWN, Check
 
 __all__ = [
@@ -58,9 +58,8 @@ def digest_bytes(data: bytes) -> str:
 
 
 def digest_obj(obj) -> str:
-    """Compact canonical JSON digest; see module note on JCS at merge time."""
-    text = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return digest_bytes(text.encode("utf-8"))
+    """RFC 8785 JCS digest of a JSON-compatible object."""
+    return hash_obj(obj)
 
 
 def is_sha256_hex(value: object) -> bool:
@@ -139,12 +138,23 @@ def check_repro(anchor: dict, actual: dict | None = None) -> list[Check]:
 
     recorded_commit = anchor.get("commit_ref")
     actual_commit = actual.get("commit_ref")
-    if recorded_commit and actual_commit:
+    if recorded_commit and not _commit_ok(recorded_commit):
+        checks.append(Check("repro:commit", FAIL, "recorded commit is not a valid commit shape"))
+    elif actual_commit and not _commit_ok(actual_commit):
+        checks.append(Check("repro:commit", FAIL, "actual commit is not a valid commit shape"))
+    elif recorded_commit and actual_commit:
         checks.append(Check("repro:commit", PASS if recorded_commit == actual_commit
                             else FAIL,
                             "" if recorded_commit == actual_commit else "commit differs"))
     elif recorded_commit:
         checks.append(Check("repro:commit", UNKNOWN, "no actual commit to compare"))
+
+    for field in ("run_command", "runner_id"):
+        value = anchor.get(field)
+        if isinstance(value, str) and value.strip():
+            checks.append(Check("repro:" + field, PASS, ""))
+        else:
+            checks.append(Check("repro:" + field, UNKNOWN, field + " absent or not a string"))
 
     checks.append(_digest_match(anchor.get("input_digest"),
                                 actual.get("input_digest"), "input"))
