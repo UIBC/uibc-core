@@ -15,7 +15,7 @@
     "governance/export-bundle.json": "4ae73cecf7ae411d427243bbfc087888b251f4c36fd8410166bb98560d986627",
     "governance/observability-report.json": "33b2e982dcc57d792eaf13113793f042294521b06b7229bdd809158cf53322f6",
     "governance/portability-report.json": "4214bf9a4f3cdd78e2f66b6f15dbe9bbac1801166c11a22e507c6afc2206ed20",
-    "governance/transparency-log.json": "84f8ab1a30055eae2903b9455d33126afe08dd22363d374aa48b899061ba4413",
+    "governance/transparency-log.json": "a70a2ed3f04186e0b3cb811b3bd37db6c62d460e5fcee4daecea98f6f48cd27b",
     "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4"
   },
   "converged": true,
@@ -69,7 +69,7 @@
     "transparency",
     "index"
   ],
-  "passes": 1,
+  "passes": 2,
   "proved": [
     "econ",
     "access",
