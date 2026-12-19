@@ -58,6 +58,7 @@ def _check_transformation(stages: list) -> list[Check]:
         where = "transformation[%d]" % i
         if not isinstance(stage, dict):
             checks.append(Check(where, FAIL, "stage must be an object"))
+            prev_out = None
             continue
         in_d = stage.get("input_digest")
         out_d = stage.get("output_digest")

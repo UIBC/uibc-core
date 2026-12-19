@@ -74,13 +74,14 @@ def audit_mapping(rows: list[dict]) -> list[Check]:
                 checks.append(Check(where + ":reason", UNKNOWN, "not_assessed needs reason_code"))
 
         adapter = row.get("adapter_module")
-        if adapter in (None, "") and status in ("verified", "aligned"):
-            checks.append(Check(where + ":adapter", UNKNOWN,
-                                "verified/aligned mapping needs a named adapter"))
+        if adapter is None or (isinstance(adapter, str) and not adapter.strip()):
+            if status in ("verified", "aligned"):
+                checks.append(Check(where + ":adapter", UNKNOWN,
+                                    "verified/aligned mapping needs a named adapter"))
         elif not isinstance(adapter, str):
             checks.append(Check(where + ":adapter", FAIL,
                                 "adapter module must be a string"))
-        elif adapter and adapter not in KNOWN_ADAPTERS:
+        elif adapter not in KNOWN_ADAPTERS:
             checks.append(Check(where + ":adapter", UNKNOWN,
                                 "adapter module not in known set: " + str(adapter)))
     return checks

@@ -62,6 +62,8 @@ def test_missing_family_coverage_is_unknown():
 
 def test_open_threats_includes_unknown_or_missing_status():
     from uibc_core import threat_catalogue as tc
-    cat = {"threats": [{"id": "a", "status": "covered"}, {"id": "b", "status": "ghost"}, {"id": "c"}]}
+    cat = {"threats": [{"id": "a", "status": "covered", "mitigations": ["m"]},
+                       {"id": "b", "status": "ghost"}, {"id": "c"},
+                       {"id": "d", "status": "covered", "mitigations": []}]}
     ids = [t["id"] for t in tc.open_threats(cat)]
-    assert ids == ["b", "c"]
+    assert ids == ["b", "c", "d"]

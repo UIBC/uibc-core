@@ -50,7 +50,8 @@ def audit_transition(record: dict) -> list[Check]:
     if not isinstance(record, dict):
         return [Check("lifecycle:shape", UNKNOWN, "lifecycle record is not a record")]
 
-    if not record.get("authority_id"):
+    authority_id = record.get("authority_id")
+    if not isinstance(authority_id, str) or not authority_id.strip():
         checks.append(Check("lifecycle:authority", UNKNOWN, "authority id absent"))
 
     state = record.get("state")

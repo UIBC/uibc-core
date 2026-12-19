@@ -13,10 +13,12 @@ linkage, cross-operator Principal Link digest, and a fork/break probe.
 Record:
   * `record_id`     - stable per-record identifier;
   * `subject`       - acting principal the record names;
-  * `principal_link` - digest linking to the delegated subject (Principal Link);
+  * `principal_link` - declared 64-hex digest field for the delegated subject;
+                       shape is checked, not recomputed from external records;
   * `prev_ref`      - predecessor record id; genesis is `root`/None/empty;
   * `action_ref`    - reference to the attested action;
-  * `content_digest`- digest of the recorded call payload.
+  * `content_digest`- declared 64-hex digest of the recorded call payload;
+                       shape is checked, not recomputed here.
 
 Rules:
   * missing record_id / subject / action_ref -> UNKNOWN;

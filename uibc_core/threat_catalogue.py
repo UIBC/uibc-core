@@ -95,5 +95,14 @@ def audit_catalogue(catalogue: dict) -> list[Check]:
 
 def open_threats(catalogue: dict) -> list[dict]:
     """Threats not marked covered (partial, open, unknown or missing), in order."""
-    return [t for t in catalogue.get("threats", [])
-            if isinstance(t, dict) and t.get("status") != "covered"]
+    out = []
+    for t in catalogue.get("threats", []):
+        if not isinstance(t, dict):
+            continue
+        if t.get("status") == "covered":
+            mitigations = t.get("mitigations")
+            if (isinstance(mitigations, list)
+                    and any(isinstance(m, str) and m.strip() for m in mitigations)):
+                continue
+        out.append(t)
+    return out

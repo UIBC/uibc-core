@@ -98,7 +98,7 @@ def anchor_checks(anchor: dict) -> list[Check]:
         checks.append(Check("anchor:commit_ref", PASS, ""))
 
     command = anchor.get("run_command")
-    if command is None or (isinstance(command, str) and not command.strip()):
+    if not isinstance(command, str) or not command.strip():
         checks.append(Check("anchor:run_command", UNKNOWN, "absent"))
     else:
         checks.append(Check("anchor:run_command", PASS, ""))
@@ -107,7 +107,7 @@ def anchor_checks(anchor: dict) -> list[Check]:
         checks.append(_digest_field(anchor, field))
 
     runner = anchor.get("runner_id")
-    if runner is None or (isinstance(runner, str) and not runner.strip()):
+    if not isinstance(runner, str) or not runner.strip():
         checks.append(Check("anchor:runner_id", UNKNOWN, "runner not named"))
     else:
         checks.append(Check("anchor:runner_id", PASS, ""))
@@ -148,6 +148,8 @@ def check_repro(anchor: dict, actual: dict | None = None) -> list[Check]:
                             "" if recorded_commit == actual_commit else "commit differs"))
     elif recorded_commit:
         checks.append(Check("repro:commit", UNKNOWN, "no actual commit to compare"))
+    elif actual_commit:
+        checks.append(Check("repro:commit", UNKNOWN, "recorded commit absent"))
 
     for field in ("run_command", "runner_id"):
         value = anchor.get(field)

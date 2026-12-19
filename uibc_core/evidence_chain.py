@@ -13,7 +13,8 @@ is detectable without trusting any single artifact.
 Artifact record:
   * `kind`      - one of `identity_attestation`, `delegation_receipt`,
                    `policy_decision`, `transparency_inclusion`, `human_authorization`;
-  * `digest`    - digest binding the artifact (sha256 hex);
+  * `digest`    - declared 64-hex digest field; this module checks its shape
+                   only and does not recompute it from the artifact bytes;
   * `ref`       - artifact reference/identifier;
   * `prev_ref`  - predecessor artifact ref; genesis is `root`/None/empty.
 

@@ -56,7 +56,7 @@ def audit_provenance(record: dict) -> list[Check]:
             checks.append(Check("provenance:" + field, PASS, ""))
 
     builder = record.get("builder")
-    if not builder:
+    if not isinstance(builder, str) or not builder.strip():
         checks.append(Check("provenance:builder", UNKNOWN, "builder not named"))
     else:
         checks.append(Check("provenance:builder", PASS, ""))
