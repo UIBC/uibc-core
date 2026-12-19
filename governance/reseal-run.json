@@ -69,7 +69,7 @@
     "transparency",
     "index"
   ],
-  "passes": 3,
+  "passes": 1,
   "proved": [
     "econ",
     "access",
