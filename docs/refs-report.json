@@ -445,10 +445,10 @@
     },
     {
       "repo": "UIBC/uibc-core",
-      "sha": "0679267ef24a640993a7b7c67a7ab8b45a0dfdc5",
-      "url": "https://github.com/UIBC/uibc-core/tree/0679267ef24a640993a7b7c67a7ab8b45a0dfdc5",
+      "sha": "4afe782f55daef0523a0e3c43b4248cd14371b8c",
+      "url": "https://github.com/UIBC/uibc-core/tree/4afe782f55daef0523a0e3c43b4248cd14371b8c",
       "status": 200,
-      "final_url": "https://github.com/UIBC/uibc-core/tree/0679267ef24a640993a7b7c67a7ab8b45a0dfdc5",
+      "final_url": "https://github.com/UIBC/uibc-core/tree/4afe782f55daef0523a0e3c43b4248cd14371b8c",
       "elapsed_ms": 979,
       "error": ""
     }
