@@ -16,4 +16,11 @@
 - **判器改成页面上报**：`tools/board_check.js` 不再写死 `#sc` / `rows`，改成"页面自己的脚本把哪个元素填成 `SELF-CHECK` 开头的行，那个元素就是判词"，并要求**恰好一处**（两处即两套判据、谁也不权威）。同一支命令现在对两页都适用：`docs/parity-board.html` → `rows=42, verdict=sc, rc=0`；`docs/OUTSIDER-BOARD.html` → `verdict=verdict, rc=0`。退出码补成六档（`0` 通过 / `1` 页面判自己错 / `2` 行数不符 / `3` 有外链 / `4` 缺快照或脚本 / `5` 页面根本不自检）。
 - **页面改成查能查的**：新增"三条摘要互不相同"和"步骤必须四条"两条断言；判词改为 `SELF-CHECK PASS: three digests in 64-hex shape and mutually distinct, ...`——它没有文件可哈希，就不说"验过摘要"，只说"形状对、且互不相同"。改一个字符仍不会被它发现，这一句现在写明了。
 - **测试证明它能失败**：新增 `tests/test_board_selfchecks.py`（7 条）：两页各自 `rc=0`；把 `content_lf_sha256` 抄成 `content_sha256` → `rc=1`（新增的重复摘要检查真能拦）；把某一步 `rc` 改成 `1` → `rc=1` 并指出哪一步；造一页"自己说 PASS 但只渲染 2 行" → `rc=2`；无判词元素 → `rc=5`；加一条外链 → `rc=3`；去掉快照 → `rc=4`。
+## 未发布 — 2026-12-19（#807：跟踪文本统一 LF，固定证据保持字节）
+
+- **行尾基线**：当前 main 上 3,412 个跟踪文件中，`conformance/` 外有 111 个未受 `-text` 保护、未被二进制后缀跳过的文本文件 blob 仍为 CRLF；`conformance/` 的 4 个固定字节文本与 `tests/fixtures/anchor/` 的 2 个 `-text` 令牌前像保留原字节。逐文件分类在任务的 reports/UIBC-807-LINE-ENDINGS-CLASSIFICATION-20261219.json。
+- **改动**：这 111 个文件仅把 CRLF 转成 LF，`git diff --ignore-cr-at-eol` 为空，证明无内容改动。`.gitattributes` 追加 `CITATION.cff text eol=lf`、`CITATION.bib text eol=lf`，不再依赖 `text=auto` 猜。
+- **门禁**：新增 `tests/test_line_endings.py`，遍历 `git ls-files`，任何非 `conformance/`、非 `-text`、非二进制后缀的跟踪文本带 CRLF 就报出文件名；并断言两个 CITATION 文件显式声明 `eol: lf`。
+- **回执**：`tools/outsider_rerun.py` 的 `GENERATED` 增 `governance/five-minute.json`：其 `as_of` 与每项 `seconds` 是测量机器的时钟；七项读数仍由 `tests/test_five_minute_check.py` 断言，判据不放宽。交付单据仍保留时间字段，只是不被树摘要/ outsiders receipt 覆盖。
+- **顺序**：提交内容 → `--inventory-write`（如有增删文件）→ `--run` → `--stamp` → `render_outsider_board --write` → 提交 receipt/digest/proof/page/board → `--check`。本分支基于 main d44f11c6，不混入 #756 的 canonical digest 改造；合并排序时后到的一方需按其分支重新生成派生件。
 

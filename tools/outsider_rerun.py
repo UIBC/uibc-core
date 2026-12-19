@@ -56,6 +56,11 @@ MANIFEST = "docs/OUTSIDER-FILES.txt"
 # them would otherwise hash a value that contains its own hash.
 GENERATED = {"docs/outsider-rerun-receipt.json", "docs/OUTSIDER-RERUN.md",
              "docs/OUTSIDER-BOARD.html", MANIFEST,
+             # The five-minute readings contain wall-clock `as_of` and per-item
+             # `seconds` (#807); the seven readings are asserted separately by
+             # tests/test_five_minute_check.py, but a clock cannot be a stable
+             # part of the tree digest.
+             "governance/five-minute.json",
              # The timestamp is taken *of* the receipt, so it cannot be part of it:
              # otherwise every new proof would invalidate the file it proves.
              "docs/outsider-rerun-receipt.json.ots"}

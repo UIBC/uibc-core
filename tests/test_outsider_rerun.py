@@ -55,7 +55,8 @@ def test_digest_is_stable_and_ignores_its_own_output(tool):
     assert a == b
     assert a[1] > 1000            # a real tree, not an empty walk
     for rel in tool.GENERATED:
-        assert rel.startswith("docs/")
+        assert rel.startswith("docs/") or rel == "governance/five-minute.json"
+    assert "governance/five-minute.json" in tool.GENERATED
 
 
 def test_clean_environment_carries_no_credentials(tool):
