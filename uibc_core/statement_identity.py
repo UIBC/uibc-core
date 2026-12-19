@@ -14,7 +14,10 @@ Axes:
     policies; each `{kind, ref}`;
   * `derived_subject` - `None`, or `{subject_type, id}` for the subject the
     statement pertains to, derived from protected header claims;
-  * `payload_digest` - sha256 over the statement payload.
+  * `payload_digest` - declared sha256 digest of the statement payload. This
+    module checks its 64-hex shape only; it does not receive the payload bytes,
+    so it cannot prove the digest binds the payload. That recomputation belongs
+    to the caller/verifier path.
 
 Structural discipline (mirrors the statement-identification draft): a bare
 COSE_Sign1 that reads structurally is NOT automatically a conformant SCITT

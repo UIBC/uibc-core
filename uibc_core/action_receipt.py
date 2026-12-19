@@ -17,14 +17,17 @@ Receipt record:
   * `decision`       - `{policy_id, verdict}`;
   * `result`         - `{observed_ref, outcome}`;
   * `parent_receipts` - referenced predecessor receipt ids;
-  * `payload_digest`  - digest binding the three sections (sha256 hex);
+  * `payload_digest`  - declared 64-hex digest field; this module checks its
+    shape only and does not recompute it from the sections;
   * `overreach`      - list of unsupported assertions this receipt makes.
 
 Discipline:
   * a missing section/field -> UNKNOWN;
   * an empty sealed section, malformed digest, or unsupported assertion -> FAIL;
-  * this module audits the bundle's internal binding only. It does not verify a
-    signature, fetch a policy, or prove an external effect occurred.
+  * this module audits structural completeness and declared fields only. A
+    64-hex `payload_digest` is not evidence that the three sections are bound
+    to that digest. It does not verify a signature, fetch a policy, or prove an
+    external effect occurred.
 """
 
 from __future__ import annotations
@@ -115,7 +118,11 @@ def audit_receipt(receipt: dict) -> list[Check]:
 
 
 def receipt_report(receipt: dict) -> dict:
-    """Plain-data report: sections present, bound, and any overreach claim."""
+    """Plain-data report: structural completeness and any overreach claim.
+
+    ``sections_bound`` means the structural audit produced no UNKNOWN/FAIL;
+    it is not a cryptographic binding verdict (payload_digest is shape-only).
+    """
     if not isinstance(receipt, dict):
         return {"sections_bound": False, "overreach": []}
 

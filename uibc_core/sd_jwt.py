@@ -4,7 +4,7 @@ Why this exists
 ---------------
 Delegation and credential flows increasingly use SD-JWT / OpenID4VC-style
 holder-bound presentations: an issuer issues claims, a holder discloses a
-subset, and each disclosure carries a digest over the claim. The prior code
+subset, and each disclosure carries a declared digest. The prior code
 has signature primitives and DID/PKIX adapters but no selective-disclosure
 structure check. This module validates the presentation record offline; it does
 not verify the issuer or holder signature, which belongs to the verifier path.
@@ -14,7 +14,9 @@ Presentation record:
   * `holder`  - party presenting the disclosure;
   * `issued_at` - issue timestamp;
   * `disclosures` - `{digest, claim, value}`; only disclosed claims are
-    asserted; undisclosed claims are not asserted by omission;
+    asserted; undisclosed claims are not asserted by omission. This module
+    checks digest shape/uniqueness only, not that the digest recomputes from
+    `value` or the issuer's disclosure;
   * `key_binding` - optional holder-key binding digest when the presentation
     is holder-bound.
 
