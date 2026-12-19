@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
   "as_of": "2026-12-09",
-  "bundle_digest": "cc8b614af6c644086fbf7ce4bbac03345bf4b422d28a27159be830368e3c86f3",
+  "bundle_digest": "e469f96d30fb4d49e8c56468ec0f772b225d15f29286c4f453d2b35d62b203d2",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",
@@ -75,16 +75,12 @@
         "problems": []
       },
       "node": {
-        "ran": true,
-        "ok": true,
-        "notes": [
-          "80 entries read in full, 0 by reference only",
-          "bundle dated 2026-12-09, rule v0.5.8, verifier uibc_core.verify"
-        ],
-        "problems": []
+        "ran": false,
+        "ok": null,
+        "detail": "node not installed on this machine"
       }
     },
-    "agreement": "AGREE",
+    "agreement": "UNKNOWN",
     "operator": "same operator (UIBC); two languages, not two organisations"
   },
   "import_rehearsal": {
@@ -166,9 +162,11 @@
       "requirements": {
         "io_spec": {
           "requirement": "input and output specification",
-          "state": "MISSING",
-          "evidence": [],
-          "reason": "docs/API-SCOPE.md is not in the tree"
+          "state": "MET",
+          "evidence": [
+            "docs/API-SCOPE.md"
+          ],
+          "reason": ""
         },
         "data_format": {
           "requirement": "data format",
@@ -219,7 +217,6 @@
       },
       "state": "NOT_MET",
       "blocked_by": [
-        "io_spec",
         "alternative_implementation"
       ]
     },
@@ -764,9 +761,9 @@
       "state": "PARTIAL",
       "evidence": [
         "<temp>/bundle.json",
-        "standalone readers in two languages: AGREE"
+        "standalone readers in two languages: UNKNOWN"
       ],
-      "gap": "the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened"
+      "gap": "the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened; the standalone readers did not both pass, so even the self-check is weaker than the Python one"
     },
     "TAKEOVER": {
       "question": "an alternative implementation can take over the core",

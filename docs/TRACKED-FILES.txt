@@ -1484,6 +1484,7 @@ docs/assurance/ADMISSION.md
 docs/assurance/CONFORMANCE-CLARIFICATIONS.md
 docs/assurance/CONVENTION-CROSSWALK.md
 docs/assurance/DECISION-RECEIPT.md
+docs/assurance/FOUR-DECISION-VALUES.md
 docs/assurance/NETWORK-SCOPE.md
 docs/assurance/REVOCATION-DEMO.md
 docs/assurance/far-profile.json
@@ -2512,6 +2513,7 @@ tests/test_fixture_eras.py
 tests/test_fixture_expectations.py
 tests/test_foreign_container.py
 tests/test_foreign_runner.py
+tests/test_four_decision_docs.py
 tests/test_framework_adapters.py
 tests/test_freshness.py
 tests/test_gate.py

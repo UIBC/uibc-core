@@ -119,8 +119,9 @@ flipped the whole verdict to `MISMATCH`. The control is now a test
 
 Until this round, the receipt recorded `revocation: {status: REVOKED}` but could not prove
 it: a reader could redo the verify verdict on the bytes, and had to **take our word for the
-part that turned a PASS into a DENY** — which is exactly the part worth checking, and the
-only capability here that a competitor does not have at all.
+part that turned a PASS into a DENY** — which is exactly the part worth checking. The technical
+point the earlier comparative claim was attached to stands on its own; that claim is withdrawn
+in `FOUR-DECISION-VALUES.md`.
 
 Now the receipt pins the overlay:
 
@@ -185,7 +186,7 @@ missing, instead of printing `MISMATCH` for its own absent input.
 证据等级不动：同一持有人复现仍是 E2。
 
 **本轮新增（覆盖层也可复算）**：回执原来只记录"撤销 → `REVOKED`"，读者只能信——因为
-把 `PASS` 翻成 `DENY` 的那一步恰恰最值得查，也是对手完全没有的那条能力。现在回执多一段
+把 `PASS` 翻成 `DENY` 的那一步恰恰最值得查。现在回执多一段
 `overlay`，钉住撤销体的规范哈希（`body_sha256`，由 `uibc revocation-digest` 算，与签名方、
 gate **共用同一套规范化**，避免 #319 那种"两份规范化各写一份"的坑）。
 读者拿四个文件（包、回执、`revocation.json`、owner 公钥）就能自己重做整个判决，
@@ -194,4 +195,3 @@ gate **共用同一套规范化**，避免 #319 那种"两份规范化各写一�
 exit 0 且明说"比全量复算窄"；改回执里的 `body_sha256` 再自算哈希 → **只有那一行红**；
 改撤销体（`OWNER_REQUEST`→`EVIDENCE_INVALID`）→ 签名验不过、gate 转 `HOLD`，
 `decision`/`body_sha256`/`reason_code` 三行红，exit 1。
-

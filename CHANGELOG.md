@@ -33,4 +33,9 @@
 - **问题**：同内容的交付物只因生成回执的机器有没有 `.git`，`--check` 就打印 `FAIL DELIVERY ... receipt names delivery '...', this tree is another one`。虽然退出码已经是 0，但把来源渠道差异写成了失败，与 `content_lf_sha256` 已确认内容一致相矛盾；外部读者按文字判断会以为字节损坏。
 - **改动**：`tools/outsider_rerun.py` 的 `check()` 不再把 delivery-only 差异塞进 `fails`；改为打印 `NOTE DELIVERY: ... content identity agrees ... provenance, not a content failure`。`VERDICT: DELIVERY MATCH` 现在明确写出 receipt channel 与 current channel。严格摘要完全匹配但渠道标签不同的情况在 `OUTSIDER OK` 后追加 `NOTE: delivery provenance differs ...`，内容身份仍按摘要判定。
 - **边界**：不改 `--run` 写入的 `delivery` provenance 标签，不改 `content_sha256` / `content_lf_sha256` / 树摘要的算法，不放宽任何真实内容漂移；负向篡改（内容字节变化）仍是 FAIL。测试 `test_a_delivery_difference_is_named_and_not_called_a_blood_edit` 增加断言：不得出现 `FAIL DELIVERY`，必须说明 provenance 与 channel。
+## 未发布 — 2026-12-19（#911：gate 四态、退出码与单密钥轮换限制写全）
+
+- 新增 `docs/assurance/FOUR-DECISION-VALUES.md`：按 `uibc_core/gate.py` 与 CLI help 写明 `ALLOW`/`ALLOW_DISPUTED`/`DENY`/`HOLD`、退出码 `0/0/2/3`、`HOLD` 的触发条件（无覆盖、过期、畸形或不可验签的撤销/覆盖、dispute 不可判定等）、`--coverage-max-age` 单位是**秒**，以及单 owner key 没有 key set/epoch，跨 epoch 撤销只能 `HOLD + UNVERIFIABLE`，需重配验签者。
+- 更正 `docs/assurance/ADMISSION.md` 的两值叙述与 `DENY` 退出码：实际是四态，`DENY` 为 2、`HOLD` 为 3，`ALLOW` 与 `ALLOW_DISPUTED` 同为 0、由 receipt 的 `decision` 区分；并链接新页。
+- 撤回 `docs/assurance/DECISION-RECEIPT.md` 中英文页里“对手完全没有”的不可验证比较说法；保留“钉住 overlay digest 让 PASS→DENY 可复算”的技术论点。新页同时引用公开的相邻工作 `draft-sirkkavaara-vaara-receipt` 与 `draft-romo-scitt-agentic-commerce-receipts-00`。未改 gate 逻辑/接口，仅文档口径、无新增认证或独立性声明。
 
