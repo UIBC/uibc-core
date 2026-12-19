@@ -37,6 +37,13 @@ jobs:
       - name: Lint
         run: ruff check .
 
+      # #958: text-mode subprocess calls without encoding decode child output
+      # with the host code page (cp936 on Windows) and turn real tests red.
+      # tests/test_portability.py was fixed (14 calls, 210 -> 196); the remaining
+      # budget must only go down. Add encoding="utf-8" to new text-mode calls.
+      - name: Encoding ratchet (tests)
+        run: python tools/assert_test_encoding.py --max 196
+
       # 2026-12-2: the score gate, at last, runs in CI. Until today it was a tool
       # somebody had to remember to call, which is the same as not having it: the
       # 2026-12-01 receipt carried a 4/4 next to url=null - the one competitor

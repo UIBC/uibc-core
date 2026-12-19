@@ -38,4 +38,11 @@
 - 新增 `docs/assurance/FOUR-DECISION-VALUES.md`：按 `uibc_core/gate.py` 与 CLI help 写明 `ALLOW`/`ALLOW_DISPUTED`/`DENY`/`HOLD`、退出码 `0/0/2/3`、`HOLD` 的触发条件（无覆盖、过期、畸形或不可验签的撤销/覆盖、dispute 不可判定等）、`--coverage-max-age` 单位是**秒**，以及单 owner key 没有 key set/epoch，跨 epoch 撤销只能 `HOLD + UNVERIFIABLE`，需重配验签者。
 - 更正 `docs/assurance/ADMISSION.md` 的两值叙述与 `DENY` 退出码：实际是四态，`DENY` 为 2、`HOLD` 为 3，`ALLOW` 与 `ALLOW_DISPUTED` 同为 0、由 receipt 的 `decision` 区分；并链接新页。
 - 撤回 `docs/assurance/DECISION-RECEIPT.md` 中英文页里“对手完全没有”的不可验证比较说法；保留“钉住 overlay digest 让 PASS→DENY 可复算”的技术论点。新页同时引用公开的相邻工作 `draft-sirkkavaara-vaara-receipt` 与 `draft-romo-scitt-agentic-commerce-receipts-00`。未改 gate 逻辑/接口，仅文档口径、无新增认证或独立性声明。
+## 未发布 — 2026-12-19（#958：tests/subprocess 编码棘轮，210 → 196）
+
+- 新增 `tools/assert_test_encoding.py`：AST 扫描 `subprocess.run/call/check_call/check_output/Popen` 的 `text=True`/`universal_newlines=True` 且无 `encoding=`（或显式 `encoding=None`）调用；支持 `--max` 预算、`--fail-on-findings`、`--json`。在 main d44f11c6 上实算 `tests/` 为 **210 调用 / 103 文件**，全仓为 329 / 183（与 issue #958 的 329 基线一致）。
+- 先修最高欠债的 `tests/test_portability.py` 全部 14 处 `subprocess.run(..., text=True)`，加显式 `encoding="utf-8"`；`pytest tests/test_portability.py` 43 passed / 1 warning（该模块的 tamper 测试依赖 PATH 上有真实 Node 与 git，单独首跑曾因环境路径不稳后重跑通过；最终全套 43 通过）。
+- CI `lint` 作业新增 `python tools/assert_test_encoding.py --max 196`：当前预算 196 调用 / 102 文件，新增无 encoding 的 text-mode 调用超过预算即红；预算只能随清理下降，到 0 时去掉 `--max` 并改为 `--fail-on-findings`。
+- 新增 `tests/test_assert_test_encoding.py`：检测 `text=True`、`universal_newlines=True`、`subprocess as sp`、`from subprocess import check_output`，忽略显式 encoding 与 `text=False`；验证预算 1 拒绝 2 调用、预算 2 通过；并断言当前仓库测试基线为 196。
+- 边界：只处理 text-mode 且无 encoding 的测试调用，不改被测协议逻辑；`tools/` 下 119 处同类欠债不在本棘轮范围内，未声称已清零。二进制调用、显式 encoding 的调用不受影响。
 

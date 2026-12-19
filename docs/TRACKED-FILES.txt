@@ -2318,6 +2318,7 @@ tests/test_archive_carries_its_verifier.py
 tests/test_archive_carries_verifier.py
 tests/test_archive_probe.py
 tests/test_archive_scope.py
+tests/test_assert_test_encoding.py
 tests/test_atomic_replace.py
 tests/test_audit_date.py
 tests/test_audit_sealed_release.py
@@ -2829,6 +2830,7 @@ tools/anchor_release_digests.py
 tools/anchor_tsa.py
 tools/assert_reseal.py
 tools/assert_second_impl.py
+tools/assert_test_encoding.py
 tools/attest.py
 tools/attest_frozen_release.py
 tools/audit_ambient.py
