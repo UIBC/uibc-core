@@ -34,7 +34,7 @@ is why <code>--check</code> trusts the digest and only asks the count as a secon
 opinion.</p>
 
 <h2>The four steps it reruns</h3>
-<table><tr><th>step</th><th>exit</th><th>result</th></tr><tr><td><code>gate</code></td><td>0</td><td>ok</td></tr><tr><td><code>parity</code></td><td>0</td><td>ok</td></tr><tr><td><code>demo</code></td><td>0</td><td>ok</td></tr><tr><td><code>tests</code></td><td>0</td><td>ok</td></tr></table>
+<table><tr><th>step</th><th>exit</th><th>result</th></tr><tr><td><code>gate</code></td><td>0</td><td>ok</td></tr><tr><td><code>parity</code></td><td>0</td><td>ok</td></tr><tr><td><code>demo</code></td><td>0</td><td>ok</td></tr><tr><td><code>tests</code></td><td>1</td><td>FAILED</td></tr></table>
 
 <h2>The ten gates</h3>
 <table><tr><th>gate</th><th>what it holds</th></tr><tr><td><code>own-corpus-receipt</code></td><td>tools/measure_own_corpus.py --check</td></tr><tr><td><code>coverage-picture</code></td><td>tools/build_corpus_sweep_svg.py --check</td></tr><tr><td><code>two-ruler-picture</code></td><td>tools/build_same_ruler_svg.py --check</td></tr><tr><td><code>reach-ladder-picture</code></td><td>tools/build_reach_ladder_svg.py --check</td></tr><tr><td><code>ledger-invariants</code></td><td>tools/build_upstream_ledger.py --selftest</td></tr><tr><td><code>claims-vs-receipts</code></td><td>tools/audit_claims_receipts.py</td></tr><tr><td><code>evidence-index</code></td><td>tools/build_evidence_index.py --check</td></tr><tr><td><code>vendored-corpus</code></td><td>tools/verify_vendored_corpus.py --check</td></tr><tr><td><code>outsider-receipt</code></td><td>tools/outsider_rerun.py --check</td></tr><tr><td><code>tree-digest-second-impl</code></td><td>tools/tree_digest_second_impl.py --check</td></tr></table>
@@ -84,8 +84,8 @@ ships in the repository.</p>
   },
   {
    "step": "tests",
-   "ok": true,
-   "rc": 0
+   "ok": false,
+   "rc": 1
   }
  ],
  "gates": [
@@ -130,7 +130,7 @@ ships in the repository.</p>
    "what": "tools/tree_digest_second_impl.py --check"
   }
  ],
- "receipt_ok": true,
+ "receipt_ok": false,
  "parity": {
   "repos": 41,
   "best_repo": "sphereon-opensource/ssi-sdk",
