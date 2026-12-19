@@ -1,6 +1,6 @@
 {
  "audited_at": "2026-12-14",
- "checked_at": "2026-12-14T01:52:07",
+ "checked_at": "2026-12-19",
  "entries": [
   {
    "repo": "WeBankBlockchain/WeIdentity",
@@ -445,10 +445,10 @@
   },
   {
    "repo": "UIBC/uibc-core",
-   "sha": "de036a622aca285a060dd571a800f82a95904de6",
-   "url": "https://github.com/UIBC/uibc-core/tree/de036a622aca285a060dd571a800f82a95904de6",
+   "sha": "49b8ebe684f880e2e04c91077ad4ff086dcf67e8",
+   "url": "https://github.com/UIBC/uibc-core/tree/49b8ebe684f880e2e04c91077ad4ff086dcf67e8",
    "status": 200,
-   "final_url": "https://github.com/UIBC/uibc-core/tree/de036a622aca285a060dd571a800f82a95904de6",
+   "final_url": "https://github.com/UIBC/uibc-core/tree/49b8ebe684f880e2e04c91077ad4ff086dcf67e8",
    "elapsed_ms": 979,
    "error": ""
   }

@@ -3,6 +3,26 @@
  "refused_by_cal_date": 4,
  "sites": [
   {
+   "file": "boundary_constraints.py",
+   "line": 85,
+   "op": "<",
+   "code": "elif at < start or at > end:",
+   "fields": [
+    "at"
+   ],
+   "gate": "no reader found"
+  },
+  {
+   "file": "boundary_constraints.py",
+   "line": 120,
+   "op": "<=",
+   "code": "and start <= at <= end",
+   "fields": [
+    "at"
+   ],
+   "gate": "no reader found"
+  },
+  {
    "file": "observability.py",
    "line": 136,
    "op": "<",
