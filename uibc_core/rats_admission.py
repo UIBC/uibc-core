@@ -29,6 +29,8 @@ reference value is ``FAIL``.
 
 from __future__ import annotations
 
+import json
+
 from .release_gate import FAIL, PASS, UNKNOWN, Check
 from .repro_anchor import is_sha256_hex, digest_bytes
 
@@ -43,9 +45,8 @@ def _named(value: object) -> bool:
 
 def binding_digest(model_ref: str, runtime_identity: str, execution_digest: str) -> str:
     """Stable digest over the admission binding triple (source -> runtime)."""
-    return digest_bytes(
-        ("\x1f".join([model_ref, runtime_identity, execution_digest])).encode("utf-8")
-    )
+    return digest_bytes(json.dumps([model_ref, runtime_identity, execution_digest],
+                                   ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
 def _check_transformation(stages: list) -> list[Check]:
@@ -60,10 +61,16 @@ def _check_transformation(stages: list) -> list[Check]:
             continue
         in_d = stage.get("input_digest")
         out_d = stage.get("output_digest")
-        if prev_out is not None and in_d != prev_out:
+        input_ok = is_sha256_hex(in_d)
+        if not input_ok:
+            checks.append(Check(where + ":input", FAIL, "input digest absent or malformed"))
+        if i > 0 and prev_out is None:
+            checks.append(Check(where + ":chain", UNKNOWN,
+                                "previous output digest unavailable"))
+        elif i > 0 and (not input_ok or in_d != prev_out):
             checks.append(Check(where + ":chain", FAIL,
                                 "input digest does not match previous output"))
-        else:
+        elif input_ok:
             checks.append(Check(where + ":chain", PASS, ""))
         if not is_sha256_hex(out_d):
             checks.append(Check(where + ":output", FAIL, "output digest malformed"))
@@ -103,7 +110,13 @@ def audit_admission(record: dict) -> list[Check]:
         else:
             checks.append(Check("admission:execution_digest", PASS, ""))
 
-    checks.extend(_check_transformation(record.get("transformation", [])))
+    transformation = record.get("transformation")
+    if transformation is None:
+        checks.append(Check("transformation:absent", UNKNOWN, "transformation stages absent"))
+    elif not isinstance(transformation, list) or not transformation:
+        checks.append(Check("transformation:shape", FAIL, "transformation must be a non-empty list"))
+    else:
+        checks.extend(_check_transformation(transformation))
 
     endorsement = record.get("endorsement")
     if not isinstance(endorsement, dict):

@@ -57,3 +57,17 @@ def test_binding_digest_is_stable():
     d1 = rats.binding_digest("m", "w", "e" * 64)
     d2 = rats.binding_digest("m", "w", "e" * 64)
     assert d1 == d2 and ra.is_sha256_hex(d1)
+
+
+def test_missing_transformation_and_bad_stage_digests_are_not_pass():
+    assert any(c.verdict == UNKNOWN for c in rats.audit_admission(_record(transformation=None)))
+    assert any(c.verdict == FAIL for c in rats.audit_admission(_record(transformation=[])))
+    broken = _record(transformation=[
+        {"input_digest": "not-a-digest", "output_digest": None},
+        {"input_digest": "", "output_digest": ra.digest_bytes(b"out")},
+    ])
+    checks = rats.audit_admission(broken)
+    assert any(c.verdict == FAIL and "input" in c.name for c in checks)
+    assert any(c.verdict in (FAIL, UNKNOWN) and ":chain" in c.name for c in checks)
+    assert not any(c.verdict == PASS and c.name == "transformation[1]:chain" for c in checks)
+    assert rats.binding_digest("a\x1fb", "c", "d") != rats.binding_digest("a", "b\x1fc", "d")
