@@ -19,6 +19,8 @@ verify a signature.
 
 from __future__ import annotations
 
+import re
+
 __all__ = ["parse_svid", "classify_svid"]
 
 # Seven-state vocabulary, mirroring interop_result.STATES.
@@ -27,6 +29,8 @@ INVALID = "INVALID"
 INCONCLUSIVE = "INCONCLUSIVE"
 
 _SCHEME = "spiffe://"
+_TRUST_DOMAIN = re.compile(r"^(?=.{1,255}$)[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?$")
+_PATH_SEGMENT = re.compile(r"^[A-Za-z0-9._~-]+$")
 
 
 def parse_svid(spiffe_id: str) -> dict | None:
@@ -34,11 +38,13 @@ def parse_svid(spiffe_id: str) -> dict | None:
     if not isinstance(spiffe_id, str) or not spiffe_id.startswith(_SCHEME):
         return None
     rest = spiffe_id[len(_SCHEME):]
-    if not rest or rest.endswith("/") or " " in rest:
+    if not rest or rest.endswith("/") or not rest.isascii():
         return None
     parts = rest.split("/")
     trust_domain = parts[0]
-    if not trust_domain or any(not seg for seg in parts):
+    if (not _TRUST_DOMAIN.fullmatch(trust_domain) or ".." in trust_domain
+            or any(not seg or seg in (".", "..") or not _PATH_SEGMENT.fullmatch(seg)
+                   for seg in parts[1:])):
         return None
     path = "/" + "/".join(parts[1:]) if len(parts) > 1 else ""
     return {"trust_domain": trust_domain, "path": path}
