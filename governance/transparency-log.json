@@ -2424,6 +2424,18 @@
       },
       "dropped_heads": 1,
       "why": "reseal: the ordered run rewrote evidence the log covers"
+    },
+    {
+      "at": "2026-12-19",
+      "dropped_head": {
+        "algorithm": "rfc6962-sha256",
+        "created": "2026-12-19T10:49:10+00:00",
+        "prev": "",
+        "root": "ac0cec68d9d908856b5919b02be371c5b4a0b138fbc4d7385d4c1b39562e7719",
+        "size": 10
+      },
+      "dropped_heads": 1,
+      "why": "reseal: the ordered run rewrote evidence the log covers"
     }
   ],
   "sth": {
