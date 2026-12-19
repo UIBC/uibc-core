@@ -845,6 +845,7 @@ def check(verify_timestamp=True):
     views = all_digests(HERE)
     names_only = False
     delivery_only = False
+    delivery_note = None
     matched = None
     strict = False
     # The verdict is a property of the receipt, not of the order the views happen
@@ -872,10 +873,10 @@ def check(verify_timestamp=True):
             if receipt_lf and receipt_lf == l:
                 delivery_only = True
                 matched = (name, d, c, l, n)
-                fails.append(
-                    "DELIVERY: the bytes differ only in line endings "
-                    f"(content_lf_sha256 {l[:12]} agrees on both sides); the receipt names "
-                    f"delivery {receipt.get('delivery')!r}, this tree is another one ({name})")
+                delivery_note = (
+                    "DELIVERY: bytes differ only in line endings; content identity agrees "
+                    f"(content_lf_sha256 {l[:12]}). Receipt channel {receipt.get('delivery')!r}; "
+                    f"current view {name!r}. This is provenance, not a content failure.")
                 break
     if matched is None:
         name, (d, c, l, n) = views[-1]
@@ -884,6 +885,10 @@ def check(verify_timestamp=True):
                      f"{str(receipt_content)[:12]} vs {c[:12]})")
         matched = (name, d, c, l, n)
     view_name, digest, cdigest, lfdigest, count = matched
+    current_channel = ("commit" if views and views[0][0] == "commit"
+                       else ("worktree" if os.path.isdir(os.path.join(HERE, ".git")) else "archive"))
+    channel_differs = (receipt.get("delivery") is not None
+                       and receipt.get("delivery") != current_channel)
     # The strict digest already encodes the file set: every path and every
     # content hash is in it. The count is a second opinion worth asking when the
     # digest did not match; when it did, a differing count means the two views
@@ -957,6 +962,8 @@ def check(verify_timestamp=True):
                   f"({', '.join(lf_only[:3])}{'...' if len(lf_only) > 3 else ''})")
     for f in fails:
         print("FAIL", f)
+    if delivery_note:
+        print("NOTE", delivery_note)
     if names_only:
         print("\nHOW TO FIX: your extractor mangled the file names, not the files. Windows `tar`")
         print("decodes UTF-8 names as CP936. Re-extract with Python's tarfile (it honours UTF-8)")
@@ -982,8 +989,9 @@ def check(verify_timestamp=True):
         print("this repository stores some blobs with CRLF. The strict digest names the channel it")
         print("was taken from, so a stranger who clones and a stranger who unpacks a tarball each")
         print("get a number that matches their own bytes. Nothing was edited.")
-        print(f"\nVERDICT: DELIVERY MATCH ({receipt.get('delivery')} receipt, "
-              f"{'worktree' if os.path.isdir(os.path.join(HERE, '.git')) else 'archive'} tree)")
+        print("\nVERDICT: DELIVERY MATCH (content identity agrees: content_lf_sha256 "
+              f"{lfdigest[:12]}; receipt channel {receipt.get('delivery')!r}, current channel "
+              f"{current_channel!r})")
         return 0
     if fails:
         print("\nHOW TO FIX: the files that moved are named above. If you only ran the test")
@@ -1007,6 +1015,10 @@ def check(verify_timestamp=True):
     print()
     print(f"OUTSIDER OK: receipt matches this {view_name} ({count} files, {digest[:12]}, "
           f"content {cdigest[:12]}), {len(steps)} steps passed")
+    if channel_differs:
+        print(f"NOTE: delivery provenance differs (receipt {receipt.get('delivery')!r}, "
+              f"current {current_channel!r}); the content identity matches exactly, so this "
+              "is a channel record, not a content failure")
     if verify_timestamp and not check_timestamp():
         return 1
     for name, (d, c, l, n) in views:

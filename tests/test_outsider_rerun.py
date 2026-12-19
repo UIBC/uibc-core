@@ -237,6 +237,9 @@ def test_a_delivery_difference_is_named_and_not_called_a_blood_edit(tool, tmp_pa
     out = capsys.readouterr().out
     assert rc == 0, out
     assert "DELIVERY MATCH" in out
+    assert "FAIL DELIVERY" not in out
+    assert "provenance, not a content failure" in out
+    assert "receipt channel" in out
     assert receipt["tree_sha256"] != tool.tree_digest(str(copy))[0]
 
 
