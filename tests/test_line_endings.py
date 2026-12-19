@@ -58,6 +58,13 @@ class LineEndings(unittest.TestCase):
 
     def test_citation_files_declare_lf_explicitly(self):
         for rel in ("CITATION.cff", "CITATION.bib"):
+            # The sdist carries neither .git nor .gitattributes; `git check-attr`
+            # there cannot see the repository declaration. What the archive does
+            # ship is the copied file, so assert its bytes stayed LF instead.
+            if not (ROOT / ".gitattributes").exists():
+                self.assertNotIn(b"\r\n", (ROOT / rel).read_bytes(),
+                                 rel + " in an unpacked sdist must be LF")
+                continue
             out = subprocess.run(["git", "check-attr", "eol", "--", rel], cwd=ROOT,
                                  capture_output=True)
             self.assertTrue(out.stdout.decode("utf-8").rstrip().endswith(": lf"), rel)
