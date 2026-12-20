@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-20T20:25:32Z",
- "tree_sha256": "2d277c6ae8123c6089bcd20427bc99f61fc1260a32d77565bbbc9301bc67aa5a",
+ "generated_at": "2026-12-20T20:49:32Z",
+ "tree_sha256": "6df951a915203bec5303814b79248c56eed20f70f9123aa2eb1d98fd2511bdab",
  "files_hashed": 3538,
- "content_sha256": "bc49719dd910abc89d653b7681e2190e20870ba2912a5fac7fc050e7404ade18",
+ "content_sha256": "372e105707b8f6be1dba707a0483b5402cfe22ab490d820855127d2a43de4283",
  "content_files": 3538,
- "content_lf_sha256": "2e517277b0f176088d9ca81d37fdb4b01c4f0525fc852827556048874331af48",
+ "content_lf_sha256": "47ef7b853e6b019dc16c811f7edbbeb8fac6a4be86b573473c2d91dbb50d62f2",
  "delivery": "archive",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "73c10d1362d4c13463d61bb4f35b1cecfef31ddc0232a62a5a5cbd2573689466",
+  "sha256": "f97ccf8333d79fcb1027ed3cc0ef417f504dd1e5614ff436f53a372736fc4189",
   "entries": 3538
  },
  "files_manifest_lf": {
@@ -1177,7 +1177,7 @@
   "docs/COMPETITOR-EVIDENCE-LINES.md": "9c009c6596066f6fd8e77010e29a905050d75c8801b8ad7507642b73c01676b5",
   "docs/COMPETITOR-EVIDENCE.md": "483f66014e26a0a9f150951dd89c371ddeaeb9f17917d7a9f5f3823fc1465c0c",
   "docs/COMPETITOR-FACTS.json": "bdfe4337070c681e17ab1fcfd7e3b1011a4dd1e79d50ab87a72ead2c99207ffe",
-  "docs/COMPETITOR-GATE-PARITY.md": "9450022fc885d6fd2036ad4c3b01c41e1c4d7a20f8b7dfb21db9be4b5e0576cd",
+  "docs/COMPETITOR-GATE-PARITY.md": "4b93733c3171149816c7ffc761cbb48efa56b8ce47c224482c25c42d35c2eb88",
   "docs/COMPETITOR-GATE-PARITY.svg": "0c35c546f610414047b7052474465739102d05ba08b297c42680e456cfc2a66f",
   "docs/COMPETITOR-REALRUN.md": "e354cb29859788c80e1670dccdb26d45e8aac77f5fb2c4b12c9cb359cad51a65",
   "docs/COMPETITORS.json": "bbc4df86a393aafb462769d2d28052e08e958e9de5a0c4647b0b37d722a4bdb3",
@@ -1390,7 +1390,7 @@
   "docs/REASON-LOCATOR.md": "c53aee2a091e94a037a97cbbf18d6a9fc57fc92305a605ff0c306802a8f47000",
   "docs/RECEIPT-FORMAT.md": "8f770a5b403bd8175b20f04a916518d79824133131a92279a6bb71b488f1baad",
   "docs/RECORD-CONTRACT-BENCHMARK.md": "271a086c5e03b36dd6fedd3f11ccf91b1616e970d26124e415ec6c1e049f7493",
-  "docs/REFS-DIRECT.md": "70adf749ce94a3806463994d5d80db7d9ecf9a6e02225a3c8699774b1d532b30",
+  "docs/REFS-DIRECT.md": "08d4d19b4e22f8439efd2e54dbf54e4b79e76fd00169d4af7371823d7e22cc12",
   "docs/REFUSED-FLAG-RECONCILE.md": "b58b53aeceeafdcf032b52430f80d3578e1ef441dfd95ae5bb05ab02b13bc276",
   "docs/REGISTRY-CENSUS.json": "9e54594963b1b35ddc5c1a1b4b0418432f67366844b6ff21fc70ea14ee951612",
   "docs/REGISTRY-CENSUS.md": "eb4b3be6de146c3ab5e3f5f342481cf83b1c047854aa19b41bb3bff1150d57c0",
@@ -1516,7 +1516,7 @@
   "docs/claims-register.md": "acfe3208d2b66609ec369b9f325d7b20a6ac854a911a1ba3d0848e9f386cb536",
   "docs/comparison.md": "f6e074c8fc1d7584aac264a45fc949f6056f836c630196448b6b8749ea0a306d",
   "docs/competitor-evidence-lines.json": "d1e67ddddcfef32db0c723d1f0f8d418e36416408951829860bd65e17afeddd6",
-  "docs/competitor-parity.json": "2534472586c91f6fd651345aba55d13b0ab148f8eadb404f276fc7b09700c2b2",
+  "docs/competitor-parity.json": "e5148fe014c8d415b2abbaa6670e1dab9bb08912f454079b6c154d1fb4d60f2e",
   "docs/competitor-realrun.json": "dec0b7e261e072a24a7bf5ace28c9d4f89661d8dd45fd045e8d9f741d23f9170",
   "docs/conformance-regen-readings.json": "f0fa8f395f1c08f673f426ce85770426f902808711cd8b34cedba9ab23052bc4",
   "docs/conformance-regen-report.json": "56eb7b7e23abb8d9f905b69a5974e9ec65916d30e8b00c5ae2cf7b7f8b414764",
@@ -1576,7 +1576,7 @@
   "docs/platform-suite-readings.json": "7ea18108bd6a42337b95ce230e94fbff41cfc7698fa41dd6a33bcee680cd2703",
   "docs/prepush-sdist-report.json": "70547ae2d47982f95225a0956ba2eb180b5caf16da44178c6e08dac77fb85ff9",
   "docs/pypi-0.3.0-release.md": "5e279a6d5e02479441a57809da643b15d013e6fb0f9b4e277e2508024b8bffab",
-  "docs/refs-report.json": "939bd1eb0324b79fcbda8876ccdd5a782617ae0ab51937413cd48dc37bada77d",
+  "docs/refs-report.json": "e47a03ad2a7b973f1008cb399f09dd2f67db6a4b2c06cfc777932660ab1b84ad",
   "docs/repro-axis-snapshot-20261202T0253Z.json": "520008012ae8084d7716c31acd0b4b9328cd0596bc5cb3250c6e4744a75b7c71",
   "docs/repro-axis-snapshot-20261202T0743Z.json": "b197bfa61aee1d3fb9fd968f31d1d699b038636c8f42c65860f5fc185036fef3",
   "docs/repro-axis-snapshot-20261202T0808Z.json": "e70f548c6c5340356c110d6a74ca0c36d8f1490f791f24842f9d50b7ba4a34d8",
@@ -3911,7 +3911,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3939,9 +3939,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 2.7,
+   "seconds": 2.4,
    "stdout_sha256": "0fdd1d29417213f7f4bca25a7048f2ffa2767448a4db0fc3ad6d96c07fb011b2",
-   "tail": "44 passed, 1 skipped, 1 warning in 2.23s"
+   "tail": "44 passed, 1 skipped, 1 warning in 1.93s"
   }
  ],
  "ok": true
