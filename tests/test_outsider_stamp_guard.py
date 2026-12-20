@@ -4,6 +4,9 @@ Measured 2026-12-07 on a throwaway copy of `f12d43c3`: the published proof carri
 `BitcoinBlockHeaderAttestation(979115)` (1705 B); one `--stamp` replaced it with a
 740 B pending proof, exit 0, no warning, and the only visible trace was the status
 word going backwards. These tests keep the guard in place.
+
+Since #756 the proof names the canonical digest file (`receipt.digest`), not the
+raw receipt with its wall clock and durations.
 """
 
 import hashlib
@@ -22,18 +25,20 @@ def load_tool():
 
 
 def _proof(tool, tmp_path, monkeypatch, carries_block, names_receipt):
-    """Build a receipt + proof pair on disk and point the tool at them."""
+    """Build a receipt + canonical digest + proof triple on disk."""
     receipt = tmp_path / "receipt.json"
-    receipt.write_bytes(b'{"tree_sha256": "deadbeef"}')
-    digest = hashlib.sha256(receipt.read_bytes()).digest()
+    receipt.write_bytes(b'{"tree_sha256": "deadbeef", "steps": []}')
+    monkeypatch.setattr(tool, "RECEIPT", str(receipt))
+    tool.write_canonical_digest()
+    digest_file = tmp_path / "receipt.digest"
+    digest = hashlib.sha256(digest_file.read_bytes()).digest()
     raw = bytearray(b"OTS\x00header")
     if carries_block:
         raw += tool.BLOCK_TAG
     if names_receipt:
         raw += digest
-    proof = tmp_path / "receipt.json.ots"
+    proof = tmp_path / "receipt.digest.ots"
     proof.write_bytes(bytes(raw))
-    monkeypatch.setattr(tool, "RECEIPT", str(receipt))
     monkeypatch.setattr(tool, "OTS", str(proof))
     return receipt, proof
 
@@ -77,10 +82,8 @@ def test_restamp_says_the_block_is_unwanted(tmp_path, monkeypatch):
     monkeypatch.setattr(tool, "check", lambda **kw: 0)
 
     def fake_run(cmd, **kw):
-        # A real stamping run writes a proof of the receipt on disk, so the fake
-        # has to as well: a proof that names other bytes is the defect the new
-        # guard in stamp_receipt refuses (measured 2026-12-09).
-        digest = hashlib.sha256(receipt.read_bytes()).digest()
+        # A real stamping run writes a proof of the canonical digest on disk.
+        digest = hashlib.sha256(open(tool._digest_path(), "rb").read()).digest()
         proof.write_bytes(b"OTS\x00pending" + digest)
 
         class R:
@@ -101,10 +104,7 @@ def test_a_block_about_a_stale_receipt_is_replaced_without_ceremony(tmp_path, mo
     monkeypatch.setattr(tool, "check", lambda **kw: 0)
 
     def fake_run(cmd, **kw):
-        # A real stamping run writes a proof of the receipt on disk, so the fake
-        # has to as well: a proof that names other bytes is the defect the new
-        # guard in stamp_receipt refuses (measured 2026-12-09).
-        digest = hashlib.sha256(receipt.read_bytes()).digest()
+        digest = hashlib.sha256(open(tool._digest_path(), "rb").read()).digest()
         proof.write_bytes(b"OTS\x00pending" + digest)
 
         class R:
