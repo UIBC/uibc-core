@@ -78,7 +78,8 @@ def test_rebuilding_an_unchanged_registry_is_an_identity(tmp_path):
     before = {p.relative_to(copy).as_posix(): _sha(p)
               for p in copy.rglob("*") if p.is_file()}
     run = subprocess.run([sys.executable, str(copy / "tools" / "build_registry.py")],
-                         cwd=str(copy), capture_output=True, text=True, timeout=120)
+                         cwd=str(copy), capture_output=True, text=True,
+                         encoding="utf-8", timeout=120)
     assert run.returncode == 0, run.stdout + run.stderr
     after = {p.relative_to(copy).as_posix(): _sha(p)
              for p in copy.rglob("*") if p.is_file()}
@@ -88,12 +89,14 @@ def test_rebuilding_an_unchanged_registry_is_an_identity(tmp_path):
                     or [k for k in before if after.get(k) != before[k]]))
 
     audit = subprocess.run([sys.executable, str(copy / "tools" / "audit_consistency.py")],
-                           cwd=str(copy), capture_output=True, text=True, timeout=120)
+                           cwd=str(copy), capture_output=True, text=True,
+                           encoding="utf-8", timeout=120)
     assert audit.returncode == 0, audit.stdout + audit.stderr
     data = json.loads((copy / "exports" / "consistency-audit.json").read_text(encoding="utf-8"))
     assert data["meta"]["error_count"] == 0
     assert data["meta"]["warning_count"] == 1
 
     seal = subprocess.run([sys.executable, str(copy / "tools" / "seal_check.py")],
-                          cwd=str(copy), capture_output=True, text=True, timeout=120)
+                          cwd=str(copy), capture_output=True, text=True,
+                          encoding="utf-8", timeout=120)
     assert seal.returncode == 0, seal.stdout + seal.stderr
