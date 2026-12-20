@@ -28,7 +28,7 @@
       "state": "MET"
     },
     {
-      "detail": "12 non-authoritative page(s) state a structural coverage number and the gate recomputes it (12 match); every name the source marks as code is looked up in the page (73 of 142 kept, translations keep all of theirs); 1 ambiguity report(s) on file; the table names the source sections each page does not reach; 2 page(s) the gate writes are excluded, because a page cannot be evidence about itself",
+      "detail": "12 non-authoritative page(s) state a structural coverage number and the gate recomputes it (12 match); every name the source marks as code is looked up in the page (73 of 144 kept, translations keep all of theirs); 1 ambiguity report(s) on file; the table names the source sections each page does not reach; 2 page(s) the gate writes are excluded, because a page cannot be evidence about itself",
       "gap": "",
       "id": "TRANSLATION_DRIFT_VISIBLE",
       "state": "MET"

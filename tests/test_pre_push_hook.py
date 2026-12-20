@@ -125,3 +125,11 @@ def test_the_resolver_fails_closed_without_anything(tmp_path):
     out = subprocess.run(["sh", "-c", "%s\nresolve_python" % _resolver_source()],
                          env={"PATH": str(bindir)}, capture_output=True, text=True)
     assert out.returncode == 1, out.stdout + out.stderr
+
+
+def test_the_hook_runs_the_obligation_checker_and_the_full_suite():
+    """The hook used to run only tests.test_uibc_core (44 of 5000+ tests)."""
+    body = _hook()
+    assert "tools/check_prepush_obligations.py" in body
+    assert "-m pytest -q" in body
+    assert "unittest tests.test_uibc_core" not in body

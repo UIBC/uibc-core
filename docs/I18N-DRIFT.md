@@ -18,7 +18,7 @@ can catch a field renamed in Chinese.
 | `docs/MIGRATION-VECTORS.zh-CN.md` | summary | `docs/MIGRATION-VECTORS.md` | 5 | 4 | 80% | 80% | 16 | 0 | 1 |
 | `docs/SECOND-IMPLEMENTATION.zh-CN.md` | summary | `docs/SECOND-IMPLEMENTATION.md` | 6 | 5 | 83% | 83% | 9 | 2 | 1 |
 | `docs/SECURITY.zh-CN.md` | summary | `SECURITY.md` | 6 | 6 | 100% | 100% | 7 | 2 | 0 |
-| `docs/CONTRIBUTING.zh-CN.md` | summary | `CONTRIBUTING.md` | 7 | 6 | 86% | 86% | 8 | 1 | 1 |
+| `docs/CONTRIBUTING.zh-CN.md` | summary | `CONTRIBUTING.md` | 7 | 6 | 86% | 86% | 10 | 1 | 1 |
 | `docs/FAQ.zh-CN.md` | summary | `docs/FAQ.md` | 7 | 7 | 100% | 100% | 9 | 8 | 0 |
 | `docs/GLOSSARY.zh-CN.md` | translation | `docs/GLOSSARY.md` | 1 | 1 | 100% | 100% | 6 | 6 | 0 |
 | `docs/TRANSLATION-POLICY.zh-CN.md` | translation | `docs/TRANSLATION-POLICY.md` | 6 | 6 | 100% | 100% | 7 | 7 | 0 |
@@ -41,7 +41,7 @@ losses are published rather than forgiven.
 - `docs/MIGRATION-VECTORS.zh-CN.md` (summary): 16 of 16 — `VERSIONING.md`, `PASS`, `INCONCLUSIVE`, `conformance/manifest.json`, `F-008`, `MIGRATION-RESULTS.md`, `FAIL`, `--pubkey`, `revocation.json`, `target_root`, `evidence_root`, `GOVERNANCE.md` …(+4)
 - `docs/SECOND-IMPLEMENTATION.zh-CN.md` (summary): 7 of 9 — `--expect-head`, `tools/assert_second_impl.py`, `uibc_core/verify.py`, `second-implementation`, `manifest.evidence_count`, `tools/redteam_robustness.py`, `NaN`
 - `docs/SECURITY.zh-CN.md` (summary): 5 of 7 — `CHANGELOG.md`, `failure_corpus/`, `tests/`, `independent_verifier/`, `README.md`
-- `docs/CONTRIBUTING.zh-CN.md` (summary): 7 of 8 — `CHANGELOG.md`, `requires-python`, `pyproject.toml`, `independent_verifier`, `fixtures/`, `LICENSE`, `tools/check_dco.py`
+- `docs/CONTRIBUTING.zh-CN.md` (summary): 9 of 10 — `CHANGELOG.md`, `requires-python`, `pyproject.toml`, `.githooks/`, `PATH`, `independent_verifier`, `fixtures/`, `LICENSE`, `tools/check_dco.py`
 - `docs/FAQ.zh-CN.md` (summary): 1 of 9 — `docs/CONTRIBUTOR-LADDER.md`
 
 ## What it does not tell you

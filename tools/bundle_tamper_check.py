@@ -2,7 +2,7 @@
 """Tamper corpus for the export bundle, and the matrix of who catches what.
 
     python tools/bundle_tamper_check.py --write    # rewrite docs/bundle-tamper.json + page
-    python tools/bundle_tamper_check.py --check    # 0 matches the tree, 1 stale
+    python tools/bundle_tamper_check.py --check    # 0 matches with every reader OK, 1 stale or problems
 
 Why a corpus rather than a paragraph: "the format is tamper-evident" is a claim until
 someone shows a bundle that has been tampered with and the exact answer each reader
@@ -338,7 +338,7 @@ def check(root="."):
           f"{s['detected_by_every_reader']}/{s['reject_expected']} rejected by every "
           f"reader, {s['accepted_by_every_reader']}/{s['accept_expected']} accepted, "
           f"{len(s['problems'])} problem(s)")
-    return 0
+    return 0 if s["state"] == "OK" else 1
 
 
 def main(argv=None):
@@ -356,7 +356,7 @@ def main(argv=None):
           f"{s['detected_by_every_reader']}/{s['reject_expected']} rejected by every "
           f"reader, {s['accepted_by_every_reader']}/{s['accept_expected']} accepted, "
           f"{len(s['problems'])} problem(s)")
-    return 0
+    return 0 if s["state"] == "OK" else 1
 
 
 if __name__ == "__main__":

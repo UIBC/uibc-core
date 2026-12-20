@@ -1,3 +1,9 @@
+## 未发布 — 2026-12-20（走不进去的门：tamper 的 PROBLEM 仍是 rc=0，hook 跑的只是 44 条）
+
+- **tamper 门在 PROBLEM 时仍退 0**：`tools/bundle_tamper_check.py` 的 `--check` / write 模式只在 stale 时退 1，`summary.state == PROBLEM`（例如 Node 不在 PATH 时 0/11 rejected）也照退 0；`reseal.py --run` 只看 rc，于是宣布 `RESEAL CONVERGED`。现在两种模式都在 `state != OK` 时退 1；`tests/test_bundle_tamper_exit.py` 用假 summary 覆盖两个分支和一个负控。
+- **pre-push hook 不再假装是完整门**：旧 hook 只跑 `unittest tests.test_uibc_core`（44 条 / 3.6 s），CONTRIBUTING 却说它就是完整本地门。现在 hook 先跑 `tools/check_prepush_obligations.py`，再跑 `python -m pytest -q`；CONTRIBUTING 写明 hook 需 `git config core.hooksPath .githooks` 启用（新 clone 默认不启用），并写明 Node 在 PATH 是前置条件。`tests/test_pre_push_hook.py` 加一条守卫。
+- **testcase-registry 快照有第一道回归门**：`tests/test_testcase_registry.py` 检查 19 条 MANIFEST hash、394 个唯一 case、21 个 probe / 31 个无 verdict / 30 个 gap 的读数，并在临时副本里证明 `build_registry.py` 幂等、audit 0 error / 30 warning、seal_check 过。`build_registry.py` 在 `standards/standards.jsonl` 不存在时不再重造 `exports/standards.json`（此前重跑会把 `e392528` 删掉的文件复活并改 MANIFEST）。
+
 ## 未发布 — 2026-12-09（本仓那一行的"计数"是十二个提交前的，而 `--check` 不管它）
 
 - **一条指向不存在的取证**：`docs/COMPETITOR-GATE-PARITY.md` 第三节把"RFC-011 本轮前没有公开实现"的证据指到 `docs/CODEC.md`；`git log --all -- docs/CODEC.md` 一条都没有——这个文件从来没有存在过。取证其实在 `docs/COMPETITOR-EVIDENCE.md` 的"附：RFC-011"一节（四个 code search 查询 `total_count` 全是 1、全站 `unitId bidDocument` 51 条只命中正文）。已改指过去，并且是在**生成器字符串**里改的，重渲染后文档与生成器不会再说两套话。
@@ -16,4 +22,3 @@
 - **判器改成页面上报**：`tools/board_check.js` 不再写死 `#sc` / `rows`，改成"页面自己的脚本把哪个元素填成 `SELF-CHECK` 开头的行，那个元素就是判词"，并要求**恰好一处**（两处即两套判据、谁也不权威）。同一支命令现在对两页都适用：`docs/parity-board.html` → `rows=42, verdict=sc, rc=0`；`docs/OUTSIDER-BOARD.html` → `verdict=verdict, rc=0`。退出码补成六档（`0` 通过 / `1` 页面判自己错 / `2` 行数不符 / `3` 有外链 / `4` 缺快照或脚本 / `5` 页面根本不自检）。
 - **页面改成查能查的**：新增"三条摘要互不相同"和"步骤必须四条"两条断言；判词改为 `SELF-CHECK PASS: three digests in 64-hex shape and mutually distinct, ...`——它没有文件可哈希，就不说"验过摘要"，只说"形状对、且互不相同"。改一个字符仍不会被它发现，这一句现在写明了。
 - **测试证明它能失败**：新增 `tests/test_board_selfchecks.py`（7 条）：两页各自 `rc=0`；把 `content_lf_sha256` 抄成 `content_sha256` → `rc=1`（新增的重复摘要检查真能拦）；把某一步 `rc` 改成 `1` → `rc=1` 并指出哪一步；造一页"自己说 PASS 但只渲染 2 行" → `rc=2`；无判词元素 → `rc=5`；加一条外链 → `rc=3`；去掉快照 → `rc=4`。
-

@@ -161,6 +161,11 @@ def main():
                         ("environments", environments),
                         ("defects", defects), ("coverage", coverage),
                         ("terms", terms), ("edges", edges)):
+        if label == "standards" and not os.path.isfile(
+                os.path.join(BASE, "standards", "standards.jsonl")):
+            # The snapshot deliberately does not carry the unverified standards
+            # catalogue. Do not recreate an empty export for it on rebuild.
+            continue
         with open(os.path.join(EXPORTS_DIR, f"{label}.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump({"count": len(rows), label: rows}, f, ensure_ascii=False, indent=2)
 

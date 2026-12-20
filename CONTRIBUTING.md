@@ -32,13 +32,25 @@ python -m uibc_core.cli demo      # smoke: build -> seal -> verify PASS -> tampe
 
 ## Before you open a pull request
 
-Run the full local gate — this is the same gate a pre-push hook runs:
+Run the full local gate before opening a pull request:
 
 ```bash
+python tools/check_prepush_obligations.py      # quick stale-artifact preflight
 python -m pytest tests/ -q                    # unit suite
 python -m pytest tests/ -q -k stress          # stress scenarios
 python independent_verifier/cross_check.py    # cross-implementation agreement
 ```
+
+The optional pre-push hook runs the stale-obligation preflight and then
+`python -m pytest -q`. Enable it once per clone; Git does not read `.githooks/`
+by itself:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The full suite takes about 18 minutes. Two of its bundle tamper readers are
+Node programs, so put Node on `PATH` as well as Python.
 
 A pull request is expected to:
 

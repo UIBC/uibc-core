@@ -14,7 +14,7 @@
 |---|---|---|---|
 | `MULTILINGUAL_SPEC` | MET | 8 roles, English present=True, zh present for 8/8 |  |
 | `GLOSSARY_UNIFIED` | MET | 28 terms in two languages, 20 of 20 critical terms |  |
-| `TRANSLATION_DRIFT_VISIBLE` | MET | 12 non-authoritative page(s) state a structural coverage number and the gate recomputes it (12 match); every name the source marks as code is looked up in the page (73 of 142 kept, translations keep all of theirs); 1 ambiguity report(s) on file; the table names the source sections each page does not reach; 2 page(s) the gate writes are excluded, because a page cannot be evidence about itself |  |
+| `TRANSLATION_DRIFT_VISIBLE` | MET | 12 non-authoritative page(s) state a structural coverage number and the gate recomputes it (12 match); every name the source marks as code is looked up in the page (73 of 144 kept, translations keep all of theirs); 1 ambiguity report(s) on file; the table names the source sections each page does not reach; 2 page(s) the gate writes are excluded, because a page cannot be evidence about itself |  |
 | `DOCS_EIGHT_ROLES` | MET | 8/8 English pages, 8/8 zh-CN pages |  |
 | `ZERO_INSTALL_OFFLINE` | MET | `python -S -m uibc_core.cli demo` with sockets refused |  |
 | `PACKAGE_INSTALL_OFFLINE` | MET | wheel built by the standard library, installed into a fresh venv with --no-index --no-deps; the source path still needs a build backend |  |

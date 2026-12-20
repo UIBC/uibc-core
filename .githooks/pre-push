@@ -1,6 +1,8 @@
 #!/bin/sh
 # uibc-core pre-push gate (poka-yoke Rung 1: Control)
-# Full test suite must pass before any push. Non-zero exit = push blocked.
+# The stale-obligation preflight and the full pytest suite must pass before any
+# push. Non-zero exit = push blocked. Enable once per clone with:
+#   git config core.hooksPath .githooks
 # Self-test: UIBC_HOOK_SELFTEST=1 simulates failure and must exit 1.
 #
 # The interpreter is resolved, never baked. This line used to read
@@ -27,7 +29,7 @@ resolve_python() {
   return 1
 }
 
-echo "[uibc-gate] pre-push: running full test suite..."
+echo "[uibc-gate] pre-push: checking stale obligations..."
 if [ -n "$UIBC_HOOK_SELFTEST" ]; then
   echo "[uibc-gate] BLOCKED (selftest): simulated failure" >&2
   exit 1
@@ -41,7 +43,15 @@ PY=$(resolve_python) || {
 }
 echo "[uibc-gate] interpreter: $PY"
 
-out=$("$PY" -m unittest tests.test_uibc_core 2>&1); rc=$?
+"$PY" tools/check_prepush_obligations.py
+rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "[uibc-gate] BLOCKED: stale obligations (rc=$rc). Fix before pushing." >&2
+  exit 1
+fi
+
+echo "[uibc-gate] pre-push: running full test suite (python -m pytest -q)..."
+out=$("$PY" -m pytest -q 2>&1); rc=$?
 echo "$out" | tail -3
 if [ "$rc" -ne 0 ]; then
   echo "[uibc-gate] BLOCKED: tests failed (rc=$rc). Fix before pushing." >&2
