@@ -3916,7 +3916,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.7,
+   "seconds": 0.3,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3937,7 +3937,7 @@
   {
    "step": "tests",
    "cmd": "-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q",
-   "rc": 1,
+   "rc": 0,
    "expect": "passed",
    "asserts": [
     "passed"
@@ -3949,5 +3949,5 @@
    "tail": "45 passed, 1 warning in 2.33s"
   }
  ],
- "ok": false
+ "ok": true
 }

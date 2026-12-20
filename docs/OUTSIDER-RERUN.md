@@ -20,7 +20,7 @@
 - `gate`：`5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2`
 - `parity`：`146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6`
 - `demo`：`96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309`
-- `tests`：`57e2bcc6e2058e8344571fffd0dad29edee4ed9354659df94054aaba1f8141af`
+- `tests`：`0fdd1d29417213f7f4bca25a7048f2ffa2767448a4db0fc3ad6d96c07fb011b2`
 自己按同一规则（去掉秒数、行尾空格、末尾空行）处理后与上面对比：对不上就说明输出真的变了。这同时管住了「脚本只要印出字样就算过」这条路——字样是被测代码印的，而印出的整段字节记在收据里，改动测试逻辑就会改掉这段字节。
 
 **收据还带一枚时间戳**：`docs/outsider-rerun-receipt.digest` 是把回执中的墙钟、耗时和尾行剔除后重新计算的 canonical digest；`docs/outsider-rerun-receipt.digest.ots` 是它的 OpenTimestamps 证明（同一份摘要字节同时提交给三个日历）。时间戳证明的是「这枚可复现摘要在提交那一刻就已经是这枚摘要」；完整原始回执仍保留时间与耗时供人阅读。旧版直接对易变 JSON 字节盖的 `outsider-rerun-receipt.json.ots` 已退役，历史值留在 git 历史里。核验：`python tools/outsider_rerun.py --check` 会重算 canonical digest 并核对证明；`python tools/anchor_ots.py --verify docs/outsider-rerun-receipt.digest`。`--verify` 只会印这几个词：`pending_calendar`（日历收下了，区块还没把它记下来）、`bitcoin_attested`（证明里有区块头证实）、`still_pending_calendar`（升级还没拿到）。它**不**替你核对区块头，所以 `bitcoin_attested` 之后还要拿证明里算出的 merkle root 去和区块浏览器上该高度的 merkle root 逐字节比一次，比中了才叫锚定。本页刻意不写死区块号：每次重封都会换一枚新证明，写死的号会跟着过期；以 `--verify` 当下印出的状态为准。
