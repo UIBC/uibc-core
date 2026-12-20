@@ -2275,6 +2275,7 @@ testcase-registry/oracle/oracle.jsonl
 testcase-registry/probes/probes.jsonl
 testcase-registry/schema/case-schema.json
 testcase-registry/standards/README.md
+testcase-registry/standards/reachability-check-20261220.json
 testcase-registry/standards/standards.jsonl
 testcase-registry/tools/annotate_lgdt.py
 testcase-registry/tools/audit_consistency.py
