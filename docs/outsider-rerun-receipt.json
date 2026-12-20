@@ -1,17 +1,17 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-20T22:29:20Z",
- "tree_sha256": "0ea553044dcdd26bdcd09559c21b436d7221466711be93d1b277a75bd8cf2d02",
- "files_hashed": 3538,
- "content_sha256": "56cb98f9432b79082a45b1a00e9d0026e3b5141e39c1775514b6176840a309f4",
- "content_files": 3538,
- "content_lf_sha256": "bc9dbb10f1ef32c0124f8ea5f4acfd951511cbb79c6f7f945d6a58163b8b989e",
+ "generated_at": "2026-12-20T22:48:34Z",
+ "tree_sha256": "3ad2538f6d6bde8134c953656b61c8db31a51ce595494a59331d0a62ef656b13",
+ "files_hashed": 3543,
+ "content_sha256": "fb2c2a1a858fed3b1839b43ace1314e4cecb65ab5ce9650aff3db2ac37ce4aeb",
+ "content_files": 3543,
+ "content_lf_sha256": "57d9fada3219bb366311597933c2b8a71627ed93eec454ca72d3dec906b54ab2",
  "delivery": "archive",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "88dacc128e60f66f4cef98ca094dd32b99bb4d613f6a98524c4262603f4b7879",
-  "entries": 3538
+  "sha256": "8185c44266945af5038d2ca6fba2f782bbe1da8646cd16e5167e9f2052ce3cbb",
+  "entries": 3543
  },
  "files_manifest_lf": {
   ".devcontainer/devcontainer.json": "2c7ad03a839816ce8d9167054216600a5e28d77793907b14fd1d7de9c6a74a34",
@@ -1455,7 +1455,7 @@
   "docs/THRESHOLDS.md": "7c7f04e797d556aefbb392829535e366a23154d822efd7183dfb62eebcffbf29",
   "docs/TIMESTAMP-IN-ANCHOR.md": "a601289da84c943e5b8fdd75f6af8a71418aec51022f1111a5c0d8dceb1e029c",
   "docs/TLOG-INCLUSION.md": "e923f89b27c9b234ffe22cfa403d50fd99b9ca2c22c22e9d859ceec51fdf1b1e",
-  "docs/TRACKED-FILES.txt": "037f78d38cee7447384534717dd1349176e12bdc76a7b190933a121dab7ecba2",
+  "docs/TRACKED-FILES.txt": "2f84878ce1a532ade2612c782af1acfd79c8b1fee5463f5d71d86769413f5e75",
   "docs/TRANSLATION-POLICY.md": "506acd34a46c4188046f54397ce36dddc36be9fd365033190951da2eca6a9584",
   "docs/TRANSLATION-POLICY.zh-CN.md": "b86c376a922070043c0bc985f58f711386f16c5e7d87fa38ba681fdaf92d6ba6",
   "docs/TRANSPARENCY-LOG.md": "fb9a21d57e4f13472c397a1acb223f0aef574e70dab1302cffc4de4e0696925b",
@@ -3901,7 +3901,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
@@ -3930,7 +3930,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
@@ -3944,9 +3944,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 2.8,
-   "stdout_sha256": "57e2bcc6e2058e8344571fffd0dad29edee4ed9354659df94054aaba1f8141af",
-   "tail": "45 passed, 1 warning in 2.33s"
+   "seconds": 2.6,
+   "stdout_sha256": "0fdd1d29417213f7f4bca25a7048f2ffa2767448a4db0fc3ad6d96c07fb011b2",
+   "tail": "44 passed, 1 skipped, 1 warning in 2.16s"
   }
  ],
  "ok": true
