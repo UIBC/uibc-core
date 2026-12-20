@@ -546,10 +546,10 @@
       "std_id": "STD-024",
       "org": "ITU-T",
       "title": "[X.crta] Framework for cyber resilience testing and assurance",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23732",
+      "version": "New",
       "source_date": "2027-09",
-      "source_sha256": null,
+      "source_sha256": "4affe8976c3c8d68f117b1f5e44cb4c38a23a4b63bd8853a6dd0119692fde8af",
       "clauses": [
         "X.crta Q1/17"
       ],
@@ -557,7 +557,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "83757bfcc6f28738",
@@ -567,10 +567,10 @@
       "std_id": "STD-025",
       "org": "ITU-T",
       "title": "[X.dmst] Design methodology for security and trust",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=24068",
+      "version": "New",
       "source_date": "2028-12",
-      "source_sha256": null,
+      "source_sha256": "39348b7660227832f2b0a12ad54ebb490458bd4f8be31c2872ce700f870eaa57",
       "clauses": [
         "X.dmst Q1/17"
       ],
@@ -578,7 +578,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "b82fec2e75eaa8a2",
@@ -588,10 +588,10 @@
       "std_id": "STD-026",
       "org": "ITU-T",
       "title": "[X.res-dfs] Cyber resilience assessment framework for digital financial services",
-      "url": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=24064",
       "version": null,
       "source_date": "2027-09",
-      "source_sha256": null,
+      "source_sha256": "c76b2c0d0138a427cc9be6557bfcaa3829f36bb2515153809f05b3bed40c8889",
       "clauses": [
         "X.res-dfs Q1/17"
       ],
@@ -599,7 +599,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "6f3804f0bff01d68",
@@ -609,10 +609,10 @@
       "std_id": "STD-027",
       "org": "ITU-T",
       "title": "[X.rs-certi] Framework for risk assessment of server certificate in application",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=22254",
+      "version": "New",
       "source_date": "2027-01",
-      "source_sha256": null,
+      "source_sha256": "76284e029a40af15158fe33d97f0b6a21359edae0aa77416629348a441c20434",
       "clauses": [
         "X.rs-certi Q1/17"
       ],
@@ -620,7 +620,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "2a2f33d74fe9a832",
@@ -630,10 +630,10 @@
       "std_id": "STD-028",
       "org": "ITU-T",
       "title": "[XSTR.diem] Technical Report: Protective digital emblems under international humanitarian law",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23733",
+      "version": "New",
       "source_date": "2028-01",
-      "source_sha256": null,
+      "source_sha256": "7d46dce02a9701121c7c3ce1f6d3197b1d416fa9357b386a6e4d76794f48dc00",
       "clauses": [
         "XSTR.diem Q1/17"
       ],
@@ -641,7 +641,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "a7bd4dd45f8a8467",
@@ -651,10 +651,10 @@
       "std_id": "STD-029",
       "org": "ITU-T",
       "title": "[XSTR.pcp-mkt] Technical Report: Worldwide market analysis of parental and family control products",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=24062",
+      "version": "New",
       "source_date": "2027-01",
-      "source_sha256": null,
+      "source_sha256": "62e43f3691955db087f0f8fbec59620227dc59cf11f6ff8113bd1c79982d70bb",
       "clauses": [
         "XSTR.pcp-mkt Q1/17"
       ],
@@ -662,7 +662,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "25934a6b506e04b9",
@@ -672,10 +672,10 @@
       "std_id": "STD-030",
       "org": "ITU-T",
       "title": "[X.arch-design] Design principles and best practices for security architectures",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=21663",
+      "version": "New",
       "source_date": "2027-01",
-      "source_sha256": null,
+      "source_sha256": "dc922b7d7f15971ba07b293b1503980e549e14ba2e58802bab0f15b7173b95c8",
       "clauses": [
         "X.arch-design Q1/17"
       ],
@@ -683,7 +683,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "8d8ff1b21b364833",
@@ -693,10 +693,10 @@
       "std_id": "STD-031",
       "org": "ITU-T",
       "title": "[X.cs-ra] Cyber security reference architecture",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=21677",
+      "version": "New",
       "source_date": "2028-06",
-      "source_sha256": null,
+      "source_sha256": "6b670afb0f0a9d6376eaaefa3ed1fe51b976b867aa9f67b57eb5b0e1e6556357",
       "clauses": [
         "X.cs-ra Q1/17"
       ],
@@ -704,7 +704,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "a4ed25dff4af14ff",
@@ -714,10 +714,10 @@
       "std_id": "STD-032",
       "org": "ITU-T",
       "title": "[X.secadef] Security capabilities definitions",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=21670",
+      "version": "New",
       "source_date": "2027-01",
-      "source_sha256": null,
+      "source_sha256": "78eb88984fef0d4a6dcf369c0f9b92042f64e8ec95dfde0de4752707dee66cbb",
       "clauses": [
         "X.secadef Q1/17"
       ],
@@ -725,7 +725,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "d7b544373dc3b04f",
@@ -735,10 +735,10 @@
       "std_id": "STD-033",
       "org": "ITU-T",
       "title": "[X.te-consent] Framework for trust enhancing consent management",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23731",
+      "version": "New",
       "source_date": "2028-12",
-      "source_sha256": null,
+      "source_sha256": "9f1e25f7d479ff46d4e611175501cd8b061a84202d8b0d283e13f3f41c6ae322",
       "clauses": [
         "X.te-consent Q1/17"
       ],
@@ -746,7 +746,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "b3a3f080d125bec8",
@@ -756,10 +756,10 @@
       "std_id": "STD-034",
       "org": "ITU-T",
       "title": "[XSTR.diem-assets] Under study",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=23734",
+      "version": "New",
       "source_date": "2028-01",
-      "source_sha256": null,
+      "source_sha256": "c2182213ad06511beb9d3d62cd1d1bc4a7ead939e1dd743b686fbf11ebaf24cc",
       "clauses": [
         "XSTR.diem-assets Q1/17"
       ],
@@ -767,7 +767,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "a4d873efab5655bb",
@@ -777,10 +777,10 @@
       "std_id": "STD-035",
       "org": "ITU-T",
       "title": "[XSTR.PKIC-man-ib] Under study",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=22267",
+      "version": "New",
       "source_date": "2027-09",
-      "source_sha256": null,
+      "source_sha256": "4be5774944984a50a1efe970e0e8ebdc196f92c8986fc9183a8e2a9a91870949",
       "clauses": [
         "XSTR.PKIC-man-ib Q1/17"
       ],
@@ -788,7 +788,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "4558f9fd25a57954",
@@ -798,10 +798,10 @@
       "std_id": "STD-036",
       "org": "ITU-T",
       "title": "[X.cramms] Under study",
-      "url": null,
-      "version": null,
+      "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=22255",
+      "version": "New",
       "source_date": "2027-01",
-      "source_sha256": null,
+      "source_sha256": "d9145bf3b8634a236ead7e8dcef1bb450a2d048ec5f19a485bea4eb004d585f1",
       "clauses": [
         "X.cramms Q1/17"
       ],
@@ -809,7 +809,7 @@
       "industries": [
         "cross-domain"
       ],
-      "reachability": "unverified",
+      "reachability": "reachable",
       "origin": "candidate-neighbor",
       "status": "gap",
       "fingerprint": "0d9979daa5549df5",

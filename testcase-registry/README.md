@@ -25,7 +25,7 @@
 
 ## 2. 已放入快照、但未验证/未提升的材料
 
-- **标准元数据 44 族**（`standards/standards.jsonl`）：`status=gap`；`reachability` 现为 **28 reachable / 16 unverified**。31 条有 URL（含新补的 RFC 8032/9162/9942/8785/9421/9530、W3C DID Core、ISO/IEC 42001 链接）：HTTP GET 28 条 200，3 条 ISO 页面 403；证据在 `standards/reachability-check-20261220.json`。13 条没有 URL，和 3 条 403 一起保留 unverified。**URL 可达不等于版本/日期/哈希已核实**，29 条 `links.std_id` 只是能解析到对应待核记录，不是「已对齐」。缺口见 `exports/standards-coverage.json`：internal 1 / p1_url_ready 30 / p2_no_url 13；field_gap = url 13 / version 27 / source_date 31 / source_sha256 16。
+- **标准元数据 44 族**（`standards/standards.jsonl`）：`status=gap`；`reachability` 现为 **41 reachable / 3 unverified**。44 条都有 URL：31 条外部规范/第一方链接 + 13 条 ITU-T work programme 页面（`status=Under study`，页面 Version 多为 `New`；不是已发布 Recommendation）。HTTP GET 41 条 200，3 条 ISO 页面 403；证据在 `standards/reachability-check-20261220.json`。3 条 403 保留 unverified。**URL 可达不等于版本/日期/哈希已核实**，29 条 `links.std_id` 只是能解析到对应待核记录，不是「已对齐」。缺口见 `exports/standards-coverage.json`：internal 1 / p1_url_ready 43 / p2_no_url 0；field_gap = url 0 / version 15 / source_date 31 / source_sha256 3。
 - **候选区 54 条**（邻紧标准 38 + 竞品 16）：已放入 `inbox/neighbors.jsonl` 与 `inbox/competitors.jsonl`，全部 `candidate_state=needs-classification`、`strength=gap`、无 verdict/probe。**候选不是主库用例**：经 schema/枚举/指纹/可复跑复核并提升后才进 `cases/local-core.jsonl`，编号 TC-NB-* / TC-CP-* 不占用主库 id。
 - 离线互链对照（缺陷↔用例、夹具↔断言、预言机↔缺陷）为**离线候选台账**，须人工复核后才回填主库链接；本目录快照保留对照件，未视作已绑定结论。
 

@@ -1,3 +1,8 @@
+## 未发布 — 2026-12-20（ITU-T 13 条 work item 页面接入；URL gap 归零）
+
+- **13 条 ITU-T under-study 工作项**（`X.crta` … `X.cramms`，STD-024–036）补了 ITU work programme 官方 URL（`wp_item.aspx?isn=…`），13/13 HTTP 200；`reachability=reachable`、`source_sha256` 回填页面 sha256。页面确认 `Status=Under study`、`Timing` 与现有 `source_date` 一致；页面 Version 为 `New` 的 12 条回填 `version=New`（STD-026 页面没有版本值，保持 null）。
+- 现在 44/44 有 URL、**41 reachable / 3 unverified**（3 条 ISO 仍 403）；coverage: p1_url_ready 43 / p2_no_url 0；field gap: url 0 / version 15 / source_date 31 / source_sha256 3（之前 13 / 27 / 31 / 16）。work-programme 页面不是已发布 Recommendation，`status` 仍全部 `gap`；URL 可达仍不等于版本/日期/规范性对齐已核实。
+
 ## 未发布 — 2026-12-20（标准 URL 可达性第一手：28 reachable / 16 unverified）
 
 - **对 31 条有 URL 的标准记录做了一次 HTTP GET**（timeout 25s，跟重定向）：28 条 200，3 条 ISO 页面 403。证据逐条写在 `testcase-registry/standards/reachability-check-20261220.json`（status/final_url/bytes/sha256/elapsed）；相应 28 条 `reachability` 从 `unverified` → `reachable`，`source_sha256` 回填为响应体 sha256。另为 8 条原本无 URL 的记录补了一手来源链接（RFC 8032/9162/9942/8785/9421/9530、W3C DID Core、ISO/IEC 42001）。`status` 仍全为 `gap`：**URL 可达不等于版本/日期/哈希已核实**；version 仍缺 27、source_date 31、url 13、source_sha256 16。

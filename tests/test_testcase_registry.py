@@ -61,7 +61,7 @@ def test_standards_and_candidate_inbox_are_present_but_not_claimed_verified():
                  if line.strip()]
     assert len(standards) == 44
     assert all(s.get("reachability") in ("unverified", "reachable") for s in standards)
-    assert sum(1 for s in standards if s.get("reachability") == "reachable") == 28
+    assert sum(1 for s in standards if s.get("reachability") == "reachable") == 41
     assert all(s.get("status") == "gap" for s in standards)
     neighbors = [json.loads(line) for line in
                  (REG / "inbox" / "neighbors.jsonl").read_text(encoding="utf-8").splitlines()
