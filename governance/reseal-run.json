@@ -2,7 +2,7 @@
   "artifacts": {
     "docs/ACCESSIBILITY.md": "171f98aff072f6edd0757dd051b7d52405b172dc17141e816304b1c097c63804",
     "docs/BUNDLE-TAMPER.md": "673276b8387969af328722184dcff22bb216c51964902ab55cb37a3643f5b3a4",
-    "docs/ECOSYSTEM.md": "7ff7769b02fdaad21ebe85c2728cfcd3730009c8621f65283b3e4cb4d26306b8",
+    "docs/ECOSYSTEM.md": "b1e66496d663fd1fbb35e9e944a67ba82c7280d290f096dc541e8e562fd99465",
     "docs/EVIDENCE-INDEX.md": "96e2a3e944dee03eb47b556f843ad23038f398c2fcb6b097ac14c03e0e8649fe",
     "docs/I18N-DRIFT.md": "ef2f04061f5aae4e045021afcbf846e2e7aca38f4ebe68df5ec5d0d3a209df7d",
     "docs/MOATS-AND-STAGES.md": "9ffddc7e7b53501c39ac40d08bbf26d7f1e17b22a45e3a89490aa7f5c7acea99",
@@ -10,12 +10,12 @@
     "docs/PORTABILITY.md": "9695199f1cc8a09ae4927cc28ebcfb2d04d4d825ff9547c2e04d10f8e917085a",
     "docs/bundle-tamper.json": "7f57e5bdede36f8b7b9d5cae2046b490fa1afdb4d286d93d9f00d64ce45a6e8f",
     "governance/access-report.json": "b77171bf70e8430bf60bd40f9bd2e05c1bc2e8e6f8b526b03e668640623d271f",
-    "governance/econ-report.json": "68755d7ab35821568064a107d5d5f942d95472379c009fbcad175e1909e8238e",
+    "governance/econ-report.json": "46b08c005fe953d43fe93c8c1c368f2d7c38f51171c9e2f3c496553d506afa42",
     "governance/event-log.json": "a950b0bf8cfd2cf7b5b00b86db42cabed3fb2481ecb82c24372bb753c168a072",
     "governance/export-bundle.json": "df8c648b7c0abe5000db20a0bc7c0b6a41e98961bbbdda2b80901e89a26fc024",
     "governance/observability-report.json": "2618e76d3f8b774b2bf5a0253f08500f574269f6264338c83316ff4017e75dcf",
     "governance/portability-report.json": "80813443d3febc960638e722854f38f52788594a45a8b40e8bb58cc8dba1ce5c",
-    "governance/transparency-log.json": "931e36c62bf4a24ef8c9d84800a6f413d1ad598ba51aa2c6fddf7fcf5c79bf9e",
+    "governance/transparency-log.json": "c63603df1e57a07cda2172af53c2d8b21d4c807a63672ec1cc565acad1cb2e20",
     "governance/transparency-report.json": "fd26d4c3f6012e6c7b0c8cb855d64baea31e068078a887adef31b55aa20265c4"
   },
   "converged": true,
@@ -69,7 +69,7 @@
     "transparency",
     "index"
   ],
-  "passes": 1,
+  "passes": 2,
   "proved": [
     "econ",
     "access",

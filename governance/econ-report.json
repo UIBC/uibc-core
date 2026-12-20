@@ -190,7 +190,7 @@
   {
    "anchor": "no certificate is issued by a code path reachable from payment terms",
    "id": "certification-not-for-sale",
-   "note": "773 document(s) scanned, 95 mention certificates, none prices one; verdict modules import no payment or network path",
+   "note": "774 document(s) scanned, 95 mention certificates, none prices one; verdict modules import no payment or network path",
    "state": "MET"
   },
   {
