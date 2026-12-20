@@ -1,0 +1,180 @@
+{
+  "count": 9,
+  "environments": [
+    {
+      "env_id": "ENV-001",
+      "layer": "host-os",
+      "name": "本机操作系统",
+      "version": "Windows 10 19045 / DESKTOP-IGJBTUB / pwsh 7.6.4",
+      "location": "本机 / vm",
+      "status": "ok",
+      "locked_deps": [],
+      "note": "物理机；服务与凭据随本机，交回前须迁出。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "37a43702f6b3ed02"
+    },
+    {
+      "env_id": "ENV-002",
+      "layer": "interpreter",
+      "name": "Python 并存双运行时",
+      "version": "py -3.12（系统 Python312）；python=沙箱运行时 3.13.18",
+      "location": "本机 / vm",
+      "status": "partial",
+      "locked_deps": [],
+      "note": "裸 python 会落沙箱运行时；跑哪批用例须显式记录解释器。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "3cfb2ddcb2a8e2ff"
+    },
+    {
+      "env_id": "ENV-003",
+      "layer": "runtime-toolchain",
+      "name": "版本控制/网络/shell",
+      "version": "git 2.47.1 / curl 8.13.0(Schannel) / pwsh 7.6.4",
+      "location": "本机 / vm",
+      "status": "ok",
+      "locked_deps": [],
+      "note": "docker/java/dotnet/make/7z 不在 PATH；容器化部署本机无法起。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "a0cd1a18e552e8c7"
+    },
+    {
+      "env_id": "ENV-004",
+      "layer": "node",
+      "name": "Node 运行时",
+      "version": "node v22.23.2 / npm 10.9.8",
+      "location": "本机 / vm",
+      "status": "ok",
+      "locked_deps": [],
+      "note": "跨实现 TS↔Python 字节一致需两侧产物，本机侧仅 Node 在位。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "bbea4bd45e4707b4"
+    },
+    {
+      "env_id": "ENV-005",
+      "layer": "disk",
+      "name": "可用磁盘",
+      "version": "C: 30.2 GB / D: 578.8 GB / F: 不存在",
+      "location": "本机 / vm",
+      "status": "partial",
+      "locked_deps": [],
+      "note": "引用 F 盘家底 SSOT 的门禁项在本机一律记未过；缺盘不补假路径。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "07d3718b0bfac607"
+    },
+    {
+      "env_id": "ENV-006",
+      "layer": "cloud-host",
+      "name": "云主机",
+      "version": "vm（Linux，Python 3.12.11，Bash 可用）",
+      "location": "本机 / vm",
+      "status": "partial",
+      "locked_deps": [],
+      "note": "尚未纳入台子复跑矩阵；多环境任务按目标机绑定，不在他机代跑。",
+      "boundary": "来源：bench/环境清单.md（2026-11-23 实探）；本轮未重新实测版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "91d80a2dfd354091"
+    },
+    {
+      "env_id": "ENV-007",
+      "layer": "virtualenv",
+      "name": ".venv-aps",
+      "version": "未实测",
+      "location": "D:\\Workbuddy\\00-总控台\\bench\\.venv-aps",
+      "status": "partial",
+      "locked_deps": [],
+      "note": "venv 归属与已装依赖待登记；当前无归属台账。",
+      "boundary": "版本未在本轮实测，不填默认解释器版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "b35b8b0d19f45189"
+    },
+    {
+      "env_id": "ENV-008",
+      "layer": "virtualenv",
+      "name": ".venv-aps5",
+      "version": "未实测",
+      "location": "D:\\Workbuddy\\00-总控台\\bench\\.venv-aps5",
+      "status": "partial",
+      "locked_deps": [],
+      "note": "venv 归属与已装依赖待登记；当前无归属台账。",
+      "boundary": "版本未在本轮实测，不填默认解释器版本。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "e4ee1cb2819be0d3"
+    },
+    {
+      "env_id": "ENV-009",
+      "layer": "dependency-lock",
+      "name": "仓内依赖矩阵",
+      "version": ">=3.10",
+      "location": "uibc-core-clean/pyproject.toml",
+      "status": "partial",
+      "locked_deps": {
+        "verify": [
+          "cryptography>=41",
+          "asn1crypto>=1.5",
+          "securesystemslib>=1.6"
+        ],
+        "smt": [
+          "z3-solver==5.4.1.0"
+        ],
+        "conformance": [
+          "agent-evidence-vectors==0.36.3"
+        ],
+        "test": [
+          "pytest>=9.0.3"
+        ],
+        "interop": [
+          "agent-action-capsule==0.19.0",
+          "langchain-core>=0.3",
+          "opentimestamps-client>=0.7",
+          "pynostr>=0.6",
+          "coincurve>=18"
+        ]
+      },
+      "note": "核心为标准库；第三方依赖按 extras 分组：verify/smt/conformance/test/interop。钉版项（z3、向量语料、capsule）版本随回执摘要固化。",
+      "boundary": "无顶层 lock 文件；跨版本复算前须用锁文件固化各组解析版本，避免不同 solver/runner 打出不同结果。",
+      "repro": {
+        "machine": null,
+        "at": null,
+        "by": null
+      },
+      "fingerprint": "905ba94f9bc3d519"
+    }
+  ]
+}

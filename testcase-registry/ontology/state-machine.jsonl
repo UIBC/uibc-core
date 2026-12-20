@@ -1,0 +1,49 @@
+{"edge_id": "EDG-001", "from_state": "EXPIRED", "to_state": "EXPIRED", "status": "no-op", "rule_note": "", "fingerprint": "bd6aecbcfef4f498"}
+{"edge_id": "EDG-002", "from_state": "EXPIRED", "to_state": "INCONCLUSIVE", "status": "forbidden", "rule_note": "", "fingerprint": "1b9ac2e4ab107a1a"}
+{"edge_id": "EDG-003", "from_state": "EXPIRED", "to_state": "INVALID", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "3740c207b203cbc9"}
+{"edge_id": "EDG-004", "from_state": "EXPIRED", "to_state": "REVOKED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "f143380eb42ffb97"}
+{"edge_id": "EDG-005", "from_state": "EXPIRED", "to_state": "UNRESOLVED", "status": "forbidden", "rule_note": "", "fingerprint": "f3f9aa8b2aa4ca64"}
+{"edge_id": "EDG-006", "from_state": "EXPIRED", "to_state": "UNSUPPORTED", "status": "forbidden", "rule_note": "", "fingerprint": "08da56fd0c0e202f"}
+{"edge_id": "EDG-007", "from_state": "EXPIRED", "to_state": "VERIFIED", "status": "with_evidence", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "6c9ccbad1bf932a2"}
+{"edge_id": "EDG-008", "from_state": "INCONCLUSIVE", "to_state": "EXPIRED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "ac5d31863174455e"}
+{"edge_id": "EDG-009", "from_state": "INCONCLUSIVE", "to_state": "INCONCLUSIVE", "status": "no-op", "rule_note": "", "fingerprint": "1e21598e82d0073e"}
+{"edge_id": "EDG-010", "from_state": "INCONCLUSIVE", "to_state": "INVALID", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "b3b9d0c2467621ab"}
+{"edge_id": "EDG-011", "from_state": "INCONCLUSIVE", "to_state": "REVOKED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "ae85a44aa77ab758"}
+{"edge_id": "EDG-012", "from_state": "INCONCLUSIVE", "to_state": "UNRESOLVED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "2298badac3818489"}
+{"edge_id": "EDG-013", "from_state": "INCONCLUSIVE", "to_state": "UNSUPPORTED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "c0fdd1a319abdaf8"}
+{"edge_id": "EDG-014", "from_state": "INCONCLUSIVE", "to_state": "VERIFIED", "status": "with_evidence", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "6d3e90f2e7987fa6"}
+{"edge_id": "EDG-015", "from_state": "INVALID", "to_state": "EXPIRED", "status": "forbidden", "rule_note": "", "fingerprint": "f6229962b75254c5"}
+{"edge_id": "EDG-016", "from_state": "INVALID", "to_state": "INCONCLUSIVE", "status": "forbidden", "rule_note": "", "fingerprint": "86b7c42bb9f7af68"}
+{"edge_id": "EDG-017", "from_state": "INVALID", "to_state": "INVALID", "status": "no-op", "rule_note": "", "fingerprint": "6b0e7fb887e96aec"}
+{"edge_id": "EDG-018", "from_state": "INVALID", "to_state": "REVOKED", "status": "forbidden", "rule_note": "", "fingerprint": "ce21e4176b291310"}
+{"edge_id": "EDG-019", "from_state": "INVALID", "to_state": "UNRESOLVED", "status": "forbidden", "rule_note": "", "fingerprint": "5c9f4acd587e1e2d"}
+{"edge_id": "EDG-020", "from_state": "INVALID", "to_state": "UNSUPPORTED", "status": "forbidden", "rule_note": "", "fingerprint": "3f6a32b2d62c2736"}
+{"edge_id": "EDG-021", "from_state": "INVALID", "to_state": "VERIFIED", "status": "forbidden", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "54351962bc343273"}
+{"edge_id": "EDG-022", "from_state": "REVOKED", "to_state": "EXPIRED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "f5a16ba366b12905"}
+{"edge_id": "EDG-023", "from_state": "REVOKED", "to_state": "INCONCLUSIVE", "status": "forbidden", "rule_note": "", "fingerprint": "2e2ca6d497b8a0a1"}
+{"edge_id": "EDG-024", "from_state": "REVOKED", "to_state": "INVALID", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "9b573d19112f71f8"}
+{"edge_id": "EDG-025", "from_state": "REVOKED", "to_state": "REVOKED", "status": "no-op", "rule_note": "", "fingerprint": "4049da8fef55c398"}
+{"edge_id": "EDG-026", "from_state": "REVOKED", "to_state": "UNRESOLVED", "status": "forbidden", "rule_note": "", "fingerprint": "391e69aa2cc0fcd0"}
+{"edge_id": "EDG-027", "from_state": "REVOKED", "to_state": "UNSUPPORTED", "status": "forbidden", "rule_note": "", "fingerprint": "05434b2826e6a8e8"}
+{"edge_id": "EDG-028", "from_state": "REVOKED", "to_state": "VERIFIED", "status": "with_evidence_and_reinstatement", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "c417c75ce494d201"}
+{"edge_id": "EDG-029", "from_state": "UNRESOLVED", "to_state": "EXPIRED", "status": "forbidden", "rule_note": "", "fingerprint": "b31d06a1188a4c16"}
+{"edge_id": "EDG-030", "from_state": "UNRESOLVED", "to_state": "INCONCLUSIVE", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "d34e0efd9aa8e43f"}
+{"edge_id": "EDG-031", "from_state": "UNRESOLVED", "to_state": "INVALID", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "34e8889f23ad2ced"}
+{"edge_id": "EDG-032", "from_state": "UNRESOLVED", "to_state": "REVOKED", "status": "forbidden", "rule_note": "", "fingerprint": "ecbf0fc2a2bd6d69"}
+{"edge_id": "EDG-033", "from_state": "UNRESOLVED", "to_state": "UNRESOLVED", "status": "no-op", "rule_note": "", "fingerprint": "8fcebf6767388d44"}
+{"edge_id": "EDG-034", "from_state": "UNRESOLVED", "to_state": "UNSUPPORTED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "118663b02e52b367"}
+{"edge_id": "EDG-035", "from_state": "UNRESOLVED", "to_state": "VERIFIED", "status": "with_evidence", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "b1704087564e91e7"}
+{"edge_id": "EDG-036", "from_state": "UNSUPPORTED", "to_state": "EXPIRED", "status": "forbidden", "rule_note": "", "fingerprint": "fe7813c6d012dfe7"}
+{"edge_id": "EDG-037", "from_state": "UNSUPPORTED", "to_state": "INCONCLUSIVE", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "1bcc9b93a2a6e250"}
+{"edge_id": "EDG-038", "from_state": "UNSUPPORTED", "to_state": "INVALID", "status": "forbidden", "rule_note": "", "fingerprint": "a61683275357db0c"}
+{"edge_id": "EDG-039", "from_state": "UNSUPPORTED", "to_state": "REVOKED", "status": "forbidden", "rule_note": "", "fingerprint": "99c4c7e82975c41f"}
+{"edge_id": "EDG-040", "from_state": "UNSUPPORTED", "to_state": "UNRESOLVED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "3f996d77cb69e1cc"}
+{"edge_id": "EDG-041", "from_state": "UNSUPPORTED", "to_state": "UNSUPPORTED", "status": "no-op", "rule_note": "", "fingerprint": "afca2335d394fa7f"}
+{"edge_id": "EDG-042", "from_state": "UNSUPPORTED", "to_state": "VERIFIED", "status": "with_evidence", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "f1e500c9f398b0fe"}
+{"edge_id": "EDG-043", "from_state": "VERIFIED", "to_state": "EXPIRED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "d09532a93b725f84"}
+{"edge_id": "EDG-044", "from_state": "VERIFIED", "to_state": "INCONCLUSIVE", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "7dede00e068d56aa"}
+{"edge_id": "EDG-045", "from_state": "VERIFIED", "to_state": "INVALID", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "066f9b515d9f20ce"}
+{"edge_id": "EDG-046", "from_state": "VERIFIED", "to_state": "REVOKED", "status": "allowed", "rule_note": "坏消息（降级/横向）免许可；沉默不是升级。", "fingerprint": "de927222d5baa1c2"}
+{"edge_id": "EDG-047", "from_state": "VERIFIED", "to_state": "UNRESOLVED", "status": "forbidden", "rule_note": "", "fingerprint": "ee20a028ac64a101"}
+{"edge_id": "EDG-048", "from_state": "VERIFIED", "to_state": "UNSUPPORTED", "status": "forbidden", "rule_note": "", "fingerprint": "03587668810b3c46"}
+{"edge_id": "EDG-049", "from_state": "VERIFIED", "to_state": "VERIFIED", "status": "no-op", "rule_note": "进入 VERIFIED 须新证据；REVOKED 复权还须 reinstatement；INVALID 永不可回到 VERIFIED。", "fingerprint": "615203cb882aae6d"}

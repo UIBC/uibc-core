@@ -1,0 +1,538 @@
+{
+  "count": 38,
+  "codes": [
+    {
+      "code_id": "CODE-001",
+      "code": "S0",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "异常时也必须给出判定，不得崩溃（本项目自定）",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "c3585e9cdf2b3b25",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-002",
+      "code": "S1",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "包文件布局（声明的文件都在、无多出文件）为本项目自定；草案规定的是回执载荷字段，不是包的文件布局",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "7101f2db6da704ab",
+      "linked_oracle": [
+        "ORC-007"
+      ]
+    },
+    {
+      "code_id": "CODE-003",
+      "code": "S2",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "主体标识",
+      "basis_class": "direct",
+      "citation": "draft-noa-scitt-ai-agent-receipt-00",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "b80fe78b41f9c0b6",
+      "linked_oracle": [
+        "ORC-008"
+      ]
+    },
+    {
+      "code_id": "CODE-004",
+      "code": "S3",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "状态机自定；事件类型集合参照该草案",
+      "basis_class": "related",
+      "citation": "draft-maintainer-1f916-agent-record-01",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "f6ff65b7f91e9c63",
+      "linked_oracle": [
+        "ORC-009"
+      ]
+    },
+    {
+      "code_id": "CODE-005",
+      "code": "S4",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "内容哈希为通用做法；符号链接围栏为本项目自定的安全加固",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "b50b7745b55fcf96",
+      "linked_oracle": [
+        "ORC-002",
+        "ORC-003"
+      ]
+    },
+    {
+      "code_id": "CODE-006",
+      "code": "S5",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "Merkle 根的思想；本包的根构造自定",
+      "basis_class": "related",
+      "citation": "RFC 6962",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "32edc1e60aef9780",
+      "linked_oracle": [
+        "ORC-004"
+      ]
+    },
+    {
+      "code_id": "CODE-007",
+      "code": "S6",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "Ed25519 签名；「签名须覆盖当前内容」的组合检查自定",
+      "basis_class": "related",
+      "citation": "RFC 8032",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "bf904010b2ae2d50",
+      "linked_oracle": [
+        "ORC-005"
+      ]
+    },
+    {
+      "code_id": "CODE-008",
+      "code": "S7",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "索引元数据未可改由内容哈希看不到、需单独摘要，为本项目自定；草案中没有对应条款",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "76ccd33fe9b304c1",
+      "linked_oracle": [
+        "ORC-019"
+      ]
+    },
+    {
+      "code_id": "CODE-009",
+      "code": "S8",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "checkpoint 概念；整状态提交自定",
+      "basis_class": "related",
+      "citation": "draft-maintainer-1f916-agent-record-01",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "31056b6fed78e8a8",
+      "linked_oracle": [
+        "ORC-010"
+      ]
+    },
+    {
+      "code_id": "CODE-010",
+      "code": "S9",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "链头需在外部被观察；pin 机制自定",
+      "basis_class": "related",
+      "citation": "draft-bailey-scitt-agent-session-receipt",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "24d20a4b3a5dda1b",
+      "linked_oracle": [
+        "ORC-029"
+      ]
+    },
+    {
+      "code_id": "CODE-011",
+      "code": "S10",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "证明闭包六成分",
+      "basis_class": "direct",
+      "citation": "draft-sharif-agent-audit-trail-03 §13.6",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "24803ccef374dab1",
+      "linked_oracle": [
+        "ORC-011"
+      ]
+    },
+    {
+      "code_id": "CODE-012",
+      "code": "S11",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "JCS 严格序列化；重复成员名拒收为加固",
+      "basis_class": "related",
+      "citation": "RFC 8785",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "831e9dfc94986f55",
+      "linked_oracle": [
+        "ORC-012"
+      ]
+    },
+    {
+      "code_id": "CODE-013",
+      "code": "S12",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "时间戳与标识符按不可能值拒收（本项目自定）",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "b6ee17f338250716",
+      "linked_oracle": [
+        "ORC-006"
+      ]
+    },
+    {
+      "code_id": "CODE-014",
+      "code": "S13",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "包含证明的构造；本包证明格式自定",
+      "basis_class": "related",
+      "citation": "RFC 6962",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "e99513af2488c06e",
+      "linked_oracle": [
+        "ORC-013"
+      ]
+    },
+    {
+      "code_id": "CODE-015",
+      "code": "S14",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "严格 base64：不得缺填充、不得混入杂字符",
+      "basis_class": "related",
+      "citation": "RFC 4648 §4",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "4b5d15256a65d90b",
+      "linked_oracle": [
+        "ORC-014"
+      ]
+    },
+    {
+      "code_id": "CODE-016",
+      "code": "S15",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "锚定事件解析与根重算（本项目自定）",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "27e02617d8588e5c",
+      "linked_oracle": [
+        "ORC-015"
+      ]
+    },
+    {
+      "code_id": "CODE-017",
+      "code": "S16",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "时间戳协议本体；「须覆盖本包链头」的判定自定",
+      "basis_class": "direct",
+      "citation": "RFC 3161",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "be76badcf7ef5f31",
+      "linked_oracle": [
+        "ORC-016"
+      ]
+    },
+    {
+      "code_id": "CODE-018",
+      "code": "S17",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "收据与摘要",
+      "basis_class": "direct",
+      "citation": "draft-marques-asqav-compliance-receipts-01",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "028776bfb793cd86",
+      "linked_oracle": [
+        "ORC-017"
+      ]
+    },
+    {
+      "code_id": "CODE-019",
+      "code": "S18",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "摘要须可解析",
+      "basis_class": "direct",
+      "citation": "draft-marques-asqav-compliance-receipts-01 §4.2.2",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "9ac88795d354dc09",
+      "linked_oracle": [
+        "ORC-018"
+      ]
+    },
+    {
+      "code_id": "CODE-020",
+      "code": "S19",
+      "ownership": "ours",
+      "family": "ours-check",
+      "description": "新鲜度只能由外部状态判定，签名不蕴含时间顺序；高水位记忆机制为本项目自定。机制并不新：draft-chang-delta1-settlement-00 §7.2/§12.4 已要求序号单调、拒绝重放；draft-maintainer-1f916-agent-record 用 checkpoint 加见证方；RFC 9162 的 STH 管的是日志侧。本项目做的是把这条放进离线验包器，作为可选的验证器侧状态，并给出三值裁决口径",
+      "basis_class": "related",
+      "citation": "draft-bailey-scitt-agent-session-receipt",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "f18e390ddebcdf64",
+      "linked_oracle": [
+        "ORC-030"
+      ]
+    },
+    {
+      "code_id": "CODE-021",
+      "code": "evidence_binding_mismatch",
+      "ownership": "third-party",
+      "family": "third-party-refusal",
+      "description": "第三方闭合拒绝码；首适用值为准，不得增删。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "0833ae5c5ec384ec",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-022",
+      "code": "evidence_expired",
+      "ownership": "third-party",
+      "family": "third-party-refusal",
+      "description": "第三方闭合拒绝码；首适用值为准，不得增删。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "bcf0d5c0a13dcbc1",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-023",
+      "code": "authority_not_determined",
+      "ownership": "third-party",
+      "family": "third-party-refusal",
+      "description": "第三方闭合拒绝码；首适用值为准，不得增删。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "c0610769cb90f54c",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-024",
+      "code": "authority_revoked",
+      "ownership": "third-party",
+      "family": "third-party-refusal",
+      "description": "第三方闭合拒绝码；首适用值为准，不得增删。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "6a34ac5f8e4c84f5",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-025",
+      "code": "operation_not_permitted",
+      "ownership": "third-party",
+      "family": "third-party-refusal",
+      "description": "第三方闭合拒绝码；首适用值为准，不得增删。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "e3b5d888b6d9fbe8",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-026",
+      "code": "contract_id_missing",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "e8b891390d00b2c6",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-027",
+      "code": "contract_id_unknown",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "f5d1626e24994818",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-028",
+      "code": "reason_member_absent",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "695de20d91bdfbe7",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-029",
+      "code": "reason_outside_closed_set",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "8ce34f3623ee938f",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-030",
+      "code": "answer_outside_both_boundary_readings",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "b045ac6f815a2af3",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-031",
+      "code": "refusal_without_condition",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "3ca213dc85c37503",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-032",
+      "code": "condition_ignored",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "d55c60761c83c8ea",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-033",
+      "code": "later_value_emitted",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "1824368d0bf2b3f6",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-034",
+      "code": "observation_backfilled",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "88ea032020ba5976",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-035",
+      "code": "evidence_renewed_by_diagnostic_read",
+      "ownership": "third-party",
+      "family": "third-party-check",
+      "description": "第三方草稿检查项；首失败即裁决。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1/§7.2/§8.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "6a54c1b7f8c7a4bb",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-036",
+      "code": "boundary_undeclared",
+      "ownership": "third-party",
+      "family": "open-question",
+      "description": "草案保留的边界问题，结论 ambiguous，不并三值判词。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "2440fa7347a3fbb3",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-037",
+      "code": "declaration_contradicts_use",
+      "ownership": "third-party",
+      "family": "open-question",
+      "description": "草案保留的边界问题，结论 ambiguous，不并三值判词。",
+      "basis_class": "direct",
+      "citation": "draft-li-rttp-iqa-addressing-02 §6.1",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "8fce3260a90ffea3",
+      "linked_oracle": []
+    },
+    {
+      "code_id": "CODE-038",
+      "code": "malformed_record",
+      "ownership": "ours",
+      "family": "malformed",
+      "description": "我方对畸形/不可解析字节的兜底 token；参考读取器会抛错，不在他方语料成员出现。",
+      "basis_class": "none",
+      "citation": "",
+      "assertion_type": "unspecified",
+      "status": "draft",
+      "fingerprint": "16b5b01d11005d07",
+      "linked_oracle": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "count": 4,
+  "evidence": [
+    {
+      "evidence_id": "EVD-001",
+      "kind": "audit-record",
+      "location": "uibc-core-clean/audit",
+      "file_count": 42,
+      "sample": [
+        "GTP-1.md",
+        "INTEROP-MAPPING.md",
+        "PROFILE-INTEROP.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "status": "unverified",
+      "evidence_class": "self-run",
+      "boundary": "审计记录与复跑套件；含锚注册表、撤销流、Profile 一致性、版本门、测试台账等，待第三方复核前记自跑。",
+      "links": {
+        "case_id": [],
+        "oracle_id": [],
+        "code": []
+      },
+      "fingerprint": "74412b74ab435aa0"
+    },
+    {
+      "evidence_id": "EVD-002",
+      "kind": "translog",
+      "location": "uibc-core-clean/translog",
+      "file_count": 5,
+      "sample": [
+        "checkpoint.json",
+        "explorer.html",
+        "journal.jsonl",
+        "log.json",
+        "proof-3.json"
+      ],
+      "status": "unverified",
+      "evidence_class": "self-run",
+      "boundary": "透明日志检查点与 journal：逐条摘要与序号；只记录本侧写入，不构成外部已观察证据。",
+      "links": {
+        "case_id": [],
+        "oracle_id": [],
+        "code": []
+      },
+      "fingerprint": "b9437c4502648a36"
+    },
+    {
+      "evidence_id": "EVD-003",
+      "kind": "anchor-registry",
+      "location": "uibc-core-clean/anchors",
+      "file_count": 66,
+      "sample": [
+        "20261117_public_drafts.sha256",
+        "ANCHORS.json",
+        "ATTESTATION.json",
+        "ATTESTATION.json",
+        "ATTESTATION.json",
+        "ATTESTATION.json"
+      ],
+      "status": "unverified",
+      "evidence_class": "self-run",
+      "boundary": "签名/锚注册表与公开草稿摘要；链头外部观察与 pin 机制待复核。",
+      "links": {
+        "case_id": [],
+        "oracle_id": [],
+        "code": []
+      },
+      "fingerprint": "2b8fe22f3f4f310c"
+    },
+    {
+      "evidence_id": "EVD-004",
+      "kind": "timestamp-ots",
+      "location": "uibc-core-clean/timestamps",
+      "file_count": 3,
+      "sample": [
+        "README.md",
+        "uibc-core-0.2.1.zip.ots",
+        "uibc-core-0.2.1.zip.sha256"
+      ],
+      "status": "retired",
+      "evidence_class": "unspecified",
+      "boundary": "历史 OTS 留档：四判据不构成有效时间锚，已停用，禁止对外引用为存证；仅审计留痕。",
+      "links": {
+        "case_id": [],
+        "oracle_id": [],
+        "code": []
+      },
+      "fingerprint": "31bcaac27aa64404"
+    }
+  ]
+}

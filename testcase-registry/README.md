@@ -1,0 +1,59 @@
+# 测试用例库 · testcase-registry（受控仓闭环子集快照）
+
+> 状态：**内部自跑（self-run）/ self-attested**。本目录是闸内离线备料 `testcase-registry-offline` 的闭环子集快照，
+> 仅证明本轮离线备料可复跑；**不含第三方/外人实测**，不代表已外发、已公开或获独立背书。
+> 本批次仅并入本地分支：未 push、未开 PR、未合并 main、未投稿/发信/外联；对外主张仍须过保留门禁与逐件授权。
+
+## 1. 纳入范围（闭环子集，2026-12-19 快照）
+
+| 库 | 文件 | 条数 | 说明 |
+|---|---|---|---|
+| 用例主库 | `cases/local-core.jsonl` | 394 | 本地既有套件映射（crosswalk 29 / vectors 343 / failure 11 / fixtures 11） |
+| 探针/判据库 | `probes/probes.jsonl` | 8 | 可执行检查脚本与判据族 |
+| 预言机/期望值库 | `oracle/oracle.jsonl` | 30 | 钉版 outcome、预期判词、参考输出（PASS 10 / FAIL 20） |
+| 失败码词典库 | `codes/codes.jsonl` | 38 | reason code 枚举、归属与三值口径 |
+| 证据/回执索引 | `evidence/evidence-index.jsonl` | 4 类 | 只索引不复制原件 |
+| 适配器注册表 | `adapters/adapters.jsonl` | 6 | 协议族/框架/注册表 parity 登记 |
+| 环境与依赖矩阵 | `environments/environments.jsonl` | 9 | host-os/解释器/工具链/依赖 extras |
+| 缺陷/回归库 | `defects/defects.jsonl` + `defects/coverage.jsonl` | 11 + 20 | 已知缺陷与覆盖矩阵（UNTESTED 不改判） |
+| 术语/本体库 | `ontology/terms.jsonl` + `ontology/state-machine.jsonl` | 19 + 49 | 信任等级、状态机转移边 |
+| schema / 枚举 | `schema/case-schema.json`、`enums.json` | — | 单条用例字段定义与冻结枚举 |
+
+导出快照见 `exports/`（由 `tools/build_registry.py` 现读聚合；计数以脚本现读为准，不手编）。
+
+## 2. 未并入项（保持隔离，待前置条件满足后再评估）
+
+- **候选区 54 条**（邻紧标准 38 + 竞品 16）：在离线库 `inbox/`，全部 `needs-classification`，未三段映射、无可执行探针，**不进主库、不在本目录**。
+- **标准元数据 44 族**（`standards/standards.jsonl`）：URL/版本/日期/哈希尚未一手 fetch 坐实，全标 `unverified`，本轮未并入。主库 29 条 CW 的 `std_id` 映射随标准库在可达性坐实后一并并入；在此之前该映射指针为待补状态，不计为已绑定外部标准。
+- 离线互链对照（缺陷↔用例、夹具↔断言、预言机↔缺陷）为**离线候选台账**，须人工复核后才回填主库链接；本目录快照保留对照件，未视作已绑定结论。
+
+## 3. 复跑回执与 AITB seal
+
+- 本地复跑 21 条探针：PASS 18 / FAIL 3 / INCONCLUSIVE 0，探针行为全部一致；3 条 FAIL 为篡改包负向控制（按设计检出）。回执：`exports/rerun-results.json`。
+- AITB（Assurance Instrument Test Bench）strict seal 全绿：`aitb_run=20261219T174952`，PASS 2 / FAIL 0 / SKIP 0 / BLOCKED 0；回执指针见 `exports/aitb-seal.json`。证据类别 `self-run`、关系 `internal`、运行者 `internal-self`。
+- 一致性总检：错误 0、警告 30（其中 29 条是 std_id 待挂接，因标准库未并入；另 1 条是 TC-VEC-017/018 上游重复 id，待回源核对）。
+
+## 4. 复算方式
+
+```bash
+# 聚合 jsonl -> registry.json / cases.csv / MANIFEST
+python tools/build_registry.py
+# 一致性总检（悬空引用、指纹唯一、枚举合法、双向一致、计数现读）
+python tools/audit_consistency.py
+# seal 自检判据
+python tools/seal_check.py
+```
+
+脚本均显式 `encoding='utf-8'`；判据在代码、不在清单。
+
+## 5. 证据与表述纪律（硬规矩）
+
+- 内部自检/维护者自测/干跑只记 `self-run`，**不得记为外人实测/独立验证**；第三方独立复核前结论只标 `self-attested`。
+- 独立第三方验证数据齐备前，不使用"最先进 / 全面超越 / 整体领先 / 断崖式领先 / 排名"等绝对化或比较性主张；"超越竞品"仅作为内部对标目标，落到可逐条核验的断言覆盖与边界。
+- 判词三值 + 跳过：PASS / FAIL / INCONCLUSIVE / SKIP；生命周期状态（CURRENT/CHANGED）是独立维度，不并入判词。
+- 自动发现只进候选，不自动进主库；闸内提升须 owner/人工复核。
+
+## 6. 边界声明
+
+本目录不替代制造商/部署者的 QMS、验证计划与报告、风险分析活动；记录层验包器不承担这些活动。
+夹具本身不是结论；无探针或预期不明的条目保持 `gap` / `needs-classification`，不凑成可执行用例。

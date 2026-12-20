@@ -28,9 +28,9 @@ The bundle carries **80 files** in **303243 bytes**, 80 embedded verbatim and 0 
 | reader | language | passed |
 |---|---|---|
 | `tools/read_bundle.py` | python | yes |
-| `tools/verify_bundle.mjs` | node | yes |
+| `tools/verify_bundle.mjs` | node | not run |
 
-Agreement: **AGREE**. Both readers use only their language's standard library, so a bundle can be checked on a machine that has never installed this package. It is still one operator running two programs — which is why the criterion above stays PARTIAL.
+Agreement: **UNKNOWN**. Both readers use only their language's standard library, so a bundle can be checked on a machine that has never installed this package. It is still one operator running two programs — which is why the criterion above stays PARTIAL.
 
 ## Taking the data back
 
@@ -42,7 +42,7 @@ Scanned 80 embedded entries for material that must not travel: **CLEAN**. The ru
 
 | component | state | blocked by |
 |---|---|---|
-| UIBC-Core | **NOT_MET** | io_spec, alternative_implementation |
+| UIBC-Core | **NOT_MET** | alternative_implementation |
 | AITB | **NOT_MET** | alternative_implementation |
 | Evidence-Engine | **NOT_MET** | alternative_implementation |
 | ORB | **NOT_MET** | io_spec, data_format, api, compatibility, alternative_implementation, conformance_tests, migration_method |
@@ -80,7 +80,7 @@ Independent implementations that ran the conformance suite: **0**. Every recorde
 | criterion | state | gap |
 |---|---|---|
 | the user can export their data in full | **MET** | export endpoint is a CLI and a JSON file, not a hosted service |
-| a third party can parse the export | **PARTIAL** | the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened |
+| a third party can parse the export | **PARTIAL** | the only parser that has read the bundle is ours, in the same session that wrote it; section 7 wants someone unrelated, and that has not happened; the standalone readers did not both pass, so even the self-check is weaker than the Python one |
 | an alternative implementation can take over the core | **NOT_MET** | no second implementation by a second organisation has run the conformance suite; a receiving-side import path now exists and is rehearsed, which makes a takeover possible to attempt, not done |
 | historical evidence still verifies, or is marked unverifiable | **MET** | every entry keeps first_verified apart from revalidations, so a re-check cannot be relabelled as the original run; entries carried by reference cannot be re-verified offline |
 | leaving does not require anyone's permission | **MET** | the archive is a file, not a hosted export, and running the verifier still wants Python 3.9+; the numbers inside can be checked with sha256sum and nothing else |

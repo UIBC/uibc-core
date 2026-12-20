@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "cases": 394,
+    "candidates": 0,
+    "standards": 0,
+    "codes": 38,
+    "oracles": 30,
+    "defects": 11,
+    "probes": 8,
+    "evidence": 4,
+    "error_count": 0,
+    "warning_count": 30
+  },
+  "errors": [],
+  "warnings": [
+    "标准库未并入，std_id 待挂接: TC-CW-001 -> STD-001",
+    "标准库未并入，std_id 待挂接: TC-CW-002 -> STD-001",
+    "标准库未并入，std_id 待挂接: TC-CW-003 -> STD-001",
+    "标准库未并入，std_id 待挂接: TC-CW-004 -> STD-001",
+    "标准库未并入，std_id 待挂接: TC-CW-005 -> STD-001",
+    "标准库未并入，std_id 待挂接: TC-CW-006 -> STD-002",
+    "标准库未并入，std_id 待挂接: TC-CW-007 -> STD-002",
+    "标准库未并入，std_id 待挂接: TC-CW-008 -> STD-002",
+    "标准库未并入，std_id 待挂接: TC-CW-009 -> STD-002",
+    "标准库未并入，std_id 待挂接: TC-CW-010 -> STD-002",
+    "标准库未并入，std_id 待挂接: TC-CW-011 -> STD-003",
+    "标准库未并入，std_id 待挂接: TC-CW-012 -> STD-003",
+    "标准库未并入，std_id 待挂接: TC-CW-013 -> STD-003",
+    "标准库未并入，std_id 待挂接: TC-CW-014 -> STD-003",
+    "标准库未并入，std_id 待挂接: TC-CW-015 -> STD-003",
+    "标准库未并入，std_id 待挂接: TC-CW-016 -> STD-004",
+    "标准库未并入，std_id 待挂接: TC-CW-017 -> STD-004",
+    "标准库未并入，std_id 待挂接: TC-CW-018 -> STD-004",
+    "标准库未并入，std_id 待挂接: TC-CW-019 -> STD-004",
+    "标准库未并入，std_id 待挂接: TC-CW-020 -> STD-004",
+    "标准库未并入，std_id 待挂接: TC-CW-021 -> STD-005",
+    "标准库未并入，std_id 待挂接: TC-CW-022 -> STD-005",
+    "标准库未并入，std_id 待挂接: TC-CW-023 -> STD-005",
+    "标准库未并入，std_id 待挂接: TC-CW-024 -> STD-005",
+    "标准库未并入，std_id 待挂接: TC-CW-025 -> STD-005",
+    "标准库未并入，std_id 待挂接: TC-CW-026 -> STD-006",
+    "标准库未并入，std_id 待挂接: TC-CW-027 -> STD-006",
+    "标准库未并入，std_id 待挂接: TC-CW-028 -> STD-006",
+    "标准库未并入，std_id 待挂接: TC-CW-029 -> STD-006",
+    "内容重复待回源核对: ['TC-VEC-017', 'TC-VEC-018']"
+  ],
+  "checks": {
+    "std_binding_two_way": {
+      "case_side": 29,
+      "std_side": 0
+    },
+    "code_oracle": {
+      "relations": 20,
+      "code_side": 20,
+      "oracle_grounds": 20
+    }
+  }
+}

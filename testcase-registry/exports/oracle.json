@@ -1,0 +1,996 @@
+{
+  "count": 30,
+  "oracle": [
+    {
+      "oracle_id": "ORC-001",
+      "case": "oracle-clean",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/oracle-clean",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "655bac2852707db6"
+    },
+    {
+      "oracle_id": "ORC-002",
+      "case": "oracle-tampered",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S4",
+      "grounds": [
+        {
+          "check": "S4",
+          "basis": "own_choice",
+          "code_id": "CODE-005"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-tampered",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "e936f84d457f7a0e"
+    },
+    {
+      "oracle_id": "ORC-003",
+      "case": "oracle-deleted",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S4",
+      "grounds": [
+        {
+          "check": "S4",
+          "basis": "own_choice",
+          "code_id": "CODE-005"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-deleted",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "81eed8166d267f6e"
+    },
+    {
+      "oracle_id": "ORC-004",
+      "case": "oracle-duplicated",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S5",
+      "grounds": [
+        {
+          "check": "S5",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-006"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-duplicated",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "d01cf78f2e529348"
+    },
+    {
+      "oracle_id": "ORC-005",
+      "case": "oracle-unsealed",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S6",
+      "grounds": [
+        {
+          "check": "S6",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-007"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-unsealed",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "79a4b55d8c90a1a8"
+    },
+    {
+      "oracle_id": "ORC-006",
+      "case": "oracle-s12-id-only",
+      "kind": "reject-or-accept",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S12",
+      "grounds": [
+        {
+          "check": "S12",
+          "basis": "own_choice",
+          "code_id": "CODE-013"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s12-id-only",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "4aec873100684b2c"
+    },
+    {
+      "oracle_id": "ORC-007",
+      "case": "oracle-s01-undeclared-file",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S1",
+      "grounds": [
+        {
+          "check": "S1",
+          "basis": "own_choice",
+          "code_id": "CODE-002"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s01-undeclared-file",
+      "fixture_files": [
+        "evidence",
+        "extra-payload.json",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "47bd61cf069415fb"
+    },
+    {
+      "oracle_id": "ORC-008",
+      "case": "oracle-s02-identity",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S2",
+      "grounds": [
+        {
+          "check": "S2",
+          "basis": "draft_mandated",
+          "code_id": "CODE-003"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s02-identity",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "7a331dfb2e7cf50d"
+    },
+    {
+      "oracle_id": "ORC-009",
+      "case": "oracle-s03-calendar",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S3",
+      "grounds": [
+        {
+          "check": "S3",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-004"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s03-calendar",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "9478db269dd9cf7e"
+    },
+    {
+      "oracle_id": "ORC-010",
+      "case": "oracle-s08-log-truncated",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S8",
+      "grounds": [
+        {
+          "check": "S8",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-009"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s08-log-truncated",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "32fd124c9f9c5317"
+    },
+    {
+      "oracle_id": "ORC-011",
+      "case": "oracle-s10-closure",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S10",
+      "grounds": [
+        {
+          "check": "S10",
+          "basis": "draft_mandated",
+          "code_id": "CODE-011"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s10-closure",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "d9df370310ee22c3"
+    },
+    {
+      "oracle_id": "ORC-012",
+      "case": "oracle-s11-duplicate-member",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S11",
+      "grounds": [
+        {
+          "check": "S11",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-012"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s11-duplicate-member",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "b07cc24f65ac72a4"
+    },
+    {
+      "oracle_id": "ORC-013",
+      "case": "oracle-s13-merkle-root",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S13",
+      "grounds": [
+        {
+          "check": "S13",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-014"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s13-merkle-root",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "b5d247ad76ae62d8"
+    },
+    {
+      "oracle_id": "ORC-014",
+      "case": "oracle-s14-base64-padding",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S14",
+      "grounds": [
+        {
+          "check": "S14",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-015"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s14-base64-padding",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "167ed6a4c7013365"
+    },
+    {
+      "oracle_id": "ORC-015",
+      "case": "oracle-s15-anchor-time",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S15",
+      "grounds": [
+        {
+          "check": "S15",
+          "basis": "own_choice",
+          "code_id": "CODE-016"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s15-anchor-time",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "c121bfb2fd7c27e2"
+    },
+    {
+      "oracle_id": "ORC-016",
+      "case": "oracle-s16-token-byte",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S16",
+      "grounds": [
+        {
+          "check": "S16",
+          "basis": "draft_mandated",
+          "code_id": "CODE-017"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s16-token-byte",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures",
+        "timestamps"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "e8ef68c79917dbbc"
+    },
+    {
+      "oracle_id": "ORC-017",
+      "case": "oracle-s17-receipt-body",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S17",
+      "grounds": [
+        {
+          "check": "S17",
+          "basis": "draft_mandated",
+          "code_id": "CODE-018"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s17-receipt-body",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "a6a1c831c3e71196"
+    },
+    {
+      "oracle_id": "ORC-018",
+      "case": "oracle-s18-policy-artefact",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S18",
+      "grounds": [
+        {
+          "check": "S18",
+          "basis": "draft_mandated",
+          "code_id": "CODE-019"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s18-policy-artefact",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "fa7a76f22d48ad79"
+    },
+    {
+      "oracle_id": "ORC-019",
+      "case": "oracle-s07-index-metadata",
+      "kind": "reject",
+      "mode": "open",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S7",
+      "grounds": [
+        {
+          "check": "S7",
+          "basis": "own_choice",
+          "code_id": "CODE-008"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s07-index-metadata",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "859793e0a1ccd43e"
+    },
+    {
+      "oracle_id": "ORC-020",
+      "case": "accept-one-file",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-one-file",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "41ad490ecc22251d"
+    },
+    {
+      "oracle_id": "ORC-021",
+      "case": "accept-many-files",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-many-files",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "e40186f05a31f865"
+    },
+    {
+      "oracle_id": "ORC-022",
+      "case": "accept-unicode-names",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-unicode-names",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "f5788ff598d63676"
+    },
+    {
+      "oracle_id": "ORC-023",
+      "case": "accept-binary",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-binary",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "07dbfdeca6399872"
+    },
+    {
+      "oracle_id": "ORC-024",
+      "case": "accept-large-text",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-large-text",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "d2b2f1a8346a31d0"
+    },
+    {
+      "oracle_id": "ORC-025",
+      "case": "accept-resubmitted",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-resubmitted",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "130cd89aeaabe4c8"
+    },
+    {
+      "oracle_id": "ORC-026",
+      "case": "accept-typed-evidence",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-typed-evidence",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "6179d9909e8be6a6"
+    },
+    {
+      "oracle_id": "ORC-027",
+      "case": "accept-lifecycle-events",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-lifecycle-events",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "4d3d11860df77d1a"
+    },
+    {
+      "oracle_id": "ORC-028",
+      "case": "accept-anchored-policy",
+      "kind": "accept",
+      "mode": "strict",
+      "expected_verdict": "PASS",
+      "expected_first_fail": null,
+      "grounds": [],
+      "fixture_ref": "conformance/oracle/cases/accept-anchored-policy",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "314ce8388085e622"
+    },
+    {
+      "oracle_id": "ORC-029",
+      "case": "oracle-s09-rollback-pin",
+      "kind": "reject",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S9",
+      "grounds": [
+        {
+          "check": "S9",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-010"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s09-rollback-pin",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "e2098c47148e3e60"
+    },
+    {
+      "oracle_id": "ORC-030",
+      "case": "oracle-s19-stale-state",
+      "kind": "reject",
+      "mode": "strict",
+      "expected_verdict": "FAIL",
+      "expected_first_fail": "S19",
+      "grounds": [
+        {
+          "check": "S19",
+          "basis": "borrowed_idea",
+          "code_id": "CODE-020"
+        }
+      ],
+      "fixture_ref": "conformance/oracle/cases/oracle-s19-stale-state",
+      "fixture_files": [
+        "evidence",
+        "identity.json",
+        "lifecycle.json",
+        "manifest.json",
+        "signatures"
+      ],
+      "reproducibility": {
+        "clock": "unspecified",
+        "seed": "unspecified",
+        "note": "钉版包本地复跑条件待在库内补记"
+      },
+      "evidence": {
+        "class": "self-run",
+        "note": "作者包内钉版用例，未由第三方独立复跑"
+      },
+      "linked_case_id": [],
+      "status": "draft",
+      "fingerprint": "128f71a3040b388f"
+    }
+  ]
+}

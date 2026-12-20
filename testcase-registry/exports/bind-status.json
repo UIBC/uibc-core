@@ -1,0 +1,97 @@
+{
+  "bound_std": 29,
+  "bound_oracle": 20,
+  "vacant": {
+    "verdict-pending": 0,
+    "gap-out-of-scope": 8,
+    "lifecycle-only": 12,
+    "gap-assertion": 11,
+    "rerun-local": 21
+  },
+  "vacant_detail": {
+    "gap-out-of-scope": [
+      "TC-CW-003",
+      "TC-CW-005",
+      "TC-CW-009",
+      "TC-CW-011",
+      "TC-CW-014",
+      "TC-CW-017",
+      "TC-CW-018",
+      "TC-CW-019"
+    ],
+    "lifecycle-only": [
+      "TC-VEC-009",
+      "TC-VEC-010",
+      "TC-VEC-011",
+      "TC-VEC-012",
+      "TC-VEC-058",
+      "TC-VEC-059",
+      "TC-VEC-060",
+      "TC-VEC-061",
+      "TC-VEC-062",
+      "TC-VEC-063",
+      "TC-VEC-070",
+      "TC-VEC-071"
+    ],
+    "gap-assertion": [
+      "TC-FIX-001",
+      "TC-FIX-002",
+      "TC-FIX-003",
+      "TC-FIX-004",
+      "TC-FIX-005",
+      "TC-FIX-006",
+      "TC-FIX-007",
+      "TC-FIX-008",
+      "TC-FIX-009",
+      "TC-FIX-010",
+      "TC-FIX-011"
+    ],
+    "rerun-local": [
+      "TC-CW-001",
+      "TC-CW-002",
+      "TC-CW-004",
+      "TC-CW-006",
+      "TC-CW-007",
+      "TC-CW-008",
+      "TC-CW-010",
+      "TC-CW-012",
+      "TC-CW-013",
+      "TC-CW-015",
+      "TC-CW-016",
+      "TC-CW-020",
+      "TC-CW-021",
+      "TC-CW-022",
+      "TC-CW-023",
+      "TC-CW-024",
+      "TC-CW-025",
+      "TC-CW-026",
+      "TC-CW-027",
+      "TC-CW-028",
+      "TC-CW-029"
+    ]
+  },
+  "rerun_summary": {
+    "count": 21,
+    "counts": {
+      "PASS": 18,
+      "FAIL": 3,
+      "INCONCLUSIVE": 0
+    },
+    "evidence_class": "self-run",
+    "relationship": "internal",
+    "rerun_at_utc": "2026-12-19T09:47:12.217486+00:00",
+    "note": "本地自跑复核；探针设计预期判词回填 verdict_expect，实测指针见 evidence.receipt_ref。"
+  },
+  "aitb_seal": {
+    "aitb_run": "20261219T174952",
+    "aitb_receipt": "D:\\Workbuddy\\00-总控台\\bench\\runs\\20261219T174952_testcase-registry-offline\\run.json",
+    "counts": {
+      "PASS": 2,
+      "FAIL": 0,
+      "SKIP": 0,
+      "BLOCKED": 0
+    },
+    "strict": true,
+    "evidence_class": "self-run"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "fixture_total": 11,
+    "bound_to_probe": 2,
+    "unbound_with_topic": 8,
+    "unbound_no_topic": 1,
+    "note": "候选对应未经人工确认，不回填 FIX 断言；探针内联夹具为强对应，主题映射为弱候选。"
+  },
+  "fixtures": [
+    {
+      "case_id": "TC-FIX-001",
+      "fixture_ref": "fixtures/aee-record-binding",
+      "fixture_base": "aee-record-binding",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "record-binding"
+      ],
+      "candidate_codes": [],
+      "related_defects": [],
+      "link_status": "unbound-with-topic",
+      "basis": "记录绑定夹具。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-002",
+      "fixture_ref": "fixtures/bid",
+      "fixture_base": "bid",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "identity",
+        "delegation"
+      ],
+      "candidate_codes": [],
+      "related_defects": [],
+      "link_status": "unbound-with-topic",
+      "basis": "委托/身份夹具；主库暂无 identity 断言，待补。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-003",
+      "fixture_ref": "fixtures/clean.uibc",
+      "fixture_base": "clean.uibc",
+      "bound_probe_cases": [
+        "TC-CW-010",
+        "TC-CW-012",
+        "TC-CW-016"
+      ],
+      "candidate_assertion": [
+        "record-binding"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-002",
+          "code": "S1"
+        }
+      ],
+      "related_defects": [],
+      "link_status": "bound-to-probe",
+      "basis": "合法基线包，验证接受面与记录绑定。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-004",
+      "fixture_ref": "fixtures/deleted.uibc",
+      "fixture_base": "deleted.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "evidence-preservation",
+        "freshness-age"
+      ],
+      "candidate_codes": [],
+      "related_defects": [],
+      "link_status": "unbound-with-topic",
+      "basis": "删除条目夹具，证据留存/新鲜度。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-005",
+      "fixture_ref": "fixtures/duplicated.uibc",
+      "fixture_base": "duplicated.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "evidence-preservation"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-008",
+          "code": "S7"
+        }
+      ],
+      "related_defects": [
+        {
+          "defect_id": "DEF-009",
+          "summary": "evidence_id was read by no check for presence or uniqueness: two entries could share an id, or carry none, and S4 said the evidence was intact"
+        }
+      ],
+      "link_status": "unbound-with-topic",
+      "basis": "重复条目夹具，索引唯一性/存在性。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-006",
+      "fixture_ref": "fixtures/malicious-keyswap.uibc",
+      "fixture_base": "malicious-keyswap.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "record-binding"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-007",
+          "code": "S6"
+        }
+      ],
+      "related_defects": [],
+      "link_status": "unbound-with-topic",
+      "basis": "密钥替换夹具，绑定/密钥钉扎待验。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-007",
+      "fixture_ref": "fixtures/malicious.uibc",
+      "fixture_base": "malicious.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "integrity"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-007",
+          "code": "S6"
+        }
+      ],
+      "related_defects": [
+        {
+          "defect_id": "DEF-001",
+          "summary": "v0.1 verifier accepted a fully self-consistent forgery"
+        }
+      ],
+      "link_status": "unbound-with-topic",
+      "basis": "自洽伪造包，依赖密封检出；关联 DEF-001。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-008",
+      "fixture_ref": "fixtures/migrated.uibc",
+      "fixture_base": "migrated.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "freshness-age",
+        "interoperability"
+      ],
+      "candidate_codes": [],
+      "related_defects": [
+        {
+          "defect_id": "DEF-003",
+          "summary": "stress suite had no coverage of the v0.2 signing path"
+        }
+      ],
+      "link_status": "unbound-with-topic",
+      "basis": "迁移包夹具，跨版本/互操作。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-009",
+      "fixture_ref": "fixtures/rec734",
+      "fixture_base": "rec734",
+      "bound_probe_cases": [],
+      "candidate_assertion": [],
+      "candidate_codes": [],
+      "related_defects": [],
+      "link_status": "unbound-no-topic",
+      "basis": "夹具来源待核（疑似 RFC 向量），暂无可配断言。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-010",
+      "fixture_ref": "fixtures/reordered.uibc",
+      "fixture_base": "reordered.uibc",
+      "bound_probe_cases": [],
+      "candidate_assertion": [
+        "record-binding"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-012",
+          "code": "S11"
+        }
+      ],
+      "related_defects": [],
+      "link_status": "unbound-with-topic",
+      "basis": "重排包，序列化规范化/成员唯一性。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    },
+    {
+      "case_id": "TC-FIX-011",
+      "fixture_ref": "fixtures/tampered.uibc",
+      "fixture_base": "tampered.uibc",
+      "bound_probe_cases": [
+        "TC-CW-001",
+        "TC-CW-006",
+        "TC-CW-020"
+      ],
+      "candidate_assertion": [
+        "integrity",
+        "record-binding"
+      ],
+      "candidate_codes": [
+        {
+          "code_id": "CODE-002",
+          "code": "S1"
+        },
+        {
+          "code_id": "CODE-007",
+          "code": "S6"
+        }
+      ],
+      "related_defects": [
+        {
+          "defect_id": "DEF-001",
+          "summary": "v0.1 verifier accepted a fully self-consistent forgery"
+        }
+      ],
+      "link_status": "bound-to-probe",
+      "basis": "篡改包，检出完整性/签名破坏。",
+      "note": "候选须人工复核后回填；当前 FIX 断言类型保持 other，夹具本身不是结论。"
+    }
+  ]
+}

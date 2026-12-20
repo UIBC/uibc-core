@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "oracle_total": 30,
+    "defect_total": 11,
+    "oracle_bridged": 7,
+    "defect_bridged": 5,
+    "note": "桥接经失败码间接对应，未经人工确认，不回填 linked_case_id；无共同失败码的缺陷/预言机暂不挂接。"
+  },
+  "defects": [
+    {
+      "defect_id": "DEF-001",
+      "summary": "v0.1 verifier accepted a fully self-consistent forgery",
+      "candidate_codes": [
+        "CODE-002",
+        "CODE-007"
+      ],
+      "bridged_oracles": [
+        "ORC-005",
+        "ORC-007"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "defect_id": "DEF-002",
+      "summary": "suite green while a second-evidence flow was broken",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-003",
+      "summary": "stress suite had no coverage of the v0.2 signing path",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-004",
+      "summary": "certificate binding test used two content-identical packages",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-005",
+      "summary": "quickstart commands did not run verbatim (external audit)",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-006",
+      "summary": "ai/benchmarks.md expected results diverged from EXPECTED.md on 3 of 8 fixtures",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-007",
+      "summary": "S2 compared identity.json with manifest.json and never read the agent_id carried by lifecycle events, so a package could attribute its whole lifecycle to another agent and still verify as INCONCLUSIVE with S2 and S3 both PASS",
+      "candidate_codes": [
+        "CODE-003"
+      ],
+      "bridged_oracles": [
+        "ORC-008"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "defect_id": "DEF-008",
+      "summary": "payload_hash was written into every lifecycle event and read by no check: replacing its null with an arbitrary string moved no check, in either direction",
+      "candidate_codes": [
+        "CODE-005"
+      ],
+      "bridged_oracles": [
+        "ORC-002",
+        "ORC-003"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "defect_id": "DEF-009",
+      "summary": "evidence_id was read by no check for presence or uniqueness: two entries could share an id, or carry none, and S4 said the evidence was intact",
+      "candidate_codes": [
+        "CODE-003",
+        "CODE-008"
+      ],
+      "bridged_oracles": [
+        "ORC-008",
+        "ORC-019"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "defect_id": "DEF-010",
+      "summary": "machine-readable report carried CJK text, and on Windows every consumer that pipes it turned the verdict into 'output was not JSON'",
+      "candidate_codes": [],
+      "bridged_oracles": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "defect_id": "DEF-011",
+      "summary": "the reproduce command embedded the absolute package path, so two runs over the same package produced different report bytes",
+      "candidate_codes": [
+        "CODE-019"
+      ],
+      "bridged_oracles": [
+        "ORC-018"
+      ],
+      "link_status": "code-bridged"
+    }
+  ],
+  "oracles": [
+    {
+      "oracle_id": "ORC-001",
+      "case": "oracle-clean",
+      "kind": "reject-or-accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-002",
+      "case": "oracle-tampered",
+      "kind": "reject-or-accept",
+      "grounds_codes": [
+        "CODE-005"
+      ],
+      "related_defects": [
+        "DEF-008"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-003",
+      "case": "oracle-deleted",
+      "kind": "reject-or-accept",
+      "grounds_codes": [
+        "CODE-005"
+      ],
+      "related_defects": [
+        "DEF-008"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-004",
+      "case": "oracle-duplicated",
+      "kind": "reject-or-accept",
+      "grounds_codes": [
+        "CODE-006"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-005",
+      "case": "oracle-unsealed",
+      "kind": "reject-or-accept",
+      "grounds_codes": [
+        "CODE-007"
+      ],
+      "related_defects": [
+        "DEF-001"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-006",
+      "case": "oracle-s12-id-only",
+      "kind": "reject-or-accept",
+      "grounds_codes": [
+        "CODE-013"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-007",
+      "case": "oracle-s01-undeclared-file",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-002"
+      ],
+      "related_defects": [
+        "DEF-001"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-008",
+      "case": "oracle-s02-identity",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-003"
+      ],
+      "related_defects": [
+        "DEF-007",
+        "DEF-009"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-009",
+      "case": "oracle-s03-calendar",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-004"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-010",
+      "case": "oracle-s08-log-truncated",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-009"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-011",
+      "case": "oracle-s10-closure",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-011"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-012",
+      "case": "oracle-s11-duplicate-member",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-012"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-013",
+      "case": "oracle-s13-merkle-root",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-014"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-014",
+      "case": "oracle-s14-base64-padding",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-015"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-015",
+      "case": "oracle-s15-anchor-time",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-016"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-016",
+      "case": "oracle-s16-token-byte",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-017"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-017",
+      "case": "oracle-s17-receipt-body",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-018"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-018",
+      "case": "oracle-s18-policy-artefact",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-019"
+      ],
+      "related_defects": [
+        "DEF-011"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-019",
+      "case": "oracle-s07-index-metadata",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-008"
+      ],
+      "related_defects": [
+        "DEF-009"
+      ],
+      "link_status": "code-bridged"
+    },
+    {
+      "oracle_id": "ORC-020",
+      "case": "accept-one-file",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-021",
+      "case": "accept-many-files",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-022",
+      "case": "accept-unicode-names",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-023",
+      "case": "accept-binary",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-024",
+      "case": "accept-large-text",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-025",
+      "case": "accept-resubmitted",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-026",
+      "case": "accept-typed-evidence",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-027",
+      "case": "accept-lifecycle-events",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-028",
+      "case": "accept-anchored-policy",
+      "kind": "accept",
+      "grounds_codes": [],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-029",
+      "case": "oracle-s09-rollback-pin",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-010"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    },
+    {
+      "oracle_id": "ORC-030",
+      "case": "oracle-s19-stale-state",
+      "kind": "reject",
+      "grounds_codes": [
+        "CODE-020"
+      ],
+      "related_defects": [],
+      "link_status": "no-bridge"
+    }
+  ]
+}

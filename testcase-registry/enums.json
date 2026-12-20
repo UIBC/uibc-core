@@ -1,0 +1,65 @@
+{
+  "schema_version": "registry/0.1.0",
+  "note": "枚举值冻结点：新增取值须先在本文件登记，不得在 case 内自造同义词。",
+  "source_org": [
+    "ITU-T", "ITU-R", "ITU-FG-TIDA", "W3C", "IETF",
+    "ISO", "IEC", "ISO-IEC", "GB", "REGULATION",
+    "INTERNAL", "COMPETITOR", "OTHER"
+  ],
+  "industry": [
+    "medical-device",
+    "ai-governance-general",
+    "cross-domain"
+  ],
+  "industry_label": {
+    "medical-device": "医疗器械先行",
+    "ai-governance-general": "通用 AI 治理",
+    "cross-domain": "跨行业共用"
+  },
+  "assertion_type": [
+    "identity", "delegation", "record-binding", "integrity",
+    "verifiability", "boundary", "freshness-age", "permission",
+    "evidence-preservation", "interoperability", "reproducibility",
+    "freshness-status", "quorum", "transparency", "other"
+  ],
+  "lgd_test": ["T1-negative-control", "T2-exit-code", "T3-criterion-under-test", "T4-description-claim", "T5-proxy-not-identity"],
+  "verdict": ["PASS", "FAIL", "INCONCLUSIVE", "SKIP"],
+  "lifecycle_state": ["CURRENT", "CHANGED"],
+  "strength": ["applies", "carried", "partial", "gap", "not-applicable"],
+  "evidence_class": ["self-run", "third-party", "unspecified"],
+  "relationship": ["internal", "external", "unspecified"],
+  "capability_dim": [
+    "ai_autonomy",
+    "pluggable",
+    "regulation_fit",
+    "ai_friendly",
+    "ecosystem_self_run"
+  ],
+  "capability_label": {
+    "ai_autonomy": "AI 自主使用：Agent 可无需人工解读直接消费该用例/断言",
+    "pluggable": "可插拔：断言/探针/夹具可独立挂载或替换，不改主体",
+    "regulation_fit": "法规标准适配：可映射到多国法规与标准条款",
+    "ai_friendly": "AI 友好：结构化、可机读、断言指纹稳定",
+    "ecosystem_self_run": "生态链自主：可被流水线/定时任务自动触发与复算"
+  },
+  "capability_state": ["covered", "partial", "gap", "not-applicable"],
+  "case_status": ["draft", "verified", "gap", "deprecated"],
+  "candidate_origin": ["bench-self-run", "third-party-run", "competitor", "regulation-source", "standard-source", "other"],
+  "candidate_state": ["new", "duplicate", "needs-classification", "promoted", "rejected"],
+  "probe_side_effect": ["readonly", "channel-alive", "outbound-audit"],
+  "oracle_kind": ["accept", "reject", "reject-or-accept"],
+  "code_ownership": ["ours", "third-party"],
+  "code_family": ["ours-check", "third-party-refusal", "third-party-check", "open-question", "malformed"],
+  "basis_class": ["direct", "related", "none"],
+  "evidence_status": ["valid", "retired", "unverified", "pending"],
+  "evidence_kind": ["audit-record", "translog", "anchor-registry", "timestamp-ots", "external-receipt", "sigstore", "doi", "swh"],
+  "reachability": ["unverified", "reachable", "stale", "unreachable"],
+  "parity_mode": ["mode-a-local-recompute", "mode-b-external-recompute", "none"],
+  "adapter_kind": ["protocol", "framework", "memory", "registry"],
+  "env_layer": ["host-os", "interpreter", "runtime-toolchain", "node", "virtualenv", "disk", "cloud-host", "dependency-lock"],
+  "env_status": ["ok", "missing", "partial", "unverified"],
+  "defect_category": ["code", "test", "docs", "process"],
+  "coverage_status": ["EXERCISED", "UNTESTED", "PARTIAL", "GAP"],
+  "ontology_category": ["state", "verdict", "concept", "industry-term"],
+  "transition_status": ["allowed", "with_evidence", "with_evidence_and_reinstatement", "forbidden", "no-op"]
+}

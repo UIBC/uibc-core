@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "rerun_total": 21,
+    "counts": {
+      "PASS": 18,
+      "FAIL": 3,
+      "INCONCLUSIVE": 0
+    },
+    "workdir": "D:\\Workbuddy\\uibc-core-clean",
+    "evidence_class": "self-run",
+    "relationship": "internal",
+    "note": "本地自跑复核；非第三方/外人实测。探针命令与预期来自 pending-probes.json。",
+    "run_at_utc": "2026-12-19T09:47:12.217486+00:00"
+  },
+  "results": [
+    {
+      "case_id": "TC-CW-001",
+      "title": "21 CFR 11.10(a)",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/tampered.uibc",
+      "expect": {
+        "exit": 1,
+        "stdout_contains": "digest mismatch"
+      },
+      "actual_exit": 1,
+      "stdout_tail": "FAIL a58991be-144b-4755-9b04-891560f655f4 digest mismatch: files/action-log.txt\nFAIL 1/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "FAIL",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:42.357447+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-002",
+      "title": "21 CFR 11.10(e)",
+      "cmd": "python -m pytest tests/test_actor_attribution.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 6.41s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:50.265702+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-004",
+      "title": "21 CFR 11.70",
+      "cmd": "python tools/probe_record_binding.py",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "bound to their records"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "fixture=v0099f25838779fcc.json records=4 verified=4\ntransplant: rec0.sig -> rec1, rec1 verifies=False (want False)\nexcise: rec1.signatures removed, rec1 verifies=False (want False)\ncontrol: rec0 untouched still verifies=True (want True)\nOK record signatures are bound to their records (4 records)\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:50.668830+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-006",
+      "title": "MDR Annex I 17.1",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/tampered.uibc",
+      "expect": {
+        "exit": 1,
+        "stdout_contains": "digest mismatch"
+      },
+      "actual_exit": 1,
+      "stdout_tail": "FAIL a58991be-144b-4755-9b04-891560f655f4 digest mismatch: files/action-log.txt\nFAIL 1/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "FAIL",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:50.810984+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-007",
+      "title": "MDR Annex I 17.2",
+      "cmd": "python -m pytest tests/test_seal_v03.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".........                                                                [100%]\n9 passed in 2.41s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:54.183295+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-008",
+      "title": "MDR Annex I 17.4",
+      "cmd": "python -m pytest tests/test_did_web_hardening.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "...............                                               [100%]\n15 passed, 11 subtests passed in 1.55s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:56.718559+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-010",
+      "title": "MDR Annex II 4(d)",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/clean.uibc",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "identities recompute"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "OK 2/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:56.860864+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-012",
+      "title": "IEC 62304 5.8 Software release",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/clean.uibc",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "identities recompute"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "OK 2/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:46:56.993394+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-013",
+      "title": "IEC 62304 8.2 Change control",
+      "cmd": "python -m pytest tests/test_seal_v03.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".........                                                                [100%]\n9 passed in 2.19s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:00.146246+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-015",
+      "title": "IEC 62304 9.5 Maintain records",
+      "cmd": "python tools/probe_retention.py",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "PASS start      earliest=2026-11-06T06:20:53Z events=3 monotonic\nPASS no-expiry  no expiry/retention/deletion field in manifest, identity or lifecycle\nPASS readable   parsed 4 documents with no key material and no network\nPASS intact     2/2 digests match\nPASS detects    tampered: files/action-log.txt digest mismatch\n\nretention: the format preserves the trail and does not decide how long; that period is the deployer's records policy\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:00.357230+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-016",
+      "title": "ISO 14971 4.5 Risk management file",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/clean.uibc",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "identities recompute"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "OK 2/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:00.503359+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-020",
+      "title": "ISO 14971 10.2 Information collection (production and post-production)",
+      "cmd": "python tools/probe_evidence_identity.py fixtures/tampered.uibc",
+      "expect": {
+        "exit": 1,
+        "stdout_contains": "digest mismatch"
+      },
+      "actual_exit": 1,
+      "stdout_tail": "FAIL a58991be-144b-4755-9b04-891560f655f4 digest mismatch: files/action-log.txt\nFAIL 1/2 evidence identities recompute\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "FAIL",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:00.654460+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-021",
+      "title": "NIST AU-9",
+      "cmd": "python -m pytest tests/test_fixture_expectations.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "................                                                         [100%]\n16 passed in 1.55s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:03.187954+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-022",
+      "title": "NIST AU-9(3)",
+      "cmd": "python -m pytest tests/test_iverify_pubkey_pin.py -q",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".....                                                                    [100%]\n5 passed in 1.63s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:05.777002+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-023",
+      "title": "NIST AU-10",
+      "cmd": "python tools/probe_record_binding.py",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "bound to their records"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "fixture=v0099f25838779fcc.json records=4 verified=4\ntransplant: rec0.sig -> rec1, rec1 verifies=False (want False)\nexcise: rec1.signatures removed, rec1 verifies=False (want False)\ncontrol: rec0 untouched still verifies=True (want True)\nOK record signatures are bound to their records (4 records)\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:06.119401+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-024",
+      "title": "NIST AU-10(1)",
+      "cmd": "python tools/probe_record_binding.py",
+      "expect": {
+        "exit": 0,
+        "stdout_contains": "bound to their records"
+      },
+      "actual_exit": 0,
+      "stdout_tail": "fixture=v0099f25838779fcc.json records=4 verified=4\ntransplant: rec0.sig -> rec1, rec1 verifies=False (want False)\nexcise: rec1.signatures removed, rec1 verifies=False (want False)\ncontrol: rec0 untouched still verifies=True (want True)\nOK record signatures are bound to their records (4 records)\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:06.440235+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-025",
+      "title": "NIST AU-11",
+      "cmd": "python tools/probe_retention.py",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "PASS start      earliest=2026-11-06T06:20:53Z events=3 monotonic\nPASS no-expiry  no expiry/retention/deletion field in manifest, identity or lifecycle\nPASS readable   parsed 4 documents with no key material and no network\nPASS intact     2/2 digests match\nPASS detects    tampered: files/action-log.txt digest mismatch\n\nretention: the format preserves the trail and does not decide how long; that period is the deployer's records policy\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:06.641488+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-026",
+      "title": "TC-1 three-state decision is a pure function",
+      "cmd": "python -m pytest tests/test_crosswalk_probe.py -q -k classify",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".............                                                            [100%]\n13 passed, 27 deselected in 0.88s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:08.447695+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-027",
+      "title": "TC-2 a declared gap stays green and is counted",
+      "cmd": "python -m pytest tests/test_crosswalk_probe.py -q -k declared_gap",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".                                                                        [100%]\n1 passed, 39 deselected in 0.79s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:10.179263+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-028",
+      "title": "TC-3 an unproven claim turns the run red",
+      "cmd": "python -m pytest tests/test_crosswalk_probe.py -q -k overclaim",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": ".....                                                                    [100%]\n5 passed, 35 deselected in 0.94s\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:12.070284+00:00",
+      "note": ""
+    },
+    {
+      "case_id": "TC-CW-029",
+      "title": "TC-4 shell semantics across platforms",
+      "cmd": "python tools/probe_platform_matrix.py",
+      "expect": {
+        "exit": 0
+      },
+      "actual_exit": 0,
+      "stdout_tail": "two-families: PASS\nsame-command: PASS\nnot-echoed: PASS\nfamilies: macos-latest, ubuntu-latest, windows-latest\nnot exercised here: macOS, and any shell that is neither posix-sh nor cmd.exe\n",
+      "stderr_tail": "",
+      "probe_consistent": true,
+      "verdict": "PASS",
+      "evidence_class": "self-run",
+      "relationship": "internal",
+      "run_by": "internal-self",
+      "run_at_utc": "2026-12-19T09:47:12.217421+00:00",
+      "note": ""
+    }
+  ]
+}

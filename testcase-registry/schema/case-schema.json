@@ -1,0 +1,86 @@
+{
+  "$schema": "registry-case/0.1.0",
+  "type": "object",
+  "required": ["case_id", "title", "source", "industries", "assertion_type", "strength", "evidence", "status"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^TC-[A-Z0-9]+-[0-9]{3}$",
+      "description": "全局稳定编号，入库后不复用、不改写。"
+    },
+    "title": {"type": "string", "description": "断言一句话，不含绝对化主张。"},
+    "source": {
+      "type": "object",
+      "required": ["org", "ref"],
+      "properties": {
+        "org": {"enum_ref": "source_org"},
+        "ref": {"type": "string", "description": "标准号/RFC/Draft/条款 ID/内部套件路径。"},
+        "url": {"type": ["string", "null"], "description": "一手 URL；只读调研阶段须一手 fetch 坐实。"},
+        "version": {"type": ["string", "null"]},
+        "source_date": {"type": ["string", "null"], "description": "YYYY-MM-DD 或 RFC/Draft 版本日期。"},
+        "source_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "industries": {"type": "array", "items": {"enum_ref": "industry"}, "minItems": 1},
+    "shared": {
+      "type": "boolean",
+      "description": "true 表示跨行业共用；共用必须写 shared_basis。"
+    },
+    "shared_basis": {"type": ["string", "null"], "description": "共用的是哪类断言、跨哪两个以上行业、依据。"},
+    "assertion_type": {"enum_ref": "assertion_type"},
+    "lgd_t": {"type": "array", "items": {"enum_ref": "lgd_test"}, "description": "该用例覆盖 LGD 试真法哪几条 T1-T5。"},
+    "verdict_expect": {"enum_ref": "verdict"},
+    "lifecycle_state": {"enum_ref": "lifecycle_state", "description": "提交时刻生命周期状态：CURRENT=仍有效，CHANGED=已变/不可执行；与判词不同维度，不并入 PASS/FAIL。"},
+    "fixture_ref": {"type": ["string", "null"], "description": "夹具/向量在仓内路径或编号。"},
+    "probe": {
+      "type": ["object", "null"],
+      "properties": {
+        "cmd": {"type": "string"},
+        "expect": {"type": "object", "description": "退出码 / 输出包含 / 状态。"}
+      }
+    },
+    "links": {
+      "type": "object",
+      "description": "跨库双向关联：标准族、探针、预言机、失败码、证据、缺陷编号。",
+      "properties": {
+        "std_id": {"type": ["string", "null"]},
+        "probe_id": {"type": ["string", "null"]},
+        "oracle_id": {"type": ["string", "null"]},
+        "codes": {"type": "array", "items": {"type": "string"}},
+        "evidence_id": {"type": "array", "items": {"type": "string"}},
+        "defect_id": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "strength": {"enum_ref": "strength", "description": "applies 可承载 / partial 部分 / gap 记录层答不了 / n-a。"},
+    "capability": {
+      "type": "object",
+      "description": "五大能力维度逐条落位；state 取 covered/partial/gap/not-applicable，note 写边界。",
+      "properties": {
+        "ai_autonomy": {"type": "object", "properties": {"state": {"enum_ref": "capability_state"}, "note": {"type": "string"}}},
+        "pluggable": {"type": "object", "properties": {"state": {"enum_ref": "capability_state"}, "note": {"type": "string"}}},
+        "regulation_fit": {"type": "object", "properties": {"state": {"enum_ref": "capability_state"}, "note": {"type": "string"}}},
+        "ai_friendly": {"type": "object", "properties": {"state": {"enum_ref": "capability_state"}, "note": {"type": "string"}}},
+        "ecosystem_self_run": {"type": "object", "properties": {"state": {"enum_ref": "capability_state"}, "note": {"type": "string"}}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_class", "relationship"],
+      "properties": {
+        "evidence_class": {"enum_ref": "evidence_class"},
+        "relationship": {"enum_ref": "relationship"},
+        "run_by": {"type": ["string", "null"]},
+        "receipt_ref": {"type": ["string", "null"]},
+        "note": {"type": "string", "description": "自跑/他证口径；不得把干跑记成外人实测。"}
+      }
+    },
+    "boundary_note": {"type": "string", "description": "明确不覆盖什么，防止过度主张。"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum_ref": "case_status"},
+    "origin": {"enum_ref": "candidate_origin", "description": "候选来源；仅候选区条目使用，提升后并入 evidence。"},
+    "discovered_at": {"type": ["string", "null"], "description": "候选发现时间 UTC，YYYY-MM-DDTHH:MM:SSZ。"},
+    "discovered_by": {"type": ["string", "null"]},
+    "candidate_state": {"enum_ref": "candidate_state"},
+    "notes": {"type": ["string", "null"]}
+  }
+}

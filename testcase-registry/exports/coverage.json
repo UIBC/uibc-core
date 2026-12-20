@@ -1,0 +1,362 @@
+{
+  "count": 20,
+  "coverage": [
+    {
+      "cov_id": "COV-001",
+      "check_id": "S1",
+      "kind": "CHECK",
+      "statement": "S1: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S1"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "3696ad59777e09d5"
+    },
+    {
+      "cov_id": "COV-002",
+      "check_id": "S2",
+      "kind": "CHECK",
+      "statement": "S2: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S2"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "adfa2b24c2d924fe"
+    },
+    {
+      "cov_id": "COV-003",
+      "check_id": "S3",
+      "kind": "CHECK",
+      "statement": "S3: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S3"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "44d6a8a73eddb284"
+    },
+    {
+      "cov_id": "COV-004",
+      "check_id": "S4",
+      "kind": "CHECK",
+      "statement": "S4: the verifier must detect the class of tampering reached by 3 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S4"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "b1d3eb8f32936fa9"
+    },
+    {
+      "cov_id": "COV-005",
+      "check_id": "S5",
+      "kind": "CHECK",
+      "statement": "S5: the verifier must detect the class of tampering reached by 3 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S5"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "1cdcbd57e7e20491"
+    },
+    {
+      "cov_id": "COV-006",
+      "check_id": "S6",
+      "kind": "CHECK",
+      "statement": "S6: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S6"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "b12f76a4b782e4ae"
+    },
+    {
+      "cov_id": "COV-007",
+      "check_id": "S7",
+      "kind": "CHECK",
+      "statement": "S7: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S7"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "d53d113e9c01f438"
+    },
+    {
+      "cov_id": "COV-008",
+      "check_id": "S8",
+      "kind": "CHECK",
+      "statement": "S8: the verifier must detect the class of tampering reached by 2 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S8"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "9206ef16552ccd92"
+    },
+    {
+      "cov_id": "COV-009",
+      "check_id": "S9",
+      "kind": "CHECK",
+      "statement": "S9: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S9"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "00468253c62551ac"
+    },
+    {
+      "cov_id": "COV-010",
+      "check_id": "S10",
+      "kind": "CHECK",
+      "statement": "S10: the verifier must detect the class of tampering reached by 2 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S10"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "3d16e90141e88e72"
+    },
+    {
+      "cov_id": "COV-011",
+      "check_id": "S11",
+      "kind": "CHECK",
+      "statement": "S11: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S11"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "4a1bcaec718f10ed"
+    },
+    {
+      "cov_id": "COV-012",
+      "check_id": "S12",
+      "kind": "CHECK",
+      "statement": "S12: the verifier must detect the class of tampering reached by 1 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S12"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "d30b6fedc77faaf5"
+    },
+    {
+      "cov_id": "COV-013",
+      "check_id": "S13",
+      "kind": "CHECK",
+      "statement": "S13: the verifier must detect the class of tampering reached by 4 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S13"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "02cfcc7e2872c636"
+    },
+    {
+      "cov_id": "COV-014",
+      "check_id": "S14",
+      "kind": "CHECK",
+      "statement": "S14: the verifier must detect the class of tampering reached by 2 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S14"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "ec546f04a3d6c011"
+    },
+    {
+      "cov_id": "COV-015",
+      "check_id": "S15",
+      "kind": "CHECK",
+      "statement": "S15: the verifier must detect the class of tampering reached by 4 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S15"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "dca468ba69cda665"
+    },
+    {
+      "cov_id": "COV-016",
+      "check_id": "S16",
+      "kind": "CHECK",
+      "statement": "S16: the verifier must detect the class of tampering reached by 4 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S16"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "8662203314894f22"
+    },
+    {
+      "cov_id": "COV-017",
+      "check_id": "S17",
+      "kind": "CHECK",
+      "statement": "S17: the verifier must detect the class of tampering reached by 2 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S17"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "b59848410d5d135a"
+    },
+    {
+      "cov_id": "COV-018",
+      "check_id": "S18",
+      "kind": "CHECK",
+      "statement": "S18: the verifier must detect the class of tampering reached by 2 recorded attack(s).",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/check_matrix.py::S18"
+      ],
+      "evidence": [
+        "docs/CHECK-MATRIX.md",
+        "tools/outsider_audit.py"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "d625318b6fb0a410"
+    },
+    {
+      "cov_id": "COV-019",
+      "check_id": "C1",
+      "kind": "VECTOR",
+      "statement": "C1: the 29 language-neutral conformance vectors must reproduce without importing this project.",
+      "status": "EXERCISED",
+      "tests": [
+        "tools/conformance_check.py"
+      ],
+      "evidence": [
+        "docs/conformance/vectors.json",
+        "docs/CONFORMANCE.md"
+      ],
+      "owner": null,
+      "review_by": null,
+      "reason": null,
+      "fingerprint": "ab861dc170dc2e43"
+    },
+    {
+      "cov_id": "COV-020",
+      "check_id": "R1",
+      "kind": "REQUIREMENT",
+      "statement": "Every normative MUST in the specification is enumerated as its own ledger entry with a test mapping.",
+      "status": "UNTESTED",
+      "tests": [],
+      "evidence": [
+        "drafts/draft-zhao-uibc-evidence-chain-00.md"
+      ],
+      "owner": "maintainer",
+      "review_by": "2026-12-31",
+      "reason": "requirement-level enumeration is the next step; the gap is disclosed here instead of being left implicit",
+      "fingerprint": "a791366f6f620125"
+    }
+  ]
+}

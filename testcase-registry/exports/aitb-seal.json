@@ -1,0 +1,27 @@
+{
+  "aitb_run": "20261219T174952",
+  "aitb_receipt": "D:\\Workbuddy\\00-总控台\\bench\\runs\\20261219T174952_testcase-registry-offline\\run.json",
+  "receipt_dir": "D:\\Workbuddy\\00-总控台\\bench\\runs\\20261219T174952_testcase-registry-offline",
+  "preset": "testcase-registry-offline",
+  "title": "离线测试用例库闭环自检（本地自跑，非外人）：判据脚本 + 产物在位",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "SKIP": 0,
+    "BLOCKED": 0
+  },
+  "strict": true,
+  "offline": true,
+  "relationship": "internal",
+  "evidence_class": "self-run",
+  "run_by": "internal-self",
+  "manifest_files": {
+    "progress.log": "1c2d82bb3f591ffb20950aedf61ba399ed2956f1128de3c884dd8abb08bcdeab",
+    "report.md": "9aa7f7802119120467ff3e52bda95921d769b09cfb818c08719946cd7b7c3f50",
+    "run.json": "950541fcbde6879371ec8c456bba6b254b559d38c97254a133bce45ad4e6fb65",
+    "snapshot.html": "6766848ab4c6e4dd1bacc698fd4af233ca902fef8b08ce704dfc30abdbfc6575",
+    "verdicts.json": "56769e618509b68be53b087661a22086ed1ee2a78bb90ad5d8ce433b47eda21c"
+  },
+  "sealed_at_utc": "2026-12-19T09:50:50.989501+00:00",
+  "note": "self-run 内部自跑，非第三方/外人实测；仅证明本轮闸内离线备料可复跑，不代表已外发或获第三方背书。"
+}

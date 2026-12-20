@@ -1,0 +1,179 @@
+{
+  "count": 8,
+  "probes": [
+    {
+      "probe_id": "PRB-001",
+      "name": "aps_passport",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\aps_passport.py",
+      "purpose": "APS 身份/委派/时效探针：只测 agent-passport-system 自测证明不了的两项——第三方能否独立验通、签名是否等于权威。子项 jcs/nan/tamper/expiry/default/authority/parity/revoke/scope。",
+      "assertion_type": "delegation",
+      "lgd_t": [
+        "T1-negative-control",
+        "T3-criterion-under-test"
+      ],
+      "exit_code_policy": "0=PASS，1=FAIL；每行以 APS-<项> 开头",
+      "expect_pattern": "APS-<项>",
+      "side_effect": "readonly",
+      "boundary": "跨实现（TS 与 Python 字节一致）需两侧产物，本机无 Node，parity 不在此列。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "f85c56ac60c8bc8a"
+    },
+    {
+      "probe_id": "PRB-002",
+      "name": "channels",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\channels.py",
+      "purpose": "通道存活自检：GitHub 三账号、126 SMTP、外部模型评审通道，只做登录/存活，不发任何东西。",
+      "assertion_type": "other",
+      "lgd_t": [
+        "T2-exit-code"
+      ],
+      "exit_code_policy": "存活/失败按子项返回",
+      "expect_pattern": "CHAN-<项>",
+      "side_effect": "channel-alive",
+      "boundary": "仅验证链路可达与凭据在位，不验证内容正确性；不触发外发。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "c35702d4dc1ca571"
+    },
+    {
+      "probe_id": "PRB-003",
+      "name": "doctrine",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\doctrine.py",
+      "purpose": "试真法 T1–T5 机检：判的是机具自己守没守住五条测试，不是被检对象（元判据）。",
+      "assertion_type": "verifiability",
+      "lgd_t": [
+        "T1-negative-control",
+        "T2-exit-code",
+        "T3-criterion-under-test",
+        "T4-description-claim",
+        "T5-proxy-not-identity"
+      ],
+      "exit_code_policy": "按 rows 汇总 ok/失败",
+      "expect_pattern": "DOC-<项>",
+      "side_effect": "readonly",
+      "boundary": "只复核机具自检流程与记录完整性，不代被检对象下业务结论。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "116de292276d402b"
+    },
+    {
+      "probe_id": "PRB-004",
+      "name": "env_inventory",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\env_inventory.py",
+      "purpose": "环境清单探针：把本机可用解释器、工具链、工作线目录、虚拟环境、共享技能落成机器可读清单；只报路径与版本，不读凭据、不联网。",
+      "assertion_type": "other",
+      "lgd_t": [
+        "T2-exit-code"
+      ],
+      "exit_code_policy": "清单落盘，状态按可用/缺失",
+      "expect_pattern": "ENV-<项>",
+      "side_effect": "readonly",
+      "boundary": "只记录环境事实，不评价充分性；依赖缺失标 gap。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "ad0b6972d39a97b4"
+    },
+    {
+      "probe_id": "PRB-005",
+      "name": "send_audit",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\send_audit.py",
+      "purpose": "外发审计：核对三件是否真在外部可见、回执是否在案；只读。",
+      "assertion_type": "evidence-preservation",
+      "lgd_t": [
+        "T4-description-claim"
+      ],
+      "exit_code_policy": "可见/在案与不符项",
+      "expect_pattern": "AUDIT-<项>",
+      "side_effect": "outbound-audit",
+      "boundary": "只读核对快照与回执，不重新发布；快照过期如实标 stale。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "c0ec04d3abd75021"
+    },
+    {
+      "probe_id": "PRB-006",
+      "name": "w3c_aiam_consistency",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\w3c_aiam_consistency.py",
+      "purpose": "w3c-aiam 线一致性探针：把文档之间互相矛盾变成可执行判定，只做机械对账，不做质量评价。",
+      "assertion_type": "transparency",
+      "lgd_t": [
+        "T4-description-claim"
+      ],
+      "exit_code_policy": "打印 CONSISTENCY: PASS，否则列全部不符项",
+      "expect_pattern": "CONSISTENCY:",
+      "side_effect": "readonly",
+      "boundary": "只查机械一致性，不评价内容优劣或先进性。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "c28d6d94f931c5e3"
+    },
+    {
+      "probe_id": "PRB-007",
+      "name": "w3c_s6_receipts",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\w3c_s6_receipts.py",
+      "purpose": "S6 回执门：每条外审回执是否匹配它自己当前指向的文档；旧稿回执不覆盖将实际发出的纯文本邮件。",
+      "assertion_type": "record-binding",
+      "lgd_t": [
+        "T3-criterion-under-test",
+        "T4-description-claim"
+      ],
+      "exit_code_policy": "Exit 0=PASS，1=FAIL；每行 S6:",
+      "expect_pattern": "S6:",
+      "side_effect": "readonly",
+      "boundary": "比对 target 字段指向的当前文件；捆绑包内从干净克隆可跑，不写绝对路径。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "91ecb02ca48104d8"
+    },
+    {
+      "probe_id": "PRB-008",
+      "name": "w3c_s9_visibility",
+      "source_path": "D:\\Workbuddy\\00-总控台\\bench\\probes\\w3c_s9_visibility.py",
+      "purpose": "S9 门：读带日期的可见性快照，不直连 GitHub 实时探测；因实时连接会受网络波动误红。",
+      "assertion_type": "verifiability",
+      "lgd_t": [
+        "T4-description-claim"
+      ],
+      "exit_code_policy": "Exit 0=PASS，1=FAIL；每行 S9:",
+      "expect_pattern": "S9:",
+      "side_effect": "readonly",
+      "boundary": "仅在无快照/快照过期/快照判词与主张不符三种情形判红；不做实时外联。",
+      "evidence": {
+        "class": "unspecified",
+        "note": "探针元数据登记，未在本轮复跑"
+      },
+      "status": "draft",
+      "case_link": [],
+      "fingerprint": "c44ab568d38daa16"
+    }
+  ]
+}
