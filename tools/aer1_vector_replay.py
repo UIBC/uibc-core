@@ -76,7 +76,7 @@ def _merkle_root(leaves) -> str:
 
 def replay_merkle(kit) -> list:
     rows = []
-    d = json.load(open(os.path.join(kit, "merkle-vectors.json")))
+    d = json.load(open(os.path.join(kit, "merkle-vectors.json"), encoding="utf-8"))
     for v in d["vectors"]:
         if "receipt_ids" in v:
             leaves = [_leaf(r) for r in v["receipt_ids"]]
@@ -95,7 +95,7 @@ def replay_merkle(kit) -> list:
 
 def replay_unicode(kit) -> list:
     rows = []
-    d = json.load(open(os.path.join(kit, "unicode-vectors.json")))
+    d = json.load(open(os.path.join(kit, "unicode-vectors.json"), encoding="utf-8"))
     for v in d["vectors"]:
         raw = base64.b64decode(v["payload_base64"])
         hex_ok = raw.hex() == v["payload_utf8_hex"]
@@ -109,7 +109,7 @@ def replay_unicode(kit) -> list:
 
 def replay_chain(kit) -> list:
     rows = []
-    d = json.load(open(os.path.join(kit, "chain-vectors.json")))
+    d = json.load(open(os.path.join(kit, "chain-vectors.json"), encoding="utf-8"))
     for v in d["vectors"]:
         prev, verdict, _why = "0" * 64, "valid", None
         for i, e in enumerate(v["timeline"]):
@@ -198,7 +198,7 @@ def _check_v07(v):
 
 def replay_chain_v07(kit) -> list:
     rows = []
-    d = json.load(open(os.path.join(kit, "chain-vectors-v07.json")))
+    d = json.load(open(os.path.join(kit, "chain-vectors-v07.json"), encoding="utf-8"))
     for v in d["vectors"]:
         got, _ = _check_v07(v)
         rows.append(("chain-v07", v["name"], got == v["expected_verdict"],

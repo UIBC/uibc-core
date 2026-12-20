@@ -1,3 +1,9 @@
+## 未发布 — 2026-12-20（AER-1 1.6.2：从 1.5.7 的 143 推进到当前 144/144）
+
+- 按上游 corpus manifest 下载并逐文件核对 **73 文件 sha256**；`vector_count=144, check_count=147`，evaluated-set digest `sha256:90ad…305d`。两个独立工具（不 import `uibc_core`、不 import 发布方 runner）：`aer1_vector_replay.py` **49/49**、`aer1_receipt_verifier.py` **95/95**，合计 **144/144**。
+- 修复三处：① Windows `open()` 未显式 `encoding="utf-8"` 会误解 `€ / \n / U+007F`，导致修正后的 `x-encoding-reference` 向量假红；② 1.6.2 新增的 `optional-inner-version` / `optional-inner-provenance` 表明 inner members 可选——单边缺失不再判 mismatch，只有两边都有且不等才红；③ verifier 写死 `94` 改为 `passed == total`，否则 1.6.2 是「95/95 却 exit 1」。
+- 记录: `docs/AER1-REPLAY-1.6.2.md`；旧 1.5.7 记录保留。类级 crosswalk 仍是 1.5.7 的 33 COVERED + 1 PARTIAL，未把 144/144 冒称 full conformance。
+
 ## 未发布 — 2026-12-20（docker-verify base-pin 401：官方镜像缺 library/ 命名空间）
 
 - **根因不是 Docker Hub 宕机，而是仓库名写短了**：`docker/base-image.pin` 的 pull reference 是 `python:3.13-slim-bookworm@sha256:…`；`check_base_image_pin.py` 把 `python` 原样用进了 token scope `repository:python:pull` 和 Registry 路径 `/v2/python/manifests/…`。Docker Hub 的官方镜像在 `library/python`，所以 Registry 回了 401 `authentication required`（错误 detail 里写的就是 `Name: python`）。

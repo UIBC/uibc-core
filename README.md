@@ -23,7 +23,7 @@ UIBC (Unified Integrity Boundary Check) turns an agent's registered identity, li
 
 - **v0.5.8** — 58-case offline conformance archive with its own verifier; the published pin reproduces strict 58/58.
 - **2 external verification nodes** — named operators on other machines; the receipts and exact limits are in [EVIDENCE-INDEX.md](EVIDENCE-INDEX.md).
-- **AER-1 interop** — on kit v1.5.7 we replayed 143/143 vectors and mapped 33 vector classes as COVERED, 1 as PARTIAL (`docs/AER1-*.md`). This is a class-level crosswalk, not a claim of full conformance.
+- **AER-1 interop** — on current kit v1.6.2 we replayed **144/144** vectors (49/49 chain-family replay + 95/95 receipt verifier; [docs/AER1-REPLAY-1.6.2.md](docs/AER1-REPLAY-1.6.2.md)). The earlier v1.5.7 class-level crosswalk mapped 33 classes as COVERED, 1 as PARTIAL (`docs/AER1-*.md`); neither is a conformance claim or a certification.
 
 <details>
 <summary><strong>Audit dossier — evidence levels, current state, structure and Chinese guide</strong></summary>
@@ -186,8 +186,9 @@ author intended, or that a check implements all of it.
 `python tools/zambo_interop_check.py` prints `DIGEST_BINDS_BYTES (issuer NOT authenticated)`.
 What this proves: two independent implementations canonicalize the same receipt to the same
 bytes, so a digest can travel between them. What it does **not** prove: that the issuer is
-who it says (there is no signature to check), that we conform to AER-1's 143-vector suite
-(we do not), or that offline anchoring beats published-relay anchoring — different
+who it says (there is no signature to check), that our own `uibc-core` receipt format is an
+AER-1 implementation (it is not; the 144-vector replay is a separate pair of standalone
+tools), or that offline anchoring beats published-relay anchoring — different
 questions, kept apart in [`docs/INTEROP-ZAMBO.md`](docs/INTEROP-ZAMBO.md).
 
 **What the demo catches that a digest cannot** — `python -m uibc_core.cli demo`, 8 steps, exit 0, measured 2026-11-18:

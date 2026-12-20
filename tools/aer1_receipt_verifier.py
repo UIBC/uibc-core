@@ -8,12 +8,12 @@ reproduce the expected outcome? It does not import uibc_core and it does
 not import the publisher's conformance runner.
 
 Coverage in this batch:
-  base/test-vectors/{valid,invalid,invalid-profile}/*.json   (64 files)
+  base/test-vectors/{valid,invalid,invalid-profile}/*.json   (65 files)
   base/anchor-vectors.json                                   (8)
   base/id-binding-vectors.json                               (6)
   base/commitment-vectors.json                               (8)
   workflow-merkle-seq-output-v1.json                         (8)
-                                                             = 94 vectors
+                                                             = 95 vectors
 
 Usage:  python3 tools/aer1_receipt_verifier.py --kit /path/to/kit [--json]
 Exit code 0 when every vector behaves as expected.
@@ -281,8 +281,9 @@ def version_and_binding(receipt):
     if inner_version is not None and outer_version is not None:
         if str(inner_version) != str(outer_version):
             fails.append("receipt_schema_version: outer does not match committed")
-    else:
-        fails.append("receipt_schema_version: one side missing")
+    # AER-1 1.6.2 / draft-26: inner members are optional.  When one side is
+    # absent, there is no competing value to disagree with; do not fabricate
+    # a binding failure.  The outer MUST: fields are checked by core_checks().
     if isinstance(inner, dict):
         claims = inner.get("issuer_claims")
         committed = claims.get("provenance_class") if isinstance(claims, dict) else None
@@ -290,8 +291,7 @@ def version_and_binding(receipt):
         if committed is not None and outer_pc is not None:
             if committed != outer_pc:
                 fails.append("provenance binding: outer does not match committed")
-        else:
-            fails.append("provenance binding: one side missing")
+        # Optional inner member (1.6.2): absent on one side is not a mismatch.
     else:
         fails.append("provenance binding: canonical payload did not decode to an object")
     return False, fails
@@ -786,7 +786,7 @@ def main():
     total = len(results)
     if args.json:
         print(json.dumps({"families": stats, "vectors_replayed": total,
-                          "pass": passed, "all_pass": passed == total == 94,
+                          "pass": passed, "all_pass": passed == total,
                           "problems": problems}, indent=1))
     else:
         for name, ok in results:
@@ -814,7 +814,7 @@ def main():
               "no uibc_core import, no publisher runner import)" % (passed, total))
         for p in problems[:20]:
             print("  - %s" % p)
-    return 0 if passed == total == 94 else 1
+    return 0 if passed == total else 1
 
 
 if __name__ == "__main__":
