@@ -6,7 +6,7 @@
 
 | 步骤 | 命令 | 必须出现的字样 | 退出码 | 结果 | 耗时 |
 |---|---|---|---|---|---|
-| gate | `tools/mutation_gate.py` | `0 failed` | 0 | PASS | 0.2s |
+| gate | `tools/mutation_gate.py` | `0 failed` | 0 | PASS | 0.3s |
 | parity | `tools/competitor_gate_parity.py` | `repositories pinned`；`re-scored` | 0 | PASS | 0.4s |
 | demo | `tools/demo_bid_binary.py` | `ALL OK` | 0 | PASS | 0.1s |
 | tests | `-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q` | `passed` | 0 | PASS | 2.6s |
