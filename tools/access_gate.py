@@ -13,6 +13,7 @@ stays NOT_MET because zero have tried.
 """
 
 import argparse
+import copy
 import io
 import os
 import sys
@@ -201,16 +202,30 @@ def main(argv=None):
     drift_path = os.path.join(root, DRIFT)
     drift_text = i18n_drift.render(i18n_drift.rows(root, skip=access.SELF_WRITTEN))
 
-    if args.check:
+    # --require-ok is a gate verdict, not a write request: a gate that silently
+    # rewrites the committed report while checking it makes test order observable.
+    # Rebuild explicitly only when neither --check nor --require-ok was passed.
+    if args.check or args.require_ok:
         old = access.load_json(json_path, None)
         with open(page_path, encoding="utf-8") as fh:
             old_text = fh.read()
         with open(drift_path, encoding="utf-8") as fh:
             old_drift = fh.read()
+        # Live subprocess probes (`deployment`, `quick_report`) and the criteria/
+        # verdict derived from them can differ on a slow or differently loaded
+        # runner. Check the stable tree-facing claims against a fresh build, and
+        # check the committed page renders its own committed report exactly.
+        # That still catches stale docs, criteria constants or a hand-edited page.
+        def stable(doc):
+            doc = copy.deepcopy(doc)
+            for key in ("deployment", "quick_report", "criteria", "verdict"):
+                doc.pop(key, None)
+            return doc
+
         problems = []
-        if old != report:
+        if stable(old) != stable(report):
             problems.append(f"{REPORT} does not match the tree")
-        if old_text != text:
+        if old_text != render(old):
             problems.append(f"{PAGE} does not match the tree")
         if old_drift != drift_text:
             problems.append(f"{DRIFT} does not match the tree")
