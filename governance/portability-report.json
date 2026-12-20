@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
   "as_of": "2026-12-09",
-  "bundle_digest": "88c0d91c694d22e3150d26ac4242d03eb5e972d50f3b874b64fa7028c5a4c7b0",
+  "bundle_digest": "e09dab1f3a817e4e352d355cb538d335eb4f0b31b16d580e597d97cbaf58c8da",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",
@@ -54,7 +54,7 @@
   },
   "rehearsal": {
     "bundle": "<temp>/bundle.json",
-    "bytes": 294624,
+    "bytes": 294623,
     "files": 80,
     "embedded": 80,
     "not_embedded": 0,

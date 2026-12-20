@@ -3,16 +3,20 @@
     "total": 44,
     "tier_counts": {
       "internal": 1,
-      "p1_url_ready": 22,
-      "p2_no_url": 21
+      "p1_url_ready": 30,
+      "p2_no_url": 13
     },
     "field_gap": {
-      "url": 21,
+      "url": 13,
       "version": 27,
       "source_date": 31,
-      "source_sha256": 44
+      "source_sha256": 16
     },
-    "note": "只读盘点；reachability 当前全 unverified。一手 fetch 坐实版本/日期/哈希后，方可按证据纪律更新为 reachable；内部件不走外部标准 fetch。"
+    "reachability_counts": {
+      "reachable": 28,
+      "unverified": 16
+    },
+    "note": "只读盘点；reachability 的 URL 可达性证据见 standards/reachability-check-20261220.json（HTTP GET）；URL 可达不等于版本/日期/哈希已核实，status 仍为 gap。"
   },
   "tiers": {
     "internal": [
@@ -23,8 +27,8 @@
         "url": "https://github.com/zhaoxinghua09-cell/uibc-core/blob/main/tools/crosswalk_probe.py",
         "version": null,
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "f82ea6b30a14f23449bcb26ec8fd6d90b1692bf7acbf2f4e2b248744229b1c7c",
+        "reachability": "reachable",
         "clause_count": 4,
         "linked_cases": [
           "TC-CW-026",
@@ -34,8 +38,7 @@
         ],
         "gap_tags": [
           "version",
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       }
     ],
@@ -47,8 +50,8 @@
         "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
         "version": null,
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "bb4394879fc94962442487e4680a3ddc2d8a56fc6003c23894184b3ad72684ea",
+        "reachability": "reachable",
         "clause_count": 5,
         "linked_cases": [
           "TC-CW-001",
@@ -59,8 +62,7 @@
         ],
         "gap_tags": [
           "version",
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -70,8 +72,8 @@
         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0745",
         "version": null,
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "f3f68840b1e2577adcef99ed4bd3982e9f87bbb249df97b12bc033ab2ede2bb2",
+        "reachability": "reachable",
         "clause_count": 5,
         "linked_cases": [
           "TC-CW-006",
@@ -82,8 +84,7 @@
         ],
         "gap_tags": [
           "version",
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -139,8 +140,8 @@
         "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
         "version": null,
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "fc63bcd61715d0181dd8e85998b1e6201ae3515fc6626102101cab1841e11ec6",
+        "reachability": "reachable",
         "clause_count": 5,
         "linked_cases": [
           "TC-CW-021",
@@ -151,8 +152,7 @@
         ],
         "gap_tags": [
           "version",
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -162,13 +162,12 @@
         "url": "https://aria.bar/spec",
         "version": "1.0, edition of 1 Nov 2026 (first stable release 7 Sep 2026)",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "d04078ce4596e2d295545def430937e4c736442a4c343319ea79db789b4b7faa",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -178,13 +177,12 @@
         "url": "https://w3c-cg.github.io/atp/specs/",
         "version": "CG draft inputs (ReSpec unofficial), unversioned; not yet adopted as CG Reports",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "0febe33581ab69ac71d4324f237b4242e393fef67af3caf4f33d8223f017e01a",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -194,13 +192,12 @@
         "url": "https://modelcontextprotocol-identity.io",
         "version": "Contributed March 2026; version and status not stated",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "a217130c52b374ad785ee747c1d4ca034367b330b38c10b96e1af8fc3aaceba5",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -210,13 +207,12 @@
         "url": "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/",
         "version": "-01, 2 Nov 2026 (WG document, Informational)",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "c69da3e631ef09af0a3e75d3f9f9112a7f25a860a617568ea0b34bc178c83deb",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -226,13 +222,12 @@
         "url": "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
         "version": "-01 (WG document); related individual drafts -00 to -05",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "7d99b91e6545deedeb581ceee91c3fc2215b57422fee73bfeab2999673858487",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -242,13 +237,12 @@
         "url": "https://github.com/cosai-oasis/ws4-odis",
         "version": "No version or status label in the repository",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "6d7a21f564493072b422752b70bc9e8adfacbffb615124b2db26243ea5aaf17c",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -258,13 +252,12 @@
         "url": "https://openid.net/wg/authzen/",
         "version": "Authorization API 1.0 Final (Jan 2026); agent drafts 2026, status not listed",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "4dee1ca303283c9fa09ff5dac7cc32402f668e47d578d16ae5122bcfaf3274da",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -274,13 +267,12 @@
         "url": "https://github.com/Universal-Commerce-Protocol/ucp",
         "version": "Latest release v2026-08-25",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "5b3c1d38b75f57d9c0374bc1ffb0f9d1ad50778b7fb5fab7bb299fee84e241d6",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -290,13 +282,12 @@
         "url": "https://github.com/stafordtituss/amep/blob/main/spec/amep-v0.2.md",
         "version": "v0.2.0-draft.4; spec under Community Specification License 1.0",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "77cc663a44c08a77732b822b5a8e3e5de394f0fec665b407b8aa258e4f5baea7",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -306,13 +297,12 @@
         "url": "https://www.ietf.org/archive/id/draft-kroehl-agentic-trust-aae-02.html",
         "version": "-02, September 2026; TechSpec v0.5, March 2026",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "36b1aee0a5436b93c7dd5d264fac9bd7fa7ea1f26c4402331991815a466472fc",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -322,13 +312,12 @@
         "url": "https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/",
         "version": "-04, 28 Sep 2026; conformance corpus v0.1.0",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "a225c4c8956bed80770425ecfa8404b57b59a08186e423e9baeb4b04d77496b1",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -338,13 +327,12 @@
         "url": "https://github.com/abisheakp197/nti-spec",
         "version": "v1.0.0 marked draft, CC BY 4.0",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "2db665eec846ad07871a803a524a68b0b5a4a8f51679a6fabb1523efcb5308e6",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -354,13 +342,12 @@
         "url": "https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/",
         "version": "-02, 1 Nov 2026, Informational, experimental schemes",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "c72b18fbfab5923f1c62b45f077d19df08a77931e821e131f75881202315e40a",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -370,13 +357,12 @@
         "url": "https://github.com/agent-network-protocol/AgentNetworkProtocol",
         "version": "ANP-03 did:wba released v1.1; ANP-02 DID authentication still draft",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "d1cdedcf4db004ab7d432a7e89711fc2c9a425cc75dc7f042aa45a3ee679de1b",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -386,13 +372,12 @@
         "url": "https://datatracker.ietf.org/doc/html/draft-xu-mcp-agent-did-framework",
         "version": "-00, 15 Aug 2026, Informational",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "b5eb196caee1fe06b2639413ce747a52c8d3e871f0e730b41929a9a2e9d98465",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -402,13 +387,12 @@
         "url": "https://github.com/swarmsync-ai/aivs-spec",
         "version": "v1.0 offered as a starting point for discussion; two repositories cited",
         "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
+        "source_sha256": "2a8957c2e7ad5ee272f26d8ef277be415cf4c7f6d886a44229e55e0d9a84345d",
+        "reachability": "reachable",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
-          "source_date",
-          "source_sha256"
+          "source_date"
         ]
       },
       {
@@ -418,11 +402,139 @@
         "url": "https://github.com/w3c-cg/aikr/blob/main/trust/kroftrust.md",
         "version": "Draft for consultation until 1 Dec 2026; trust record CG-DRAFT",
         "source_date": null,
+        "source_sha256": "e9f15cf82e0816f082c723dbb87a2785be93cbf2cd92b22031d797102eb8ee17",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-037",
+        "org": "IETF",
+        "title": "RFC 8032 §7.1 — Ed25519 签名测试向量",
+        "url": "https://www.rfc-editor.org/rfc/rfc8032.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "253cd2a103b528e92ee4bd5c8cbf472c7e4c4e16fdcfc2acb10201a8d72414aa",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-038",
+        "org": "IETF",
+        "title": "RFC 9162 — Merkle 树包含证明（SHA-256 收据）",
+        "url": "https://www.rfc-editor.org/rfc/rfc9162.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "2af3b588552fa9f3c98261649890d8b90d83fe48a4415f5e2a6d96a26bbbcb35",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-039",
+        "org": "IETF",
+        "title": "RFC 9942 — COSE Receipts 可验证数据结构",
+        "url": "https://www.rfc-editor.org/rfc/rfc9942.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "006aabe22d7fe665e8f0c53510f5fc34cc4963897c49eb60e9823e8c39262471",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-040",
+        "org": "IETF",
+        "title": "RFC 8785 — JSON 规范化 JCS（签名载荷规范化）",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "a644657e1e1fc460aa4958fb93c111cacf945a6b9f5999c854c60641c858b832",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-041",
+        "org": "IETF",
+        "title": "RFC 9421 — HTTP 消息签名",
+        "url": "https://www.rfc-editor.org/rfc/rfc9421.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "ec369a24b754be7de55e19c708fa977c1665253b0ba33a4922665b7a946c3720",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-042",
+        "org": "IETF",
+        "title": "RFC 9530 — 协议族签名相关",
+        "url": "https://www.rfc-editor.org/rfc/rfc9530.html",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "abb5c7efc7be66748e70aa7aad7762ca7b53a42d12920bc8d37dbd0b1b1c6d6e",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-043",
+        "org": "W3C",
+        "title": "W3C DID Core — 去中心化标识符核心文档",
+        "url": "https://www.w3.org/TR/did-core/",
+        "version": null,
+        "source_date": null,
+        "source_sha256": "5e44345740d9bfaa852d3b66c57e98c9beb6c5bf6083b0126dd5daac377b9993",
+        "reachability": "reachable",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "version",
+          "source_date"
+        ]
+      },
+      {
+        "std_id": "STD-044",
+        "org": "ISO-IEC",
+        "title": "ISO/IEC 42001:2023 — AI 管理体系（组织层，非同层判定向量）",
+        "url": "https://www.iso.org/standard/81230.html",
+        "version": null,
+        "source_date": null,
         "source_sha256": null,
         "reachability": "unverified",
         "clause_count": 1,
         "linked_cases": [],
         "gap_tags": [
+          "version",
           "source_date",
           "source_sha256"
         ]
@@ -647,150 +759,6 @@
         "gap_tags": [
           "url",
           "version",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-037",
-        "org": "IETF",
-        "title": "RFC 8032 §7.1 — Ed25519 签名测试向量",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-038",
-        "org": "IETF",
-        "title": "RFC 9162 — Merkle 树包含证明（SHA-256 收据）",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-039",
-        "org": "IETF",
-        "title": "RFC 9942 — COSE Receipts 可验证数据结构",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-040",
-        "org": "IETF",
-        "title": "RFC 8785 — JSON 规范化 JCS（签名载荷规范化）",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-041",
-        "org": "IETF",
-        "title": "RFC 9421 — HTTP 消息签名",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-042",
-        "org": "IETF",
-        "title": "RFC 9530 — 协议族签名相关",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-043",
-        "org": "W3C",
-        "title": "W3C DID Core — 去中心化标识符核心文档",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
-          "source_sha256"
-        ]
-      },
-      {
-        "std_id": "STD-044",
-        "org": "ISO-IEC",
-        "title": "ISO/IEC 42001:2023 — AI 管理体系（组织层，非同层判定向量）",
-        "url": null,
-        "version": null,
-        "source_date": null,
-        "source_sha256": null,
-        "reachability": "unverified",
-        "clause_count": 1,
-        "linked_cases": [],
-        "gap_tags": [
-          "url",
-          "version",
-          "source_date",
           "source_sha256"
         ]
       }

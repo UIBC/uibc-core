@@ -1,3 +1,8 @@
+## 未发布 — 2026-12-20（标准 URL 可达性第一手：28 reachable / 16 unverified）
+
+- **对 31 条有 URL 的标准记录做了一次 HTTP GET**（timeout 25s，跟重定向）：28 条 200，3 条 ISO 页面 403。证据逐条写在 `testcase-registry/standards/reachability-check-20261220.json`（status/final_url/bytes/sha256/elapsed）；相应 28 条 `reachability` 从 `unverified` → `reachable`，`source_sha256` 回填为响应体 sha256。另为 8 条原本无 URL 的记录补了一手来源链接（RFC 8032/9162/9942/8785/9421/9530、W3C DID Core、ISO/IEC 42001）。`status` 仍全为 `gap`：**URL 可达不等于版本/日期/哈希已核实**；version 仍缺 27、source_date 31、url 13、source_sha256 16。
+- `build_standards_coverage.py` 的 meta 增加 `reachability_counts` 并更新 note，指向该证据文件；README 的 44 条标准段落同步。`tests/test_testcase_registry.py` 改为接受 reachable/unverified 并要求恰好 28 reachable。
+
 ## 未发布 — 2026-12-20（343 条向量用例逐例可跑，不再只是目录行）
 
 - **看门狗补上逐例入口**：`run_authority_age_vectors.py`、`run_authority_age_boundary.py`、`run_authority_quorum.py`、`run_tlog_inclusion.py` 都新增 `--case <id>`，单例命令仍按该 case 的 expected state 给退出码 0/非 0；原全量运行路径不变。

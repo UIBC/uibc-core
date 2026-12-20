@@ -10,6 +10,7 @@
 """
 import json
 import os
+from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STDS = os.path.join(BASE, "standards", "standards.jsonl")
@@ -65,7 +66,8 @@ def main():
             "total": len(rows),
             "tier_counts": {k: len(v) for k, v in tiers.items()},
             "field_gap": field_gap,
-            "note": "只读盘点；reachability 当前全 unverified。一手 fetch 坐实版本/日期/哈希后，方可按证据纪律更新为 reachable；内部件不走外部标准 fetch。",
+            "reachability_counts": dict(Counter(r.get("reachability") for r in rows)),
+            "note": "只读盘点；reachability 的 URL 可达性证据见 standards/reachability-check-20261220.json（HTTP GET）；URL 可达不等于版本/日期/哈希已核实，status 仍为 gap。",
         },
         "tiers": tiers,
     }
