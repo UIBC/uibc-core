@@ -1,21 +1,42 @@
-# uibc-core
+# UIBC Core
+
+**Check what an AI agent left behind — from bytes alone — and say so when it cannot.**
+
+UIBC (Unified Integrity Boundary Check) turns an agent's registered identity, lifecycle and action evidence into one portable, hash-committed package, then verifies it offline. The verdict is **PASS**, **FAIL**, or **INCONCLUSIVE**, with the evidence boundary attached.
+
+> 中文：UIBC 从字节核验一个 AI agent 留下的身份、生命周期与证据，输出 PASS / FAIL / INCONCLUSIVE；证据不足不会被洗成通过。
+
+[**Open the browser verifier →**](https://uibc.github.io/uibc-core/verify.html) · [**Run the offline corpus →**](#verify) · [**Install from PyPI →**](https://pypi.org/project/uibc-core/) · [**Read the 5-minute guide →**](docs/zh-guide.md)
+
+[![PyPI](https://img.shields.io/pypi/v/uibc-core.svg)](https://pypi.org/project/uibc-core/)
+
+## What you can check
+
+- **Identity + lifecycle + action evidence** in one package: manifest, identity, lifecycle events, hashed evidence, optional Ed25519 seal.
+- **Every verdict carries its scope.** `result_scope` is `anchored`, `unanchored`, or `unattested`; a bare `PASS` without that scope is a misquote.
+- **Three outcomes that do not lie.** `PASS`: no violation was found within the declared evidence boundary. `FAIL`: a named check fired. `INCONCLUSIVE`: not determinable — never upgraded to PASS.
+- **Run it without trusting a server.** Browser verifier, an offline archive that carries its own verifier, the Python package, and a GitHub composite action.
+
+> **What a PASS means — and nothing more.** Within the observed evidence boundary, no violation was detected. It does not claim the agent was correct, safe, or wise; that recorded inputs were true or complete; or that any real-world outcome followed.
+
+## Start with the evidence
+
+- **v0.5.8** — 58-case offline conformance archive with its own verifier; the published pin reproduces strict 58/58.
+- **2 external verification nodes** — named operators on other machines; the receipts and exact limits are in [EVIDENCE-INDEX.md](EVIDENCE-INDEX.md).
+- **AER-1 interop** — on kit v1.5.7 we replayed 143/143 vectors and mapped 33 vector classes as COVERED, 1 as PARTIAL (`docs/AER1-*.md`). This is a class-level crosswalk, not a claim of full conformance.
+
+<details>
+<summary><strong>Audit dossier — evidence levels, current state, structure and Chinese guide</strong></summary>
+
+<!-- mcp-name: io.github.zhaoxinghua09-cell/uibc-core -->
+
+**Name note:** UIBC here means *Unified Integrity Boundary Check* — an agent-evidence verifier. It is **not** the clinical chemistry assay of the same acronym (unsaturated iron binding capacity), and it is unrelated to the UIBCDF computational-biology organisation.
+
+**Verdict scope travels with the verdict.** Every report carries `result_scope` (`anchored` / `unanchored` / `unattested`) and `result_label` (`PASS(unanchored)`). `unanchored` means the seal key came out of the package under test, so a substitution is internally consistent and indistinguishable (benchmark case M17); only `--pubkey` or `--key` — a channel the package does not control — earns `anchored`. Quoting a bare `PASS` without its scope is a misquote.
 
 > **复跑入口 / Rerun entry**: [SynomosAI/open-review-bench · START.md](https://github.com/SynomosAI/open-review-bench/blob/main/START.md) — 十分钟检查环境、跑出回执、三个环境下的 acceptance 数字（65/61/60），以及台子**不主张什么**。
 
 **Canonical definitions, terminology and disambiguation: <https://uibc.github.io/>**
-
-<!-- mcp-name: io.github.zhaoxinghua09-cell/uibc-core -->
-
-**Name note:** UIBC here means *Unified Integrity Boundary Check* — an agent-evidence verifier.
-It is **not** the clinical chemistry assay of the same acronym (unsaturated iron binding capacity),
-and it is unrelated to the UIBCDF computational-biology organisation.
-
-**Verdict scope travels with the verdict.** Every report carries `result_scope`
-(`anchored` / `unanchored` / `unattested`) and `result_label` (`PASS(unanchored)`).
-`unanchored` means the seal key came out of the package under test, so a
-substitution is internally consistent and indistinguishable (benchmark case M17);
-only `--pubkey` or `--key` — a channel the package does not control — earns
-`anchored`. Quoting a bare `PASS` without its scope is a misquote.
 
 > **有人验过吗？先看 [EVIDENCE-INDEX.md](EVIDENCE-INDEX.md)** — 按 L1 自我复现／L2 异体审查／L3 第二实现／L3.5 外部语料／L4 外部节点分级；外部节点当前为 **2**（[EXTERNAL-NODE-001](docs/external-review/EXTERNAL-NODE-001.md)：异体机、无特权、按 README 逐字跑，首跑即复现了我们自己报的 S4/S5 分歧；[EXTERNAL-NODE-002](docs/external-review/EXTERNAL-NODE-002.md)：macOS、回传 `external_node_result.json`、判 CONSISTENT、探针 3/3 拒），以 [docs/EXTERNAL-NODES.md](docs/EXTERNAL-NODES.md) 为唯一真源；其余等级仍为 0。
 >
@@ -23,9 +44,10 @@ only `--pubkey` or `--key` — a channel the package does not control — earns
 >
 > **RFC 9162 哈希树语料（63 条）** → **[docs/upstream-package/scitt-rfc9162/](docs/upstream-package/scitt-rfc9162/README.md)** — 每条负向量都有同形状正孪生、拒绝词表闭合、穷举到 512 叶且带收据；第三方库（pymerkle 6.0.0，RFC 6962 模式）独立重建真树根 49/49 一致，边界与不覆盖项写在 [docs/THIRD-PARTY-CROSSCHECK.md](docs/THIRD-PARTY-CROSSCHECK.md)。
 >
-> **想知道现在到底到哪一步？看 [STATUS.md](STATUS.md)** — 一页纸，每个数字都由 `python tools/status_page.py` 从仓库里算出来，
-> 它和仓库对不上时 `--check` 会红；六个维度的"我们缺什么"逐条列出，不留形容词。
+> **想知道现在到底到哪一步？看 [STATUS.md](STATUS.md)** — 一页纸，每个数字都由 `python tools/status_page.py` 从仓库里算出来，它和仓库对不上时 `--check` 会红；六个维度的"我们缺什么"逐条列出，不留形容词。
 > **中文导读（五分钟）** → **[docs/zh-guide.md](docs/zh-guide.md)** — 三律在代码里落在哪、`PASS` 的确切含义、21 类篡改逐类结果、两台机器上的复核延迟，以及本仓现在还差什么（含红队的灰区）。每一句能对外说的话，钉到一条你能跑的命令上：**[docs/claims-register.md](docs/claims-register.md)**。
+
+</details>
 
 ## 获取 / 反馈 / 参与 / 安全
 
@@ -34,6 +56,7 @@ only `--pubkey` or `--key` — a channel the package does not control — earns
 - **参与**：流程写在 [CONTRIBUTING.md](CONTRIBUTING.md)（分支、PR、改动必须带测试、CI 全绿才合）；行为准则 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，角色与决策 [GOVERNANCE.md](GOVERNANCE.md)。
 - **安全**：漏洞**不要开公开 issue**，按 [SECURITY.md](SECURITY.md) 报（邮箱 + 仓库已开启 GitHub 私密漏洞上报，5 个工作日内首次答复）。
 
+<a id="verify"></a>
 ## Verify it yourself — one command, no install, no account
 
 ```bash
