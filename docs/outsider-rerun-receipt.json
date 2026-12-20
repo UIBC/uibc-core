@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-20T02:28:06Z",
- "tree_sha256": "9a9959f0995e82fc30b04ed8ee30fdcde287865b93ccfa12964e194ae8fdccee",
+ "generated_at": "2026-12-20T02:30:58Z",
+ "tree_sha256": "6550b3dba99a763995d5e00ddec21013433dc9c73e89da62ae7cefb3672f7001",
  "files_hashed": 3479,
- "content_sha256": "c0a28bd579620c979b01180d0852d52e57f82ef3562c94f33594d95bbc86193b",
+ "content_sha256": "6a8698c609916b80aaba7a345ebdccf014160ce5b70f55f3ad603ff337710371",
  "content_files": 3479,
- "content_lf_sha256": "c031d8be1dd23ee7f95ec51abeb2bc8cd65cfa4d5334e62405cde6c52bd6496e",
+ "content_lf_sha256": "fefcd2152896810ff6f80d90c0174eccc95f5e8974c8fa1d08d3769dfc744c16",
  "delivery": "commit",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "0190ca1b55a7e79b2637c9a7a18a0d851901f9605e7e8dea95610c27451441a7",
+  "sha256": "67aec4b6bb02583c913435767beaa7c42b2682bba286e53779795d58876bc509",
   "entries": 3479
  },
  "files_manifest_lf": {
@@ -3028,7 +3028,7 @@
   "tools/check_parity.py": "95113785979e3a0f62fbe2605baa157f1b678610b8f9630a03c4e313f029afc9",
   "tools/check_phrases.py": "ca3407e7546573639bad89890528560a1fa9a3e75ee3013f860680880a562d94",
   "tools/check_pins.py": "bc076397cf58d24180b3f14f5a2c12be4d0d025a6e00ecf72714f67681df3c25",
-  "tools/check_prepush_obligations.py": "7ce30b0e04cb42015aa597b654b88aa04d0b3d19e1ca6601bc7de32a14de6e1c",
+  "tools/check_prepush_obligations.py": "01c83ff6e8e79515054af86ec400fb3a3fe31c44ecc36d244a05fa997bff6894",
   "tools/check_pypi_provenance.py": "9d07528c9e4671a57381bd8beb805fc454501ab6fc56f4898495f8d9f3fa8d1e",
   "tools/check_receipt_view.py": "4dcdf92906a87db6c53c219be2219a61a3e206ca31bd1a6d0ca75b33aaa8da4d",
   "tools/check_register_row.py": "a97686c576b9a53ec469c566bc277581f0c4a48077e752dd115fc32f620d0694",
@@ -3833,7 +3833,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
