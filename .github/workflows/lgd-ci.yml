@@ -20,3 +20,9 @@ jobs:
       # gh-actions-lock v0.5.1 会把这类 SHA 钉法改回可移动的 tag，故此处关闭
       # 锁文件校验，理由与 SHA 全表见 docs/supply-chain-pinning.md。
       verify-lockfile: false
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

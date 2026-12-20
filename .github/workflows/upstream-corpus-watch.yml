@@ -35,3 +35,9 @@ jobs:
         # Fails with the file names when anything was added, removed or edited;
         # prints NO DRIFT and exits 0 when the digest still matches the receipt.
         run: python tools/watch_upstream_corpus.py
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

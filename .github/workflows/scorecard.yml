@@ -33,3 +33,9 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

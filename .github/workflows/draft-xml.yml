@@ -38,3 +38,9 @@ jobs:
         run: xml2rfc --v3 --text --out /tmp/regen.txt drafts/draft-zhao-uibc-evidence-chain-00.xml
       - name: reports render nothing large
         run: test -s /tmp/regen.txt && wc -c /tmp/regen.txt
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

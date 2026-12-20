@@ -42,3 +42,9 @@ jobs:
           echo "## zizmor (advisory)" >> "$GITHUB_STEP_SUMMARY"
           { echo '```'; cat zizmor.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "findings lines: $(wc -l < zizmor.log)"
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

@@ -186,3 +186,9 @@ jobs:
             container-tree.log
             container-run.json
           if-no-files-found: warn
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}

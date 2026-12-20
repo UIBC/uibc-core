@@ -153,3 +153,9 @@ jobs:
           python -m pytest tests/test_upstream_vector_package.py \
             tests/test_crosscheck_pymerkle.py tests/test_crosscheck_sigstore.py \
             tests/test_crosscheck_go.py -q
+
+
+# Keep only the newest run for this workflow/ref. Main runs are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
