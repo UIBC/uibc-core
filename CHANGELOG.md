@@ -1,3 +1,9 @@
+## 未发布 — 2026-12-20（docker-verify base-pin 401：官方镜像缺 library/ 命名空间）
+
+- **根因不是 Docker Hub 宕机，而是仓库名写短了**：`docker/base-image.pin` 的 pull reference 是 `python:3.13-slim-bookworm@sha256:…`；`check_base_image_pin.py` 把 `python` 原样用进了 token scope `repository:python:pull` 和 Registry 路径 `/v2/python/manifests/…`。Docker Hub 的官方镜像在 `library/python`，所以 Registry 回了 401 `authentication required`（错误 detail 里写的就是 `Name: python`）。
+- 新增 `registry_repository(repo)`：无斜杠的官方名扩成 `library/<name>`，已带命名空间的 `org/tool` / `library/python` 原样；`_token` 与 manifest URL 都用它。新增两条单测（expansion + token scope）。
+- 还需要 CI 的 `base-pin --registry` 实际确认该 digest 能解析（本机到 Docker Hub 的连接超时，无法本地证实）；这一步把“肯定是网络红”改成了可解释的请求错误，不再靠接受外部红。
+
 ## 未发布 — 2026-12-20（关闭 30 条 gap：14 条补 probe + 16 条 not-applicable/归档；54 候选复核）
 
 - **14 条 gap 用例补上已有真实 probe**：11 条 failure-corpus（TC-FC-001…011）各绑定覆盖其回归的现有测试文件（`test_seal_v03.py` / `test_uibc_core.py` / `stress_test.py` / `test_certificate.py` / `test_quickstart.py` / `test_fixture_expectations.py` / `test_identity_in_lifecycle.py` / `test_field_coverage.py` / `test_compare_sut_results.py`）；3 条场景夹具绑定 `tools/probe_record_binding.py`、`tools/check_bid_vectors.py`、`tests/test_rec734_fixtures.py`。相关测试已实跑全过（99 passed, 1 skipped; rec734 7 passed）。

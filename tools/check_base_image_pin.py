@@ -84,8 +84,20 @@ def read_dockerfile_ref(root=HERE):
     return m.group("ref"), None
 
 
+def registry_repository(repo):
+    """Docker Hub's official images live under the library/ namespace.
+
+    A pull reference may say ``python:...``; the Registry HTTP API still asks
+    for ``library/python``. Asking the token service for the short name returns
+    a token that the registry refuses with 401 ``authentication required`` —
+    not because the digest is missing or the registry is down, but because the
+    request names a repository nobody owns.
+    """
+    return repo if "/" in repo else "library/" + repo
+
+
 def _token(repo):
-    scope = f"repository:{repo}:pull"
+    scope = f"repository:{registry_repository(repo)}:pull"
     url = "https://auth.docker.io/token?service=registry.docker.io&scope=" + scope
     with urllib.request.urlopen(url, timeout=30) as r:
         return json.load(r)["token"]
@@ -95,9 +107,10 @@ def resolve(repo, reference, accept="application/vnd.oci.image.index.v1+json,"
                                       "application/vnd.docker.distribution.manifest.list.v2+json,"
                                       "application/vnd.docker.distribution.manifest.v2+json"):
     """-> (digest the registry answers with, media type) or raises."""
-    token = _token(repo)
+    registry_repo = registry_repository(repo)
+    token = _token(registry_repo)
     req = urllib.request.Request(
-        f"https://registry-1.docker.io/v2/{repo}/manifests/{reference}",
+        f"https://registry-1.docker.io/v2/{registry_repo}/manifests/{reference}",
         headers={"Authorization": f"Bearer {token}", "Accept": accept})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.headers.get("docker-content-digest"), r.headers.get("content-type")

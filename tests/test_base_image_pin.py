@@ -49,6 +49,41 @@ def test_the_repository_itself_is_consistent():
     assert pin.REF_RE.match(ref).group("digest") not in ("0" * 64,)
 
 
+def test_short_official_image_names_use_the_library_namespace_in_registry_calls():
+    """Docker Hub official images are repository:library/<name>, not <name>.
+
+    The 401 from registry-1.docker.io was not a network problem: the pin says
+    ``python:...`` and the Registry API request was ``/v2/python/...`` while the
+    token was minted for ``repository:python:pull``. Both must use library/python.
+    """
+    assert pin.registry_repository("python") == "library/python"
+    assert pin.registry_repository("library/python") == "library/python"
+    assert pin.registry_repository("some-org/tool") == "some-org/tool"
+
+
+def test_the_token_request_asks_for_the_library_namespace(monkeypatch):
+    seen = {}
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self):
+            return b'{"token": "test-only"}'
+
+    def fake_urlopen(url, timeout):
+        seen["url"] = url
+        return Response()
+
+    monkeypatch.setattr(pin.urllib.request, "urlopen", fake_urlopen)
+    assert pin._token("python") == "test-only"
+    assert "repository:library/python:pull" in seen["url"]
+    assert "repository:python:pull" not in seen["url"]
+
+
 def test_a_tag_alone_is_not_a_pin(tmp_path):
     root = _tree(tmp_path, "python:3.13-slim-bookworm\n", DOCKERFILE_OK)
     ref, err = pin.read_pin(root)
@@ -204,5 +239,4 @@ def test_a_support_pin_the_dockerfile_never_installs_is_red(tmp_path):
                           capture_output=True, text=True)
     assert proc.returncode == 1, proc.stdout + proc.stderr
     assert "never installs it" in proc.stdout
-
 
