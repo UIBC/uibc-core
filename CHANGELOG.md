@@ -2,7 +2,8 @@
 
 - **tamper 门在 PROBLEM 时仍退 0**：`tools/bundle_tamper_check.py` 的 `--check` / write 模式只在 stale 时退 1，`summary.state == PROBLEM`（例如 Node 不在 PATH 时 0/11 rejected）也照退 0；`reseal.py --run` 只看 rc，于是宣布 `RESEAL CONVERGED`。现在两种模式都在 `state != OK` 时退 1；`tests/test_bundle_tamper_exit.py` 用假 summary 覆盖两个分支和一个负控。
 - **pre-push hook 不再假装是完整门**：旧 hook 只跑 `unittest tests.test_uibc_core`（44 条 / 3.6 s），CONTRIBUTING 却说它就是完整本地门。现在 hook 先跑 `tools/check_prepush_obligations.py`，再跑 `python -m pytest -q`；CONTRIBUTING 写明 hook 需 `git config core.hooksPath .githooks` 启用（新 clone 默认不启用），并写明 Node 在 PATH 是前置条件。`tests/test_pre_push_hook.py` 加一条守卫。
-- **testcase-registry 快照有第一道回归门**：`tests/test_testcase_registry.py` 检查 19 条 MANIFEST hash、394 个唯一 case、21 个 probe / 31 个无 verdict / 30 个 gap 的读数，并在临时副本里证明 `build_registry.py` 幂等、audit 0 error / 30 warning、seal_check 过。`build_registry.py` 在 `standards/standards.jsonl` 不存在时不再重造 `exports/standards.json`（此前重跑会把 `e392528` 删掉的文件复活并改 MANIFEST）。
+- **testcase-registry 快照有第一道回归门**：`tests/test_testcase_registry.py` 检查 21 条 MANIFEST hash、394 个唯一 case、21 个 probe / 31 个无 verdict / 30 个 gap 的读数、44 条 unverified standards 与 54 条候选，并在临时副本里证明 `build_registry.py` 幂等、audit 0 error / 1 warning、seal_check 过。`build_registry.py` 在 `standards/standards.jsonl` 不存在时不再重造 `exports/standards.json`（此前重跑会把 `e392528` 删掉的文件复活并改 MANIFEST）。
+- **缺的库放进快照**：`testcase-registry/standards/` 放入 44 族（全 `reachability=unverified`、`status=gap`）与 `inbox/` 54 条候选（`needs-classification`、`strength=gap`，不是主库用例）；`exports/standards.json`、`exports/standards-coverage.json` 随之生成。29 条 std_id 待挂接警告清零（剩 1 条上游重复 id）；README 明说不等于已核实，并加了 AI/请求者只读入口。
 
 ## 未发布 — 2026-12-09（本仓那一行的"计数"是十二个提交前的，而 `--check` 不管它）
 

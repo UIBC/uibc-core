@@ -170,7 +170,7 @@ def main():
         },
     }
     out = os.path.join(BASE, "exports", "consistency-audit.json")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
     print("OK: 总检完成 错误 %d / 警告 %d" % (len(errors), len(warnings)))

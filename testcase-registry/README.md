@@ -2,7 +2,7 @@
 
 > 状态：**内部自跑（self-run）/ self-attested**。本目录是闸内离线备料 `testcase-registry-offline` 的闭环子集快照，
 > 仅证明本轮离线备料可复跑；**不含第三方/外人实测**，不代表已外发、已公开或获独立背书。
-> 本批次仅并入本地分支：未 push、未开 PR、未合并 main、未投稿/发信/外联；对外主张仍须过保留门禁与逐件授权。
+> 本批次于 2026-12-20 推送到 `UIBC/uibc-core` 的 `feat/batch1-reconcile-20261218` 分支（未合并 main）；对外主张仍须过保留门禁与逐件授权。
 
 ## 1. 纳入范围（闭环子集，2026-12-19 快照）
 
@@ -17,21 +17,23 @@
 | 环境与依赖矩阵 | `environments/environments.jsonl` | 9 | host-os/解释器/工具链/依赖 extras |
 | 缺陷/回归库 | `defects/defects.jsonl` + `defects/coverage.jsonl` | 11 + 20 | 已知缺陷与覆盖矩阵（UNTESTED 不改判） |
 | 术语/本体库 | `ontology/terms.jsonl` + `ontology/state-machine.jsonl` | 19 + 49 | 信任等级、状态机转移边 |
+| 标准元数据库 | `standards/standards.jsonl` | 44 | 标准族登记；全部 `reachability=unverified`、`status=gap`，版本/日期/哈希待一手 fetch |
+| 候选区 | `inbox/neighbors.jsonl` + `inbox/competitors.jsonl` | 38 + 16 | 全部 `candidate_state=needs-classification`、`strength=gap`，不是主库用例 |
 | schema / 枚举 | `schema/case-schema.json`、`enums.json` | — | 单条用例字段定义与冻结枚举 |
 
 导出快照见 `exports/`（由 `tools/build_registry.py` 现读聚合；计数以脚本现读为准，不手编）。
 
-## 2. 未并入项（保持隔离，待前置条件满足后再评估）
+## 2. 已放入快照、但未验证/未提升的材料
 
-- **候选区 54 条**（邻紧标准 38 + 竞品 16）：在离线库 `inbox/`，全部 `needs-classification`，未三段映射、无可执行探针，**不进主库、不在本目录**。
-- **标准元数据 44 族**（`standards/standards.jsonl`）：URL/版本/日期/哈希尚未一手 fetch 坐实，全标 `unverified`，本轮未并入。主库 29 条 CW 的 `std_id` 映射随标准库在可达性坐实后一并并入；在此之前该映射指针为待补状态，不计为已绑定外部标准。
+- **标准元数据 44 族**（`standards/standards.jsonl`）：已放入快照，全部 `reachability=unverified`、`status=gap`、`origin=local-crosswalk`。主库 29 条 `links.std_id` 现在能解析到对应 STD 记录；这是指向待核标准族，**不是**「已核对版本」或「已对齐」。缺口见 `exports/standards-coverage.json`：internal 1 / p1_url_ready 22 / p2_no_url 21；field_gap = url 21 / version 27 / source_date 31 / source_sha256 44。
+- **候选区 54 条**（邻紧标准 38 + 竞品 16）：已放入 `inbox/neighbors.jsonl` 与 `inbox/competitors.jsonl`，全部 `candidate_state=needs-classification`、`strength=gap`、无 verdict/probe。**候选不是主库用例**：经 schema/枚举/指纹/可复跑复核并提升后才进 `cases/local-core.jsonl`，编号 TC-NB-* / TC-CP-* 不占用主库 id。
 - 离线互链对照（缺陷↔用例、夹具↔断言、预言机↔缺陷）为**离线候选台账**，须人工复核后才回填主库链接；本目录快照保留对照件，未视作已绑定结论。
 
 ## 3. 复跑回执与 AITB seal
 
 - 本地复跑 21 条探针：PASS 18 / FAIL 3 / INCONCLUSIVE 0，探针行为全部一致；3 条 FAIL 为篡改包负向控制（按设计检出）。回执：`exports/rerun-results.json`。
 - AITB（Assurance Instrument Test Bench）strict seal 全绿：`aitb_run=20261219T174952`，PASS 2 / FAIL 0 / SKIP 0 / BLOCKED 0；回执指针见 `exports/aitb-seal.json`。证据类别 `self-run`、关系 `internal`、运行者 `internal-self`。
-- 一致性总检：错误 0、警告 30（其中 29 条是 std_id 待挂接，因标准库未并入；另 1 条是 TC-VEC-017/018 上游重复 id，待回源核对）。
+- 一致性总检：错误 0、警告 1（仅剩 TC-VEC-017/018 上游重复 id，待回源核对）。标准库并入后，此前 29 条 std_id 待挂接警告清零（不是判作已核实）。
 
 ## 4. 复算方式
 
@@ -57,3 +59,11 @@ python tools/seal_check.py
 
 本目录不替代制造商/部署者的 QMS、验证计划与报告、风险分析活动；记录层验包器不承担这些活动。
 夹具本身不是结论；无探针或预期不明的条目保持 `gap` / `needs-classification`，不凑成可执行用例。
+
+## 7. AI / 请求者入口（只读，无需网络与账号）
+
+- **一次读全**：`exports/registry.json` 的 `cases` 数组即 394 条主库（`meta.count` 可核对）；`exports/cases.csv` 是同一批的表格；`cases/local-core.jsonl` 是源文件，为什么是这些数可回看 `tools/build_registry.py`。
+- **哪些能跑**：同时有 `probe` 与 `verdict_expect` 的只有 **21** 条（也都带 `evidence.receipt_ref`）；其余是目录/缺口。请按 `strength`、`probe`、`verdict_expect` 过滤，不要把 394 条全部当成可执行断言。
+- **看证据边界**：所有 `evidence.evidence_class` 都是 `self-run`、`relationship=internal`；`status` 都是 `draft`。`exports/rerun-results.json` 有 21 条复跑结果（PASS 18 / FAIL 3，后者是篡改包负控）。
+- **标准与补缺**：待核标准读 `standards/standards.jsonl`（`reachability=unverified`）；尚无 probe 或预期的新候选进 `inbox/*.jsonl`，保持 `candidate_state=needs-classification`，复核提升后才改 `cases/`。
+- **改数据后**：在 `testcase-registry/` 下跑 `python tools/build_registry.py`、`python tools/audit_consistency.py`、`python tools/seal_check.py`；要重建标准覆盖读 `python tools/build_standards_coverage.py`。不要手改 `exports/` 或 `MANIFEST.sha256`。

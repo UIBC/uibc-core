@@ -69,7 +69,7 @@ def main():
         },
         "tiers": tiers,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
     print("OK: 标准族 %d 条" % len(rows))

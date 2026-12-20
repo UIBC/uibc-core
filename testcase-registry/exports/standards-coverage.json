@@ -1,0 +1,799 @@
+{
+  "meta": {
+    "total": 44,
+    "tier_counts": {
+      "internal": 1,
+      "p1_url_ready": 22,
+      "p2_no_url": 21
+    },
+    "field_gap": {
+      "url": 21,
+      "version": 27,
+      "source_date": 31,
+      "source_sha256": 44
+    },
+    "note": "只读盘点；reachability 当前全 unverified。一手 fetch 坐实版本/日期/哈希后，方可按证据纪律更新为 reachable；内部件不走外部标准 fetch。"
+  },
+  "tiers": {
+    "internal": [
+      {
+        "std_id": "STD-006",
+        "org": "INTERNAL",
+        "title": "TC-1 three-state decision is a pure function",
+        "url": "https://github.com/zhaoxinghua09-cell/uibc-core/blob/main/tools/crosswalk_probe.py",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 4,
+        "linked_cases": [
+          "TC-CW-026",
+          "TC-CW-027",
+          "TC-CW-028",
+          "TC-CW-029"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      }
+    ],
+    "p1_url_ready": [
+      {
+        "std_id": "STD-001",
+        "org": "REGULATION",
+        "title": "21 CFR 11.10(a)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 5,
+        "linked_cases": [
+          "TC-CW-001",
+          "TC-CW-002",
+          "TC-CW-003",
+          "TC-CW-004",
+          "TC-CW-005"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-002",
+        "org": "REGULATION",
+        "title": "MDR Annex I 17.1",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0745",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 5,
+        "linked_cases": [
+          "TC-CW-006",
+          "TC-CW-007",
+          "TC-CW-008",
+          "TC-CW-009",
+          "TC-CW-010"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-003",
+        "org": "IEC",
+        "title": "IEC 62304 4.3 Software safety classification",
+        "url": "https://www.iso.org/obp/ui/#iso:std:iec:62304:ed-1:v1:en",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 5,
+        "linked_cases": [
+          "TC-CW-011",
+          "TC-CW-012",
+          "TC-CW-013",
+          "TC-CW-014",
+          "TC-CW-015"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-004",
+        "org": "ISO",
+        "title": "ISO 14971 4.5 Risk management file",
+        "url": "https://www.iso.org/obp/ui/#iso:std:iso:14971:en",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 5,
+        "linked_cases": [
+          "TC-CW-016",
+          "TC-CW-017",
+          "TC-CW-018",
+          "TC-CW-019",
+          "TC-CW-020"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-005",
+        "org": "OTHER",
+        "title": "NIST AU-9",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 5,
+        "linked_cases": [
+          "TC-CW-021",
+          "TC-CW-022",
+          "TC-CW-023",
+          "TC-CW-024",
+          "TC-CW-025"
+        ],
+        "gap_tags": [
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-007",
+        "org": "W3C",
+        "title": "ARIA — Agent Registry for Identity & Authorization",
+        "url": "https://aria.bar/spec",
+        "version": "1.0, edition of 1 Nov 2026 (first stable release 7 Sep 2026)",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-008",
+        "org": "W3C",
+        "title": "ATP — Agent Trust Protocol suite",
+        "url": "https://w3c-cg.github.io/atp/specs/",
+        "version": "CG draft inputs (ReSpec unofficial), unversioned; not yet adopted as CG Reports",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-009",
+        "org": "OTHER",
+        "title": "MCP-I and KYA-OS",
+        "url": "https://modelcontextprotocol-identity.io",
+        "version": "Contributed March 2026; version and status not stated",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-010",
+        "org": "IETF",
+        "title": "WIMSE AI Identity Management System",
+        "url": "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/",
+        "version": "-01, 2 Nov 2026 (WG document, Informational)",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-011",
+        "org": "IETF",
+        "title": "Web Bot Auth",
+        "url": "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
+        "version": "-01 (WG document); related individual drafts -00 to -05",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-012",
+        "org": "OTHER",
+        "title": "ODIS — Open Delegation & Identity Standard",
+        "url": "https://github.com/cosai-oasis/ws4-odis",
+        "version": "No version or status label in the repository",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-013",
+        "org": "IETF",
+        "title": "AuthZEN agent authorization drafts (AARP, COAZ)",
+        "url": "https://openid.net/wg/authzen/",
+        "version": "Authorization API 1.0 Final (Jan 2026); agent drafts 2026, status not listed",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-014",
+        "org": "OTHER",
+        "title": "UCP — Universal Commerce Protocol",
+        "url": "https://github.com/Universal-Commerce-Protocol/ucp",
+        "version": "Latest release v2026-08-25",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-015",
+        "org": "IETF",
+        "title": "AMEP — Agentic Mandate Evidence Protocol",
+        "url": "https://github.com/stafordtituss/amep/blob/main/spec/amep-v0.2.md",
+        "version": "v0.2.0-draft.4; spec under Community Specification License 1.0",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-016",
+        "org": "IETF",
+        "title": "AAE — Agent Authorization Envelope",
+        "url": "https://www.ietf.org/archive/id/draft-kroehl-agentic-trust-aae-02.html",
+        "version": "-02, September 2026; TechSpec v0.5, March 2026",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-017",
+        "org": "IETF",
+        "title": "APS — Agent Passport System",
+        "url": "https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/",
+        "version": "-04, 28 Sep 2026; conformance corpus v0.1.0",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-018",
+        "org": "W3C",
+        "title": "NTI-1 — Neutral Trust Infrastructure",
+        "url": "https://github.com/abisheakp197/nti-spec",
+        "version": "v1.0.0 marked draft, CC BY 4.0",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-019",
+        "org": "IETF",
+        "title": "RTTP and IQA URI schemes",
+        "url": "https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/",
+        "version": "-02, 1 Nov 2026, Informational, experimental schemes",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-020",
+        "org": "OTHER",
+        "title": "ANP — Agent Network Protocol (did:wba)",
+        "url": "https://github.com/agent-network-protocol/AgentNetworkProtocol",
+        "version": "ANP-03 did:wba released v1.1; ANP-02 DID authentication still draft",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-021",
+        "org": "IETF",
+        "title": "DID-based framework for MCP agents",
+        "url": "https://datatracker.ietf.org/doc/html/draft-xu-mcp-agent-did-framework",
+        "version": "-00, 15 Aug 2026, Informational",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-022",
+        "org": "W3C",
+        "title": "AIVS — Agentic Integrity Verification Specification",
+        "url": "https://github.com/swarmsync-ai/aivs-spec",
+        "version": "v1.0 offered as a starting point for discussion; two repositories cited",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-023",
+        "org": "W3C",
+        "title": "KR for Trust (KRT) and AI Agent Trust Record",
+        "url": "https://github.com/w3c-cg/aikr/blob/main/trust/kroftrust.md",
+        "version": "Draft for consultation until 1 Dec 2026; trust record CG-DRAFT",
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "source_date",
+          "source_sha256"
+        ]
+      }
+    ],
+    "p2_no_url": [
+      {
+        "std_id": "STD-024",
+        "org": "ITU-T",
+        "title": "[X.crta] Framework for cyber resilience testing and assurance",
+        "url": null,
+        "version": null,
+        "source_date": "2027-09",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-025",
+        "org": "ITU-T",
+        "title": "[X.dmst] Design methodology for security and trust",
+        "url": null,
+        "version": null,
+        "source_date": "2028-12",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-026",
+        "org": "ITU-T",
+        "title": "[X.res-dfs] Cyber resilience assessment framework for digital financial services",
+        "url": null,
+        "version": null,
+        "source_date": "2027-09",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-027",
+        "org": "ITU-T",
+        "title": "[X.rs-certi] Framework for risk assessment of server certificate in application",
+        "url": null,
+        "version": null,
+        "source_date": "2027-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-028",
+        "org": "ITU-T",
+        "title": "[XSTR.diem] Technical Report: Protective digital emblems under international humanitarian law",
+        "url": null,
+        "version": null,
+        "source_date": "2028-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-029",
+        "org": "ITU-T",
+        "title": "[XSTR.pcp-mkt] Technical Report: Worldwide market analysis of parental and family control products",
+        "url": null,
+        "version": null,
+        "source_date": "2027-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-030",
+        "org": "ITU-T",
+        "title": "[X.arch-design] Design principles and best practices for security architectures",
+        "url": null,
+        "version": null,
+        "source_date": "2027-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-031",
+        "org": "ITU-T",
+        "title": "[X.cs-ra] Cyber security reference architecture",
+        "url": null,
+        "version": null,
+        "source_date": "2028-06",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-032",
+        "org": "ITU-T",
+        "title": "[X.secadef] Security capabilities definitions",
+        "url": null,
+        "version": null,
+        "source_date": "2027-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-033",
+        "org": "ITU-T",
+        "title": "[X.te-consent] Framework for trust enhancing consent management",
+        "url": null,
+        "version": null,
+        "source_date": "2028-12",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-034",
+        "org": "ITU-T",
+        "title": "[XSTR.diem-assets] Under study",
+        "url": null,
+        "version": null,
+        "source_date": "2028-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-035",
+        "org": "ITU-T",
+        "title": "[XSTR.PKIC-man-ib] Under study",
+        "url": null,
+        "version": null,
+        "source_date": "2027-09",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-036",
+        "org": "ITU-T",
+        "title": "[X.cramms] Under study",
+        "url": null,
+        "version": null,
+        "source_date": "2027-01",
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-037",
+        "org": "IETF",
+        "title": "RFC 8032 §7.1 — Ed25519 签名测试向量",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-038",
+        "org": "IETF",
+        "title": "RFC 9162 — Merkle 树包含证明（SHA-256 收据）",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-039",
+        "org": "IETF",
+        "title": "RFC 9942 — COSE Receipts 可验证数据结构",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-040",
+        "org": "IETF",
+        "title": "RFC 8785 — JSON 规范化 JCS（签名载荷规范化）",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-041",
+        "org": "IETF",
+        "title": "RFC 9421 — HTTP 消息签名",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-042",
+        "org": "IETF",
+        "title": "RFC 9530 — 协议族签名相关",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-043",
+        "org": "W3C",
+        "title": "W3C DID Core — 去中心化标识符核心文档",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      },
+      {
+        "std_id": "STD-044",
+        "org": "ISO-IEC",
+        "title": "ISO/IEC 42001:2023 — AI 管理体系（组织层，非同层判定向量）",
+        "url": null,
+        "version": null,
+        "source_date": null,
+        "source_sha256": null,
+        "reachability": "unverified",
+        "clause_count": 1,
+        "linked_cases": [],
+        "gap_tags": [
+          "url",
+          "version",
+          "source_date",
+          "source_sha256"
+        ]
+      }
+    ]
+  }
+}

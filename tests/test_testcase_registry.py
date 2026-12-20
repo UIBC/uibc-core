@@ -25,7 +25,7 @@ def _cases():
 def test_export_manifest_hashes_every_export():
     manifest = REG / "MANIFEST.sha256"
     rows = [line for line in manifest.read_text(encoding="utf-8").splitlines() if line.strip()]
-    assert len(rows) == 19
+    assert len(rows) == 21
     entries = {}
     for row in rows:
         digest, rel = row.split("  ", 1)
@@ -44,6 +44,24 @@ def test_case_ids_are_unique_and_the_headline_counts_are_current():
     assert sum(1 for c in cases if c.get("probe")) == 21
     assert sum(1 for c in cases if c.get("verdict_expect") is None) == 31
     assert sum(1 for c in cases if c.get("strength") == "gap") == 30
+
+
+def test_standards_and_candidate_inbox_are_present_but_not_claimed_verified():
+    standards = [json.loads(line) for line in
+                 (REG / "standards" / "standards.jsonl").read_text(encoding="utf-8").splitlines()
+                 if line.strip()]
+    assert len(standards) == 44
+    assert all(s.get("reachability") == "unverified" for s in standards)
+    assert all(s.get("status") == "gap" for s in standards)
+    neighbors = [json.loads(line) for line in
+                 (REG / "inbox" / "neighbors.jsonl").read_text(encoding="utf-8").splitlines()
+                 if line.strip()]
+    competitors = [json.loads(line) for line in
+                   (REG / "inbox" / "competitors.jsonl").read_text(encoding="utf-8").splitlines()
+                   if line.strip()]
+    assert (len(neighbors), len(competitors)) == (38, 16)
+    assert all(c.get("candidate_state") == "needs-classification"
+               for c in neighbors + competitors)
 
 
 def test_rebuilding_an_unchanged_registry_is_an_identity(tmp_path):
@@ -66,7 +84,7 @@ def test_rebuilding_an_unchanged_registry_is_an_identity(tmp_path):
     assert audit.returncode == 0, audit.stdout + audit.stderr
     data = json.loads((copy / "exports" / "consistency-audit.json").read_text(encoding="utf-8"))
     assert data["meta"]["error_count"] == 0
-    assert data["meta"]["warning_count"] == 30
+    assert data["meta"]["warning_count"] == 1
 
     seal = subprocess.run([sys.executable, str(copy / "tools" / "seal_check.py")],
                           cwd=str(copy), capture_output=True, text=True, timeout=120)
