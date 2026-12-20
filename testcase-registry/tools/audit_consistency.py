@@ -33,10 +33,7 @@ def main():
 
     case_ids = {c["case_id"] for c in cases}
     std_ids = {s["std_id"] for s in stds}
-    code_ids = {c["code_id"] for c in codes}
     oracle_ids = {o["oracle_id"] for o in oracles}
-    defect_ids = {d["defect_id"] for d in defects}
-    probe_ids = {p["probe_id"] for p in probes}
 
     errors, warnings = [], []
 

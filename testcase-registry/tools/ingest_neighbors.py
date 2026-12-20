@@ -45,7 +45,6 @@ def atype_of(what):
     return "other"
 
 
-import re
 EXT_REPRO = re.compile(
     r"outside implement|separate (python|implementation)|outside implementation|independently reproduced",
     re.I)

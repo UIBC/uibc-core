@@ -8,7 +8,6 @@
 """
 import json
 import os
-from datetime import datetime, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(BASE, "cases", "local-core.jsonl")

@@ -38,7 +38,6 @@ def main():
 
     # 1. 主库
     cases = load_jsonl(os.path.join(BASE, "cases", "local-core.jsonl"))
-    case_ids = {c["case_id"] for c in cases}
     if not cases:
         problems.append("主库为空")
     for c in cases:

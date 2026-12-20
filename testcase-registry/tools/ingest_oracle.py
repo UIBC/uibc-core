@@ -2,7 +2,7 @@
 """预言机/期望值库摄入：从 conformance/oracle 的 expected.json + grounds.json 抽取钉版用例。
 只读梳理，不执行校验器、不改源包。
 """
-import hashlib, json, os
+import hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

@@ -8,8 +8,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "testcase-registry"
+
+# testcase-registry/ ships with the repository, not with the sdist (same
+# contract as .githooks in test_pre_push_hook.py).
+pytestmark = pytest.mark.skipif(
+    not REG.exists(),
+    reason="testcase-registry ships with the repository, not with the sdist")
 
 
 def _sha(path: Path) -> str:

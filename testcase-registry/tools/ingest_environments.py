@@ -2,7 +2,7 @@
 """环境与依赖矩阵库摄入：登记实测环境分层、现读 bench venv、扫描依赖锁。
 只读；版本/路径以实测清单为准，缺件记 missing，不凭记忆补版本。
 """
-import hashlib, json, glob
+import hashlib, json
 from pathlib import Path
 try:
     import tomllib
@@ -55,7 +55,6 @@ def main():
     # 现读 bench 虚拟环境
     for v in sorted(BENCH.glob(".venv*")):
         i += 1
-        py = v / "Scripts" / "python.exe"
         rows.append({
             "env_id": f"ENV-{i:03d}", "layer": "virtualenv", "name": v.name,
             "version": "未实测", "location": str(v),
@@ -74,8 +73,6 @@ def main():
         pyver = meta.get("project", {}).get("requires-python")
         extras = meta.get("project", {}).get("optional-dependencies", {})
     dep_groups = {k: list(v) for k, v in extras.items()}
-    lock_files = sorted({Path(p).name for g in LOCK_GLOBS
-                         for p in glob.glob(str(SRC / "**" / g), recursive=True)})
     i += 1
     rows.append({
         "env_id": f"ENV-{i:03d}", "layer": "dependency-lock",

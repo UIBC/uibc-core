@@ -3,7 +3,7 @@
 元数据用途/判据族/边界取自脚本 docstring 提炼；source_path 留作回源核对。
 只读梳理，不执行探针、不外联。
 """
-import hashlib, json, os
+import hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
