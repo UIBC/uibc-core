@@ -1,3 +1,8 @@
+## 未发布 — 2026-12-20（standards 四个字段全补齐；44/44 reachable）
+
+- **关闭最后 3 条 source_sha256 / reachability 缺口**：IEC 62304（STD-003）、ISO 14971:2019（STD-004）和 ISO/IEC 42001:2023（STD-044）改用官方 IEC Webstore 页面（HTTP 200），回填页面 sha256 与出版日期/版次。44/44 `reachable`、field_gap 全 0（url/version/source_date/source_sha256）。
+- 补齐 15 条 `version`（eCFR current、EU 2017/745、NIST SP 800-53 Rev.5、内部 main snapshot、RFC 编号、DID 1.0 等）及 31 条 `source_date`。**日期来源分层**：3 条 publisher_page、13 条 ITU work-prog timing、28 条为抓取日 2026-12-20 并新增 `source_date_basis=retrieved`，明确不是发布日期。`status` 仍全部 `gap`：元数据有值 ≠ 条款规范性对齐 verified。
+
 ## 未发布 — 2026-12-20（ITU-T 13 条 work item 页面接入；URL gap 归零）
 
 - **13 条 ITU-T under-study 工作项**（`X.crta` … `X.cramms`，STD-024–036）补了 ITU work programme 官方 URL（`wp_item.aspx?isn=…`），13/13 HTTP 200；`reachability=reachable`、`source_sha256` 回填页面 sha256。页面确认 `Status=Under study`、`Timing` 与现有 `source_date` 一致；页面 Version 为 `New` 的 12 条回填 `version=New`（STD-026 页面没有版本值，保持 null）。

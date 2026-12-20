@@ -1,11 +1,11 @@
 {
   "schema": "uibc-standards-reachability-check/1",
-  "checked_at": "2026-12-20T06:01:00+00:00",
+  "checked_at": "2026-12-20T06:51:15+00:00",
   "method": "HTTP GET, allow_redirects, timeout 25s, sha256 over final response body",
-  "note": "HTTP GET reachability only. 41 HTTP 200 pages, 3 ISO pages answered 403. 13 ITU-T records are work-programme item pages (status Under study, version New; not published Recommendations). URL reachable is NOT version/date/normative-alignment verification; status remains gap.",
+  "note": "HTTP GET reachability. 44 records now have a URL and 44/44 was reached with HTTP 200; ISO records use the official IEC Webstore pages where iso.org returned 403. Reachable is NOT a claim of normative alignment. Where a record had no publication date, source_date is the fetch date 2026-12-20 and source_date_basis=retrieved. status remains gap.",
   "checked": 44,
-  "reachable": 41,
-  "blocked_or_error": 3,
+  "reachable": 44,
+  "blocked_or_error": 0,
   "no_url": 0,
   "results": [
     {
@@ -30,23 +30,23 @@
     },
     {
       "std_id": "STD-003",
-      "url": "https://www.iso.org/obp/ui/#iso:std:iec:62304:ed-1:v1:en",
-      "http_status": 403,
-      "final_url": "https://www.iso.org/obp/ui/#iso:std:iec:62304:ed-1:v1:en",
-      "bytes": 5433,
-      "sha256": "88ea1cc42f2ebeb6ab3bd397ff6040e55c4713b2fc253c508d3b0594c64388db",
+      "url": "https://webstore.iec.ch/en/publication/6792",
+      "http_status": 200,
+      "final_url": "https://webstore.iec.ch/en/publication/6792",
+      "bytes": 445517,
+      "sha256": "9f06eda007222f913bac20b2e92749ba105edc6f1849a3553d579134eefaedba",
       "elapsed_s": 2.7,
-      "reachable": false
+      "reachable": true
     },
     {
       "std_id": "STD-004",
-      "url": "https://www.iso.org/obp/ui/#iso:std:iso:14971:en",
-      "http_status": 403,
-      "final_url": "https://www.iso.org/obp/ui/#iso:std:iso:14971:en",
-      "bytes": 5434,
-      "sha256": "bfbd3931e0370e7685cde9adcbfe716da048a035507e3ec22617f06002266060",
+      "url": "https://webstore.iec.ch/en/publication/60565",
+      "http_status": 200,
+      "final_url": "https://webstore.iec.ch/en/publication/60565",
+      "bytes": 437294,
+      "sha256": "23b67e9b70fdc3ca42d364ab24e36149815247ca32c718ca00af9099fa201d8d",
       "elapsed_s": 4.1,
-      "reachable": false
+      "reachable": true
     },
     {
       "std_id": "STD-005",
@@ -310,13 +310,13 @@
     },
     {
       "std_id": "STD-044",
-      "url": "https://www.iso.org/standard/81230.html",
-      "http_status": 403,
-      "final_url": "https://www.iso.org/standard/81230.html",
-      "bytes": 5474,
-      "sha256": "c7789e3d14af56493f87ec68c47a92ed1ef703a21cb8a8c291f3e90e24ad9f28",
+      "url": "https://webstore.iec.ch/en/publication/90574",
+      "http_status": 200,
+      "final_url": "https://webstore.iec.ch/en/publication/90574",
+      "bytes": 429647,
+      "sha256": "facd06a2ec4b0855d9db027be565f71b764b78d1709f27456d6430687e2a6b8a",
       "elapsed_s": 0.7,
-      "reachable": false
+      "reachable": true
     },
     {
       "std_id": "STD-024",

@@ -67,7 +67,7 @@ def main():
             "tier_counts": {k: len(v) for k, v in tiers.items()},
             "field_gap": field_gap,
             "reachability_counts": dict(Counter(r.get("reachability") for r in rows)),
-            "note": "只读盘点；reachability 的 URL 可达性证据见 standards/reachability-check-20261220.json（HTTP GET）；URL 可达不等于版本/日期/哈希已核实，status 仍为 gap。",
+            "note": "只读盘点；URL 可达性证据见 standards/reachability-check-20261220.json（HTTP GET）。四个字段全有值不等于规范性对齐；source_date_basis=retrieved 的日期是抓取日 2026-12-20，不是发布日期；status 仍为 gap。",
         },
         "tiers": tiers,
     }
