@@ -176,6 +176,28 @@ def main(argv=None) -> int:
     elif args.verbose:
         print("OK   autonomy report: current")
 
+    rc, tail = delegate([sys.executable, "tools/competitor_gate_parity.py", "--check"])
+    if rc != 0:
+        problems.append(("competitor parity",
+                         f"the competitor comparison no longer describes this tree ({tail})",
+                         ["python tools/competitor_gate_parity.py --render",
+                          "git add docs/competitor-parity.json docs/COMPETITOR-GATE-PARITY.md "
+                          "docs/COMPETITOR-GATE-PARITY.svg docs/parity-board.html",
+                          "git commit -m 'docs: rerender competitor parity'",
+                          "# if the date is older than the scorer: --refresh (network)"]))
+    elif args.verbose:
+        print("OK   competitor parity: current")
+
+    rc, tail = delegate([sys.executable, "tools/refs_check.py", "--check"])
+    if rc != 0:
+        problems.append(("citation reachability",
+                         f"the reachability report no longer matches the parity snapshot ({tail})",
+                         ["python tools/refs_check.py --run   # network",
+                          "git add docs/refs-report.json docs/REFS-DIRECT.md",
+                          "git commit -m 'docs: recheck citations'"]))
+    elif args.verbose:
+        print("OK   citation reachability: current")
+
     # The generated artefacts hash each other, so "reseal" is a sequence and not a
     # set of commands. The receipt records the order that converged and the bytes it
     # produced; if either has moved, the sequence in the receipt is no longer the
