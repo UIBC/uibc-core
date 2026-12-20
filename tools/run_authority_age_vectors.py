@@ -7,6 +7,7 @@ used as a check in CI or by an outside reviewer without reading our prose.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -22,11 +23,20 @@ from uibc_core.authority_age import (
 CASES = Path(__file__).resolve().parent.parent / "vectors" / "authority-age" / "cases.json"
 
 
-def main() -> int:
+def main(argv=None) -> int:
     doc = json.loads(CASES.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--case", help="run only this case id")
+    args = parser.parse_args(argv)
+    cases = doc["cases"]
+    if args.case is not None:
+        cases = [c for c in cases if c["id"] == args.case]
+        if not cases:
+            print("unknown case id: %s" % args.case)
+            return 2
     failures = 0
     print("schema: %s   as_of: %s" % (doc["schema"], doc["as_of"]))
-    for case in doc["cases"]:
+    for case in cases:
         if case.get("kind") in ("commit", "history"):
             if case.get("kind") == "history":
                 result = commit_recheck_from_history(
@@ -67,7 +77,7 @@ def main() -> int:
         print("%-6s %-12s want %-12s (%s) %s %s" % (case["id"], got, want, ages, detail, verdict))
         if got != want:
             print("       why: %s" % case["why"])
-    print("\n%d case(s), %d mismatch(es)" % (len(doc["cases"]), failures))
+    print("\n%d case(s), %d mismatch(es)" % (len(cases), failures))
     return 0 if failures == 0 else 1
 
 

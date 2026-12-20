@@ -79,8 +79,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cases", default="vectors/authority-quorum/cases.json")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--case", default=None, help="run only this case id")
     args = parser.parse_args()
     receipt = run(args.cases)
+    if args.case is not None:
+        hits = [r for r in receipt["rows"] + receipt["refusals"] if r["id"] == args.case]
+        if not hits:
+            print("unknown case id: %s" % args.case)
+            return 2
+        row = hits[0]
+        if args.json:
+            print(json.dumps({"case": row}, indent=2))
+        else:
+            print("quorum case %s: %s" % (args.case, "ok" if row["ok"] else "FAIL"))
+            if not row["ok"]:
+                print("  ", row.get("problems") or row.get("refused"))
+        return 0 if row["ok"] else 1
     if args.json:
         print(json.dumps(receipt, indent=2))
     else:

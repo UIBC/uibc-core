@@ -9,6 +9,7 @@ failure.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -34,11 +35,20 @@ def run(case):
                            case["answers"], case["bounds"], **case.get("kwargs", {}))
 
 
-def main() -> int:
+def main(argv=None) -> int:
     doc = json.loads(CASES.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--case", help="run only this case id")
+    args = parser.parse_args(argv)
+    cases = doc["cases"]
+    if args.case is not None:
+        cases = [c for c in cases if c["id"] == args.case]
+        if not cases:
+            print("unknown case id: %s" % args.case)
+            return 2
     bad = 0
-    print("schema: %s   as_of: %s   cases: %d" % (doc["schema"], doc["as_of"], len(doc["cases"])))
-    for case in doc["cases"]:
+    print("schema: %s   as_of: %s   cases: %d" % (doc["schema"], doc["as_of"], len(cases)))
+    for case in cases:
         want_err = case.get("expect_error")
         try:
             result = run(case)
@@ -67,7 +77,7 @@ def main() -> int:
             print("       why: %s" % case["why"])
         else:
             print("%-22s got %-12s want %-12s ok" % (case["id"], got, want))
-    print("\n%d case(s), %d mismatch(es)" % (len(doc["cases"]), bad))
+    print("\n%d case(s), %d mismatch(es)" % (len(cases), bad))
     return 0 if bad == 0 else 1
 
 

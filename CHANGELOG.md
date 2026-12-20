@@ -1,3 +1,9 @@
+## 未发布 — 2026-12-20（343 条向量用例逐例可跑，不再只是目录行）
+
+- **看门狗补上逐例入口**：`run_authority_age_vectors.py`、`run_authority_age_boundary.py`、`run_authority_quorum.py`、`run_tlog_inclusion.py` 都新增 `--case <id>`，单例命令仍按该 case 的 expected state 给退出码 0/非 0；原全量运行路径不变。
+- **343 条 TC-VEC 都绑定 probe**：authority-age 12、authority-age-boundary 59、authority-quorum 24、tlog-inclusion 248，每条 `probe.cmd` 是 `python <runner> --case <id>`、`expect.exit=0`。2026-12-20 本机逐条自跑 **343/343 exit 0**（self-run，非第三方；未另存 rerun receipt）。有 probe 的用例从 21 → **364/394**；其余 30 条 gap 仍无。
+- `tests/test_testcase_registry.py` 同步到 364 probe，并新增 `test_every_vector_case_has_one_scoped_probe`；README 的 AI/请求者入口改写为「21 条旧探针带 receipt、343 条逐例 runner、30 条 gap 无 probe」。
+
 ## 未发布 — 2026-12-20（走不进去的门：tamper 的 PROBLEM 仍是 rc=0，hook 跑的只是 44 条）
 
 - **tamper 门在 PROBLEM 时仍退 0**：`tools/bundle_tamper_check.py` 的 `--check` / write 模式只在 stale 时退 1，`summary.state == PROBLEM`（例如 Node 不在 PATH 时 0/11 rejected）也照退 0；`reseal.py --run` 只看 rc，于是宣布 `RESEAL CONVERGED`。现在两种模式都在 `state != OK` 时退 1；`tests/test_bundle_tamper_exit.py` 用假 summary 覆盖两个分支和一个负控。
@@ -58,4 +64,3 @@
 - **`freshness.record` 防覆盖**：对已有 subject 的 marker，先调用 `evaluate`；只有同 head 或可定位的合法推进（更高 sequence，`prev_head` 匹配若提供）才允许替换。不同头无 sequence、sequence 回退、同 sequence 不同 head、`prev_head` 不匹配均抛 `ValueError`，磁盘上的旧 head 保持不变；`Busy` 仍表示并发锁。`record` 新增可选 `prev_head` 参数并透传 verify 的值。
 - **回归**：`tests/test_freshness.py` 增至 18 条：新增拒绝覆盖不可定位/回退/分叉 head，以及“被拒绝包不写基线 → 合法包首次 INCONCLUSIVE 并写入 → 第二次 PASS”。`python -X utf8 -m pytest -q tests/test_freshness.py` → 18 passed。
 - **边界**：只改 S19 本地 freshness 状态机/verify 调用顺序，不改包格式、验签或判定枚举；高水位仍是本地 replay marker，不等于 rollback/freeze 保护。该分支基于 main d44f11c6，未推 main、未发布版本、未关闭 issue。
-

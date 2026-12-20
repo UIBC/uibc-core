@@ -49,7 +49,8 @@ def test_case_ids_are_unique_and_the_headline_counts_are_current():
     assert len(cases) == 394
     assert len({c["case_id"] for c in cases}) == 394
     # These are the numbers the README says out loud; keep them honest.
-    assert sum(1 for c in cases if c.get("probe")) == 21
+    assert sum(1 for c in cases if c.get("probe")) == 364
+    assert sum(1 for c in cases if (c.get("evidence") or {}).get("receipt_ref")) == 21
     assert sum(1 for c in cases if c.get("verdict_expect") is None) == 31
     assert sum(1 for c in cases if c.get("strength") == "gap") == 30
 
@@ -70,6 +71,18 @@ def test_standards_and_candidate_inbox_are_present_but_not_claimed_verified():
     assert (len(neighbors), len(competitors)) == (38, 16)
     assert all(c.get("candidate_state") == "needs-classification"
                for c in neighbors + competitors)
+
+
+def test_every_vector_case_has_one_scoped_probe():
+    cases = _cases()
+    vectors = [c for c in cases if (c.get("fixture_ref") or "").startswith("vectors/")]
+    assert len(vectors) == 343
+    for c in vectors:
+        probe = c.get("probe") or {}
+        cmd = probe.get("cmd", "")
+        assert "--case" in cmd, (c["case_id"], cmd)
+        assert c["fixture_ref"].split("/")[-1] in cmd, (c["case_id"], cmd)
+        assert (probe.get("expect") or {}).get("exit") == 0
 
 
 def test_rebuilding_an_unchanged_registry_is_an_identity(tmp_path):

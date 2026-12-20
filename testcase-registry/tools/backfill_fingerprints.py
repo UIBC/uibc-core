@@ -49,7 +49,7 @@ def main():
         raise ValueError("指纹重复: %s" % dup)
 
     duplicates = {k: v for k, v in content_groups.items() if len(v) > 1}
-    with open(CASES, "w", encoding="utf-8") as f:
+    with open(CASES, "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 

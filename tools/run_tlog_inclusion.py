@@ -178,7 +178,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--case", default=None, help="run only this case id")
     args = parser.parse_args()
+    if args.case is not None:
+        data = json.loads(CASES.read_text(encoding="utf-8"))
+        hits = [c for c in data["cases"] if c["id"] == args.case]
+        if not hits:
+            print("unknown case id: %s" % args.case)
+            return 2
+        case = hits[0]
+        got = verify_inclusion_standalone(case["index"], case["size"], case["leaf"],
+                                          case["root"], case["proof"])
+        ok = got == case["expect"]
+        print("inclusion case %s: %s" % (args.case, "ok" if ok else "MISMATCH"))
+        return 0 if ok else 1
     if args.write:
         CASES.parent.mkdir(parents=True, exist_ok=True)
         CASES.write_text(json.dumps(make_cases(), indent=2), encoding="utf-8")

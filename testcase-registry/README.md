@@ -2,7 +2,7 @@
 
 > 状态：**内部自跑（self-run）/ self-attested**。本目录是闸内离线备料 `testcase-registry-offline` 的闭环子集快照，
 > 仅证明本轮离线备料可复跑；**不含第三方/外人实测**，不代表已外发、已公开或获独立背书。
-> 本批次于 2026-12-20 推送到 `UIBC/uibc-core` 的 `feat/batch1-reconcile-20261218` 分支（未合并 main）；对外主张仍须过保留门禁与逐件授权。
+> 本批次已于 2026-12-20 并入 `UIBC/uibc-core` main（#982）；对外主张仍须过保留门禁与逐件授权。
 
 ## 1. 纳入范围（闭环子集，2026-12-19 快照）
 
@@ -32,6 +32,7 @@
 ## 3. 复跑回执与 AITB seal
 
 - 本地复跑 21 条探针：PASS 18 / FAIL 3 / INCONCLUSIVE 0，探针行为全部一致；3 条 FAIL 为篡改包负向控制（按设计检出）。回执：`exports/rerun-results.json`。
+- 向量逐例 probe：343 条 `TC-VEC-*` 已绑定对应 runner 的 `--case <id>` 命令，2026-12-20 本地逐条自跑 **343/343 exit 0**（self-run，非第三方）；这份逐条结果没有另存进 `exports/rerun-results.json`（那份仍只含上面的 21 条）。
 - AITB（Assurance Instrument Test Bench）strict seal 全绿：`aitb_run=20261219T174952`，PASS 2 / FAIL 0 / SKIP 0 / BLOCKED 0；回执指针见 `exports/aitb-seal.json`。证据类别 `self-run`、关系 `internal`、运行者 `internal-self`。
 - 一致性总检：错误 0、警告 1（仅剩 TC-VEC-017/018 上游重复 id，待回源核对）。标准库并入后，此前 29 条 std_id 待挂接警告清零（不是判作已核实）。
 
@@ -63,7 +64,7 @@ python tools/seal_check.py
 ## 7. AI / 请求者入口（只读，无需网络与账号）
 
 - **一次读全**：`exports/registry.json` 的 `cases` 数组即 394 条主库（`meta.count` 可核对）；`exports/cases.csv` 是同一批的表格；`cases/local-core.jsonl` 是源文件，为什么是这些数可回看 `tools/build_registry.py`。
-- **哪些能跑**：同时有 `probe` 与 `verdict_expect` 的只有 **21** 条（也都带 `evidence.receipt_ref`）；其余是目录/缺口。请按 `strength`、`probe`、`verdict_expect` 过滤，不要把 394 条全部当成可执行断言。
+- **哪些能跑**：**364** 条有 `probe`（21 条旧的直接探针，带 `evidence.receipt_ref`；343 条向量用例，各自绑定 `python tools/run_*.py --case <id>`）；余下 30 条 gap 没有 probe。请按 `strength`、`probe`、`verdict_expect` 过滤，不要把 394 条全部当成已对外验证的断言。
 - **看证据边界**：所有 `evidence.evidence_class` 都是 `self-run`、`relationship=internal`；`status` 都是 `draft`。`exports/rerun-results.json` 有 21 条复跑结果（PASS 18 / FAIL 3，后者是篡改包负控）。
 - **标准与补缺**：待核标准读 `standards/standards.jsonl`（`reachability=unverified`）；尚无 probe 或预期的新候选进 `inbox/*.jsonl`，保持 `candidate_state=needs-classification`，复核提升后才改 `cases/`。
 - **改数据后**：在 `testcase-registry/` 下跑 `python tools/build_registry.py`、`python tools/audit_consistency.py`、`python tools/seal_check.py`；要重建标准覆盖读 `python tools/build_standards_coverage.py`。不要手改 `exports/` 或 `MANIFEST.sha256`。
