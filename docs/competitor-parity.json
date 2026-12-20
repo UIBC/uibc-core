@@ -58,7 +58,7 @@
    "bit_level": 11,
    "address_derive": 243,
    "exit_code_gate": 93,
-   "reject_assertion": 3770,
+   "reject_assertion": 3815,
    "falsification": 598
   },
   "dims": {
