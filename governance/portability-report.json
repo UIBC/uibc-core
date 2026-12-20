@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
   "as_of": "2026-12-09",
-  "bundle_digest": "682b9f6351aa1d5b6c883fde24c419c6366d7cbeb473e03a46fc2918b28b6ea4",
+  "bundle_digest": "a8fd36b8117963df43f2c1a0382794946bebf4008d0ba6630bb0cda96ae03c00",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",
@@ -168,7 +168,7 @@
           "requirement": "input and output specification",
           "state": "MET",
           "evidence": [
-            "docs/API-SCOPE.md"
+            "docs/api-scope.md"
           ],
           "reason": ""
         },

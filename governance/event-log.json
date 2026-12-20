@@ -174,24 +174,24 @@
       "digest": "51a9dda043e65b70a6783dd34964966ebdd23baac760193acf3f16dd49bf8fa4"
     },
     {
-      "event_id": "2f405166df72ce4d18536a0cca842942",
+      "event_id": "99b5014d91206bccefd64fda5e95a866",
       "kind": "INTEROP",
-      "at": "2026-12-20T16:16:15",
+      "at": "2026-12-21T04:49:21",
       "at_source": "artifact",
       "source": {
         "path": "docs/refs-report.json",
-        "sha256": "e23c5a999d8a3382dc0830cee5ff12347971272678077d65530caa6894a064c0"
+        "sha256": "e47a03ad2a7b973f1008cb399f09dd2f67db6a4b2c06cfc777932660ab1b84ad"
       },
       "subject": "citation-references",
       "payload": {
         "dead": 0,
         "moved": 10,
         "moved_unmeasured": 0,
-        "citations": 42
+        "citations": 41
       },
       "previous_event": "f8020b0ef172700b7dfee07617c4169e",
-      "digest": "ff02ec7822e9340671d27d8bc7585d8acc9d9dfe95d0754978d7df52ff7f32b6"
+      "digest": "02de82893158c80b69a5c4bc1aec98def2489ff043e0a81ece1af2f1e4d25793"
     }
   ],
-  "chain_head": "2f405166df72ce4d18536a0cca842942"
+  "chain_head": "99b5014d91206bccefd64fda5e95a866"
 }
