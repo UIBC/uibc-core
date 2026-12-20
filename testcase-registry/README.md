@@ -17,8 +17,8 @@
 | 环境与依赖矩阵 | `environments/environments.jsonl` | 9 | host-os/解释器/工具链/依赖 extras |
 | 缺陷/回归库 | `defects/defects.jsonl` + `defects/coverage.jsonl` | 11 + 20 | 已知缺陷与覆盖矩阵（UNTESTED 不改判） |
 | 术语/本体库 | `ontology/terms.jsonl` + `ontology/state-machine.jsonl` | 19 + 49 | 信任等级、状态机转移边 |
-| 标准元数据库 | `standards/standards.jsonl` | 44 | 标准族登记；全部 `reachability=unverified`、`status=gap`，版本/日期/哈希待一手 fetch |
-| 候选区 | `inbox/neighbors.jsonl` + `inbox/competitors.jsonl` | 38 + 16 | 全部 `candidate_state=needs-classification`、`strength=gap`，不是主库用例 |
+| 标准元数据库 | `standards/standards.jsonl` | 44 | 标准族登记；44/44 url/reachable/version/source_date/source_sha256 有值，`status=gap`（未做规范性对齐） |
+| 候选区 | `inbox/neighbors.jsonl` + `inbox/competitors.jsonl` | 38 + 16 | 2026-12-20 复核后全部 `candidate_state=rejected`（rejected-for-promotion），保留作参照、不是主库用例 |
 | schema / 枚举 | `schema/case-schema.json`、`enums.json` | — | 单条用例字段定义与冻结枚举 |
 
 导出快照见 `exports/`（由 `tools/build_registry.py` 现读聚合；计数以脚本现读为准，不手编）。
@@ -26,7 +26,7 @@
 ## 2. 已放入快照、但未验证/未提升的材料
 
 - **标准元数据 44 族**（`standards/standards.jsonl`）：`status=gap`（仍不是规范性对齐的 verified）；`reachability` 现为 **44 reachable / 0 unverified**，`url` / `version` / `source_date` / `source_sha256` 四字段现已全部有值（field_gap 全 0）。3 条 ISO 记录改用官方 IEC Webstore 页面（HTTP 200；iso.org 对脚本返回 403）：IEC 62304 Edition 1.0 (2006-05-09)、ISO 14971:2019 Edition 3.0 (2019-12-10)、ISO/IEC 42001:2023 Edition 1.0 (2023-12-18)。日期规范：`source_date_basis=publisher_page` 3 条、`work-prog timing (as imported)` 13 条、`retrieved` 28 条（后者是抓取日 2026-12-20，**不是发布日期**）。证据在 `standards/reachability-check-20261220.json`；29 条 `links.std_id` 只是能解析到对应待核记录，不是「已对齐」。
-- **候选区 54 条**（邻紧标准 38 + 竞品 16）：已放入 `inbox/neighbors.jsonl` 与 `inbox/competitors.jsonl`，全部 `candidate_state=needs-classification`、`strength=gap`、无 verdict/probe。**候选不是主库用例**：经 schema/枚举/指纹/可复跑复核并提升后才进 `cases/local-core.jsonl`，编号 TC-NB-* / TC-CP-* 不占用主库 id。
+- **候选区 54 条**（邻紧标准 38 + 竞品 16）：2026-12-20 逐条复核后全部 `candidate_state=rejected`（`review_decision=rejected-for-promotion`），无 verdict/probe，保留作参考、不是主库用例。**候选不是主库用例**：经 schema/枚举/指纹/可复跑复核并提升后才进 `cases/local-core.jsonl`，编号 TC-NB-* / TC-CP-* 不占用主库 id。
 - 离线互链对照（缺陷↔用例、夹具↔断言、预言机↔缺陷）为**离线候选台账**，须人工复核后才回填主库链接；本目录快照保留对照件，未视作已绑定结论。
 
 ## 3. 复跑回执与 AITB seal
@@ -59,12 +59,12 @@ python tools/seal_check.py
 ## 6. 边界声明
 
 本目录不替代制造商/部署者的 QMS、验证计划与报告、风险分析活动；记录层验包器不承担这些活动。
-夹具本身不是结论；无探针或预期不明的条目保持 `gap` / `needs-classification`，不凑成可执行用例。
+夹具本身不是结论；未达到可执行条件的条目不凑成可执行用例（本轮：16 条 `not-applicable`，0 条 `gap`、0 条 `needs-classification`）。
 
 ## 7. AI / 请求者入口（只读，无需网络与账号）
 
 - **一次读全**：`exports/registry.json` 的 `cases` 数组即 394 条主库（`meta.count` 可核对）；`exports/cases.csv` 是同一批的表格；`cases/local-core.jsonl` 是源文件，为什么是这些数可回看 `tools/build_registry.py`。
-- **哪些能跑**：**364** 条有 `probe`（21 条旧的直接探针，带 `evidence.receipt_ref`；343 条向量用例，各自绑定 `python tools/run_*.py --case <id>`）；余下 30 条 gap 没有 probe。请按 `strength`、`probe`、`verdict_expect` 过滤，不要把 394 条全部当成已对外验证的断言。
-- **看证据边界**：所有 `evidence.evidence_class` 都是 `self-run`、`relationship=internal`；`status` 都是 `draft`。`exports/rerun-results.json` 有 21 条复跑结果（PASS 18 / FAIL 3，后者是篡改包负控）。
-- **标准与补缺**：待核标准读 `standards/standards.jsonl`（`reachability=unverified`）；尚无 probe 或预期的新候选进 `inbox/*.jsonl`，保持 `candidate_state=needs-classification`，复核提升后才改 `cases/`。
+- **哪些能跑**：**378** 条有 `probe`（21 条旧的直接探针，带 `evidence.receipt_ref`；343 条向量用例各自绑定 `python tools/run_*.py --case <id>`；11 条 failure-corpus 绑定回归测试文件；3 条场景夹具绑定已有 probe）。余下 16 条 `strength=not-applicable` 没有 probe：8 条 crosswalk 是记录层范围外，8 条旧 UIBI 夹具是 v0.3 archive。**0 条 gap**。请按 `strength`、`probe`、`verdict_expect` 过滤，不要把 394 条全部当成已对外验证的断言。
+- **看证据边界**：所有 `evidence.evidence_class` 都是 `self-run`、`relationship=internal`；`status` 为 `draft` 386 条、`deprecated` 8 条（归档夹具）。`exports/rerun-results.json` 有 21 条复跑结果（PASS 18 / FAIL 3，后者是篡改包负控）；本轮新增的 14 条 probe 已各自实跑通过，没有另存 receipt。
+- **标准与补缺**：待核标准读 `standards/standards.jsonl`（44/44 reachable，status 仍是 gap；`source_date_basis=retrieved` 不是发布日期）；新候选进 `inbox/*.jsonl`，复核提升后才改 `cases/`；本轮 54 条已复核并全部拒绝提升（rejected-for-promotion）。
 - **改数据后**：在 `testcase-registry/` 下跑 `python tools/build_registry.py`、`python tools/audit_consistency.py`、`python tools/seal_check.py`；要重建标准覆盖读 `python tools/build_standards_coverage.py`。不要手改 `exports/` 或 `MANIFEST.sha256`。

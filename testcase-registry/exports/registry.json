@@ -184,7 +184,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -217,10 +217,11 @@
       "boundary_note": "The signature block carries a key id, an algorithm, what it covers and a created_at field - and nothing that names the signer or states what the signer was doing. A key identity is not a person, and 'the package verified' is not 'I approved it'. Both belong to a signed-record schema this format does not have; adding a name field without an identity-proofing step would produce an unattributable signature, which is the failure the rule exists to prevent. Key-to-person mapping is 11.100(b) work and belongs to the deployer, not to the format.",
       "tags": [
         "crosswalk",
-        "21cfr11"
+        "21cfr11",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-001"
       },
@@ -322,7 +323,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -355,10 +356,11 @@
       "boundary_note": "This is change control over the system's own documentation - procedures, revision history, approval of revisions. It belongs to the user's quality system, and no record layer can supply the procedure it asks for.",
       "tags": [
         "crosswalk",
-        "21cfr11"
+        "21cfr11",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-001"
       },
@@ -602,7 +604,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -635,10 +637,11 @@
       "boundary_note": "This is device and firmware design: physical access, boot integrity, network exposure of the device itself. A record layer cannot answer it, and claiming otherwise would be the kind of overclaim this file exists to prevent.",
       "tags": [
         "crosswalk",
-        "eu-mdr-2017-745"
+        "eu-mdr-2017-745",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-002"
       },
@@ -740,7 +743,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -773,10 +776,11 @@
       "boundary_note": "Class A/B/C is assigned from the device risk analysis and drives which tasks are mandatory. This is a decision about the product, made by the manufacturer against ISO 14971; a record layer has nothing to classify and cannot answer it.",
       "tags": [
         "crosswalk",
-        "iec-62304-2006-a1"
+        "iec-62304-2006-a1",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-003"
       },
@@ -949,7 +953,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -982,10 +986,11 @@
       "boundary_note": "This is engineering analysis: which software functions can contribute to which hazardous situations. Nothing in a record layer performs it, and a placeholder table of hazards would be worse than an acknowledged gap.",
       "tags": [
         "crosswalk",
-        "iec-62304-2006-a1"
+        "iec-62304-2006-a1",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-003"
       },
@@ -1158,7 +1163,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -1191,10 +1196,11 @@
       "boundary_note": "Scope, responsibilities, acceptability criteria and the overall-residual-risk method are authored by the manufacturer. A record layer can store the plan as evidence; it cannot write or judge it.",
       "tags": [
         "crosswalk",
-        "iso-14971-2019"
+        "iso-14971-2019",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-004"
       },
@@ -1224,7 +1230,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -1257,10 +1263,11 @@
       "boundary_note": "Hazard identification is the analytical core of the standard. No check in this library invents hazards, and pretending to enumerate them from a package would invert the whole point.",
       "tags": [
         "crosswalk",
-        "iso-14971-2019"
+        "iso-14971-2019",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-004"
       },
@@ -1290,7 +1297,7 @@
       "verdict_expect": null,
       "fixture_ref": null,
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "not-applicable",
@@ -1323,10 +1330,11 @@
       "boundary_note": "Implementation happens in the product. What a package can show is that a verification result was recorded against a control - not that the control is in the shipped software, and not that it works.",
       "tags": [
         "crosswalk",
-        "iso-14971-2019"
+        "iso-14971-2019",
+        "out-of-scope"
       ],
       "status": "draft",
-      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。",
+      "notes": "记录层边界外：制造商/部署者 QMS 或工程风险分析活动，验包器不承担探针；不构成我方能力覆盖，也不挂未核实命令。 [2026-12-20 reclassified gap→n-a: record layer out of scope]",
       "links": {
         "std_id": "STD-004"
       },
@@ -26763,8 +26771,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "fixtures/malicious.uibc (open: PASS surface, strict: FAIL S6)",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_seal_v03.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -26804,7 +26817,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "bba37ab49c07e900"
+      "fingerprint": "e6d513e98038559d"
     },
     {
       "case_id": "TC-FC-002",
@@ -26828,8 +26841,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/test_uibc_core.py",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_uibc_core.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -26869,7 +26887,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "f24a6994ba69067b"
+      "fingerprint": "e924c6c53cc03bdc"
     },
     {
       "case_id": "TC-FC-003",
@@ -26893,8 +26911,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/stress_test.py scenario g",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/stress_test.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -26934,7 +26957,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "56e1ca149fcc7f7a"
+      "fingerprint": "3880469dc50765e4"
     },
     {
       "case_id": "TC-FC-004",
@@ -26958,8 +26981,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/test_certificate.py",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_certificate.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -26999,7 +27027,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "6cee8e9a979d4c20"
+      "fingerprint": "c1a8441ac12997c9"
     },
     {
       "case_id": "TC-FC-005",
@@ -27023,8 +27051,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "ai/faq.md",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_quickstart.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27064,7 +27097,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "057880b559f52b93"
+      "fingerprint": "e0140e024cfafb19"
     },
     {
       "case_id": "TC-FC-006",
@@ -27088,8 +27121,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "ai/benchmarks.md vs fixtures/EXPECTED.md",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_fixture_expectations.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27129,7 +27167,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "a667a87c1b7d7cc1"
+      "fingerprint": "3b430101949f2820"
     },
     {
       "case_id": "TC-FC-007",
@@ -27153,8 +27191,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/test_identity_in_lifecycle.py, tools/check_falsifiability.py (deep mutation for S2)",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_identity_in_lifecycle.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27194,7 +27237,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "19f31bd731d4884e"
+      "fingerprint": "16c998f40fead7d1"
     },
     {
       "case_id": "TC-FC-008",
@@ -27218,8 +27261,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tools/check_field_coverage.py, tests/test_field_coverage.py, docs/FIELD-COVERAGE.md",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_field_coverage.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27259,7 +27307,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "adb439fcdf6263ac"
+      "fingerprint": "063d7b3b81ed2081"
     },
     {
       "case_id": "TC-FC-009",
@@ -27283,8 +27331,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/test_field_coverage.py (two cases), tools/check_field_coverage.py",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_field_coverage.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27324,7 +27377,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "9c93fc8d6d564254"
+      "fingerprint": "31eec9793fe940f5"
     },
     {
       "case_id": "TC-FC-010",
@@ -27348,8 +27401,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "uibc_core/explain.py docstring; tests/test_compare_sut_results.py",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_compare_sut_results.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27389,7 +27447,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "b5b90c116b503bea"
+      "fingerprint": "ed5cae1f3700dfbc"
     },
     {
       "case_id": "TC-FC-011",
@@ -27413,8 +27471,13 @@
       ],
       "verdict_expect": "FAIL",
       "fixture_ref": "tests/test_compare_sut_results.py; tools/compare_sut_results.py",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_compare_sut_results.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27454,7 +27517,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "e4af710d1307375b"
+      "fingerprint": "a9efdfe970d6ad2d"
     },
     {
       "case_id": "TC-FIX-001",
@@ -27478,8 +27541,13 @@
       ],
       "verdict_expect": null,
       "fixture_ref": "fixtures/aee-record-binding",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python tools/probe_record_binding.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27519,7 +27587,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "2b324dd19f6b59c2"
+      "fingerprint": "06d47d81351eacad"
     },
     {
       "case_id": "TC-FIX-002",
@@ -27543,8 +27611,13 @@
       ],
       "verdict_expect": null,
       "fixture_ref": "fixtures/bid",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python tools/check_bid_vectors.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27584,7 +27657,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "81feda2994238142"
+      "fingerprint": "2877fa5247a47519"
     },
     {
       "case_id": "TC-FIX-003",
@@ -27609,7 +27682,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/clean.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27642,10 +27715,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "positive-fixture"
+        "positive-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27674,7 +27748,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/deleted.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27707,10 +27781,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27739,7 +27814,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/duplicated.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27772,10 +27847,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27804,7 +27880,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/malicious-keyswap.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27837,10 +27913,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27869,7 +27946,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/malicious.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27902,10 +27979,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27934,7 +28012,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/migrated.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -27967,10 +28045,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -27998,8 +28077,13 @@
       ],
       "verdict_expect": null,
       "fixture_ref": "fixtures/rec734",
-      "probe": null,
-      "strength": "gap",
+      "probe": {
+        "cmd": "python -m pytest -q tests/test_rec734_fixtures.py",
+        "expect": {
+          "exit": 0
+        }
+      },
+      "strength": "partial",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -28039,7 +28123,7 @@
       "links": {
         "std_id": null
       },
-      "fingerprint": "a960dfa53ea862a0"
+      "fingerprint": "aca3773884a2d83a"
     },
     {
       "case_id": "TC-FIX-010",
@@ -28064,7 +28148,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/reordered.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -28097,10 +28181,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },
@@ -28129,7 +28214,7 @@
       "verdict_expect": null,
       "fixture_ref": "fixtures/tampered.uibc",
       "probe": null,
-      "strength": "gap",
+      "strength": "not-applicable",
       "capability": {
         "ai_autonomy": {
           "state": "gap",
@@ -28162,10 +28247,11 @@
       "boundary_note": "夹具本身不是结论；须绑定探针与预期判词后才算用例。",
       "tags": [
         "fixture",
-        "negative-fixture"
+        "negative-fixture",
+        "archived"
       ],
-      "status": "draft",
-      "notes": null,
+      "status": "deprecated",
+      "notes": " [2026-12-20 reclassified gap→n-a: v0.3 archive fixture; not current verifier coverage]",
       "links": {
         "std_id": null
       },

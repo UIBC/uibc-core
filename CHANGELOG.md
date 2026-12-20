@@ -1,3 +1,10 @@
+## 未发布 — 2026-12-20（关闭 30 条 gap：14 条补 probe + 16 条 not-applicable/归档；54 候选复核）
+
+- **14 条 gap 用例补上已有真实 probe**：11 条 failure-corpus（TC-FC-001…011）各绑定覆盖其回归的现有测试文件（`test_seal_v03.py` / `test_uibc_core.py` / `stress_test.py` / `test_certificate.py` / `test_quickstart.py` / `test_fixture_expectations.py` / `test_identity_in_lifecycle.py` / `test_field_coverage.py` / `test_compare_sut_results.py`）；3 条场景夹具绑定 `tools/probe_record_binding.py`、`tools/check_bid_vectors.py`、`tests/test_rec734_fixtures.py`。相关测试已实跑全过（99 passed, 1 skipped; rec734 7 passed）。
+- **16 条改判 `strength=not-applicable`**（owner 同意）：8 条 crosswalk 是记录层范围外（保留边界说明与 `out-of-scope` tag）；8 条 v0.3 archive UIBI 夹具不再作为现行 verifier 覆盖（`status=deprecated`、`archived` tag）。没有加假 PASS probe，也不再计入 gap。
+- 主库读数：有 probe **364 → 378 / 394**；strength: partial 373 / carried 5 / not-applicable 16 / **gap 0**；status: draft 386 / deprecated 8。`tests/test_testcase_registry.py` 同步。
+- **54 条候选用 owner 同意口径处理**：全部有 `candidate_state=rejected`、`review_decision=rejected-for-promotion`；原因逐条写明「只有来源元数据，无断言/probe/verdict/fixture，不满足提升条件」。保留作参考，不冒充已提升用例。`inbox/README.md` 记录。
+
 ## 未发布 — 2026-12-20（standards 四个字段全补齐；44/44 reachable）
 
 - **关闭最后 3 条 source_sha256 / reachability 缺口**：IEC 62304（STD-003）、ISO 14971:2019（STD-004）和 ISO/IEC 42001:2023（STD-044）改用官方 IEC Webstore 页面（HTTP 200），回填页面 sha256 与出版日期/版次。44/44 `reachable`、field_gap 全 0（url/version/source_date/source_sha256）。

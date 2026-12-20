@@ -18,3 +18,7 @@
 - 自己或脚本"模拟外人"干跑只记 `self-run`，不得记外人实测。
 - 无探针、预期判词不明的候选保持 `gap` / `needs-classification`，不凑成可执行用例。
 - 提升为主库前，受控条目仍须随件登记哈希、台账行带 `aitb_run/aitb_receipt`；闸内不自动推送远端。
+
+## 2026-12-20 复核
+
+54 条（neighbors 38 + competitors 16）逐条复核：全部只有来源元数据，没有可证伪断言、probe、verdict 或 fixture，**不满足提升条件**。结果统一写 `candidate_state=rejected`、`review_decision=rejected-for-promotion`，保留作参照；后续若有具体断言/探针，仍可重新提交。
