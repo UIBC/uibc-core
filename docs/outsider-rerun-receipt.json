@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-20T18:31:41Z",
- "tree_sha256": "3cb33d308c40ea2750f190d3bccaf40e0eedda9fb4afc9dd0a076092611ff53d",
+ "generated_at": "2026-12-20T18:48:29Z",
+ "tree_sha256": "0cecee23d47177b9714004a3ac05ca54e0d52754f1ecf039f5f7a69d2d19624d",
  "files_hashed": 3537,
- "content_sha256": "b747abcc58b74910202171bd74161db0ea793ecd743a13c543fcadeddcfc38e1",
+ "content_sha256": "13340718f8c339c7dbba5614b76744bb634c732fa9e4be948d5d12c7e7e91813",
  "content_files": 3537,
- "content_lf_sha256": "eedd6c9545e4b026c755a717387cd186f3afee297db7e9c479b4faa029706655",
+ "content_lf_sha256": "2c614227a94ce61c88f75c260eae27bdc53874325a5e53bba0886d035663aa5f",
  "delivery": "archive",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "1bb443c6d2e87429480756be7419da8082ef86684318e49f97121976b3706fae",
+  "sha256": "522ae4326e0576457172351d508783e92ad9568d918a7888d0a58bd998d034c0",
   "entries": 3537
  },
  "files_manifest_lf": {
@@ -2228,7 +2228,7 @@
   "proposals/tri_state_revocation/README.md": "658d350b701f5bde83c2949545fdc092c6fe1b151b2150fc3f880e02ad3dc5eb",
   "proposals/tri_state_revocation/test_tri_state.py": "39ced79c68f73da98c6fbbc7fd17d2d169ee4e331b07903427e29ee2555f1a46",
   "proposals/tri_state_revocation/tri_state.py": "380cd141f191f105b9583a28897123c5a73a491eeade066e954c137a0f241c56",
-  "pyproject.toml": "2880095c5f7eeb41bf2f952d7c24643fff1395472313dcc85bdd8dcf4da95846",
+  "pyproject.toml": "79377da90236c4caf8afc2652ee3257e81c6c02f4575df2b2ae2551d629cc595",
   "registry/README.md": "9944ebd7068de5934d68b3dbfcc1e3b96de0b43f701f89ac125f957df5387860",
   "registry/certificates.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "registry/disputes.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
