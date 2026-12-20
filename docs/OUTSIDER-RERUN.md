@@ -7,9 +7,9 @@
 | 步骤 | 命令 | 必须出现的字样 | 退出码 | 结果 | 耗时 |
 |---|---|---|---|---|---|
 | gate | `tools/mutation_gate.py` | `0 failed` | 0 | PASS | 0.2s |
-| parity | `tools/competitor_gate_parity.py` | `repositories pinned`；`re-scored` | 0 | PASS | 0.4s |
-| demo | `tools/demo_bid_binary.py` | `ALL OK` | 0 | PASS | 0.1s |
-| tests | `-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q` | `passed` | 0 | PASS | 2.7s |
+| parity | `tools/competitor_gate_parity.py` | `repositories pinned`；`re-scored` | 0 | PASS | 0.5s |
+| demo | `tools/demo_bid_binary.py` | `ALL OK` | 0 | PASS | 0.2s |
+| tests | `-m pytest tests/test_mutation_gate.py tests/test_competitor_parity.py tests/test_parity_board.py tests/test_refs_check.py tests/test_parity_sensitivity.py tests/test_parity_audit.py tests/test_parity_realrun.py -q` | `passed` | 0 | PASS | 3.0s |
 
 **为什么记的是字样而不只是退出码**：`rc=0` 只说明进程没崩。每一步还记下它必须印出的几处字样（例如 `0 failed`、`repositories pinned`、`passed`），重跑时任何一处没出现，这一步就判 FAIL——所以陌生人不必相信 "PASS" 这个词，他可以看这几处字样自己有没有看见。
 
