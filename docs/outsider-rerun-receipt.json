@@ -1,16 +1,16 @@
 {
  "_type": "https://in-toto.io/Statement/v1",
  "predicateType": "https://github.com/UIBC/uibc-core/attestation/outsider-rerun/v0.1",
- "generated_at": "2026-12-20T16:21:14Z",
- "tree_sha256": "ad7f3016516e8f9c8e04c0e49c109df1198c4c3c7427769fdb4e034560e18fe3",
+ "generated_at": "2026-12-20T17:19:02Z",
+ "tree_sha256": "265fc880b4907c7db6e6a4e86f117a645237101e68268762e6ea04c880467869",
  "files_hashed": 3537,
- "content_sha256": "9de064018f7024b797b8dc4399cf396544c60b89457155472406aa8e5b7bd1b2",
+ "content_sha256": "7b24be14a487ed1b5593a44083679e0704717cad42a4a037cd5f10ce1068c7f6",
  "content_files": 3537,
- "content_lf_sha256": "62286ba5673b772f0b6cfbb636f391403560ee9630c76fb4e501c7d33a127a39",
+ "content_lf_sha256": "d42a1e9302d780d2b2464d19ff36f9d44172796b9edde58aa1c134d7e1ebf7bb",
  "delivery": "archive",
  "files_manifest": {
   "path": "docs/OUTSIDER-FILES.txt",
-  "sha256": "5f27c253138b9e7516089d5cb8003a5c1893052fb485eb3bfcb5e938279e8a86",
+  "sha256": "fd59b6140a1a351159530e847418a507c10b4643728ef68ee1cae8d120a70fd7",
   "entries": 3537
  },
  "files_manifest_lf": {
@@ -31,11 +31,11 @@
   ".github/actions/manifest-verify/action.yml": "e9939bfe910739ce5cce4ec959e4f94c09c1be590762eee6f423a3f3c54ae364",
   ".github/actions/manifest-verify/entry.py": "d77d6ecfb86d2c94cbc0dd401b96c27df89a4bd79d70aeac13cf656b50cfff46",
   ".github/dependabot.yml": "3740bcfeccac52fda05c61f8de03d01eceb9c6ddc3c7e349267f5774242b6a70",
-  ".github/workflows/actions.lock": "7ae65867ab1f9f2c24c5dab814d12fce08e1b75c86b5b7e62f75aae7a1063b07",
+  ".github/workflows/actions.lock": "87d06090cfccc790e094cf2c9a6577f8c1a2307e4fa9f1d5e237cd51d1fa7a0b",
   ".github/workflows/build-provenance.yml": "4580c177228e04bbe6d5056d1f4a6d4a498236263971871093a67d72fc5be314",
   ".github/workflows/case-record-schema.yml": "96a35e320c55bbb8e7af62e48d52876b020697d290c728ff0a08c3760e574a87",
   ".github/workflows/ci.yml": "5785288ce065cc44cf5e9c439818be3c779b191cbd97cc2f4bd8b4c5028fc798",
-  ".github/workflows/codeql-sast.yml": "f0adae21d62b2551b7e409f2a114564b180cb02b8b4178ba9a72a5b715e0fc15",
+  ".github/workflows/codeql-sast.yml": "1bb88b4aaae5bc0ce00f96373d0324ef71e4aea2714cfa9f2b6f0bc6551e525d",
   ".github/workflows/dco.yml": "a5dcb9fdf1209bb022e7fa0fe7f90b0ae8b7477c26ac881a4b5667c23de4b55f",
   ".github/workflows/differential-nightly.yml": "4ce7b9a383bed96d658df6f47779e4a93b614f8b237dcd17b4516f890cfef031",
   ".github/workflows/docker-verify.yml": "334429cab1912deb03dc68be0d1d193552ca14b39ecd741a4b9282e0dd9e43c8",
@@ -3910,7 +3910,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3938,9 +3938,9 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 2.8,
+   "seconds": 2.6,
    "stdout_sha256": "0fdd1d29417213f7f4bca25a7048f2ffa2767448a4db0fc3ad6d96c07fb011b2",
-   "tail": "44 passed, 1 skipped, 1 warning in 2.31s"
+   "tail": "44 passed, 1 skipped, 1 warning in 2.10s"
   }
  ],
  "ok": true
