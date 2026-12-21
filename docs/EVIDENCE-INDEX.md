@@ -27,7 +27,7 @@
 | S17 | linear receipt chain | 否 | 8 | 2 | 21 |
 | S18 | policy artefact resolution | 否 | 11 | 2 | 21 |
 | S19 | freshness state | 否 | 11 | 1 | 27 |
-| S20 | sealing-key revocation and rotation | 否 | 9 | 1 | 7 |
+| S20 | sealing-key revocation and rotation | 否 | 9 | 1 | 8 |
 
 出厂包判定：`INCONCLUSIVE`，走到 8/21 项（未签名的包停在 S6，后面不越过去）。
 

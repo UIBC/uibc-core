@@ -92,7 +92,7 @@ class TestEvidenceIndex(unittest.TestCase):
         self.assertIn("S16", index["red_team_unmeasured"])
         self.assertNotIn("S16", index["no_red_team_mention"])
         page = bei.render(index)
-        self.assertIn("| S16 | external timestamp (RFC 3161) | 否 | 12 | — | 29 |",
+        self.assertIn("| S16 | external timestamp (RFC 3161) | 否 | 13 | — | 29 |",
                       page)
         self.assertIn("红队列记为「—」的检查", page)
 
