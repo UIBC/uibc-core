@@ -824,7 +824,7 @@ def write_receipt(digest, files, results, content=None, content_files=None,
     return 0 if receipt["ok"] else 1
 
 
-def check(verify_timestamp=True):
+def check(verify_timestamp=True, strict_channel=False):
     if not os.path.exists(RECEIPT):
         print("FAIL no receipt; run --run first")
         return 1
@@ -971,7 +971,10 @@ def check(verify_timestamp=True):
         print("or on a POSIX host, then rerun --check; the tree digest will match unchanged.")
         print(f"\nOUTSIDER FAIL ({len(fails)} problem(s), names only - bytes are intact)")
         return 2
-    if delivery_only:
+    if delivery_only and strict_channel:
+        print("\nFAIL DELIVERY: --strict-channel treats a line-ending delivery difference as a failure.")
+        return 1
+    if delivery_only and not fails:
         # The folded verdict is still a verdict about a tree, and the two questions
         # the strict path asks do not become optional because the bytes arrived
         # through the other channel: is the published membership still the one this
@@ -985,6 +988,10 @@ def check(verify_timestamp=True):
         if check_inventory() != 0:
             print("\nVERDICT: MEMBERSHIP DISAGREES (this tree is not the published membership)")
             return 1
+        print("\nNOTE DELIVERY: the only difference is line endings, and the folded digest "
+              f"({lfdigest[:12]}) names the same text on both sides. The receipt says "
+              f"{receipt.get('delivery')!r}, this tree is {view_name!r}; the channel is "
+              "evidence, not the criterion. Pass --strict-channel to make it a failure.")
         print("\nOK BY DELIVERY: this is the same commit seen through the other channel. `git archive`")
         print("ships the stored blob; a checkout applies `.gitattributes` (text=auto eol=lf), and")
         print("this repository stores some blobs with CRLF. The strict digest names the channel it")
@@ -1303,6 +1310,9 @@ def main():
     ap.add_argument("--restamp", action="store_true",
                     help="with --stamp: replace a proof that already names a Bitcoin block")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict-channel", action="store_true",
+                    help="with --check: a receipt produced on one delivery channel and "
+                         "checked on the other is a failure, not a DELIVERY MATCH")
     args = ap.parse_args()
     if args.inventory_write:
         n = write_inventory(HERE, from_archive=args.from_archive)
@@ -1324,7 +1334,7 @@ def main():
                            files_manifest=out.get("files_manifest") or file_manifest(HERE),
                            files_manifest_lf=out.get("files_manifest_lf") or {})
     else:
-        rc = check()
+        rc = check(strict_channel=args.strict_channel)
     if args.json:
         mode = ("inventory-write" if args.inventory_write else
                 "inventory-check" if args.inventory_check else
