@@ -971,6 +971,9 @@ def check(verify_timestamp=True, strict_channel=False):
         print("or on a POSIX host, then rerun --check; the tree digest will match unchanged.")
         print(f"\nOUTSIDER FAIL ({len(fails)} problem(s), names only - bytes are intact)")
         return 2
+    if delivery_only and strict_channel:
+        print("\nFAIL DELIVERY: --strict-channel treats a line-ending delivery difference as a failure.")
+        return 1
     if delivery_only and not fails:
         # The folded verdict is still a verdict about a tree, and the two questions
         # the strict path asks do not become optional because the bytes arrived

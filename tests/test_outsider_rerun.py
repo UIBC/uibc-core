@@ -228,27 +228,20 @@ def test_a_delivery_difference_is_named_and_not_called_a_blood_edit(tool, tmp_pa
 
 
 def _fold_one_blob(tool, tmp_path):
-    """Copy the tree to scratch and fold one CRLF-bearing blob to LF.
+    """Copy the tree and turn one tracked LF blob into its CRLF delivery.
 
-    The result is the same text as the receipt describes, so the only difference
-    left is the delivery channel. Returns the copy, or None when this extraction
-    holds no CRLF blob at all.
+    Scanning the whole copied tree picked an untracked `.ci-wheels` binary on CI:
+    the receipt does not name it, so no delivery difference was exercised. Build
+    the channel difference from a tracked text file explicitly instead.
     """
     _require_full_tree()
     copy = tmp_path / "repo"
     tool.copy_tree(str(copy))
-    for root, dirs, names in os.walk(str(copy)):
-        dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache"))
-        for name in sorted(names):
-            cand = pathlib.Path(root) / name
-            try:
-                data = cand.read_bytes()
-            except OSError:
-                continue
-            if b"\r\n" in data:
-                cand.write_bytes(data.replace(b"\r\n", b"\n"))
-                return copy
-    return None
+    victim = copy / "CHANGELOG.md"
+    data = victim.read_bytes()
+    assert b"\r\n" not in data, "after #807 tracked text is checked out LF"
+    victim.write_bytes(data.replace(b"\n", b"\r\n"))
+    return copy
 
 
 def test_a_passing_delivery_match_prints_no_fail_line(tool, tmp_path, monkeypatch, capsys):
