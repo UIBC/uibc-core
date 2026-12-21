@@ -188,3 +188,9 @@ both modes + attacker-key column).
 | Failure corpus | `failure_corpus/` | real failures F-001..F-006 with root causes and lessons |
 | Contest package | `contest/` | charter, problems, rubric, submission spec, pilot-run record |
 | AI discovery | `llms.txt` + `ai/` | machine-friendly entry points |
+
+## External runs recorded outside this repository
+
+Runs of other organisations' benchmarks, executed by us but not owned by us, are listed in
+`docs/external-runs.md`. They are external data points, not uibc results, and they move no
+number in this repository.
