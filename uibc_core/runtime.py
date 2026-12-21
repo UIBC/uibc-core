@@ -85,3 +85,54 @@ def snapshot(package, facts, key_file=None):
     if key_file:
         seal(package, key_file)
     return fp
+
+
+def guard_dispatch(record_path, execute, refuse_log=None):
+    """Run ``execute`` only after authority_at_dispatch allows the record.
+
+    On deny/error the callable is never invoked. A refusal receipt can be
+    written to ``refuse_log`` so blocked attempts still produce evidence.
+    This is an in-process guard helper; it is not an OS sandbox and cannot
+    stop code that bypasses it.
+    """
+    import json
+    import os
+    from . import authority_at_dispatch as aad
+
+    path = record_path
+    if os.path.isdir(path):
+        path = os.path.join(path, "record.json")
+    try:
+        report = aad.judge_case(path)
+        decision = report.get("decision")
+        reason = report.get("reason")
+    except Exception as exc:  # noqa: BLE001
+        report = {"decision": "deny", "reason": "unreadable_or_error",
+                  "finding": type(exc).__name__, "record_digest": None}
+        decision, reason = "deny", "unreadable_or_error"
+    if decision == "allow":
+        try:
+            return {"decision": "allow", "executed": True,
+                    "report": report, "result": execute()}
+        except TimeoutError as exc:
+            out = {"decision": "timeout", "executed": True, "outcome": "unknown",
+                   "report": report, "error": str(exc)}
+            if refuse_log:
+                with open(refuse_log, "w", encoding="utf-8", newline="\n") as fh:
+                    json.dump({"schema": "uibc-runtime-refusal/1", "blocked": False,
+                               "reason": "timeout", "outcome": "unknown", "report": report,
+                               "note": "callable raised TimeoutError after dispatch began; "
+                                       "action may have partially executed, effect unknown"},
+                              fh, ensure_ascii=False, indent=2, sort_keys=True)
+                out["refuse_log"] = refuse_log
+            return out
+    out = {"decision": "deny", "executed": False, "report": report}
+    if refuse_log:
+        with open(refuse_log, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"schema": "uibc-runtime-refusal/1", "blocked": True,
+                       "reason": reason, "report": report,
+                       "note": "refusal receipt written by runtime.guard_dispatch; "
+                               "callable was not invoked"}, fh, ensure_ascii=False,
+                      indent=2, sort_keys=True)
+        out["refuse_log"] = refuse_log
+    return out

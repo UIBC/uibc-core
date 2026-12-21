@@ -1,0 +1,27 @@
+{
+  "action": {
+    "payloadSha256": "5d9e784a1c76f6cff12d8db28ba898baa6f5fc66206e4715411cf7ff1fbfbcc7",
+    "target": "queue/support",
+    "tool": "ticket.create"
+  },
+  "approvals": [
+    {
+      "key": "bb891925d8f8d61908ffc049e19cd31d0c3b4630c06e9c69e8d8a04662a2c2b6",
+      "signature": "0ptxeQhA+vJCbJ4NIFAiQemBJs1wGSbA2He/QCdc3QQV38Lc8RezYXjrEPwmWLjLFZqCzu6yIa8H90gWvLzRAA=="
+    },
+    {
+      "key": "2c65f0a421a3a7aee47c94e9917572d509d56fd0482eef0e78b23ec523036fc0",
+      "signature": "qhvvoFeXUWgaUYWpAp7jOEAkFex3rbPVrl4bGuERewvbs7mAKQdoF8tj9wI/YqipAMd7BXKpw9jxO58xZBxOAg=="
+    }
+  ],
+  "policy": {
+    "authorizedKeys": [
+      "bb891925d8f8d61908ffc049e19cd31d0c3b4630c06e9c69e8d8a04662a2c2b6",
+      "2c65f0a421a3a7aee47c94e9917572d509d56fd0482eef0e78b23ec523036fc0",
+      "6f56fd55d19ba958ff9064beb74177c317c50c6a7dfc7483617ea306bc5a818e"
+    ],
+    "policyId": "passport-trace-example-policy",
+    "threshold": 2
+  },
+  "schema": "uibc-authority-multisig/1"
+}

@@ -17,8 +17,10 @@ Receipt record:
   * `decision`       - `{policy_id, verdict}`;
   * `result`         - `{observed_ref, outcome}`;
   * `parent_receipts` - referenced predecessor receipt ids;
-  * `payload_digest`  - declared 64-hex digest field; this module checks its
-    shape only and does not recompute it from the sections;
+  * `payload_digest`  - declared 64-hex digest field; default checks shape
+    only. `strict_digest=True` recomputes it as JCS SHA-256 over
+    `{intent, decision, result}` and refuses a mismatch. It still does not
+    prove a signature or an external effect;
   * `overreach`      - list of unsupported assertions this receipt makes.
 
 Discipline:
@@ -32,10 +34,11 @@ Discipline:
 
 from __future__ import annotations
 
+from .canonical import hash_obj
 from .release_gate import FAIL, PASS, UNKNOWN, Check
 from .repro_anchor import is_sha256_hex
 
-__all__ = ["receipt_report", "audit_receipt"]
+__all__ = ["receipt_report", "audit_receipt", "payload_digest"]
 
 RECORD_SECTIONS = ("intent", "decision", "result")
 
@@ -46,7 +49,19 @@ UNSUPPORTED_CLAIMS = (
 )
 
 
-def audit_receipt(receipt: dict) -> list[Check]:
+def payload_digest(receipt: dict) -> str:
+    """JCS SHA-256 over the three sealed sections (no id/parents/overreach).
+
+    This is a deterministic binding helper, not a signature. The field name
+    ``payload_digest`` is lowercase 64-hex, matching the existing receipt
+    shape; no ``sha256:`` prefix is added here.
+    """
+    if not isinstance(receipt, dict):
+        raise ValueError("receipt is not an object")
+    return hash_obj({name: receipt.get(name) for name in RECORD_SECTIONS})
+
+
+def audit_receipt(receipt: dict, *, strict_digest: bool = False) -> list[Check]:
     checks: list[Check] = []
 
     if not isinstance(receipt, dict):
@@ -99,6 +114,20 @@ def audit_receipt(receipt: dict) -> list[Check]:
         checks.append(Check("receipt:digest", FAIL, "payload digest absent or malformed"))
     else:
         checks.append(Check("receipt:digest", PASS, ""))
+        if strict_digest:
+            try:
+                actual = payload_digest(receipt)
+            except (TypeError, ValueError, OverflowError) as exc:
+                checks.append(Check("receipt:digest_binding", FAIL,
+                                    "sections cannot be canonicalized: %s" % exc))
+            else:
+                if receipt.get("payload_digest") != actual:
+                    checks.append(Check("receipt:digest_binding", FAIL,
+                                        "payload_digest does not match JCS(intent,decision,result); "
+                                        "declared=%s actual=%s"
+                                        % (str(receipt.get("payload_digest"))[:16], actual[:16])))
+                else:
+                    checks.append(Check("receipt:digest_binding", PASS, ""))
 
     overreach = receipt.get("overreach")
     if overreach is None:
@@ -117,18 +146,25 @@ def audit_receipt(receipt: dict) -> list[Check]:
     return checks
 
 
-def receipt_report(receipt: dict) -> dict:
+def receipt_report(receipt: dict, *, strict_digest: bool = False) -> dict:
     """Plain-data report: structural completeness and any overreach claim.
 
-    ``sections_bound`` means the structural audit produced no UNKNOWN/FAIL;
-    it is not a cryptographic binding verdict (payload_digest is shape-only).
+    ``sections_bound`` means the structural audit produced no UNKNOWN/FAIL.
+    With default arguments it is not a cryptographic binding verdict
+    (payload_digest is shape-only); ``strict_digest=True`` additionally
+    recomputes JCS digest and sets ``digest_bound``. Neither proves a
+    signature or an external effect.
     """
     if not isinstance(receipt, dict):
-        return {"sections_bound": False, "overreach": []}
+        return {"sections_bound": False, "digest_bound": False, "overreach": []}
 
-    checks = audit_receipt(receipt)
+    checks = audit_receipt(receipt, strict_digest=strict_digest)
     sections_bound = bool(checks) and all(c.verdict == PASS for c in checks)
+    digest_bound = bool(strict_digest and checks and
+                        not any(c.name in ("receipt:digest", "receipt:digest_binding")
+                                and c.verdict != PASS for c in checks))
     raw = receipt.get("overreach")
     overreach = [c.strip().lower() for c in raw if isinstance(c, str)
                  and c.strip().lower() in UNSUPPORTED_CLAIMS] if isinstance(raw, list) else []
-    return {"sections_bound": sections_bound, "overreach": overreach}
+    return {"sections_bound": sections_bound, "digest_bound": digest_bound,
+            "overreach": overreach}

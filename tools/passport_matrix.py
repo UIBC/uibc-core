@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""passport_matrix.py — 五方 AI 护照规范的同一组检查（离线优先）
+"""passport_matrix.py — 五方 AI 护照规范的同一组描述性检查（证据可用性快照）
 
 对象：APS(IETF draft-pidlisnyi) / APIS v2.1(Passport Alliance) / AIP(draft-singla) /
       AIP(draft-prakash) / AIAgentMark v1.0
 
-判四档：
-  PASS    本机实测通过（有实现可跑，或本工具按规范复现并验通）
-  JUDGE   依规范可判、但拿不到实现或样例，未能实测
-  UNKNOWN 规范内无解析入口 / 不可判定
-  FAIL    缺该功能（规范里就没有）
+这张表是证据可用性观察，不是排名或独立第三方评测。判读四档，但每行必须同时有
+evidence_kind；PASS 只表示“有执行证据”，不表示独立第三方实测：
+  PASS    有执行：作者运行厂商 SDK，或本仓库自建复现（见 evidence_kind）
+  JUDGE   依规范/作者声明可判，但本次无可重放工件
+  UNKNOWN 本次未跑/未取得样例/不可判定
+  FAIL    缺该功能，或本次未发现公开实现（否定性断言，带时效）
 
-用法：
-  python tools/passport_matrix.py --check     离线自检（CI 用，不联网，缺 SDK 记 SKIPPED 不记失败）
-  python tools/passport_matrix.py --run       联网重跑全部探针并重写 docs/PASSPORT-MATRIX.json（约 20 s）
+离线自检：
+  python tools/passport_matrix.py --check     缺 APS SDK 默认 exit 3 PARTIAL
+  python tools/passport_matrix.py --check --allow-partial
+  python tools/passport_matrix.py --run       只写 sidecar docs/PASSPORT-MATRIX.probe.json，不覆盖 curated JSON
 
-自限（写进产物，不藏）：
-  五家里只有 APS 提供可安装的第三方实现；AIAgentMark 的三个 PASS 是本工具按白皮书
-  conformance 条款复现的结果，不等于与厂商实现互通。覆盖不完整是对象性质，不是漏做。
+自限（写进产物，不藏）：五家里只有 APS 提供可安装的厂商实现；AIAgentMark 的三个
+PASS 是本工具按白皮书自建复现，不是厂商实现或第三方验证。APS 的 C5/C6 声明当前无法
+由本工具重放，已降为 JUDGE + author_claim_unreproduced。
 """
 from __future__ import annotations
 
@@ -48,7 +50,16 @@ SYSTEMS = [
     "AIP (IETF draft-prakash) aip:web",
     "AIAgentMark v1.0 (个人自持)",
 ]
-VERDICTS = {"PASS", "JUDGE", "UNKNOWN", "FAIL"}
+VERDICTS = ("PASS", "JUDGE", "UNKNOWN", "FAIL")
+EVIDENCE_KINDS = {
+    "executed_vendor_sdk": "作者本机调用厂商 SDK 的冒烟运行；不是独立第三方复测",
+    "executed_self_reproduction": "本仓库自建复现（同作者签验）；不是厂商实现或第三方验证",
+    "spec_text_only": "仅阅读规范文本判断，本次未执行实现",
+    "author_claim_unreproduced": "作者声明，当前仓库无可重放脚本、锁文件或原始输出",
+    "not_run_no_sample": "未取得样例或未获发凭证，本次未运行",
+    "not_found_no_implementation": "本次检索未发现公开实现/可安装包（否定性存在断言，带时效）",
+}
+PROBE_PATH = JSON_PATH.with_name("PASSPORT-MATRIX.probe.json")
 
 
 # ───────────────────────── 通用 ─────────────────────────
@@ -122,7 +133,7 @@ def aiagentmark_reproduce():
 
 
 # ───────────────────────── --check ─────────────────────────
-def do_check() -> int:
+def do_check(allow_partial: bool = False) -> int:
     fails, notes = [], []
 
     if not JSON_PATH.exists():
@@ -138,11 +149,22 @@ def do_check() -> int:
         got = [r for r in rows if r.get("system") == s]
         if len(got) != len(CHECKS):
             fails.append(f"{s}: {len(got)} 项，应为 {len(CHECKS)}")
+    seen = set()
     for r in rows:
         if r.get("verdict") not in VERDICTS:
             fails.append(f"非法判读 {r.get('verdict')!r} @ {r.get('system')}/{r.get('check')}")
         if not r.get("detail"):
             fails.append(f"缺 detail @ {r.get('system')}/{r.get('check')}")
+        if r.get("check") not in CHECKS:
+            fails.append(f"未知 check {r.get('check')!r} @ {r.get('system')}")
+        key = (r.get("system"), r.get("check"))
+        if key in seen:
+            fails.append(f"重复 check {key}")
+        seen.add(key)
+        if r.get("evidence_kind") not in EVIDENCE_KINDS:
+            fails.append(f"缺/非法 evidence_kind {r.get('evidence_kind')!r} @ {r.get('system')}/{r.get('check')}")
+    if sorted(r.get("system") for r in rows) != sorted(s for s in SYSTEMS for _ in CHECKS):
+        fails.append("systems 与 CHECKS 的笛卡尔积不完整")
     counted = {v: sum(1 for r in rows if r.get("verdict") == v) for v in VERDICTS}
     if data.get("totals") != counted:
         fails.append(f"totals 与逐条不符：写在 {data.get('totals')}，实计 {counted}")
@@ -154,7 +176,8 @@ def do_check() -> int:
             fails.append(f"AIAgentMark {k} 复现失败")
     notes.append(f"AIAgentMark C1/C2/C3 复现 = {am}")
 
-    # 3 复现：APS 三项（需 SDK；没有就记 SKIPPED，不判失败）
+    partial = False
+    # 3 复现：APS 三项（需 SDK；没有则记 PARTIAL，默认不冒充完整 OK）
     try:
         import agent_passport as ap  # noqa: N813
 
@@ -176,7 +199,8 @@ def do_check() -> int:
                 fails.append(f"APS {k} 实测失败")
         notes.append(f"APS C1/C2/C3 实测 = C1={c1} C2={c2} C3={c3}")
     except ImportError:
-        notes.append("APS 实测 SKIPPED（未安装 agent-passport-system；不计失败）")
+        partial = True
+        notes.append("APS 实测 SKIPPED（未安装 agent-passport-system）；当前仅为 PARTIAL")
     except Exception as e:  # noqa: BLE001
         fails.append(f"APS 实测异常：{type(e).__name__}: {e}")
 
@@ -197,7 +221,15 @@ def do_check() -> int:
         for f in fails:
             print(" -", f)
         return 1
-    print("OK passport matrix: structure, reproduction, doc alignment")
+    if partial and not allow_partial:
+        print("PARTIAL passport matrix: structure/doc alignment OK; APS SDK not run "
+              "(pass --allow-partial to accept this scope explicitly)")
+        return 3
+    if partial:
+        print("PARTIAL passport matrix: structure, AIAgentMark self-reproduction, doc alignment "
+              "(APS not run; --allow-partial)")
+        return 0
+    print("OK passport matrix: structure, reproduction, doc alignment (APS SDK present)")
     return 0
 
 
@@ -288,10 +320,12 @@ def do_run() -> int:
                 "cryptography": _pkg_version("cryptography")},
         "limitation": "五家里只有 APS 有可安装第三方实现；AIAgentMark 的 PASS 为本工具按白皮书复现。",
     }
-    JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
-                         newline="\n")
-    print("WROTE", JSON_PATH.name, "rows", len(out), "totals", totals)
-    print("NOTE 还需 python tools/render_passport_matrix.py --write 重渲 MD/BOARD")
+    # Never overwrite the curated evidence matrix with this lightweight probe:
+    # it cannot reproduce the APS C5/C6 artefacts or the curated evidence_kind.
+    PROBE_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                          newline="\n")
+    print("WROTE", PROBE_PATH.name, "rows", len(out), "totals", totals)
+    print("NOTE probe output is a sidecar; it does not overwrite curated docs/PASSPORT-MATRIX.json")
     return 0
 
 
@@ -308,8 +342,10 @@ def main() -> int:
     g = ap_.add_mutually_exclusive_group(required=True)
     g.add_argument("--check", action="store_true")
     g.add_argument("--run", action="store_true")
+    ap_.add_argument("--allow-partial", action="store_true",
+                     help="with --check: exit 0 when APS SDK is absent; report PARTIAL explicitly")
     a = ap_.parse_args()
-    return do_check() if a.check else do_run()
+    return do_check(allow_partial=a.allow_partial) if a.check else do_run()
 
 
 if __name__ == "__main__":

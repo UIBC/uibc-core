@@ -1,0 +1,19 @@
+{
+  "decision": {
+    "policy_id": "policy-passport-trace-example",
+    "verdict": "permit"
+  },
+  "intent": {
+    "action_ref": "act-passport-trace-example",
+    "approver": "human:example-reviewer",
+    "policy_ref": "policy-passport-trace-example"
+  },
+  "overreach": [],
+  "parent_receipts": [],
+  "payload_digest": "5ad5efb1a9661934735cb6efade8f9f8e4a27298b54e875ed6fa6bf1be93c400",
+  "receipt_id": "passport-trace-example",
+  "result": {
+    "observed_ref": "obs-passport-trace-example",
+    "outcome": "recorded"
+  }
+}

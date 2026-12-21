@@ -156,6 +156,8 @@ needs the log's signed checkpoint. Until that is implemented, the tool reports
 
 ### Third-party cross-check of the inclusion proof (2026-11-17)
 
+> **历史记录 / superseded（2026-12-20 审计标注）**：下面这段写于 2026-11-17 的“inclusion blocked”结论，已被后续 [REKOR-INCLUSION-2026-11-21.md](REKOR-INCLUSION-2026-11-21.md) 推翻并修正；当前不能再用本节单独主张 Rekor inclusion 未验证。保留原文只为历史可追溯。
+
 | attempt | result |
 |---|---|
 | our own RFC 6962 walker, both sibling orders | root mismatch |

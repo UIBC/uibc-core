@@ -1,0 +1,23 @@
+{
+  "receipts": [
+    {
+      "envelope": {
+        "action_ref": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+        "issued_at": "2026-11-17T08:00:00Z",
+        "issuer_id": "did:web:example.eu",
+        "type": "protectmcp:decision"
+      },
+      "previous_receipt_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "envelope": {
+        "action_ref": "sha256:0000000000000000000000000000000000000000000000000000000000000002",
+        "issued_at": "2026-11-17T08:01:00Z",
+        "issuer_id": "did:web:example.eu",
+        "type": "protectmcp:decision"
+      },
+      "previous_receipt_hash": "755f550fdf35f03ec1b7730e6fa6dd0347381acbf23ed91a2931ae29627f915c"
+    }
+  ],
+  "schema": "uibc-core/chain@1"
+}

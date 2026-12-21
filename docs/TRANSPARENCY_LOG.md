@@ -45,7 +45,7 @@ python3 tools/build_translog_explorer.py --log translog/log.json --checkpoint tr
 | 项 | 状态 |
 |---|---|
 | 自有 append-only 日志 | 有，`translog/log.json`（示例日志，记录的是本仓库的透明日志启用动作，不是生产流水） |
-| checkpoint 签名 | 有，运营者密钥签 |
+| checkpoint 签名 | **无实际签名**：`translog/checkpoint.json` 自述 `sample: unsigned on purpose`；签名/见证只有代码与测试机制，尚未运营 |
 | 外部见证 cosignature | **0 个** |
 | 包含证明 | 有，且被第三方实现独立验证 |
 | 一致性证明 | 有，`tests/test_translog.py` 覆盖 |

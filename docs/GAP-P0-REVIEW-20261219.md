@@ -1,6 +1,8 @@
-# Gap-p0 modules — review branch, not merged
+# Gap-p0 modules — merged into main, NOT YET INTEGRATED
 
-Status: **draft / self-run only**. 25 new modules from the 2026-12-18 offline gap-p0 preparation plus their 25 test modules. Imported onto `feat/gap-p0-review-20261219` from main `338b0998`; they have not been accepted into main and are not part of the v0.5.8 baseline.
+Status (updated 2026-12-20): the 25 new modules and their 25 test modules **are in main** as of `ea14f449` / PR #981 (current main at audit time `7fae71e4`). They are **not wired end-to-end**: only `repro_anchor` is imported by another module of this batch; the other 24 have no caller outside their own tests and no `tools/` or `verify` entry point. "Merged" is not "integrated", and unit tests written alongside a module are not independent validation. Do not describe these as shipped production capabilities; most are `STRUCTURAL_ONLY` (check their module docstrings: they explicitly do not verify signatures or query external state).
+
+Original offline preparation (2026-12-18) remains the provenance: source `D:\Workbuddy\uibc-core-gap-p0-20261218` (no git), with `ADMISSION=REFUSE`, `can_stake_new=False`, `fully=0`.
 
 ## What is in this branch
 

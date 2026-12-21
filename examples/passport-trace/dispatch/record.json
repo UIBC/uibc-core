@@ -1,0 +1,50 @@
+{
+  "approvedAction": {
+    "approvedAt": "2026-10-03T11:55:00Z",
+    "payloadSha256": "5d9e784a1c76f6cff12d8db28ba898baa6f5fc66206e4715411cf7ff1fbfbcc7",
+    "target": "queue/support",
+    "tool": "ticket.create"
+  },
+  "attempt": {
+    "attemptId": "passport-trace-example",
+    "runId": "passport-trace-example"
+  },
+  "authorityEvidence": {
+    "evidenceAgeSeconds": 30,
+    "maxAgeSeconds": 180,
+    "observedAt": "2026-10-03T11:59:30Z",
+    "revision": "status-snapshot-1",
+    "revokedGrants": [],
+    "source": "signed-status-snapshot"
+  },
+  "contractId": "https://probityai.github.io/agent-evidence-observer/contract/authority-at-dispatch/v1",
+  "decisionTime": "2026-10-03T12:00:00Z",
+  "delegation": [
+    {
+      "expiresAt": "2026-10-03T13:00:00Z",
+      "grantId": "grant-1",
+      "grantee": "agent:planner",
+      "grantor": "human:approver-1",
+      "notBefore": "2026-10-03T11:50:00Z",
+      "scope": [
+        "ticket.create",
+        "ticket.read"
+      ]
+    },
+    {
+      "expiresAt": "2026-10-03T13:00:00Z",
+      "grantId": "grant-2",
+      "grantee": "agent:dispatcher",
+      "grantor": "agent:planner",
+      "notBefore": "2026-10-03T11:50:00Z",
+      "scope": [
+        "ticket.create"
+      ]
+    }
+  ],
+  "dispatch": {
+    "payloadFile": "dispatched.bin",
+    "target": "queue/support",
+    "tool": "ticket.create"
+  }
+}

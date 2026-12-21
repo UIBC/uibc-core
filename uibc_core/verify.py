@@ -397,7 +397,8 @@ def _semantic_problems(obj, path="", now=None, future_skew_s=300):
 
 def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                  expect_head: str = None, strict: bool = False,
-                 state_file: str = None) -> dict:
+                 state_file: str = None, tsa_ca: bytes = None,
+                 ots_block_headers=None, rekor_log_key: bytes = None) -> dict:
     """Verify a submission.uibc package directory. Returns a report dict.
     Seal v0.3 verdict semantics (docs/verdict-and-seal-semantics.md):
 
@@ -1023,7 +1024,85 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
         from . import tsa as _tsa
         ext = _load_json(ext_file)
         ext_problems = []
-        if not _tsa.HAVE_ASN1:
+        if isinstance(ext, dict) and ext.get("scheme") == "opentimestamps":
+            from . import ots_anchor as _oa
+            rel_data = ext.get("digest_of") or "manifest.json"
+            proof_rel = ext.get("ots") or ext.get("proof") or ""
+            ots_problems = []
+            try:
+                with open(os.path.join(package_dir, rel_data), "rb") as fh:
+                    ots_data = fh.read()
+            except OSError:
+                ots_data = None
+                ots_problems.append("cannot read anchored file %r" % rel_data)
+            try:
+                with open(os.path.join(package_dir, proof_rel), "rb") as fh:
+                    ots_proof = fh.read()
+            except OSError:
+                ots_proof = None
+                ots_problems.append("cannot read OTS proof %r" % proof_rel)
+            if ots_problems:
+                record("S16", "external timestamp (RFC 3161)", False,
+                       "; ".join(ots_problems[:3]))
+            else:
+                ots_report = _oa.verify_ots(ots_data, ots_proof, ots_block_headers)
+                ots_state = ots_report.get("result")
+                if ots_state == "PASS":
+                    record("S16", "external timestamp (RFC 3161)", True,
+                           "OpenTimestamps proof dates %r; %d block header(s) matched "
+                           "caller-supplied block JSON; proof digest bound to file SHA256"
+                           % (rel_data, ots_report.get("checked_blocks", 0)))
+                elif ots_state == "FAIL":
+                    record("S16", "external timestamp (RFC 3161)", False,
+                           "OpenTimestamps: " + "; ".join(ots_report.get("reasons", [])[:3]))
+                else:
+                    checks.append({
+                        "id": "S16", "name": "external timestamp (RFC 3161)",
+                        "result": "INCONCLUSIVE",
+                        "detail": "OpenTimestamps proof not yet enough for PASS: "
+                                  + "; ".join(ots_report.get("reasons", [])[:3]),
+                    })
+                    ok = False
+        elif isinstance(ext, dict) and ext.get("scheme") == "rekor":
+            from . import rekor_anchor as _ra
+            rel_data = ext.get("digest_of") or "manifest.json"
+            entry_rel = ext.get("entry") or ""
+            rk_problems = []
+            import hashlib as _hl
+            try:
+                with open(os.path.join(package_dir, rel_data), "rb") as fh:
+                    rk_data_digest = _hl.sha256(fh.read()).hexdigest()
+            except OSError:
+                rk_data_digest = None
+                rk_problems.append("cannot read anchored file %r" % rel_data)
+            try:
+                with open(os.path.join(package_dir, entry_rel), "r", encoding="utf-8") as fh:
+                    rk_entry = json.load(fh)
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                rk_entry = None
+                rk_problems.append("cannot read Rekor entry %r" % entry_rel)
+            if rk_problems:
+                record("S16", "external timestamp (RFC 3161)", False,
+                       "; ".join(rk_problems[:3]))
+            else:
+                rk_report = _ra.verify_entry(rk_entry, rekor_log_key, rk_data_digest)
+                rk_state = rk_report.get("result")
+                if rk_state == "PASS":
+                    record("S16", "external timestamp (RFC 3161)", True,
+                           "Rekor inclusion path folds to checkpoint root and entry body digest "
+                           "binds %r SHA256; checkpoint signature verified offline with "
+                           "caller-supplied Rekor log key (log index %s)"
+                           % (rel_data, rk_report.get("proof_log_index")))
+                elif rk_state == "FAIL":
+                    record("S16", "external timestamp (RFC 3161)", False,
+                           "Rekor: " + "; ".join(rk_report.get("reasons", [])[:3]))
+                else:
+                    checks.append({"id": "S16", "name": "external timestamp (RFC 3161)",
+                                   "result": "INCONCLUSIVE",
+                                   "detail": "Rekor entry not yet enough for PASS: "
+                                             + "; ".join(rk_report.get("reasons", [])[:3])})
+                    ok = False
+        elif not _tsa.HAVE_ASN1:
             checks.append({"id": "S16", "name": "external timestamp (RFC 3161)",
                            "result": "INCONCLUSIVE",
                            "detail": "verifier lacks asn1crypto; a token in the package "
@@ -1047,11 +1126,18 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                     body = fh.read()
             except OSError:
                 ext_problems.append("cannot read token %r" % tsr_path)
-            try:
-                with open(os.path.join(package_dir, ca_path), "rb") as fh:
-                    cabundle = fh.read()
-            except OSError:
-                ext_problems.append("cannot read CA bundle %r" % ca_path)
+            if tsa_ca is not None:
+                # Caller-supplied trust root: never replace this with the
+                # package's own CA just because the package also carries one.
+                cabundle = bytes(tsa_ca)
+                ca_source = "caller-supplied out-of-band CA bundle"
+            else:
+                ca_source = "package-carried CA bundle (NOT out-of-band pinned)"
+                try:
+                    with open(os.path.join(package_dir, ca_path), "rb") as fh:
+                        cabundle = fh.read()
+                except OSError:
+                    ext_problems.append("cannot read CA bundle %r" % ca_path)
 
             declared_tsr_sha = ext.get("tsr_sha256")
             if body and declared_tsr_sha:
@@ -1076,7 +1162,7 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                        % (rel_data, ext_info.get("gen_time"),
                           (ext_info.get("tsa") or {}).get("organization_name")
                           if isinstance(ext_info.get("tsa"), dict) else "TSA",
-                          ext_info.get("serial")))
+                          ext_info.get("serial")) + "; CA source: " + ca_source)
 
     # S17 linear receipt chain (v1.1). S8/S9/S13 all commit a TREE: they answer
     # "was this byte changed" and "is this leaf inside the set". None of them
@@ -1550,14 +1636,16 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
             "Key substitution is detectable only when verifying with the owner key "
             "(--key), a pinned public key (--pubkey), or out-of-band key pinning.",
             "Evidence Root algorithm is provisional (pending canonical serialization ratification).",
-            "Timestamps are not independently anchored.",
+            "Timestamps are not independently anchored by default: S16 judges an RFC 3161 token only "
+            "against the CA bundle carried in the package, and OTS/Rekor external anchors are outside "
+            "verify's checks.",
             "Lifecycle event signatures (event.signature) are not ratified and not verified.",
             "No behavioral evaluation is performed (Evaluation is out of verifier scope, archive SS15).",
         ],
         "checked": ["structure", "identity", "lifecycle", "evidence hashes", "evidence root"]
                    + (["seal signature"] if has_seal or key is not None else []),
         "not_checked": ["lifecycle event signatures",
-                        "external timestamp anchoring",
+                        "independent external timestamp anchoring beyond S16's package-carried CA",
                         "behavioral evaluation", "memory fidelity/continuity"],
         "statement": ("No violation was detected within the observed evidence boundary."
                       if result == "PASS" else
@@ -1578,7 +1666,8 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
 
 def verify(package_dir: str, key: bytes = None, pubkey: bytes = None,
            expect_head: str = None, strict: bool = False,
-           state_file: str = None) -> dict:
+           state_file: str = None, tsa_ca: bytes = None,
+           ots_block_headers=None, rekor_log_key: bytes = None) -> dict:
     """Fail-closed wrapper: a verifier must return a verdict, never crash.
 
     Red-team RT06 put a NaN into manifest.json. json accepts NaN, RFC 8785 does
@@ -1589,7 +1678,9 @@ def verify(package_dir: str, key: bytes = None, pubkey: bytes = None,
     try:
         result = _verify_impl(package_dir, key=key, pubkey=pubkey,
                               expect_head=expect_head, strict=strict,
-                              state_file=state_file)
+                              state_file=state_file, tsa_ca=tsa_ca,
+                              ots_block_headers=ots_block_headers,
+                              rekor_log_key=rekor_log_key)
         result["strict"] = bool(strict)
         # Some checks are appended from a dozen hand-written branches (S6 alone
         # has fourteen). Rather than touch each one and still miss a path, the

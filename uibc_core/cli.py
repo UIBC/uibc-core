@@ -810,11 +810,37 @@ def cmd_verify(args):
         if pubkey is not None:
             sys.exit("error: --did and --pubkey both pin a key; pass one of them")
         pubkey = _pubkey_from_did(args.did, getattr(args, "did_endpoint", None))
+    tsa_ca = None
+    if getattr(args, "tsa_ca", None):
+        try:
+            with open(args.tsa_ca, "rb") as fh:
+                tsa_ca = fh.read()
+        except OSError as exc:
+            print(f"error: cannot read --tsa-ca bundle: {exc}", file=sys.stderr)
+            sys.exit(3)
+    ots_block_headers = None
+    if getattr(args, "ots_block_json", None):
+        try:
+            with open(args.ots_block_json, "r", encoding="utf-8") as fh:
+                ots_block_headers = json.load(fh)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            print(f"error: cannot read --ots-block-json: {exc}", file=sys.stderr)
+            sys.exit(3)
+    rekor_log_key = None
+    if getattr(args, "rekor_log_key", None):
+        try:
+            with open(args.rekor_log_key, "rb") as fh:
+                rekor_log_key = fh.read()
+        except OSError as exc:
+            print(f"error: cannot read --rekor-log-key: {exc}", file=sys.stderr)
+            sys.exit(3)
     try:
         report = verify(pkg, key=key, pubkey=pubkey,
                         expect_head=getattr(args, "expect_head", None),
                         strict=getattr(args, "strict", False),
-                        state_file=getattr(args, "state_file", None))
+                        state_file=getattr(args, "state_file", None),
+                        tsa_ca=tsa_ca, ots_block_headers=ots_block_headers,
+                        rekor_log_key=rekor_log_key)
     except SystemExit:
         raise
     except Exception as exc:                        # a package we cannot even read
@@ -2216,6 +2242,266 @@ def _utf8_stdout():
             pass
 
 
+def cmd_passport_trace(args):
+    """Read-only composition of existing passport evidence readers.
+
+    Exit contract: 0 PASS, 1 FAIL, 3 INCONCLUSIVE, 2 unreadable manifest.
+    A STRUCTURAL_ONLY reader can never satisfy a required segment.
+    """
+    from . import passport_trace as pt
+
+    case = os.path.abspath(args.case)
+    try:
+        report = pt.trace_case(case)
+    except pt.TraceInputError as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        sys.exit(2)
+    text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
+    if getattr(args, "json", False):
+        print(text)
+    else:
+        for name in pt.SEGMENTS:
+            seg = report["segments"][name]
+            print("%-22s %-16s %s" % (name, seg["status"], seg["detail"]))
+        print("RESULT %s" % report["result"])
+    sys.exit(pt.exit_code(report))
+
+
+def cmd_verify_authority_at_dispatch(args):
+    """Judge one authority-at-dispatch record against its dispatched bytes.
+
+    Exit: 0 allow, 1 refuse, 3 unreadable/error.  The reader checks the
+    record's internal assertions only; it does NOT verify signatures of the
+    authority evidence or prove that a side effect committed.
+    """
+    from . import authority_at_dispatch as aad
+
+    path = os.path.abspath(args.case)
+    if os.path.isdir(path):
+        path = os.path.join(path, "record.json")
+    try:
+        verdict = aad.judge_case(path)
+    except Exception as exc:  # noqa: BLE001
+        print("error: cannot judge %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    if verdict.get("error"):
+        print(json.dumps(verdict, ensure_ascii=False, sort_keys=True))
+        print("error: %s" % verdict["error"], file=sys.stderr)
+        sys.exit(3)
+    print(json.dumps(verdict, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if verdict.get("decision") == "allow" else 1)
+
+
+def cmd_verify_authority_multisig(args):
+    """Verify an offline m-of-n independent-signature authorization record."""
+    from . import authority_multisig as am
+
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            record = json.load(fh)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print("error: cannot read %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    try:
+        report = am.verify_multisig(record)
+    except Exception as exc:  # noqa: BLE001
+        print("error: cannot verify multisig record: %s" % exc, file=sys.stderr)
+        sys.exit(3)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if report.get("result") == "PASS" else 1)
+
+
+def cmd_verify_authority_age(args):
+    """Evaluate one authority-answer-age input JSON (T vs A, per-link bounds)."""
+    from . import authority_age as aa
+
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            rec = json.load(fh)
+        if not isinstance(rec, dict):
+            raise ValueError("input is not an object")
+        missing = [k for k in ("validation_at", "decision_at", "answers", "bounds") if k not in rec]
+        if missing:
+            raise ValueError("missing field(s): %s" % ", ".join(missing))
+        report = aa.decision_record(
+            rec["validation_at"], rec["decision_at"], rec["answers"], rec["bounds"],
+            conditions_met=rec.get("conditions_met"),
+            recourse_relied_on=rec.get("recourse_relied_on"),
+        )
+    except Exception as exc:  # noqa: BLE001
+        print("error: cannot evaluate authority age %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    state = report.get("state")
+    sys.exit(0 if state == "PASS" else 1 if state == "FAIL" else 3)
+
+
+def cmd_verify_witness_quorum(args):
+    """Verify k-of-n independent witness cosignatures over one checkpoint head."""
+    from . import witness_registry as wr
+
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if not isinstance(doc, dict):
+            raise ValueError("input is not an object")
+        for field in ("policy", "cosignatures", "checkpoint_head", "seal_public_key"):
+            if field not in doc:
+                raise ValueError("missing field: %s" % field)
+        policy = wr.load_policy(doc["policy"])
+        ok, report = wr.verify_quorum(policy, doc["cosignatures"],
+                                      doc["checkpoint_head"], doc["seal_public_key"])
+    except Exception as exc:  # noqa: BLE001
+        print("error: cannot verify witness quorum %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    out = {"schema": "uibc-witness-quorum-report/1", "result": "PASS" if ok else "FAIL",
+           "witness_quorum": report}
+    print(json.dumps(out, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if ok else 1)
+
+
+def cmd_verify_signed_chain(args):
+    """Verify the opt-in uibc-signed-chain/1 profile (links + envelope signatures)."""
+    from . import signed_chain as sc
+
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print("error: cannot read %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    trusted = getattr(args, "trusted_key", None)
+    if trusted:
+        trusted = list(dict.fromkeys(trusted))
+    report = sc.verify_signed_chain(doc, trusted_keys=trusted)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    result = report.get("result")
+    sys.exit(0 if result == "PASS" else 1 if result == "FAIL" else 3)
+
+
+def cmd_verify_tlog(args):
+    """Verify an RFC 6962 inclusion or consistency proof from JSON (offline)."""
+    from . import tlog
+
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if not isinstance(doc, dict):
+            raise ValueError("input is not an object")
+        kind = doc.get("kind")
+        proof = doc.get("proof")
+        if not isinstance(proof, list) or any(not isinstance(x, str) for x in proof):
+            raise ValueError("proof must be a list of hex strings")
+        proof_b = [bytes.fromhex(x) for x in proof]
+        if any(len(x) != 32 for x in proof_b):
+            raise ValueError("every proof node must be 32 bytes")
+        if kind == "inclusion":
+            index, size = doc["index"], doc["size"]
+            leaf = bytes.fromhex(doc["leaf_hex"])
+            root = bytes.fromhex(doc["root_hex"])
+            if len(leaf) != 32 or len(root) != 32:
+                raise ValueError("leaf_hex and root_hex must be 32 bytes")
+            ok = tlog.verify_inclusion_standalone(index, size, leaf, root, proof_b)
+        elif kind == "consistency":
+            old_root = bytes.fromhex(doc["old_root_hex"])
+            new_root = bytes.fromhex(doc["new_root_hex"])
+            if len(old_root) != 32 or len(new_root) != 32:
+                raise ValueError("old_root_hex and new_root_hex must be 32 bytes")
+            ok = tlog.verify_consistency_standalone(
+                doc["m"], old_root, doc["n"], new_root, proof_b)
+        else:
+            raise ValueError("kind must be inclusion or consistency")
+    except Exception as exc:  # noqa: BLE001
+        print("error: cannot verify tlog proof %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    print(json.dumps({"schema": "uibc-tlog-proof-report/1", "kind": kind,
+                      "result": "PASS" if ok else "FAIL"}, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if ok else 1)
+
+
+def cmd_verify_ots(args):
+    """Verify an OpenTimestamps proof over a file, optionally against block JSON."""
+    from . import ots_anchor
+
+    try:
+        data = open(os.path.abspath(args.data), "rb").read()
+        proof = open(os.path.abspath(args.proof), "rb").read()
+        block = None
+        if args.block_json:
+            with open(os.path.abspath(args.block_json), "r", encoding="utf-8") as fh:
+                block = json.load(fh)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print("error: cannot read OTS input: %s" % exc, file=sys.stderr)
+        sys.exit(3)
+    report = ots_anchor.verify_ots(data, proof, block)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    result = report.get("result")
+    sys.exit(0 if result == "PASS" else 1 if result == "FAIL" else 3)
+
+
+def cmd_exit_code(args):
+    """Turn a verify-style report JSON into the documented process exit code."""
+    from . import verify as _verify
+    try:
+        with open(os.path.abspath(args.file), "r", encoding="utf-8") as fh:
+            report = json.load(fh)
+        if not isinstance(report, dict):
+            raise ValueError("report is not a JSON object")
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        print("error: cannot read report: %s" % exc, file=sys.stderr)
+        sys.exit(6)
+    code = _verify.exit_code(report)
+    print(json.dumps({"result": report.get("result"), "exit_code": code},
+                     ensure_ascii=False, sort_keys=True))
+    sys.exit(code)
+
+
+def cmd_verify_effect_attestation(args):
+    from . import effect_attestation as ea
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            record = json.load(fh)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print("error: cannot read effect attestation %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    report = ea.verify_effect(record, trusted_keys=args.trusted_key)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if report["result"] == "PASS" else 1 if report["result"] == "FAIL" else 3)
+
+
+def cmd_verify_sd_jwt(args):
+    """Run the existing structural SD-JWT presentation check and map its checks."""
+    from . import sd_jwt
+    from .release_gate import FAIL, UNKNOWN
+    path = os.path.abspath(args.file)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            record = json.load(fh)
+        if not isinstance(record, dict):
+            raise ValueError("record is not a JSON object")
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        print("error: cannot read SD-JWT record %s: %s" % (path, exc), file=sys.stderr)
+        sys.exit(3)
+    checks = sd_jwt.validate_presentation(record)
+    states = [c.verdict for c in checks]
+    result = "FAIL" if FAIL in states else "INCONCLUSIVE" if UNKNOWN in states else "PASS"
+    out = {"schema": "uibc-sd-jwt-structure-report/1", "result": result,
+           "structural_only": True,
+           "limitations": ["does not verify issuer/holder signatures",
+                           "does not recompute disclosure digests from values",
+                           "undisclosed claims are not asserted"],
+           "checks": [{"id": c.name, "verdict": c.verdict, "detail": c.reason}
+                      for c in checks]}
+    print(json.dumps(out, ensure_ascii=False, sort_keys=True))
+    sys.exit(0 if result == "PASS" else 1 if result == "FAIL" else 3)
+
+
 def main():
     _utf8_stdout()
     ap = argparse.ArgumentParser(prog="uibc", description="UIBC Core CLI v%s [PROPOSAL]" % __version__)
@@ -2305,6 +2591,15 @@ def main():
     p.add_argument("--strict", action="store_true",
                    help="fail any file under evidence/ that the index never declared "
                         "(the structural members the format places there are exempt)")
+    p.add_argument("--tsa-ca", dest="tsa_ca", default=None, metavar="PEM",
+                   help="out-of-band CA bundle for S16 RFC 3161 verification; when supplied, "
+                        "the package-carried CA bundle is NOT used as the trust root")
+    p.add_argument("--ots-block-json", dest="ots_block_json", default=None, metavar="JSON",
+                   help="offline block object/list (height + merkle_root) for S16 OpenTimestamps "
+                        "proofs; without matching headers an OTS anchor stays INCONCLUSIVE")
+    p.add_argument("--rekor-log-key", dest="rekor_log_key", default=None, metavar="PEM",
+                   help="out-of-band Rekor log public key for S16 Rekor inclusion/checkpoint "
+                        "verification; without it a Rekor anchor stays INCONCLUSIVE")
     p.add_argument("--state-file", dest="state_file", default=None, metavar="JSON",
                    help="remember the last accepted head here (S19). Compared on the "
                         "next run, so a rollback is refused without the caller "
@@ -2572,10 +2867,73 @@ def main():
                         "checked)")
     p.set_defaults(func=cmd_archive)
 
+    p = sub.add_parser("passport-trace",
+                       help="read-only passport evidence trace: package/delegation/dispatch/chain")
+    p.add_argument("case", help="case directory containing passport-trace.json")
+    p.add_argument("--json", action="store_true", help="print the full JSON report")
+    p.set_defaults(func=cmd_passport_trace)
+
+    p = sub.add_parser("verify-authority-at-dispatch",
+                       help="judge one authority-at-dispatch record (0 allow / 1 refuse / 3 error)")
+    p.add_argument("case", help="record.json file or its case directory")
+    p.set_defaults(func=cmd_verify_authority_at_dispatch)
+
+    p = sub.add_parser("verify-authority-multisig",
+                       help="verify offline m-of-n independent-signature authorization record")
+    p.add_argument("file", help="JSON record with schema uibc-authority-multisig/1")
+    p.set_defaults(func=cmd_verify_authority_multisig)
+
+    p = sub.add_parser("verify-authority-age",
+                       help="evaluate authority answer age at validation T and decision A")
+    p.add_argument("file", help="JSON with validation_at, decision_at, answers, bounds")
+    p.set_defaults(func=cmd_verify_authority_age)
+
+    p = sub.add_parser("verify-witness-quorum",
+                       help="verify k-of-n witness cosignatures over a checkpoint head")
+    p.add_argument("file", help="JSON with policy, cosignatures, checkpoint_head, seal_public_key")
+    p.set_defaults(func=cmd_verify_witness_quorum)
+
+    p = sub.add_parser("verify-signed-chain",
+                       help="verify uibc-signed-chain/1 links + Ed25519 envelope signatures")
+    p.add_argument("file", help="JSON document with schema uibc-signed-chain/1")
+    p.add_argument("--trusted-key", dest="trusted_key", action="append", default=None,
+                   metavar="HEX", help="out-of-band trusted Ed25519 public key (repeatable); "
+                                       "without it PASS is impossible (INCONCLUSIVE)")
+    p.set_defaults(func=cmd_verify_signed_chain)
+
+    p = sub.add_parser("verify-tlog",
+                       help="verify an RFC 6962 inclusion/consistency proof JSON offline")
+    p.add_argument("file", help="JSON proof: kind=inclusion|consistency with hex nodes/roots")
+    p.set_defaults(func=cmd_verify_tlog)
+
+    p = sub.add_parser("verify-ots",
+                       help="verify an OpenTimestamps proof and optional block-header commitment")
+    p.add_argument("--data", required=True, help="the anchored data file")
+    p.add_argument("--proof", required=True, help="the .ots proof file")
+    p.add_argument("--block-json", default=None,
+                   help="offline block object/list (height + merkle_root); needed for PASS with Bitcoin attestations")
+    p.set_defaults(func=cmd_verify_ots)
+
+    p = sub.add_parser("exit-code",
+                       help="map a verify-style report JSON to its documented process exit code")
+    p.add_argument("file", help="JSON object with a result field (PASS/FAIL/INCONCLUSIVE/EXPIRED/REVOKED/ERROR)")
+    p.set_defaults(func=cmd_exit_code)
+
+    p = sub.add_parser("verify-effect-attestation",
+                       help="verify a signed confirmed-effect attestation with out-of-band observer keys")
+    p.add_argument("file", help="JSON record with schema uibc-effect-attestation/1")
+    p.add_argument("--trusted-key", action="append", default=None, metavar="HEX",
+                   help="trusted observer Ed25519 public key (repeatable); without it PASS is impossible")
+    p.set_defaults(func=cmd_verify_effect_attestation)
+
+    p = sub.add_parser("verify-sd-jwt",
+                       help="structural-only check of an SD-JWT selective-disclosure presentation record")
+    p.add_argument("file", help="JSON presentation record with issuer, holder, disclosures, optional key_binding")
+    p.set_defaults(func=cmd_verify_sd_jwt)
+
     args = ap.parse_args()
     args.func(args)
 
 
 if __name__ == "__main__":
     main()
-

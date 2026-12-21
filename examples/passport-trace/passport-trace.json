@@ -1,0 +1,18 @@
+{
+  "action_receipt": "action_receipt.json",
+  "authority_at_dispatch": "dispatch/record.json",
+  "authority_multisig": "authority_multisig.json",
+  "delegation": "delegation.json",
+  "note": "positive read-only trace example; package is unanchored; multisig and delegation are signature-verified; remaining segments are STRUCTURAL_ONLY by design",
+  "package": "package",
+  "receipt_chain": "chain.json",
+  "required": [
+    "package",
+    "delegation",
+    "authority_multisig",
+    "authority_at_dispatch",
+    "action_receipt",
+    "receipt_chain"
+  ],
+  "schema": "uibc-passport-trace/1"
+}

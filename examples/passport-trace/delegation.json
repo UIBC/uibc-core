@@ -1,0 +1,56 @@
+{
+  "at": "2026-06-02T12:00:00Z",
+  "chain": [
+    {
+      "body": {
+        "context": {
+          "audience": {
+            "type": "one_of",
+            "values": [
+              "agent-x"
+            ]
+          }
+        },
+        "expiresAt": "2026-06-04T00:00:00Z",
+        "grantId": "g0",
+        "holderKey": "agent-x",
+        "issuerKey": "1RF9w3+KtPIizH4Kf3XEDYKqJl7x9k3b+Wo9q9QeJ24=",
+        "maxDepth": 0,
+        "notBefore": "2026-06-01T00:00:00Z",
+        "parent": null,
+        "tools": {
+          "read": {
+            "args": {
+              "doc": {
+                "type": "one_of",
+                "values": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            }
+          },
+          "search": {
+            "args": {
+              "region": {
+                "type": "one_of",
+                "values": [
+                  "us",
+                  "eu",
+                  "ap"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sig": "B+ETLjVEd3uCt76PE4wU14A2LqtYPNMgvmpwGxI6dYtNYGhq+vcd8k9u18g6yNy6qIWfIyqYZev1pouHqb1jAA=="
+    }
+  ],
+  "contractId": "https://probityai.github.io/agent-evidence-vectors/contract/delegation-chain/v1",
+  "receiver": "agent-x",
+  "revoked": [],
+  "rootKeyIds": [
+    "776af17fef20d7ac4c160ed4e1cc537a95e8e0b1b9d3ff1295c2500a2c852825"
+  ]
+}
