@@ -40,7 +40,7 @@
   "commit": "d4347da82d0d432ddb397ad557bf3708a491730d",
   "code_files": 3028,
   "test_files": 580,
-  "test_text_kb": 2615,
+  "test_text_kb": 2614,
   "test_hits": {
    "fuzz": 2,
    "mutation_testing": 13,
