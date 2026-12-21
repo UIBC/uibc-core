@@ -37,10 +37,10 @@
  },
  "ours": {
   "repo": "UIBC/uibc-core",
-  "commit": "d4347da82d0d432ddb397ad557bf3708a491730d",
-  "code_files": 3028,
-  "test_files": 580,
-  "test_text_kb": 2614,
+  "commit": "3688814129609b9efc03978e3a19511afb0a315f",
+  "code_files": 3100,
+  "test_files": 581,
+  "test_text_kb": 2635,
   "test_hits": {
    "fuzz": 2,
    "mutation_testing": 13,
@@ -48,8 +48,8 @@
    "bit_level": 1,
    "address_derive": 49,
    "exit_code_gate": 2,
-   "reject_assertion": 484,
-   "falsification": 66
+   "reject_assertion": 485,
+   "falsification": 68
   },
   "nontest_hits": {
    "fuzz": 32,
@@ -58,8 +58,8 @@
    "bit_level": 11,
    "address_derive": 244,
    "exit_code_gate": 93,
-   "reject_assertion": 3858,
-   "falsification": 593
+   "reject_assertion": 3859,
+   "falsification": 594
   },
   "dims": {
    "D1": 2,

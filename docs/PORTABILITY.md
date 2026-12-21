@@ -21,7 +21,7 @@ There is no composite score. 7 questions, 7 answers; a percentage would let the 
 | INTEROP | 1 | — | json |
 | AUDIT_EVENT | 1 | — | json |
 
-The bundle carries **80 files** in **294624 bytes**, 80 embedded verbatim and 0 by reference. Re-reading it without the repository: **OK** — and that is our own dry run, which is not what section 7 asks for.
+The bundle carries **80 files** in **294689 bytes**, 80 embedded verbatim and 0 by reference. Re-reading it without the repository: **OK** — and that is our own dry run, which is not what section 7 asks for.
 
 ## Reading the bundle without us
 

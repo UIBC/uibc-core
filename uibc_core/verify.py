@@ -1476,7 +1476,43 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
                            "result": "FAIL",
                            "detail": f"state file not writable: {exc}"})
 
-    # Terminal verdicts only: a FAIL anywhere fails the package; an unresolved
+# S20 sealing-key revocation and rotation (F6, opt-in or required).
+    # S6 proves the signature is valid for the key the package names. It says
+    # nothing about whether that key is still a key, so until this check a
+    # package sealed with a publicly revoked key verified like any other.
+    # The chain is verifier-side evidence, like S9's pin and S19's state file:
+    # a package cannot be asked to carry the list that revokes it.
+    from . import key_lifecycle as _key_lifecycle
+    _seal_key_id = None
+    if has_seal and isinstance(seal, dict):
+        _pub = b64decode_strict(seal.get("public_key")) \
+            if seal.get("algorithm") == ALGORITHM_ED25519 else None
+        # Derived from the key itself where there is one: a seal whose recorded
+        # key_id disagrees with its public key already FAILS S6, and S20 must
+        # not then judge the id the package merely asserted.
+        _seal_key_id = ed_key_id(_pub) if _pub is not None and len(_pub) == 32 \
+            else seal.get("key_id")
+    _s20 = _key_lifecycle.judge(
+        _seal_key_id,
+        manifest.get("created_at") if isinstance(manifest, dict) else None,
+        key_chain, required=require_key_chain,
+        expect_head=expect_key_chain_head,
+        max_age_seconds=key_chain_max_age_seconds,
+        seal_timestamp=(_s16_verified[1] if _s16_verified
+                        and _s16_verified[0] == "signatures/seal.json" else None),
+        now=now, roots=key_chain_roots,
+        seal_verified=not any(c["id"] == "S6" and c["result"] == "FAIL"
+                              for c in checks))
+    if _s20 is not None:
+        if _s20[0] == "FAIL":
+            ok = False
+        # Literal id and name, like every other check: the evidence index and
+        # the basis audit read declared checks off this file, and a check they
+        # cannot see is a check the registries will call a stranger.
+        checks.append({"id": "S20", "name": "sealing-key revocation and rotation",
+                       "result": _s20[0], "detail": _s20[1]})
+
+        # Terminal verdicts only: a FAIL anywhere fails the package; an unresolved
     # INCONCLUSIVE anywhere caps the verdict at INCONCLUSIVE; a check that did
     # not apply / fire (SKIP) sits below INCONCLUSIVE and never lifts the package
     # to PASS. PASS is reserved for packages every terminal check resolved.
