@@ -128,20 +128,6 @@ def shown(path):
         return os.path.abspath(path)
 
 
-def shown(path):
-    """A path the way a reader can retype it: relative to the repo when we can.
-
-    `os.path.relpath` raises on Windows as soon as the two paths sit on different
-    drives - the receipt is read from a temp directory on `C:` while the checkout
-    lives on `D:` - and the crash landed *after* a successful stamp, so the tool
-    exited non-zero on a proof it had just written. Same drive: relative as
-    before; different drive: the absolute path, which is still the honest answer.
-    """
-    try:
-        return os.path.relpath(path, HERE)
-    except ValueError:
-        return os.path.abspath(path)
-
 # The serialized tag of `BitcoinBlockHeaderAttestation` in the OpenTimestamps
 # serialization: a 0x05 varbytes length prefix, then `88 96 0d 73 d7 19 01`.
 # Fixed by the format, so a proof can be asked "does it name a block" as bytes,
