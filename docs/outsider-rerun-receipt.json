@@ -2703,7 +2703,7 @@
   "tests/test_outsider_audit.py": "cf89a3b35da3ef5a3e180351b6bb0b8fd185dde367c31840a817e653ad1efccf",
   "tests/test_outsider_board.py": "ddfa308ec631e9e133d52520cf0a5032993dd015204e6f2956456ea0bbb5f78a",
   "tests/test_outsider_entry.py": "22958dbe9540a8d6b0df4b394161fb20849f29aaf223a7a20a7afd7e64ab0e4b",
-  "tests/test_outsider_rerun.py": "a05aaa026127b296660ba15994162eb73df9259d0a8feee186e44a2aac6eaa7b",
+  "tests/test_outsider_rerun.py": "7b6d31cd08bbe04af4c089b2b69aa924ed41a49802399884b11a2f5dd49f0aba",
   "tests/test_outsider_seal_preflight.py": "dba12d1af16b9fc21a25762b721088fbeb72fb137649cbefb83b7d099004203e",
   "tests/test_outsider_stamp_guard.py": "d52ec81933e458fea8f0d070c0713533d5a1d1b5d7b1381da3380016b0d2277d",
   "tests/test_outward_receipt.py": "4c7bd605dfb1d4148e53faa1eece13ec05040460bdf30d92f3fc657eceedca68",
@@ -3901,7 +3901,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "stdout_sha256": "5e12fa3725d323bd994ffa45469fa7ef027fd4f8510357bfc39b900891b4c6f2",
    "tail": "GATE OK"
   },
@@ -3916,7 +3916,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "stdout_sha256": "146cb0a66d006f88c748290d20e083a4a8c65e9fe95362dd5caa44d16f355ab6",
    "tail": "PARITY OK: 41 repositories pinned and re-scored, best competitor 4/10, this repository 10/10"
   },
@@ -3930,7 +3930,7 @@
    ],
    "missing": [],
    "ok": true,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout_sha256": "96ad7c7274e78f4d3b138957aec96cc67f217585d9f1479216a81d8507063309",
    "tail": "ALL OK"
   },
