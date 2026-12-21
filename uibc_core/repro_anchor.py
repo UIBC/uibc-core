@@ -158,6 +158,13 @@ def check_repro(anchor: dict, actual: dict | None = None) -> list[Check]:
         else:
             checks.append(Check("repro:" + field, UNKNOWN, field + " absent or not a string"))
 
+    for field in ("run_command", "runner_id"):
+        value = anchor.get(field)
+        if isinstance(value, str) and value.strip():
+            checks.append(Check("repro:" + field, PASS, ""))
+        else:
+            checks.append(Check("repro:" + field, UNKNOWN, field + " absent or not a string"))
+
     checks.append(_digest_match(anchor.get("input_digest"),
                                 actual.get("input_digest"), "input"))
     checks.append(_digest_match(anchor.get("output_digest"),
