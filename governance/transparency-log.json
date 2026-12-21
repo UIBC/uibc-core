@@ -23,7 +23,7 @@
       "added": "2026-12-21",
       "id": "refs-report",
       "path": "docs/refs-report.json",
-      "sha256": "bda3bbea19f02834b8e1e92bbb85bac078b583818042c8eb37941bf3a1ec479a"
+      "sha256": "3f465bad1e4c6b35d560f42fea3a1777f4c9efa995498945fba3327ea8289a95"
     },
     {
       "added": "2026-12-21",
@@ -41,33 +41,33 @@
       "added": "2026-12-21",
       "id": "event-log",
       "path": "governance/event-log.json",
-      "sha256": "134279e2795f697276e9536e9c11cac0f1813686fbc24ba015345f073b717f57"
+      "sha256": "0990df4831ddabe7cdea855122f8cb90fbb332e1f8aca98243ef82206be4aac4"
     },
     {
       "added": "2026-12-21",
       "id": "observability-report",
       "path": "governance/observability-report.json",
-      "sha256": "e90b3a3abbf1944c965a602c4a2a4096f63683e9ff8547b5d4e3d500e2b54752"
+      "sha256": "f281c9400392ab671c3f2f2b15f32a882187388244b650373882e462423e7bc4"
     },
     {
       "added": "2026-12-21",
       "id": "export-bundle",
       "path": "governance/export-bundle.json",
-      "sha256": "0a4de1b51c186733d7a8de669bdad21dc1a039e00909aa986b56e6e2ec76b06a"
+      "sha256": "39e260285bd7bb23aa7a761539202fce37b3ca3c71bd481cf3d47c521c8d980b"
     },
     {
       "added": "2026-12-21",
       "id": "portability-report",
       "path": "governance/portability-report.json",
-      "sha256": "64e61b4268a16dd5fa37e9d20f391f5d07fdf1df311313afa8449e72463d630c"
+      "sha256": "8a8ce0100dd75c6ff3fba75c0f5517db752096b48fda638598ea5c3373e779ac"
     }
   ],
   "history": [
     {
       "algorithm": "rfc6962-sha256",
-      "created": "2026-12-21T15:52:41+00:00",
+      "created": "2026-12-21T23:20:54+00:00",
       "prev": "",
-      "root": "8d68e320f8c0b784a3b4c7ceb3f6ade26c1ac5022dc1c1d41485287681c459e3",
+      "root": "5ec387cea6001a041257eef660ccf8afa62dff5bed3255ff2e28abc5ace7edcc",
       "size": 10
     }
   ],
@@ -76,60 +76,60 @@
   ],
   "proofs": {
     "competitor-parity": [
-      "0a648eb7c5e0c73ba3cfa11375d438ca6ab96ccd8760195ec6ee3bd949e0a917",
+      "b908ccf6543dc9face49d25e74415ac29cb0a0044f09e39a345aa0ce7eafa8af",
       "693f5103a75abecfd325e80f5cac55cff0ea90dd857593a59f4d0dc2cb95e57c",
-      "476977914b7c05568f9da17d61c012ee5fb43fc57b0be505d6e79e90ea9cf3ea",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "cd9acf05b636edd23766a9567ed08ab4295166acd71ae7550f925eed99f7b73b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "event-log": [
-      "86b0aa3712c256a3a903a84f74d1f9603298c2c575e079e44408e9a61500e323",
+      "f494ce75569a13ff35ad075f36336a295506a1b9464a74ba707f3f2e017dc603",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
-      "3b5004d78418c3b552b88fbc4e3cfbd018d3796088eb921f0260a7f7022fbb1a",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "b1bd43ded456b879ca74d040b4f052b90d9d769868fc6e9a7cfeab02faf81d5b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "export-bundle": [
-      "f06b3f7539de2aab7afab5a4069aa8ef1d0905bd58c8665d277c4a2b26eb0441",
-      "bde94e763a3ac0b32c59dc2c4c8ad1efad1e66c7aa5f7389d8d0a983467d8b5f"
+      "e538041f3c6b05caef4cc6234bac3a9e86b4f83be34cce556e007c93da6b73d2",
+      "436ed4f7a2b25dcb7fa8e0be121ebc8c0634a423d560bc2fd8750041c11557f0"
     ],
     "observability-report": [
-      "4529a6664c800acbcd6bbe72aa6ec17cd0a309b34748223079350c6d4e702ace",
+      "8a9c344b9f54142b33e0b8802376a18bff10b3cfb72d0d5066e4b5580b7f3958",
       "c45ae0b37c943a7ff46551eb6c03ddbb30bd3d6e3ab5771a224fa9ac5d66c1ca",
-      "3b5004d78418c3b552b88fbc4e3cfbd018d3796088eb921f0260a7f7022fbb1a",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "b1bd43ded456b879ca74d040b4f052b90d9d769868fc6e9a7cfeab02faf81d5b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "pilot-report": [
       "8806d733074329a6db40563352aede0301f26dfda61c0d9d7e0d98dd6cd86619",
-      "9f9ce45b0574c8e0f165270cd7398ac42b94f5e4165ed17780caec278d370f40",
-      "3b5004d78418c3b552b88fbc4e3cfbd018d3796088eb921f0260a7f7022fbb1a",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "908173cd05126779763b127b32264a6e1020033d5dcf6e761d7081c8cdd89ec1",
+      "b1bd43ded456b879ca74d040b4f052b90d9d769868fc6e9a7cfeab02faf81d5b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "portability-report": [
-      "b7ed5795dd3e2931d49c6e2583c1fd15ce0a4da7f2916ea9e207b03839a026b9",
-      "bde94e763a3ac0b32c59dc2c4c8ad1efad1e66c7aa5f7389d8d0a983467d8b5f"
+      "c57ffa0d84fca2a775a954025b6363fe96d710d9316f54cc811f0073281e43b5",
+      "436ed4f7a2b25dcb7fa8e0be121ebc8c0634a423d560bc2fd8750041c11557f0"
     ],
     "refs-report": [
       "f58f5c8616c2d4b79d0696c9e3cfe43993e1c997d1b1aabe850c2da3b181065f",
       "693f5103a75abecfd325e80f5cac55cff0ea90dd857593a59f4d0dc2cb95e57c",
-      "476977914b7c05568f9da17d61c012ee5fb43fc57b0be505d6e79e90ea9cf3ea",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "cd9acf05b636edd23766a9567ed08ab4295166acd71ae7550f925eed99f7b73b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "sbom": [
       "c0aff4f33baa886618ea4575ab4ca6cdebebd03a1c959eb13a0f958fedb31c59",
-      "9f9ce45b0574c8e0f165270cd7398ac42b94f5e4165ed17780caec278d370f40",
-      "3b5004d78418c3b552b88fbc4e3cfbd018d3796088eb921f0260a7f7022fbb1a",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "908173cd05126779763b127b32264a6e1020033d5dcf6e761d7081c8cdd89ec1",
+      "b1bd43ded456b879ca74d040b4f052b90d9d769868fc6e9a7cfeab02faf81d5b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "verifier-network": [
       "3a78be9a629e056ebec177ebba1205196dc1301f2d3149e0b0756fe0e83adf43",
-      "04c39fca87e64cafc82b896879f129b9ed7d73e58f16f8bc8958b39d5e59fb83",
-      "476977914b7c05568f9da17d61c012ee5fb43fc57b0be505d6e79e90ea9cf3ea",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "416995fe3b61e98a53cee5e413a24bb564b4763a36ef14ebf03ae0cf582dc3b5",
+      "cd9acf05b636edd23766a9567ed08ab4295166acd71ae7550f925eed99f7b73b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ],
     "verifier-probe": [
       "625847ca129ca6ec3b05ebc350d2b3a14ae85ff4e83bb78060befa3b23108965",
-      "04c39fca87e64cafc82b896879f129b9ed7d73e58f16f8bc8958b39d5e59fb83",
-      "476977914b7c05568f9da17d61c012ee5fb43fc57b0be505d6e79e90ea9cf3ea",
-      "d5cdd230f0a7eba974d1f24f1dbde4deee9912451e577d89b17021befe6d1b0f"
+      "416995fe3b61e98a53cee5e413a24bb564b4763a36ef14ebf03ae0cf582dc3b5",
+      "cd9acf05b636edd23766a9567ed08ab4295166acd71ae7550f925eed99f7b73b",
+      "e94a84047b62690e6c47c7ebf0dcafea0d0c82e5c7426b90726e2df004e72d5e"
     ]
   },
   "rewrites": [
@@ -2436,13 +2436,25 @@
       },
       "dropped_heads": 1,
       "why": "reseal: the ordered run rewrote evidence the log covers"
+    },
+    {
+      "at": "2026-12-21",
+      "dropped_head": {
+        "algorithm": "rfc6962-sha256",
+        "created": "2026-12-21T15:52:41+00:00",
+        "prev": "",
+        "root": "8d68e320f8c0b784a3b4c7ceb3f6ade26c1ac5022dc1c1d41485287681c459e3",
+        "size": 10
+      },
+      "dropped_heads": 1,
+      "why": "reseal: the ordered run rewrote evidence the log covers"
     }
   ],
   "sth": {
     "algorithm": "rfc6962-sha256",
-    "created": "2026-12-21T15:52:41+00:00",
+    "created": "2026-12-21T23:20:54+00:00",
     "prev": "",
-    "root": "8d68e320f8c0b784a3b4c7ceb3f6ade26c1ac5022dc1c1d41485287681c459e3",
+    "root": "5ec387cea6001a041257eef660ccf8afa62dff5bed3255ff2e28abc5ace7edcc",
     "size": 10
   }
 }

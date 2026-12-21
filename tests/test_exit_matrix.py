@@ -51,6 +51,11 @@ class TheMatrixAgrees(unittest.TestCase):
         self.assertEqual([], bad, "documented exit code and behaviour disagree: %r" % bad)
         self.assertEqual(0, report["failures"])
         self.assertEqual(0, rc)
+        # Codes 4 and 5 must actually be exercised, not just documented
+        # (#797): an expired conclusion and a revoked one, agreeing.
+        exercised = {c["expected"] for c in report["cases"] if c["agrees"]}
+        self.assertTrue({4, 5} <= exercised,
+                        "exit codes 4 EXPIRED / 5 REVOKED not exercised: %r" % exercised)
 
     def test_matrix_covers_every_implementation_that_speaks_the_contract(self):
         # Three programs publish this contract; the matrix must exercise all

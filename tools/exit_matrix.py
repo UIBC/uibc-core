@@ -112,6 +112,21 @@ def main(argv):
         # report says INCONCLUSIVE and the CLI used to exit 1 - "failed" - for it.
         rows.append((3, "py", "sound package, seal absent (was: exit 1)",
                      py_cli("verify", os.path.join("fixtures", "clean.uibc"))))
+        # Codes 4 and 5 (#797): copies of the unsealed clean fixture, so
+        # nothing else fails and the conclusion state is the only signal.
+        for _name, _patch in (("expired", {"valid_until": "2000-01-01T00:00:00Z"}),
+                              ("revoked", {"revocation": {"reason": "fixture"}})):
+            _pkg = os.path.join(tmp, _name + ".uibc")
+            shutil.copytree(os.path.join("fixtures", "clean.uibc"), _pkg)
+            with open(os.path.join(_pkg, "manifest.json"), encoding="utf-8") as fh:
+                _manifest = json.load(fh)
+            _manifest.update(_patch)
+            with open(os.path.join(_pkg, "manifest.json"), "w", encoding="utf-8") as fh:
+                json.dump(_manifest, fh)
+        rows.append((4, "py", "conclusion past manifest valid_until",
+                     py_cli("verify", os.path.join(tmp, "expired.uibc"))))
+        rows.append((5, "py", "conclusion carrying a revocation record",
+                     py_cli("verify", os.path.join(tmp, "revoked.uibc"))))
 
         # The third program. Its own docstring promises 2 for "the entry could
         # not be read", and it keeps that: the argument here is an input file to
@@ -259,11 +274,10 @@ def main(argv):
                 print(f"{mark} {row['implementation']:5} {row['expected']:>2} {row['expected_name']:<14}"
                       f" {str(got):>3}  {row['case']}")
             print()
-            print("not exercised here: 4 EXPIRED, 5 REVOKED -- no package in this "
-                  "repository can express either state, so building them would be "
-                  "inventing the reading the contract forbids; 6 ERROR is reachable "
-                  "in the JavaScript verifier only (it exits 6 on a thrown exception) "
-                  "and has no cheap fixture here")
+            print("not exercised here: 6 ERROR is reachable in the JavaScript "
+              "verifier only (it exits 6 on a thrown exception) and has no "
+              "cheap fixture here; 4 EXPIRED and 5 REVOKED are exercised "
+              "above from copies of the unsealed clean fixture (#797)")
             print("the table itself is pinned by tests/test_verify_report.py:"
                   " EXIT_FOR_RESULT is imported by the CLI and by its own assertions")
             print("also not exercised: rekor 0 and 1 (they need a log entry this matrix "

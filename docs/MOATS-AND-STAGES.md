@@ -27,7 +27,7 @@
 | V3 | 公共测试资产数量 | `99` | conformance/cases 目录数 + docs/conformance/vectors.json 的 vectors 数 + failure_corpus 文件数，三者不重复计 | `COUNTED` |
 | V4 | 可复现报告数量 | `1` | 带树摘要且可被 outsider_rerun 重放的报告数；当前 1 份（docs/outsider-rerun-receipt.json） | `COUNTED` |
 | V5 | 外部集成数量 | `0` | 由非本项目组织在生产或开源项目中实际接入的数量 | `COUNTED` |
-| V6 | 外部贡献者数量 | `0` | git log 全部作者中，非维护者别名、非机器人账号的去重人数 | `COUNTED` |
+| V6 | 外部贡献者数量 | `1` | git log 全部作者中，非维护者别名、非机器人账号的去重人数 | `COUNTED` |
 | V7 | 历史证据复用数量 | `UNKNOWN` | 外部文档/论文/仓库引用本仓报告的次数；未做系统性检索，故记 0 而不是「若干」 | `UNKNOWN` |
 | V8 | 规范与实现的兼容性 | `UNKNOWN` | 需要「包格式版本 × 验证器版本」的接受矩阵；该矩阵尚未建立（M1 的缺口） | `UNKNOWN` |
 | V9 | 真实用户与组织采用 | `0` | 复用 governance/adoption.json 的漏斗读数：达到「试用」或更深深度的指标数（分母 11） | `COUNTED` |
@@ -41,8 +41,8 @@
 | `vectors` | 29 |
 | `failure_corpus` | 12 |
 | `test_assets` | 99 |
-| `all_authors` | 4 |
-| `external_authors` | 0 |
+| `all_authors` | 5 |
+| `external_authors` | 1 |
 | `adoption_at_trial` | 0 |
 | `adoption_metrics` | 11 |
 

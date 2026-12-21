@@ -53,6 +53,27 @@ EXIT_FOR_RESULT = {
 # a package at INCONCLUSIVE nor passes it.
 _TERMINAL_RESULTS = ("PASS", "FAIL", "INCONCLUSIVE", "SKIP")
 
+
+def _conclusion_revoked(manifest):
+    # An explicit revocation record in the manifest: the issuer withdrew
+    # this conclusion. A lifecycle REVOKE event is the agent's terminal
+    # state, not this, and is not read here.
+    return bool(manifest.get("revoked") or manifest.get("revocation")
+                or manifest.get("status") == "REVOKED")
+
+
+def _conclusion_expired(manifest):
+    raw = manifest.get("valid_until")
+    if not isinstance(raw, str):
+        return False
+    try:
+        until = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if until.tzinfo is None:
+        until = until.replace(tzinfo=timezone.utc)
+    return until < datetime.now(timezone.utc)
+
 # Internal non-terminal markers. NOT_CHECKED means a check was looked at but is
 # not yet decided; it never becomes an external verdict, never enters the
 # exit-code table, and is filtered out of the terminal result set. INFO is the
@@ -1521,6 +1542,10 @@ def _verify_impl(package_dir: str, key: bytes = None, pubkey: bytes = None,
     _results = [c["result"] for c in checks if c["result"] in _TERMINAL_RESULTS]
     if "FAIL" in _results:
         result = "FAIL"
+    elif _conclusion_revoked(manifest):
+        result = "REVOKED"
+    elif _conclusion_expired(manifest):
+        result = "EXPIRED"
     elif "INCONCLUSIVE" in _results:
         result = "INCONCLUSIVE"
     elif "SKIP" in _results:

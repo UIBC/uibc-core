@@ -1,3 +1,8 @@
+## 未发布 — 2026-12-21（exit codes 4 EXPIRED / 5 REVOKED 实测，#797）
+
+- **结论过期/撤销现在可读**：manifest `valid_until` 已过且无检查 FAIL 时 verify 退 **4 EXPIRED**；manifest 带撤销记录（`revoked`/`revocation`/`status=REVOKED`）且无检查 FAIL 时退 **5 REVOKED**。篡改包仍为 FAILED（1），优先级 FAIL > REVOKED > EXPIRED。
+- `tools/exit_matrix.py` 新增两行（未封存 clean fixture 的副本），矩阵测试断言 4/5 确被实测；`docs/EXIT-CODES.md` 两行注明字段与实测，矩阵行数 19 → 21。6 ERROR 仍未实测。
+
 ## 未发布 — 2026-12-20（AER-1 1.6.2：从 1.5.7 的 143 推进到当前 144/144）
 
 - 按上游 corpus manifest 下载并逐文件核对 **73 文件 sha256**；`vector_count=144, check_count=147`，evaluated-set digest `sha256:90ad…305d`。两个独立工具（不 import `uibc_core`、不 import 发布方 runner）：`aer1_vector_replay.py` **49/49**、`aer1_receipt_verifier.py` **95/95**，合计 **144/144**。

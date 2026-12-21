@@ -12,8 +12,8 @@
 | `1` | **FAILED** | 至少一项检查确实不通过（含伪造签名、折叠不符） | 否 |
 | `2` | **INVALID_INPUT** | 对象不成立：路径不存在、缺 SKILL.md/收据结构、参数矛盾 | 否（重跑无意义，需换输入） |
 | `3` | **INCONCLUSIVE** | 无法判定：缺依赖、缺公钥、证据不足、无可执行面 | 否（**必须人看**） |
-| `4` | **EXPIRED** | 结论已过期（超出 `valid_until`） | 否 |
-| `5` | **REVOKED** | 结论已被撤销 | 否 |
+| `4` | **EXPIRED** | 结论已过期（manifest `valid_until` 已过；无检查 FAIL 时才成立，篡改包仍为 FAILED；`tools/exit_matrix.py` 已实测，#797） | 否 |
+| `5` | **REVOKED** | 结论已被撤销（manifest 撤销记录 `revoked`/`revocation`/`status=REVOKED`；无检查 FAIL 时才成立；`tools/exit_matrix.py` 已实测，#797） | 否 |
 | `6` | **ERROR** | 工具自身异常（未捕获异常、内部不一致） | 否（视为工具缺陷） |
 | `7` | **RESOURCE** | 调用方给了内存上限（`--low-resource`），实测峰值越过它——**判决没做出来，不是判决为红** | 否（换机器或放宽上限后重跑；绝不等于 FAILED） |
 | `9` | **INFO**（旁槽，非终裁） | 信息性观察：包按旧作用域密封、新作用域字段未被该 seal 绑定；**既不通过也不失败**，不抬升顶层结论 | 否（旁槽明细，不替代终裁；不得读作 PASS 或 FAIL） |
@@ -49,7 +49,7 @@
 
 第二、三、四、五、六、七行都是 2026-12-08/09 加的。第三行是这张表存在以来最严重的一处：JS 验证器对篡改包打印 `"result": "FAIL"` 却退出 `0`，按退出码判定的门禁会把篡改包放行。第一行同一天被同一个判器抓到另一处：`{}` 让 `next(iter(...))` 抛 `StopIteration`，于是"读不到输入"被报成"证明不成立"（退出 1 + traceback）。第四、六、七行是第三行同一类缺陷在别的入口上的复发——**把没有判定当成判定**，被丢掉的从"唯一那条"变成"分母里的一个成员"，再变成"整个语料直接崩掉"。
 
-改动与钉住它的判器见 `docs/FIVE-MINUTE-EVIDENCE.md` §三；`tools/exit_matrix.py` 对**六个**实现的可达码逐条实测（19 行），不一致即非零退出。
+改动与钉住它的判器见 `docs/FIVE-MINUTE-EVIDENCE.md` §三；`tools/exit_matrix.py` 对**六个**实现的可达码逐条实测（21 行），不一致即非零退出。
 
 **一处有意的偏离，写清楚比藏起来好。** §一 把"路径不存在"列在 `2 INVALID_INPUT`。`uibc verify` 与 `verify.mjs` 都返回 `3`，理由：参数矛盾（`--did` 与 `--pubkey` 同时给）才是输入无效；"要判定的东西不在这里"是"无法判定"，而且 CLI 在这种情况下仍会写一行报告给 harness——`tests/test_verify_report.py::test_an_unreadable_input_still_gets_a_line` 钉的就是这个形状，"exit 2 且没有行"正是外来 rail 曾报过的 external-output-absent。要改回 2 的话，需要同时改契约、两个实现与 harness 的消费方式，不能只改一处。
 
