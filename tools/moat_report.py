@@ -92,10 +92,12 @@ def _adoption():
 
 def measure(doc):
     aliases = {a.lower() for a in ("Xinghua Zhao", "Zhao Xinghua", "Steven Zhao",
-                                   "zhaoxinghua09-cell", "audit-20261208")}
+                                   "zhaoxinghua09-cell", "audit-20261208",
+                                   "stevenzhao07")}
     emails = [e for e in _authors() if not any(b in e for b in BOTS)]
     local = [e for e in emails if e.split("@")[0] in aliases
-             or e.split("@")[0].startswith(("zhaoxinghua", "audit-2026"))]
+             or e.split("@")[0].startswith(("zhaoxinghua", "audit-2026",
+                                            "stevenzhao07"))]
     recorded = None
     if not emails:                                # no .git: use the recorded log
         recorded = _recorded_authors()
