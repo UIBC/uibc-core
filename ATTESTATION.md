@@ -1,6 +1,6 @@
 # ATTRIBUTION · ATTESTATION
 
-**Project**: uibc-core 0.5.8  ·  **Licence**: Apache-2.0  ·  **Author**: Steven Zhao (Xinghua Zhao)
+**Project**: uibc-core 0.5.9  ·  **Licence**: Apache-2.0  ·  **Author**: Steven Zhao (Xinghua Zhao)
 **Canonical repository**: https://github.com/UIBC/uibc-core
 **Branch / commit**: `main` / `cabee9b039ce2cce6cda9cca10e6e2a2522881d8`
 **Generated (UTC)**: 2026-12-08T03:30:54Z
@@ -14,7 +14,7 @@ This is the **attribution five-piece set** for this repository as published:
 | Piece | Where it is |
 |---|---|
 | 1. Inner anchor (author + repo + version, inside the artifact) | this paragraph, and `manifest.json → anchors.internal` |
-| 2. Outer anchor (an identifier outside this repo) | commit `cabee9b039ce2cce6cda9cca10e6e2a2522881d8` on `main`; Zenodo concept DOI `10.5281/zenodo.22456647` covers the LGD doctrine, **not this package** — a DOI for the 0.5.8 deposit is **not yet assigned**, so it must not be cited as this package's DOI |
+| 2. Outer anchor (an identifier outside this repo) | commit `cabee9b039ce2cce6cda9cca10e6e2a2522881d8` on `main`; Zenodo concept DOI `10.5281/zenodo.22456647` covers the LGD doctrine, **not this package** — a DOI for the 0.5.9 deposit is **not yet assigned**, so it must not be cited as this package's DOI |
 | 3. Hash | `manifest.json → files[*].sha256` for 2920 tracked files; manifest digest `sha256:4dd234f1c43ecefc671a5cd7b14b7e2ac6e3e52a77a2a25cfa4d791e9b7e1fc8` |
 | 4. Timestamp | `2026-12-08T03:30:54Z` (UTC), recorded both here and in `manifest.json` |
 | 5. Licence + notice | Apache-2.0; disclaimer below |

@@ -257,8 +257,57 @@ def handle(msg):
             "error": {"code": -32601, "message": f"method not found: {method}"}}
 
 
-def main():
+USAGE = """usage: {prog} [--help] [--version]
+
+Reads newline-delimited JSON-RPC 2.0 on stdin and writes replies on stdout.
+This is the MCP server. For the command line, use `uibc`.
+
+  --help, -h     print this text on stdout and exit 0
+  --version      print "<prog> <version>" on stdout and exit 0
+
+With no arguments stdin must be a pipe: a terminal has no protocol stream to
+read, so it is refused (exit 2) rather than silently blocking. An empty stream
+is reported on stderr and exits 3. stdout never carries anything that is not a
+JSON-RPC reply -- a status line printed there would corrupt the transport.
+"""
+
+
+def _prog():
+    argv0 = sys.argv[0] if sys.argv else ""
+    return os.path.basename(argv0) or "uibc-mcp"
+
+
+def main(argv=None):
+    """Console entry point. Exit codes: 0 done, 2 usage, 3 nothing to read.
+
+    Measured 2026-12-23: this function used to take no arguments, so
+    `uibc-mcp --help` and `uibc-core --help` exited 0 having printed nothing at
+    all -- the two installed names for this program looked like no-ops. An
+    argument that is not a reply has to be answered somewhere; the answer goes
+    to stdout for --help/--version and to stderr for a refusal, never into the
+    protocol stream.
+    """
+    args = list(sys.argv[1:] if argv is None else argv)
+    prog = _prog()
+    if any(a in ("-h", "--help") for a in args):
+        sys.stdout.write(USAGE.format(prog=prog))
+        return 0
+    if "--version" in args:
+        sys.stdout.write("%s %s\n" % (prog, __version__))
+        return 0
+    unknown = [a for a in args if a]
+    if unknown:
+        sys.stderr.write("usage: %s [--help] [--version]\n" % prog)
+        sys.stderr.write("%s: unrecognised argument(s): %s\n"
+                         % (prog, " ".join(unknown)))
+        return 2
+    if sys.stdin.isatty():
+        sys.stderr.write("%s: stdin is a terminal, so there is no JSON-RPC stream to read.\n" % prog)
+        sys.stderr.write("Pipe a client into it, or use `uibc --help` for the command line.\n")
+        return 2
+    read_any = False
     for line in sys.stdin:
+        read_any = True
         line = line.strip()
         if not line:
             continue
@@ -270,7 +319,12 @@ def main():
         if resp is not None:
             sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
             sys.stdout.flush()
+    if not read_any:
+        sys.stderr.write("%s: stdin closed without a single byte, so nothing was served.\n" % prog)
+        sys.stderr.write("This exit code is 3 on purpose: an empty run is not a successful run.\n")
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

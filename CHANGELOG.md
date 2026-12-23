@@ -1,3 +1,12 @@
+## 0.5.9 — 2026-12-23（修订版：两个哑入口 + 一处文档与现实不符）
+
+- **发布事实（先写字节，因为读者先要的是字节和哈希）**：`uibc_core-0.5.9-py3-none-any.whl` **721,067 B** / `sha256:D1114729…DCDB`，`uibc_core-0.5.9.tar.gz` **7,769,282 B** / `sha256:B3F702B8…9985`；语料归档 `conformance/uibc-conformance-0.5.9.zip` **858,356 B** / `sha256:38a14042…C130`，pin 见 `anchors/pins/uibc-conformance-0.5.9.sha256`。发布记录七字段见 `docs/RELEASE-0.5.9.md`。
+- **改了什么（只有一处代码）**：`uibc_core.mcp_server.main` 从"无参数、只读 stdin"改成有参数的入口。此前 `uibc-mcp --help` 与 `uibc-core --help` **退出 0 且零输出**——两个已安装的名字对"你是什么"这个问题答沉默。现在：`--help/-h` 打 USAGE 退 0；`--version` 打 `<prog> <version>` 退 0；未知参数打 stderr 退 2；stdin 是终端时退 2 而不是静默阻塞；管道一个字节都没给就关闭时打 stderr 退 **3**。stdout 始终只有 JSON-RPC 回复，传输不被日志污染。
+- **为什么只升 patch**：`VERSIONING.md` §1 的五项协议元素（信封结构、逐项摘要链与根、封签格式与 `key_id` 派生、三值判词、缺必需元素必为 `INCONCLUSIVE` 的优先规则）一项未动，§2 允许 patch 改工具但**不得改判词**。改判词的是 `-02` 稿；把四道判词搬进包是 **0.6.0**；把三值改四值是 **major**（§2 明写"改判词语义＝major"）。三条线各自有名字，不挤在同一个号上。
+- **语料没动的证据（逐成员比，不是声明）**：0.5.8 归档 462 个成员、0.5.9 归档 461 个，其中 **459 个逐字节相同**，不同的只有 `run.py` 与 `uibc_core.pyz`（带版本串），少掉的一个是 0.5.8 构建器多写的 `uibc_core.sha256` 边车。**case 文件零处不同。** 0.5.9 归档在空目录、`PYTHONPATH` 空、什么都没装的情况下实跑：`strict 58/58`、写出 `receipt.json`、退 0。
+- **为什么 wheel 比 0.5.8 大 3.2 倍——这是本版真正修的东西**：PyPI 上的 0.5.8 与仓库里的 0.5.8 是**两棵树**（装到的 `cli.py` 868 行，仓内 2094 行），即 `docs/RESILIENCE.md` 的 `CORE-007` 一号两树，也正是 `docs/INVARIANTS.md` 不得不说"文档里这个开关不在你装的包里"的原因。0.5.9 让这个缺口按构造消失：装机实测 `uibc_core/cli.py` **2610 行**，与 `e529f7d` 上仓库的 `cli.py` 逐行同数。装到的就是发布记录点名的这棵树，不再靠一句注解圆场。
+- **一处纠正（旧文本是错的，留着比删掉更危险）**：本文件与 `README.md` 原写"0.5.8 已构建并写 pin、未上传"。实测 PyPI 自 **2026-11-27 11:08:34Z** 起就有 0.5.8（wheel 226,567 B / `sha256:d8897a6b…f1cf`，sdist 4,411,257 B / `sha256:7b9cbc44…527d`，2026-12-23 由 JSON API 取）。0.5.7 才是那个"建了没发"的版本。GitHub release 仍是 draft 这件事与 PyPI 已上传是两件事，原句把两件事合成了一句，于是把真的说成假的。
+- **provenance 仍然没有，照旧写清楚**：本次仍用长期 API token 上传（与 0.5.0–0.5.8 同），PyPI 上本仓仍无 trusted publisher 条目，故 0.5.9 两件产物**依旧无 attestation**；`tools/check_pypi_provenance.py --pkg uibc-core --version 0.5.9` 预期报 `2 of 2 file(s) lack provenance`。"已发布"不等于"已被证"，补它需要 PyPI 账号侧的发布者条目，不是代码能改的。
 ## 未发布 — 2026-12-20（AER-1 1.6.2：从 1.5.7 的 143 推进到当前 144/144）
 
 - 按上游 corpus manifest 下载并逐文件核对 **73 文件 sha256**；`vector_count=144, check_count=147`，evaluated-set digest `sha256:90ad…305d`。两个独立工具（不 import `uibc_core`、不 import 发布方 runner）：`aer1_vector_replay.py` **49/49**、`aer1_receipt_verifier.py` **95/95**，合计 **144/144**。
