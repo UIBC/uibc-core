@@ -52,20 +52,20 @@
       "digest": "8eddd4a038b0086028d2dc698d402ea93e3e37b343d7797035fb484c876af896"
     },
     {
-      "event_id": "963b5c42ab2bcf6fa983d91e8ce38de6",
+      "event_id": "ad84a960a1283209b1039edce712f592",
       "kind": "IDENTITY",
       "at": null,
       "at_source": "absent",
       "source": {
         "path": "governance/published-identities.json",
-        "sha256": "c1ac22f49667608755eb921bb56cb4b0efbc625d6383d72f82cfbc45f8dfad1f"
+        "sha256": "2c00cd77c8c255ed379358238655d44a3a02352fdc5c7ad083723c5de9d42667"
       },
       "subject": "published-identities",
       "payload": {
-        "declared": 4
+        "declared": 5
       },
       "previous_event": "88967979cf03ca20c16dbc4765a4111c",
-      "digest": "d2d6d9f718664afcb253b739fe910a7e213f92d947c5c661961132a4ad3e122c"
+      "digest": "4d750a9c045a83f427b1d4dc1e638f5933a616eeaa0686caabe563ace529ebe6"
     },
     {
       "event_id": "dc7f7afe2fd2d490a8fc5d2fcc34fc97",
@@ -81,8 +81,8 @@
         "measured_at": "2026-12-09",
         "not_measured": 4
       },
-      "previous_event": "963b5c42ab2bcf6fa983d91e8ce38de6",
-      "digest": "17d4cec1204eb1e64425b15413d961d47b6abd81cc0f76020578c97b98f3ab09"
+      "previous_event": "ad84a960a1283209b1039edce712f592",
+      "digest": "0f5e96a80094247f905e8c53657b0f7cd1525560a30590fb0a9eef0025996647"
     },
     {
       "event_id": "debf44ac43464340e6bb371960476044",
@@ -174,13 +174,13 @@
       "digest": "51a9dda043e65b70a6783dd34964966ebdd23baac760193acf3f16dd49bf8fa4"
     },
     {
-      "event_id": "9dc9f2d1a9831aac36a645f7da11a075",
+      "event_id": "dc54d944a28d48932100321f8f68b9f5",
       "kind": "INTEROP",
-      "at": "2026-12-21T22:34:36",
+      "at": "2026-12-24T01:13:04",
       "at_source": "artifact",
       "source": {
         "path": "docs/refs-report.json",
-        "sha256": "bda3bbea19f02834b8e1e92bbb85bac078b583818042c8eb37941bf3a1ec479a"
+        "sha256": "cbd4039a277f8065853f914c110800e948ae2a60b41300322ea1fe4e9a960f0a"
       },
       "subject": "citation-references",
       "payload": {
@@ -190,8 +190,8 @@
         "citations": 42
       },
       "previous_event": "f8020b0ef172700b7dfee07617c4169e",
-      "digest": "3ea329db1676218d96b675b888e97ac38c969f1970322e16c0ee42b30ea6bfe7"
+      "digest": "5d2d7478b4b6c5366c18bcad5d031e466a2c8802b00196904e6fba5070671130"
     }
   ],
-  "chain_head": "9dc9f2d1a9831aac36a645f7da11a075"
+  "chain_head": "dc54d944a28d48932100321f8f68b9f5"
 }
