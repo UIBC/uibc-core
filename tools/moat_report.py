@@ -53,7 +53,29 @@ def _count_files(path):
     return total
 
 
+def _is_shallow():
+    """A depth-N clone is an environment, not the repository.
+
+    `git log` in a shallow clone returns the commits that were fetched, so the
+    author count is a measurement of the clone. CI checks out at depth 5, renders
+    the page with two addresses, and then fails the test that compares the page
+    with a full-history render at five - a red line about the runner, reported as
+    a red line about the tree. So a shallow clone refuses to answer and the
+    recorded measurement is used instead, with a note on stdout.
+    """
+    try:
+        r = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=HERE,
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.stdout.strip() == "true"
+
+
 def _authors():
+    if _is_shallow():
+        print("NOTE moat: shallow clone, so the author count comes from "
+              "governance/authors.json instead of the fetched history")
+        return []
     try:
         r = subprocess.run(["git", "log", "--format=%ae"], cwd=HERE,
                            capture_output=True, text=True, timeout=120)
@@ -92,10 +114,12 @@ def _adoption():
 
 def measure(doc):
     aliases = {a.lower() for a in ("Xinghua Zhao", "Zhao Xinghua", "Steven Zhao",
-                                   "zhaoxinghua09-cell", "audit-20261208")}
+                                   "zhaoxinghua09-cell", "audit-20261208",
+                                   "stevenzhao07")}
     emails = [e for e in _authors() if not any(b in e for b in BOTS)]
     local = [e for e in emails if e.split("@")[0] in aliases
-             or e.split("@")[0].startswith(("zhaoxinghua", "audit-2026"))]
+             or e.split("@")[0].startswith(("zhaoxinghua", "audit-2026",
+                                            "stevenzhao07"))]
     recorded = None
     if not emails:                                # no .git: use the recorded log
         recorded = _recorded_authors()

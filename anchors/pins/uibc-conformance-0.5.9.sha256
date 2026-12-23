@@ -1,0 +1,7 @@
+# uibc-conformance 0.5.9 - archive built from this repository on Windows
+# same 58 cases as 0.5.8, proven member by member: of 461 members, 459 are byte-identical to
+# 0.5.8 and the two that differ are run.py and uibc_core.pyz, which carry the version string.
+# No case byte changed. The archive grew because the embedded verifier grew, not the corpus.
+
+38a140423061a1e515924347edd6fc8e9078509e3ea800d5a2e09fb70756c130  conformance/uibc-conformance-0.5.9.zip
+# 858356 bytes

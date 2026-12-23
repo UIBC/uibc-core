@@ -52,12 +52,12 @@ If you have not cloned anything, the corpus is one anonymous download away — n
 
 ```bash
 curl -fL -o corpus.zip \
-  https://github.com/UIBC/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip
-sha256sum corpus.zip   # a5c0e5b703ee8dd9293844d759df9cf2fad2b865c9271c98c7548393ddf71ffc, 389,203 bytes
+  https://github.com/UIBC/uibc-core/raw/main/conformance/uibc-conformance-0.5.9.zip
+sha256sum corpus.zip   # 38a140423061a1e515924347edd6fc8e9078509e3ea800d5a2e09fb70756c130, 858,356 bytes
 unzip -q corpus.zip -d corpus && cd corpus && python run.py
 ```
 
-Expected: `strict 58/58`, a `receipt.json`, exit 0. Measured this way on 2026-11-27 (download →
+Expected: `strict 58/58`, a `receipt.json`, exit 0. The 0.5.9 archive was measured on 2026-12-23 the same way (unzipped, `PYTHONPATH` empty, nothing installed, Python 3.13): `strict 58/58`, receipt written. Measured on 2026-11-27 for 0.5.8 (download →
 unzip → run, `PYTHONPATH` empty, nothing installed, Windows 10 / Python 3.13.18): the archive came
 down as 389,203 bytes with that hash, `run.py` printed `strict 58/58`, and the receipt recorded
 `verifier_version 0.5.8 / cases 58 / passed 58`. A verifier that answers PASS to everything scores

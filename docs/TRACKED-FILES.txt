@@ -156,6 +156,7 @@ anchors/pins/uibc-conformance-0.5.5.sha256
 anchors/pins/uibc-conformance-0.5.6.sha256
 anchors/pins/uibc-conformance-0.5.7.sha256
 anchors/pins/uibc-conformance-0.5.8.sha256
+anchors/pins/uibc-conformance-0.5.9.sha256
 anchors/pins/uibc-conformance-0.7.0.sha256
 anchors/pins/uibc-core-0.4.0.sha256
 anchors/pins/uibc-core-0.4.1.sha256
@@ -1129,6 +1130,8 @@ conformance/uibc-conformance-0.5.5.zip
 conformance/uibc-conformance-0.5.6.zip
 conformance/uibc-conformance-0.5.7.zip
 conformance/uibc-conformance-0.5.8.zip
+conformance/uibc-conformance-0.5.9.ARCHIVE.sha256
+conformance/uibc-conformance-0.5.9.zip
 conformance/uibc-conformance-0.7.0.zip
 contest/BENCHMARK.md
 contest/BENCHMARKING.md
@@ -1473,6 +1476,7 @@ docs/REGISTRY-CENSUS.json
 docs/REGISTRY-CENSUS.md
 docs/REKOR-INCLUSION-2026-11-21.md
 docs/RELEASE-0.4.0.md
+docs/RELEASE-0.5.9.md
 docs/RELEASE-DRY-RUN.md
 docs/RELEASE-GATE.md
 docs/RELEASE-NOTES-0.5.1.md

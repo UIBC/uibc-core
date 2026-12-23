@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "uibc-core-0.5.8",
-  "documentNamespace": "https://github.com/UIBC/uibc-core/spdx/0.5.8",
+  "name": "uibc-core-0.5.9",
+  "documentNamespace": "https://github.com/UIBC/uibc-core/spdx/0.5.9",
   "creationInfo": {
-    "created": "2026-12-09T23:53:20Z",
+    "created": "2026-12-23T15:34:33Z",
     "creators": [
       "Person: Xinghua Zhao (Steven Zhao)",
       "Tool: gen-sbom.py (Python standard library)"
@@ -17,7 +17,7 @@
     {
       "name": "uibc-core",
       "SPDXID": "SPDXRef-Package-uibc-core",
-      "versionInfo": "0.5.8",
+      "versionInfo": "0.5.9",
       "downloadLocation": "https://github.com/UIBC/uibc-core",
       "filesAnalyzed": true,
       "licenseConcluded": "Apache-2.0",
@@ -28,7 +28,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/uibc-core@0.5.8"
+          "referenceLocator": "pkg:pypi/uibc-core@0.5.9"
         }
       ]
     }
@@ -51,7 +51,22 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-access.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-acps-identity-code.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-action-receipt.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-adoption.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -86,6 +101,16 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-archive.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-auth-type.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-authority-age.py",
       "relationshipType": "CONTAINS"
     },
@@ -96,7 +121,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-authority-lifecycle.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-authority-quorum.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-autonomy.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -131,6 +166,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-boundary-constraints.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-cal-date.py",
       "relationshipType": "CONTAINS"
     },
@@ -146,12 +186,22 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-cascade-revocation.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-case-description-reconcile.py",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-case-digest.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-case-origin.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -196,6 +246,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-container-evidence.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-corpus-case-directory-reconcile.py",
       "relationshipType": "CONTAINS"
     },
@@ -231,6 +286,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-coverage-reconcile.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-coverage-title-reconcile.py",
       "relationshipType": "CONTAINS"
     },
@@ -242,6 +302,11 @@
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-coverage-uncovered-reconcile.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-credit-code-cn.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -286,7 +351,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-delegation-propagation.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-delegator-right.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-di-eddsa.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -301,7 +376,32 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-did-ethr.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-did-peer.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-did-pkh.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-did-plc.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-did-webvh.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-econ.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -316,7 +416,27 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-eth-sig.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-evidence-chain.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-evidence-method.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-evolution.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-execution-chain.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -356,6 +476,16 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-i18n-drift.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-id-code-cn.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-id-space.py",
       "relationshipType": "CONTAINS"
     },
@@ -371,7 +501,32 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-jwk-curves.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-keccak.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-key-identity.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-key-lifecycle.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-key-revocation-list.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-lei.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -426,6 +581,16 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-memory-bundle.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-memory-governance.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-merkle.py",
       "relationshipType": "CONTAINS"
     },
@@ -437,6 +602,11 @@
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-neutral-anchor.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-observability.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -476,6 +646,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-p384.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-packet-chain.py",
       "relationshipType": "CONTAINS"
     },
@@ -491,7 +666,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-participation.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-phantom.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-pilot.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -501,7 +686,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-portability.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-privacy.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-rats-admission.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -551,6 +746,16 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-repro-anchor.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-reseal.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-revocation-delta.py",
       "relationshipType": "CONTAINS"
     },
@@ -561,12 +766,22 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-revocation-signal.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-row-note-reconcile.py",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-row-ok-reconcile.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-rsa.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -582,6 +797,16 @@
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-scitt-cose-emit.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-sd-jwt.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-session-bound.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -611,12 +836,42 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-sponsor-bond.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-standard-mapping.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-statement-identity.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-statement-vector.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-status-list.py",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-supply.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-supply-provenance.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-threat-catalogue.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -636,6 +891,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-transparency.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-trust-state.py",
       "relationshipType": "CONTAINS"
     },
@@ -647,6 +907,11 @@
     {
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-verdict-reconcile.py",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-verifier-evaluation.py",
       "relationshipType": "CONTAINS"
     },
     {
@@ -668,6 +933,11 @@
       "spdxElementId": "SPDXRef-Package-uibc-core",
       "relatedSpdxElement": "SPDXRef-File-uibc-core-witness-registry.py",
       "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-uibc-core",
+      "relatedSpdxElement": "SPDXRef-File-uibc-core-workload-identity.py",
+      "relationshipType": "CONTAINS"
     }
   ],
   "files": [
@@ -677,7 +947,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3da5800a48435ddf881c4e0104a79742e44e8836afd9d9a99f3847a1d68ef16b"
+          "checksumValue": "e007a2152a2ce24e554b7e852c342252a874dc522a5a5e620bf3d5af685e0e55"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -689,7 +959,19 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "98c56c40ad5be278e5143375b5d03aea4c0887b8da3a187256dff4c14715c81e"
+          "checksumValue": "d1c50bc02f7f8b1fb660864072a2f7f87e8b154a1b07cc36b3dcac9c0ab4135a"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/access.py",
+      "SPDXID": "SPDXRef-File-uibc-core-access.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f66786fb088789f8ceae6011ce6a721cb7edf6cff32d4a4e80108997802100ae"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -702,6 +984,30 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "a5259d2597a5200442a07bbe69b891044aba7feb25216c2c8ce235e0d576c596"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/action_receipt.py",
+      "SPDXID": "SPDXRef-File-uibc-core-action-receipt.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55b1ea373e3167e921fe4d16337f09e5b15e1c8ecd6073dc4a1d4f287b8ecd38"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/adoption.py",
+      "SPDXID": "SPDXRef-File-uibc-core-adoption.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d4d5d1603dd7a3f4579c03f7ee7d5e8e2bd50229a9525b3b5a35182058aa3a88"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -780,6 +1086,30 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/archive.py",
+      "SPDXID": "SPDXRef-File-uibc-core-archive.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "72b72be7c726a74814605c63ec7a5783cfb95f8f46a777446d4e7a770c4e3c04"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/auth_type.py",
+      "SPDXID": "SPDXRef-File-uibc-core-auth-type.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0a7d821158ec15ff0fbf7f085a41d4a3ea8216af57e811b22e370d16d6d9965a"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/authority_age.py",
       "SPDXID": "SPDXRef-File-uibc-core-authority-age.py",
       "checksums": [
@@ -804,6 +1134,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/authority_lifecycle.py",
+      "SPDXID": "SPDXRef-File-uibc-core-authority-lifecycle.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b9b5f55582f2937615b8069257cf45bc6309199162ca43d057bdbe37e3c32b56"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/authority_quorum.py",
       "SPDXID": "SPDXRef-File-uibc-core-authority-quorum.py",
       "checksums": [
@@ -816,12 +1158,24 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/autonomy.py",
+      "SPDXID": "SPDXRef-File-uibc-core-autonomy.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "952b1705fa6bade2aea55348408f0ba858326ed81e1f931d250627d64cf31c71"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/basis.py",
       "SPDXID": "SPDXRef-File-uibc-core-basis.py",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c499e97b0a7e2690ccb8f2967e0c392b5976b3e56c69801f67aea62cac9bc869"
+          "checksumValue": "32bfd7c5891531240637195f837919bd9820bc55567ea6d13ba8e5a56ea5c016"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -888,6 +1242,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/boundary_constraints.py",
+      "SPDXID": "SPDXRef-File-uibc-core-boundary-constraints.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e344a02a104abe620e923217aef026caf92e099fa25917d1db6eb5bb00ddaa24"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/cal_date.py",
       "SPDXID": "SPDXRef-File-uibc-core-cal-date.py",
       "checksums": [
@@ -924,6 +1290,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/cascade_revocation.py",
+      "SPDXID": "SPDXRef-File-uibc-core-cascade-revocation.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "be48e424458b08add6ae3afa7d035838d387de21a6566fa744062103448f4e48"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/case_description_reconcile.py",
       "SPDXID": "SPDXRef-File-uibc-core-case-description-reconcile.py",
       "checksums": [
@@ -942,6 +1320,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "af7ebc6698a736c1c7d5be0d7af7e8048333dba33166135dce1138f0ade2cc3e"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/case_origin.py",
+      "SPDXID": "SPDXRef-File-uibc-core-case-origin.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "646acd88890a07e935dfa0f8c002ef919d9b541f1a1d9bf884e00deb14d1311b"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -989,7 +1379,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "edd48fba76e77a07ce13cc958d144843990f97d506c7fa621a7622fb97f1e145"
+          "checksumValue": "59a79b9e3b629b1ac6e0ba80360a9840cee19ffcb629185b9503179630fce395"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1044,6 +1434,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/container_evidence.py",
+      "SPDXID": "SPDXRef-File-uibc-core-container-evidence.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "591860f5f445a2cd2c1b4633c181d192ed1ebf9a70a8343d2bd93f3522f68140"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/corpus_case_directory_reconcile.py",
       "SPDXID": "SPDXRef-File-uibc-core-corpus-case-directory-reconcile.py",
       "checksums": [
@@ -1085,7 +1487,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "7906ddcda73d4c83bc6a2d526a335f6a4d004cfdff2ea76c280e10594c957877"
+          "checksumValue": "5120860212c61848d262765ef110f57543e1aea32279be849b9881bff98b229d"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1128,6 +1530,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/coverage_reconcile.py",
+      "SPDXID": "SPDXRef-File-uibc-core-coverage-reconcile.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9aab6c3e781d825262b67121a4743248fdb4a1bafcfb43d9add3aa1bb2cc3483"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/coverage_title_reconcile.py",
       "SPDXID": "SPDXRef-File-uibc-core-coverage-title-reconcile.py",
       "checksums": [
@@ -1157,7 +1571,19 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "a11aa9c2b210d090f54bf7a229a5b7d4b081dd8604ce9061370046a253292801"
+          "checksumValue": "8662491186a9e18a802d3c479ef18a2c12725eada01273421649dfa3d7228eb0"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/credit_code_cn.py",
+      "SPDXID": "SPDXRef-File-uibc-core-credit-code-cn.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dbb90ff0fa56f27914e2022334db3ff7b0b4bcae79175cdebb4ad4809b41b7bf"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1260,6 +1686,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/delegation_propagation.py",
+      "SPDXID": "SPDXRef-File-uibc-core-delegation-propagation.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c644d6c7906c7cc7ff3be16c63aad624abad9bf0eb9872a8eca95721c094bf2d"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/delegator_right.py",
       "SPDXID": "SPDXRef-File-uibc-core-delegator-right.py",
       "checksums": [
@@ -1272,12 +1710,24 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/di_eddsa.py",
+      "SPDXID": "SPDXRef-File-uibc-core-di-eddsa.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ce6e0007d695f98fcf7cd5b1d86c5ac7b4985f00adc52aa3d34623820b7c0cad"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/did.py",
       "SPDXID": "SPDXRef-File-uibc-core-did.py",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "cb704e901c1497243b417cd7b2d088cce017d999e01321d1ffd57af3c7424e53"
+          "checksumValue": "26de8a175dd5dbc79ac76fc7f2aef147808222c1ef69baa53f8cee1bbfa12504"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1296,12 +1746,72 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/did_ethr.py",
+      "SPDXID": "SPDXRef-File-uibc-core-did-ethr.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "69f6d6895040af8130c948993b8347e2672ce40ee978b59adda0f1690898a33b"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/did_peer.py",
       "SPDXID": "SPDXRef-File-uibc-core-did-peer.py",
       "checksums": [
         {
           "algorithm": "SHA256",
           "checksumValue": "a3df20bc64246e7a16a29afe70b0e9e2cf92e0bf8ca13b89059c9e3bd115f6b5"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/did_pkh.py",
+      "SPDXID": "SPDXRef-File-uibc-core-did-pkh.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c400ab47c55e0c79ac9e923dcb1447523607dfbcfb8f172c39c0c30463b96007"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/did_plc.py",
+      "SPDXID": "SPDXRef-File-uibc-core-did-plc.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "87f638ffb2a69d71caf869ec1893a134f2c14290d9453d1837ffc80d58574d1b"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/did_webvh.py",
+      "SPDXID": "SPDXRef-File-uibc-core-did-webvh.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a5a6dc83f221b4cca7ca53246ec21fb1a3b1f3e9b9516d00553d769e88017e0"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/econ.py",
+      "SPDXID": "SPDXRef-File-uibc-core-econ.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "240d00698043a97d9fdd7aedf7822d8a0fb1ad4db83a5272e633a07b8bcf2d29"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1332,12 +1842,60 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/eth_sig.py",
+      "SPDXID": "SPDXRef-File-uibc-core-eth-sig.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6a0df19c06932511d6017e12e23a83f0b966f2b447b37dc422c28037539ac825"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/evidence_chain.py",
+      "SPDXID": "SPDXRef-File-uibc-core-evidence-chain.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "773a4c8663a9120a9ae1c4b0fc2a2c6ef4ffc7bbdd480e8a74bb3e457dbf935d"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/evidence_method.py",
+      "SPDXID": "SPDXRef-File-uibc-core-evidence-method.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "453ed0840cb9dbf3c07dfb0160aaf59e8027a9a58c134eabbaa6ae9b03ed6a39"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/evolution.py",
       "SPDXID": "SPDXRef-File-uibc-core-evolution.py",
       "checksums": [
         {
           "algorithm": "SHA256",
           "checksumValue": "15f07fc516694b573ba41a34a3a3de5c6adac59fa8fa08d98aabfbdb74cbb0bb"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/execution_chain.py",
+      "SPDXID": "SPDXRef-File-uibc-core-execution-chain.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3cce96845bd26cb37f5c09b662f1db35033affe725139469d8d7cb2e2dea6e86"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1361,7 +1919,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f57844f31a3d78d406f4609affbab82c32e83f2663c80c02b83b279dbfb6afb4"
+          "checksumValue": "5ceb75a49fc9729dd9f361fa5fe60179d1368e0dd72051ddcfd1d109e3cf0381"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1385,7 +1943,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3bd0f385753ad7550e7cf536d05970c26455ae499ad363b2530d8d305d199b5f"
+          "checksumValue": "de6a8a9529c167c9c87057d6f07c49909e23ad6f1816ffa97c653bc820c86c2a"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1397,7 +1955,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f98a539ee8b142bb84cbc399e6af850dbce942e7895c134e9cb73112cfa7083a"
+          "checksumValue": "7039edd1640cc63d7618ab724c892e201423fed204d1c1ebdd2df929c28c8dd4"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1409,7 +1967,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "88987f374ea5deb4fff8b857a0780a4a440d80585db3cfa4af840d127940eab6"
+          "checksumValue": "8ec609f3f7844a38760e8847cfde50d2f02808ddd4a7039ad85eb8e4280de367"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1422,6 +1980,30 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "8b98f98b7b3be49b30228a5c7a4e9174225284017038bae94ee7207fc524b42e"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/i18n_drift.py",
+      "SPDXID": "SPDXRef-File-uibc-core-i18n-drift.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ee1a48cbf214584ebae23a0b1c3b4f7648a663713cf0d39a04e2296ad879109a"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/id_code_cn.py",
+      "SPDXID": "SPDXRef-File-uibc-core-id-code-cn.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "595a9fae9466633aab6aedc4bdc23915e115240b1a780b3f9af7b1de99745776"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1445,7 +2027,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "328ce29f98a96b52978b5e50ce6bbfe67fb74d2a9a5782efcae2cb5fe9495fc2"
+          "checksumValue": "b19048a39153ff41aaf2980f235fc7685030af5fb253f1624a842d251f2a751d"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1464,12 +2046,72 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/jwk_curves.py",
+      "SPDXID": "SPDXRef-File-uibc-core-jwk-curves.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "17bf4b2c57ab4ff22c48863a0e07e8f799218a756a8b7a514bd0ede9def4ad0f"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/keccak.py",
+      "SPDXID": "SPDXRef-File-uibc-core-keccak.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d6d98761dea29685eb3d230ddc6907bb50dd2b9098c1b95100ef4606964d6138"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/key_identity.py",
+      "SPDXID": "SPDXRef-File-uibc-core-key-identity.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "843be3005fbb3f1762e2c1ffd1ef905bddfc0050543753f79199c318f65a995b"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/key_lifecycle.py",
+      "SPDXID": "SPDXRef-File-uibc-core-key-lifecycle.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e1edef68a4f07d253689c429f4c530bf876d22444a2a43f5e2e9219e5427b3d2"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/key_revocation_list.py",
       "SPDXID": "SPDXRef-File-uibc-core-key-revocation-list.py",
       "checksums": [
         {
           "algorithm": "SHA256",
           "checksumValue": "d937251f4632c38cf71a8b5876cbff607dfed038312a85467263751a7effd244"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/lei.py",
+      "SPDXID": "SPDXRef-File-uibc-core-lei.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7eadcb8f46899499773b70a2dcff4df899a38836c21fdb1221f90a739b20c38c"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1577,7 +2219,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "92d67776bbf35b1ae27e521c9568394037f7014b0141241e46929d9874ffc246"
+          "checksumValue": "d299cadd5972f39a4441be6362e7f6ddd8654566172c4a3e053f2af80be6d21b"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1596,12 +2238,36 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/memory_bundle.py",
+      "SPDXID": "SPDXRef-File-uibc-core-memory-bundle.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7da27afed444cc7fe982998f9393023be0bb192b1fbd77b23d6f467cbbb15bb6"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/memory_governance.py",
+      "SPDXID": "SPDXRef-File-uibc-core-memory-governance.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b0811543716850adb06f485993cd3417affa37c7aaba4c3e6f837e158f6b442f"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/merkle.py",
       "SPDXID": "SPDXRef-File-uibc-core-merkle.py",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3ca2b1d9ca226221782a8d7b15d3b927e804cca7bee46c806ec435e4895c0c54"
+          "checksumValue": "1bfb9e85b2db81df38dc969e93a050091de542e3795bf750e531a62c098777dc"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1626,6 +2292,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "17518db2a5a736a4659ad0ff51fe15c1cf04fb769d388070353da67902d507ce"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/observability.py",
+      "SPDXID": "SPDXRef-File-uibc-core-observability.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d354a4e00818971b9fd5caff66ee1ab2d2a6a11c7b7879afd3f9bf2744c8e08d"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1716,6 +2394,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/p384.py",
+      "SPDXID": "SPDXRef-File-uibc-core-p384.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff665a35e89f3ad796c584f18cea50cf2e38a969580b57dc0504adba35eadc91"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/packet_chain.py",
       "SPDXID": "SPDXRef-File-uibc-core-packet-chain.py",
       "checksums": [
@@ -1752,12 +2442,36 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/participation.py",
+      "SPDXID": "SPDXRef-File-uibc-core-participation.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d7a5700f9309524d783db1be47e062dd2e776d5530815601edeef9737f9571b2"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/phantom.py",
       "SPDXID": "SPDXRef-File-uibc-core-phantom.py",
       "checksums": [
         {
           "algorithm": "SHA256",
           "checksumValue": "7ce02227fae1ea07d37e914c6db6b0609499e12df58e29dfd7d763f0a1a48b76"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/pilot.py",
+      "SPDXID": "SPDXRef-File-uibc-core-pilot.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "200c1e2d7e5f132ca171bf84f485417d453da772f392da4e2ee3fdbe24e17cd0"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1776,12 +2490,36 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/portability.py",
+      "SPDXID": "SPDXRef-File-uibc-core-portability.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c528bebf1319be48bd13121f500cd4f9c0f3508aa27423c9bc31f0e2a3e37dbd"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/privacy.py",
       "SPDXID": "SPDXRef-File-uibc-core-privacy.py",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "44e87578422cd767e8c444c9fdbbedbe7ee0f71f8ce0901f22e0ca7476b890c8"
+          "checksumValue": "bb824aea62f19023c3bda20afb6362bad4f9b21cdb8d459fe59fd4723290d2fc"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/rats_admission.py",
+      "SPDXID": "SPDXRef-File-uibc-core-rats-admission.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "87a949e63dd8cf4dea4176819d78bf554abcc9582cf13f9a348317294ff7c32b"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1805,7 +2543,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4cf889bd52afadc38e02b8780af60f18608ed325604dcab553321dbcb902d2ec"
+          "checksumValue": "570d79f3c31ebb1b525e5aeb1276f988f92155ccd2f6981e727bba664a7d83bb"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1896,6 +2634,30 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/repro_anchor.py",
+      "SPDXID": "SPDXRef-File-uibc-core-repro-anchor.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f18cf98822bc56ba161592875aa585eaa8e26edbca8c0a046a86d25e4c1147f3"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/reseal.py",
+      "SPDXID": "SPDXRef-File-uibc-core-reseal.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff77978c1a8ddcad0b624cb4831fdfc428b07e97c7eeb19f73effc384fee31da"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/revocation_delta.py",
       "SPDXID": "SPDXRef-File-uibc-core-revocation-delta.py",
       "checksums": [
@@ -1920,6 +2682,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/revocation_signal.py",
+      "SPDXID": "SPDXRef-File-uibc-core-revocation-signal.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8f9f98977414daee33c32e940a3e219110c86de0479cba21460f2096b675306f"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/row_note_reconcile.py",
       "SPDXID": "SPDXRef-File-uibc-core-row-note-reconcile.py",
       "checksums": [
@@ -1938,6 +2712,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "131b07bd256aa5406c1f0e347bdcd5fb20c3211a56db6c6d07a3354e33cc7560"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/rsa.py",
+      "SPDXID": "SPDXRef-File-uibc-core-rsa.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "80f7f8d9b9c09e55f0d13909619207366d93abecec272c96cb210f2ac2048042"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -1974,6 +2760,30 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "f86b95d6e59c182b17b3803414ed926e3873868cdd98e741956658eee629d6f0"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/sd_jwt.py",
+      "SPDXID": "SPDXRef-File-uibc-core-sd-jwt.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "81d6009855675883ce356d976260a4426560241b8425f3787e9ca003552c1cfc"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/session_bound.py",
+      "SPDXID": "SPDXRef-File-uibc-core-session-bound.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "116b93062d327707cb4113835c7db6e52a6fa4ec708f886fe78eb8e062061139"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -2040,6 +2850,54 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/sponsor_bond.py",
+      "SPDXID": "SPDXRef-File-uibc-core-sponsor-bond.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5828764df166a422bc7b77e36417d6ce382e644c843a1f8b055ab3caadf1418a"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/standard_mapping.py",
+      "SPDXID": "SPDXRef-File-uibc-core-standard-mapping.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6a339e5696e3eb66926de5eecfe125b7255de2937cabdbe15f7e0abfead42af7"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/statement_identity.py",
+      "SPDXID": "SPDXRef-File-uibc-core-statement-identity.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "62779d255e86824a911cfea82f9552bc51dbb5d0581c109d26b71b248d5275c9"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/statement_vector.py",
+      "SPDXID": "SPDXRef-File-uibc-core-statement-vector.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e274f32b35bdf98d11c2d092c1111246a655ac94fc512915d9b50f8e11bbb397"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/status_list.py",
       "SPDXID": "SPDXRef-File-uibc-core-status-list.py",
       "checksums": [
@@ -2064,6 +2922,30 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/supply_provenance.py",
+      "SPDXID": "SPDXRef-File-uibc-core-supply-provenance.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "80ad3309b8efa09dafad409ce0051d3ac4c561632d21ee711af72ed357a05df3"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/threat_catalogue.py",
+      "SPDXID": "SPDXRef-File-uibc-core-threat-catalogue.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "88201a6b3c01341d1c01360053f80796cbc22c8daa75e46478f119afe2aedbf9"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/thresholds.py",
       "SPDXID": "SPDXRef-File-uibc-core-thresholds.py",
       "checksums": [
@@ -2081,7 +2963,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3eac908af0b086daccd6dd4766a0eb0c7dff582646bd4aa972d96028509e5374"
+          "checksumValue": "33f81891d1a67f79f057491150a1dbecefe93720db5331ffef312dc4595e415b"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -2094,6 +2976,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "534331b169e19dec77fd853e46f3b54b939c87a1c7d97bb2c84fc17db748e02e"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/transparency.py",
+      "SPDXID": "SPDXRef-File-uibc-core-transparency.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28fd9ba61cd0c8e9c0e1b7fdd98beaa2942845cb932b3232205f06c330fe5b81"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -2136,6 +3030,18 @@
       "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
     },
     {
+      "fileName": "uibc_core/verifier_evaluation.py",
+      "SPDXID": "SPDXRef-File-uibc-core-verifier-evaluation.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2deaf963de4e076b499203f2287dedc6f2f2fcbe9808aa946aae35f8b4b59249"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
       "fileName": "uibc_core/verifier_network.py",
       "SPDXID": "SPDXRef-File-uibc-core-verifier-network.py",
       "checksums": [
@@ -2153,7 +3059,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "7428b386321f0faee81ff9625f3aa078dee005c98db4dc22b3779928e6b17aad"
+          "checksumValue": "384063934b43765bb8a8509462bd0a62a2ea89b3d1f656f2a8ff83e2907e13af"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -2178,6 +3084,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "8db0172423294fcbdff6e44c4acf2543fe1c53d0f67ab7392f8e2cc02409fd4c"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Xinghua Zhao (Steven Zhao)"
+    },
+    {
+      "fileName": "uibc_core/workload_identity.py",
+      "SPDXID": "SPDXRef-File-uibc-core-workload-identity.py",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8fa2d4551cd9cb2d6a41326fa1345dafabfe3ad54f7808b1c87d057bb85123ff"
         }
       ],
       "licenseConcluded": "Apache-2.0",
