@@ -3,7 +3,7 @@
   "produced_by": "tools/run_conformance.py --json (python 3.13.14)",
   "corpus": {
     "manifest": "conformance/MANIFEST.sha256",
-    "manifest_sha256": "3bee03123c64a2fdc55e74442875934613d6f4b4647f088d9c9a33d57605a833"
+    "manifest_sha256": "53665e37e18f2ab86bd4ada29b5dd1bfb68ec70c6f85a77e7466afe5510a6a70"
   },
   "totals": {
     "cases": 58,

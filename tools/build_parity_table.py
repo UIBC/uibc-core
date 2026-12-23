@@ -44,7 +44,7 @@ def main(argv=None):
         "digest": digest,
         "cases": rows,
     }
-    pathlib.Path(args.write).write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
+    pathlib.Path(args.write).write_bytes((json.dumps(table, indent=2) + "\n").encode("utf-8"))
     print("wrote %s: %d cases, digest %s, corpus %s" % (args.write, len(rows), digest[:12], manifest_sha[:12]))
 
 

@@ -5,7 +5,7 @@
   "name": "uibc-core-0.5.10",
   "documentNamespace": "https://github.com/UIBC/uibc-core/spdx/0.5.10",
   "creationInfo": {
-    "created": "2026-12-23T18:54:49Z",
+    "created": "2026-12-23T19:10:40Z",
     "creators": [
       "Person: Xinghua Zhao (Steven Zhao)",
       "Tool: gen-sbom.py (Python standard library)"

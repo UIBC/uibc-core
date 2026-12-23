@@ -158,7 +158,7 @@ def main():
     for one in ids:
         assert re.fullmatch(r"[A-Za-z0-9.-]+", one[len("SPDXRef-"):]), one
     out = os.path.join(ROOT, "sbom.spdx.json")
-    with open(out, "w", encoding="utf-8") as fh:
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     print(f"wrote {out}")
