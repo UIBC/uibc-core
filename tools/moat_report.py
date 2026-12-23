@@ -53,7 +53,29 @@ def _count_files(path):
     return total
 
 
+def _is_shallow():
+    """A depth-N clone is an environment, not the repository.
+
+    `git log` in a shallow clone returns the commits that were fetched, so the
+    author count is a measurement of the clone. CI checks out at depth 5, renders
+    the page with two addresses, and then fails the test that compares the page
+    with a full-history render at five - a red line about the runner, reported as
+    a red line about the tree. So a shallow clone refuses to answer and the
+    recorded measurement is used instead, with a note on stdout.
+    """
+    try:
+        r = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=HERE,
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.stdout.strip() == "true"
+
+
 def _authors():
+    if _is_shallow():
+        print("NOTE moat: shallow clone, so the author count comes from "
+              "governance/authors.json instead of the fetched history")
+        return []
     try:
         r = subprocess.run(["git", "log", "--format=%ae"], cwd=HERE,
                            capture_output=True, text=True, timeout=120)
