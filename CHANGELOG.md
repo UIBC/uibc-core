@@ -1,3 +1,10 @@
+## 0.5.10 — 2026-12-24（零代码改动：把派生件的版本戳对齐到 0.5.10）
+
+- **为什么有这个版本（这是唯一理由，写清楚比藏起来好）**：0.5.9 的 sdist 里 `pyproject.toml`、`uibc_core/__init__.py`、`server.json` 已经是 `0.5.10`，而派生件（`conformance/oracle`、`examples/sample-package`、`sbom.spdx.json`、`conformance/MANIFEST.sha256`、`governance/reseal-run.json`）仍盖 `0.5.9`。后果是可复跑的：外人 `pip download uibc-core==0.5.9 --no-binary :all:`、解包、`pytest tests/test_release_identity.py` 会看到"包说 0.5.9、仓说 0.5.10"的红。0.5.10 只做一件事——按 0.5.10 的源重生成全部派生件并重封，使"解包即可跑绿"成立。
+- **代码零改动**：`uibc_core/` 下除 `__init__.py` 的版本字面量外无一字节变化；判词语义、信封结构、封签格式、`min_verifier_version` 跟随 `__version__` 的规则都不动，故仍是 patch（`VERSIONING.md` §2）。
+- **重建链（可逐条复跑）**：`examples/build_example.py` → `tools/oracle_check.py --emit conformance/oracle`（30 case，round-trip mismatches 0）→ `tools/gen-sbom.py`（180 文件）→ `tools/build_conformance_manifest.py`（888 文件）→ `tools/build_parity_table.py`（58 case）→ `tools/reseal.py --run`（`RESEAL OK: 8 step(s), 17 artefact(s)`）→ `tools/outsider_rerun.py --inventory-write/--run/--stamp`。
+- **provenance 仍无，照旧写明**：本次仍用长期 API token 上传，`tools/check_pypi_provenance.py --pkg uibc-core --version 0.5.10` 预期报 `2 of 2 file(s) lack provenance`。
+
 ## 0.5.9 — 2026-12-23（修订版：两个哑入口 + 一处文档与现实不符）
 
 - **发布事实（先写字节，因为读者先要的是字节和哈希）**：`uibc_core-0.5.9-py3-none-any.whl` **721,067 B** / `sha256:D1114729…DCDB`，`uibc_core-0.5.9.tar.gz` **7,769,282 B** / `sha256:B3F702B8…9985`；语料归档 `conformance/uibc-conformance-0.5.9.zip` **858,356 B** / `sha256:38a14042…C130`，pin 见 `anchors/pins/uibc-conformance-0.5.9.sha256`。发布记录七字段见 `docs/RELEASE-0.5.9.md`。

@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "uibc-core-0.5.9",
-  "documentNamespace": "https://github.com/UIBC/uibc-core/spdx/0.5.9",
+  "name": "uibc-core-0.5.10",
+  "documentNamespace": "https://github.com/UIBC/uibc-core/spdx/0.5.10",
   "creationInfo": {
-    "created": "2026-12-23T15:34:33Z",
+    "created": "2026-12-23T18:54:49Z",
     "creators": [
       "Person: Xinghua Zhao (Steven Zhao)",
       "Tool: gen-sbom.py (Python standard library)"
@@ -17,7 +17,7 @@
     {
       "name": "uibc-core",
       "SPDXID": "SPDXRef-Package-uibc-core",
-      "versionInfo": "0.5.9",
+      "versionInfo": "0.5.10",
       "downloadLocation": "https://github.com/UIBC/uibc-core",
       "filesAnalyzed": true,
       "licenseConcluded": "Apache-2.0",
@@ -28,7 +28,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/uibc-core@0.5.9"
+          "referenceLocator": "pkg:pypi/uibc-core@0.5.10"
         }
       ]
     }
@@ -947,7 +947,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "e007a2152a2ce24e554b7e852c342252a874dc522a5a5e620bf3d5af685e0e55"
+          "checksumValue": "6722fdfe2cf2ad0dbd62102b14fffa51ad2dff44cdd5793ab09017ec62ac4018"
         }
       ],
       "licenseConcluded": "Apache-2.0",
