@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE rfc SYSTEM "rfc2629-xhtml.ent">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-zhao-verdict-relations-05" category="info" submissionType="IETF">
+  <front>
+    <title abbrev="Verdict Relations">Relations Between Verdict Records: Supersession, Recovery, Revocation, and Staleness</title> <author fullname="Xinghua Zhao" initials="X." surname="Zhao"> <organization>SynomosAI</organization> <address> <email>zhaoxinghua07@126.com</email> </address> </author> <date year="2026" month="December" day="24"/> <area>sec</area> <workgroup>Individual Submission</workgroup> <abstract> <t>A verdict record states a result reached on a claim, cites the evidence the result relies on, and names the rule by which the result can be re-derived.  A verdict record says nothing about what happens next: when a later verdict reaches a different result on the same claim, when the evidence a verdict cited is withdrawn or becomes stale, when an authorization that a verdict depended on is revoked, or when the artifact the claim was about has changed since.</t>
+      <t>This document defines a small vocabulary of relations between verdict records, and the conditions under which each relation may and may not be asserted.  It defines no receipt format, no transparency service, and no identity system.  It changes no existing document.</t>
+    </abstract>
+  </front>
+  <middle>
+  <section anchor="s-1">
+    <name>Introduction</name>
+      <t>Work on agent evidence has converged on a per-claim unit.  RFC 9943 defines an architecture in which a statement about an artifact can be registered with a transparency service and a receipt returned for it [RFC9943].  RFC 9942 defines the receipt encoding [RFC9942]. RFC 9995 defines how a statement can carry a hash of a payload rather than the payload itself [RFC9995].  Several documents in the same space define what such a unit contains for a specific application, among them a verdict record, which adds to a claim a result, the digest of the evidence the result relies on, and the rule by which the result can be re-derived [I-D.wright-verdict-record].</t>
+      <t>Each of these units answers a question of the form "what was asserted, by whom, on what basis, and when".  None of them answers the question that arises immediately afterwards: "and does it still stand".</t>
+      <t>This document addresses only that second question.  It assumes verdict records as defined elsewhere, and it assumes a transparency service as defined in RFC 9943.  It adds a vocabulary for the edges between verdict records and a set of conditions that make an edge legal or illegal.  It deliberately adds no new record type.</t>
+
+      <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.</t>
+      <t>The record formats this document relates are defined elsewhere. Five companion drafts by the same author, each submitted 2026-12-23, fix the pieces this document does not redefine: the evidence package ([I-D.zhao-agent-evidence-profile]), the verdict record itself ([I-D.zhao-agent-verdict-record]), the point at which a verdict was reached ([I-D.zhao-point-in-time-verdicts]), what happened after it ([I-D.zhao-lifecycle-closure-records]), and the authority to act ([I-D.zhao-dispatch-authority]). Those documents already name supersession, expiry and re-anchoring; this document does not rename them, it states only what may be combined with what. Revocation and reinstatement are the two relations none of them defines, and they are the two this document adds. A separate sixty-page draft ([I-D.wright-verdict-record]) also defines verdict records; it is read here as the record layer, and the relation layer below is offered as input to it rather than as a competing record format.</t>
+    </section>
+  <section anchor="s-2">
+    <name>Problem</name>
+      <t>Four situations recur in every deployment we have observed.  In each, today, the correct answer exists only in a human's head.</t>
+      <t>(a)  A later verdict reaches a different result on the same claim. Nothing states which verdict a relying party should act on, and nothing prevents the earlier verdict from being edited to agree with the later one.</t>
+      <t>(b)  A verdict was reached, then its basis was withdrawn, and later a fresh basis was established.  There is no stated difference between "never left the good state" and "left it and came back through a stated gate".</t>
+      <t>(c)  An authorization that a verdict depended on is revoked after the verdict was recorded.  Whether the verdict survives, and whether the revocation reaches verdicts derived from it in another administrative domain, is unstated.</t>
+      <t>(d)  The artifact or the policy a verdict was about has changed.  The verdict still verifies, because its bytes have not changed, and it is now about something that no longer exists.</t>
+      <t>(a) and (b) are questions of relation.  (c) is a question of relation across a trust boundary.  (d) is a question of the relation between a verdict and its subject.  All four are answerable with the same small vocabulary.</t>
+    </section>
+  <section anchor="s-3">
+    <name>Terminology</name>
+      <t>Verdict record:  A record stating a result on a claim, citing the evidence the result relies on by digest, and naming the rule by which the result can be re-derived.</t>
+      <t>Subject:  The artifact, policy, decision, or other object the claim is about, identified by a digest over its bytes.</t>
+      <t>Subject fingerprint:  A digest identifying the particular version of the subject that the verdict was reached against.</t>
+      <t>Assertion time:  The time at which the issuer states the verdict was reached.</t>
+      <t>Evaluation time:  The time at which a relying party considers the verdict.  Assertion time and evaluation time are distinct, and a verdict that was correct at assertion time may be wrong at evaluation time without any party having acted incorrectly.</t>
+      <t>Evidence item:  A record or receipt cited by a verdict by digest.</t>
+      <t>Standing:  The state of a verdict at a given evaluation time, as determined by the relations asserted about it.</t>
+    </section>
+  <section anchor="s-4">
+    <name>Relations</name>
+      <t>Five relations are defined.  Each is asserted by a record that names, by digest, both the verdict it is about and the verdict or event that causes it.  An issuer MUST NOT assert a relation it cannot support with a stated basis, and a checker MUST refuse a relation record that names no basis.</t>
+  <section anchor="s-4-1">
+    <name>supersede</name>
+        <t>A verdict MAY be superseded by a later verdict that reaches a different result on the same claim.</t>
+        <t>A superseding verdict MUST name, by digest, every verdict it supersedes.  It MUST NOT be recorded by modifying the superseded verdict's bytes; the superseded verdict remains retrievable exactly as it was asserted.</t>
+        <t>A checker that finds two verdicts on the same claim with no supersede relation between them MUST NOT select one silently.  It MUST report both, with the reason that the relation is unstated.</t>
+        <t>Rationale: the intactness of the earlier verdict is what makes the later one auditable.  A system that rewrites history cannot be audited, only believed.</t>
+      </section>
+  <section anchor="s-4-2">
+    <name>reinstate</name>
+        <t>A verdict that left a good state because its basis was withdrawn MAY be reinstated when a fresh basis is established.</t>
+        <t>Reinstatement MUST cite the fresh evidence item, and that item MUST satisfy the freshness and level thresholds the relying party's policy requires for the state being restored.  A reinstatement that carries evidence older than the withdrawal it follows MUST be refused.</t>
+        <t>A reinstated verdict MUST NOT return to the same standing as one that never left it.  Implementations SHOULD represent the difference, for example as two distinguishable standings that share a name but differ in a stated property.</t>
+        <t>Rationale: collapse of "never left" into "left and returned" is the single most common way a state machine over-reports.</t>
+      </section>
+  <section anchor="s-4-3">
+    <name>revoke</name>
+        <t>A revocation record states that a verdict, or the authorization a verdict depended on, is no longer to be relied upon.</t>
+        <t>A revocation MUST state whether it propagates to verdicts derived from the revoked item.  Where it propagates, a derived verdict MUST be reported as degraded, and MUST NOT be deleted: a deleted verdict cannot be distinguished from a verdict that never existed, and that distinction is precisely what a later audit needs.</t>
+        <t>Where the revoking party and the relying party are in different administrative domains, the revocation MUST be carryable offline together with the material needed to judge its freshness.  A relying party that cannot judge freshness MUST report the verdict as not evaluable rather than as valid.</t>
+      </section>
+  <section anchor="s-4-4">
+    <name>expire</name>
+        <t>A verdict whose validity period has elapsed MUST be reported as expired, which is not the same as unevaluated, and not the same as invalid.</t>
+        <t>Expiry is a property of the evaluation time, not of the assertion time.  A checker MUST NOT report a verdict as expired at assertion time.</t>
+      </section>
+  <section anchor="s-4-5">
+    <name>re-anchor</name>
+        <t>Where the subject fingerprint has changed since the verdict was asserted, the verdict MUST NOT be carried forward.  A new verdict against the new fingerprint MUST be reached, and it MUST name the verdict it replaces.</t>
+        <t>A verdict whose subject fingerprint cannot be established at evaluation time MUST be reported as not evaluable.  This is the case that produces the most false confidence in practice: the record verifies perfectly, and it is about nothing.</t>
+      </section>
+    </section>
+  <section anchor="s-5">
+    <name>Combinations and Illegal Relations</name>
+      <t>Relations compose, and some compositions are illegal.  A checker SHOULD refuse the following, and MUST report the refusal with a reason rather than silently preferring one relation:</t>
+      <t>(1)  reinstatement whose fresh evidence predates the withdrawal it follows;</t>
+      <t>(2)  reinstatement that returns a verdict to the highest standing without a stated basis;</t>
+      <t>(3)  supersession that names no superseded verdict;</t>
+      <t>(4)  revocation that deletes rather than degrades a derived verdict;</t>
+      <t>(5)  expiry asserted against an assertion time rather than an evaluation time;</t>
+      <t>(6)  re-anchoring that reuses the earlier verdict's result without a new verdict;</t>
+      <t>(7)  any relation whose two named digests do not both resolve;</t>
+      <t>(8)  a second supersession over a verdict that an earlier supersession already supersedes.  The earlier relation in ledger order is authoritative; a later one over the same verdict is structurally well formed but MUST be reported as a finding, and MUST NOT be accepted in silence.  Two producers that both believe they replaced a verdict is a fact about the deployment, not a detail to be resolved by whichever record a verifier happened to read last.</t>
+      <t>A relation record with no basis is not a weaker relation; it is not a relation.  Implementations that accept it will report standing they cannot support.</t>
+    </section>
+  <section anchor="s-6">
+    <name>What a Check of a Relation Shows and Does Not Show</name>
+      <t>A check of a relation shows that a stated edge exists between two records, that both records resolve, and that the edge is not one of the illegal forms in Section 5.  It does not show that the underlying claim is true.  It does not show that the issuer was entitled to assert the relation.  It does not show that the evidence cited is accurate, only that it is the evidence cited.</t>
+      <t>A check that cannot complete MUST report not evaluable, with the reason.  Reporting not evaluable as valid, or as invalid, is a defect of the checker and not a property of the record.</t>
+      <t>The same applies when there is nothing to check.  A verifier given zero relation records, or given a record set with no relations field at all, MUST report not evaluable.  It MUST NOT report a pass: a pipeline that treats "no relations found" as "no illegal relations found" cannot tell a clean deployment from one where the checker never ran, and the difference is exactly what a relying party needs to know.  Exiting successfully on an empty input is a pass over nothing and is not a weaker form of a pass.</t>
+    </section>
+  <section anchor="s-7">
+    <name>Deployment Considerations</name>
+      <t>This document assumes, and does not define, the following: how verdict records are encoded; how evidence items are obtained; how a transparency service is operated; how issuers are identified; and how a relying party's policy sets thresholds.  Each of these is defined elsewhere or is local policy.</t>
+      <t>Two deployments have informed the vocabulary here.  In the first, the relying party is a regulator reading a record months after the act, in a different administrative domain, with no access to the operator's systems.  In the second, the relying party is an automated gate evaluating a record produced seconds earlier, in the same domain.  The vocabulary is the same in both cases; the thresholds differ, and thresholds are local policy.</t>
+      <t>Several implementations already expose supersession and revocation as operations, in some cases as subcommands of a tool that also checks receipts.  What such a tool does not specify is when a relation must be refused.  This document is complementary to them: it requires no particular encoding, and it states the conditions under which an asserted relation is to be rejected rather than applied.</t>
+    </section>
+  <section anchor="s-8">
+    <name>Implementation Status</name>
+      <t>This section records the status of known implementations of the relations defined here, at the time of posting of this Internet-Draft, and in accordance with RFC 7942 [RFC7942].  It is not a normative part of this specification.</t>
+      <t>One reference checker exists.  It was written by the author.  It implements every form listed in Section 5: the seven that are refused, and the eighth, which is reported as a finding rather than accepted in silence.  It reports one of four outcomes: accepted, accepted with a finding, refused with a reason, and not evaluable.</t>
+      <t>The checker is accompanied by a vector set of seventeen cases.  For each of the seven refused forms the set holds one case that must be refused and one that must be accepted; the eighth form has a case that must be reported as a finding.  Two further cases carry a relation record that names no basis and an input with no relation records at all.  The checker and the vectors are plain standard-library code with no dependencies, and run without network access.</t>
+      <t>Run by its author, the checker reports all seventeen cases as registered.  Run against a set with one expectation altered -- the eighth form registered as accepted rather than as accepted with a finding -- it reports a mismatch and fails.  Both runs were repeated on a second machine under a second operating system, from a flat unpack of the author's evidence package, with the same result.</t>
+      <t>No independent implementation is known to the author, and no third-party re-run has been obtained.  The results above are self-run results and not third-party replication, and they are reported as such.  The checker and the vector set are available from the author on request; their bytes are covered by an RFC 3161 timestamp token, so a recipient can establish that the copy it received is the copy that was run.</t>
+      <t>This section will name an independent implementation and a third-party re-run as and when either becomes known.</t>
+    <t>The vector set is run against a negative control: a case that must be refused is submitted with its refusal reason removed, and a checker that then accepts it fails the run. The negative control and its receipt are published with the checker, so that a checker which passes the seventeen cases has also been shown able to fail.</t><t>What is claimed here is the outcome of those runs. This section does not claim coverage of the space of possible relations: a checker that passes them has not been shown to accept anything beyond them, and a relation not represented in the set may be refused or misjudged without any of these runs turning red.</t><t>The package carrying the checker, the vectors and the receipts is time-stamped under RFC 3161 by a third-party authority, and the token is verified on a second machine; the verification result, not the assertion that stamping occurred, is what the package reports.</t></section>
+  <section anchor="s-9a"><name>What a Working Group Would Have to Require of Relations</name><t>This section states, in requirement form, what work on agent audit records would have to settle about relations if records from more than one issuer are to be compared at all. It is written to be quotable as charter text; it is not a claim that this document settles them for anyone else.</t><t>R1. A verifier MUST be able to decide, from the two records alone, whether one supersedes, recovers, revokes, or renders stale the other. A relation that can be established only by asking the issuer is not a property of the records.</t><t>R2. A verdict on a relation MUST name the point in time at which it holds, and re-evaluation at a later anchor MUST be permitted to change the answer. Monotonicity of verdicts MUST NOT be assumed, and a record set that is correct today MUST NOT be reported as correct at an earlier time without evidence from that time.</t><t>R3. A verifier MUST distinguish a relation that does not hold from a relation that cannot be evaluated. Absence of the records a relation needs MUST NOT be reported as satisfaction, and the two outcomes MUST NOT share a value in the result.</t></section><section anchor="s-9b"><name>Relation of This Work to the AUDIT Charter Draft</name>
+<t>This section is informational and dates itself. It describes what in this document corresponds to the charter draft under discussion in the AUDIT BOF as of 2026-12-24, and what does not. It establishes no requirement on any working group.</t>
+<t>The charter draft states, in its own words: "audit information, and its integrity, must be verifiable by a party that trusts neither the agent nor its operator. That property is what separates audit records from most existing log mechanisms." Read against Section 9a, that sentence is R1 and R6 stated as a property rather than as a requirement: a verifier that trusts neither party is exactly a verifier that must decide relations from the records alone and must be able to re-derive the answer.</t>
+<t>Three correspondences are worth recording, and one is a limitation of this work rather than a feature.</t>
+<t>(a) The charter's first deliverable includes describing verification processes "and requirements, including their limitations". Section 6 of this document exists for that purpose and is written so that its limitations travel with it: what a check of a relation shows, and what it does not.</t>
+<t>(b) The charter's second deliverable names "authorization state over time" and "action provenance" as things a data model must represent. The relations revoke and expire in Section 4, and the companion point-in-time document, are this document's contribution to that clause; they do not specify a record.</t>
+<t>(c) The charter scopes out "how and when to create the records" and "requirements on the auditing system itself", on the grounds that use cases vary. Section 9a is therefore offered as quotable text for consideration and explicitly not as a proposal to standardize a requirement set here; if the group keeps that scoping, Section 9a has no home in this group and we would rather say so than press it.</t>
+<t>The limitation: the charter draft's property sentence and our R6 are functionally the same claim, and the draft does not cite this work. We record that as overlap, not as adoption. Our own adoption check reports zero of four milestones, including "a charter carries our requirement sentence with attribution", and we keep it red until someone other than the author says otherwise.</t></section>
+<section anchor="s-9c"><name>Relation of This Work to AIMS Section 11, as Revised</name>
+<t>This section is informational and dates itself. It describes what in this document corresponds to Section 11 of draft-ietf-wimse-aims-01 (November 2026), whose field list differs from the -00 revision this work was first written against. It establishes no requirement on that document and no claim that it adopts this one.</t>
+<t>(a) Section 11 requires that audit events record, at a minimum, "remediation or revocation events and their cause". The requirement names the event and demands a cause; it does not say what a verifier may conclude when a revocation record and a later verdict record about the same subject disagree, nor what a revocation with no cause is. Sections 4 and 6 of this document supply that layer: revoke and expire are relations over verdict records, a verdict that post-dates a revocation without a re-anchoring relation is stale rather than superseding, and a asserted cause that cannot be evaluated yields an outcome distinguishable from agreement.</t>
+<t>(b) Section 11 states that end-to-end audit is enabled when identifiers allow auditors to trace "which entity did what, using which authorization context, and why access changed over time". The last clause is comparative across time and cannot be answered by any single record, however complete: it is answered by the relation set between records, and only within the evidence boundary the verifier holds. When the records a comparison needs are absent, the answer this document's rules produce is that the question is not evaluable, not that access did not change.</t>
+<t>(c) Section 11 requires audit events to record "posture assessment or risk state influencing the decision". That clause makes a decision time-indexed: the same subject, resource and action may be permitted at one instant and refused at another for reasons outside the record's content. The companion point-in-time document fixes which instant a verdict claims, and Section 5 of this document fixes when a claim about one instant may be carried to another.</t>
+<t>(d) What Section 11 does not require, and this document does not claim it does: no requirement is placed on the verifier, and nothing in it obliges a party that trusts neither the agent nor its operator to be able to re-derive any conclusion from artifacts alone. Section 9a's sentences remain quotable text offered for consideration. AIMS -01 cites no part of this work; our adoption check reports zero of four milestones and stays red, and this section is written so that a reader can see that without taking our word for it.</t>
+<t>The limitation: this mapping is our reading of another document's requirements, and a reader who disagrees with the reading should say so on the list rather than accept the mapping because it is convenient for us.</t></section>
+      <section anchor="s-9d">
+        <name>Where the Runnable Side Lives</name>
+        <t>Readers who want to execute rather than read should know exactly which artifact answers which question, and
+        which one does not exist yet. This section states both.</t>
+        <t>(1) The normative side is this document and its siblings. The relation layer is judged here: whether two records describe the same decision, whether one supersedes another, and whether a verdict taken before a revocation is stale rather than superseding.</t>
+        <t>(2) The executable side is the UIBC Lab, published as the GitHub organisation UIBC. Its conformance fixtures are distributed as UIBC/vectors, and its non-normative specification text is UIBC/spec. Both are public and can be cloned without asking us for access.</t>
+        <t>(3) The two sides are not yet wired to each other, and this document does not pretend otherwise. The Lab's specification text currently states that it has not been submitted to any standards body; the Lab's conformance set does not yet carry a relations package; and the seventeen relation-layer vectors we do ship travel with this document family rather than with the Lab. A verifier who wants the relation layer today must therefore take it from this document family, not from the Lab.</t>
+        <t>We state the gap in the document that benefits from closing it, because a cross-reference that exists only in
+        a slide is not a cross-reference. Closing it requires a change on the Lab side, not a claim on this side, and
+        until that change lands the corresponding interoperability check continues to report the edge as missing rather
+        than as met.</t>
+        <t>Nothing in this section makes the Lab's output normative, and nothing in it makes this document executable.
+        The division is deliberate: this document says what a conforming verdict must be able to answer; the Lab says
+        what a machine has actually answered on a given corpus, and reports UNKNOWN where it has not.</t>
+      </section>
+<section anchor="s-9">
+    <name>IANA Considerations</name>
+      <t>This document has no IANA actions.</t>
+    </section>
+  <section anchor="s-10">
+    <name>Self-Revocation</name>
+      <t>This document states its own conditions for withdrawal, so that a reader does not have to infer them from a later revision or from a silence.  The author commits to the following.</t>
+      <t>Trigger: a statement in Section 5 or Section 6 is shown to be wrong by a counterexample that another party can run, or a relation listed as illegal is shown to be legal under a definition this document itself offers.</t>
+      <t>Within: 24 hours of being shown the counterexample, a new revision is posted that either withdraws the affected statement or narrows it, and the earlier text is marked as superseded in that revision.</t>
+      <t>Action: the withdrawal names the section, states what was claimed, states what is claimed after the change, and states what evidence changed the claim.  A revision that adds text without naming the withdrawn claim does not satisfy this section.</t>
+    </section>
+  <section anchor="s-11">
+    <name>Security Considerations</name>
+      <t>The relations defined here make a class of substitution attacks visible rather than preventing them.  An attacker who can rewrite an earlier verdict to agree with a later one removes the evidence that a supersession occurred; the defence is that the earlier verdict's bytes are anchored where the attacker cannot rewrite them, which is a property of the transparency service and not of this document.</t>
+      <t>Reinstatement and re-anchoring both create opportunities to launder a bad state: a verdict is degraded, then restored by an unrelated later event.  The freshness requirement in Section 4.2 and the new-verdict requirement in Section 4.5 exist to bound this.</t>
+      <t>Revocation that does not propagate leaves derived verdicts standing. Whether that is a vulnerability or a deliberate scope limit is a policy question; this document requires only that the choice be stated, so that a relying party can tell the two cases apart.</t>
+    </section>
+  <section anchor="s-12">
+    <name>References</name>
+  <section anchor="s-12-1">
+    <name>Normative References</name>
+        <t>[RFC2119]  Bradner, S., "Key words for Use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997.</t>
+        <t>[RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017.</t>
+        <t>[RFC9942]  Steele, O., Birkholz, H., Delignat-Lavaud, A., and C. Fournet, "CBOR Object Signing and Encryption (COSE) Receipts", RFC 9942, DOI 10.17487/RFC9942, June 2026.</t>
+        <t>[RFC9943]  Birkholz, H., Delignat-Lavaud, A., Fournet, C., Deshpande, Y., and S. Lasker, "An Architecture for Trustworthy and Transparent Digital Supply Chains", RFC 9943, DOI 10.17487/RFC9943, June 2026.</t>
+      </section>
+  <section anchor="s-12-2">
+    <name>Informative References</name>
+        <t>[RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016.</t>
+        <t>[RFC9995]  Birkholz, H., Ed., "COSE Hash Envelope", RFC 9995, June 2026.</t>
+        <t>[I-D.zhao-agent-evidence-profile] Zhao, X., "An Evidence Profile for Agent Verification Packages", Work in Progress, Internet-Draft, draft-zhao-agent-evidence-profile-02, 23 December 2026.</t>
+        <t>[I-D.zhao-agent-verdict-record] Zhao, X., "Conformance Verdict Records for Agent Evidence Checks", Work in Progress, Internet-Draft, draft-zhao-agent-verdict-record-01, 23 December 2026.</t>
+        <t>[I-D.zhao-dispatch-authority] Zhao, X., "Authority to Dispatch Is Established Before the Act, Not Recovered After It", Work in Progress, Internet-Draft, draft-zhao-dispatch-authority-00, 23 December 2026.</t>
+        <t>[I-D.zhao-lifecycle-closure-records] Zhao, X., "Recording Lifecycle Events, Responses and Closure for Agent Evidence", Work in Progress, Internet-Draft, draft-zhao-lifecycle-closure-records-01, 23 December 2026.</t>
+        <t>[I-D.zhao-point-in-time-verdicts] Zhao, X., "Point-in-Time Verdicts for Anchored Transparency Logs", Work in Progress, Internet-Draft, draft-zhao-point-in-time-verdicts-01, 23 December 2026.</t>
+        <t>[I-D.wright-verdict-record] Wright, D., "Verdict Records: Results on Claims that Cite Receipts as Evidence", Work in Progress, Internet-Draft, draft-wright-verdict-record, December 2026.</t>
+      </section>
+    </section>
+  </middle>
+  <back>
+  </back>
+</rfc>
