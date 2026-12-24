@@ -21,7 +21,7 @@
 | `DOCKER_TESTED` | PARTIAL | a machine with a daemon built the image from these build inputs and ran the four steps inside it; the receipt survives its own checks against them, and says nothing about whether the source has moved since | built elsewhere, not here: the run id, the image id and the log hash are quoted from another machine and no offline reader can tell a produced receipt from a pasted one; the receipt covers the build inputs, not the source |
 | `EXAMPLE_DATASET` | MET | 3 case(s), 3 as expected |  |
 | `ONE_CLICK_REPORT` | MET | tools/quick_report.py produced 5 step(s) |  |
-| `RESOURCE_FLOOR` | PARTIAL | a low-resource mode exists: ceiling 8 MB of Python allocations enforced, peak flat as evidence grows 1 MB -> 16 MB (measured=False) and as packages grow 1 -> 12 (measured=False), and the run refuses to answer when the ceiling would be crossed (measured=False) | either the peak still grows with the input, or no ceiling is enforced |
+| `RESOURCE_FLOOR` | PARTIAL | a low-resource mode exists: ceiling 8 MB of Python allocations enforced, peak flat as evidence grows 1 MB -> 16 MB (measured=False) and as packages grow 1 -> 12 (measured=False), and the run refuses to answer when the ceiling would be crossed (measured=True) | either the peak still grows with the input, or no ceiling is enforced |
 | `CONTRIBUTOR_LADDER` | PARTIAL | eight rungs documented; 0 recorded outside contribution(s) | no outside contributor has climbed any rung |
 | `EXTERNAL_PARTICIPANTS` | NOT_MET | 0 participant(s) completed deployment, test and report with no maintainer operating the keyboard | this is the order's own acceptance test and it has not been run |
 

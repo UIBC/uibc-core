@@ -271,7 +271,7 @@ def main():
     args = ap.parse_args()
     if args.write:
         snap = snapshot()
-        open(BOARD, "w", encoding="utf-8", newline="").write(render(snap))
+        open(BOARD, "w", encoding="utf-8", newline="\n").write(render(snap))
         print(f"written: {BOARD} ({os.path.getsize(BOARD)} bytes)")
         return 0
     return check()
