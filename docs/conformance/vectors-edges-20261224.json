@@ -1,0 +1,60 @@
+{
+  "schema": "uibc-core/conformance-vectors-edges@1",
+  "generated_by": "tools/conformance_vectors_edges.py",
+  "adds_to": "docs/conformance/vectors.json (uibc-core/conformance-vectors@3, sha256 51494762e09da63ef552649055128568c8c299c656bcffc2a64a0bd15666d043)",
+  "why_a_separate_file": "the pinned file's hash appears in docs/OUTSIDER-FILES.txt, docs/outsider-rerun-receipt.json and manifest.json; editing it would invalidate an outsider receipt. These two vectors are additive and share the same root.",
+  "root_hex": "6f66fefec5aa03cc6d1328deb8646c2b47b807bb204451ee036aea4cf6b72f96",
+  "erratum_l05": "l05's check text in the pinned file says the index decides left/right at every step. That holds only while every subtree is full. l07 is the counterexample: index 4 of 5 is even and its sibling is on the left, because the split, not the parity, fixes the side.",
+  "vectors": [
+    {
+      "id": "l06-inclusion-index-0",
+      "kind": "merkle_inclusion",
+      "leaves_utf8": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3",
+        "evidence-4",
+        "evidence-5"
+      ],
+      "leaf_utf8": "evidence-1",
+      "index": 0,
+      "size": 5,
+      "proof_hex": [
+        "7b13379a8120a68e9a7b48bf2d593fb0db2e8e850ac0cdc2bbe0c5e1108e0cb2",
+        "3760b348290a18ce5daff363b5b3fb2378aa4124e69066ad03d6c6accf9e35c1",
+        "2012ef01da55cfa7716ea5de7e4f5aeec20c782ce6f09a0744695a094627a22a"
+      ],
+      "proof_sides": [
+        "right",
+        "right",
+        "right"
+      ],
+      "expected_root_hex": "6f66fefec5aa03cc6d1328deb8646c2b47b807bb204451ee036aea4cf6b72f96",
+      "expected_verdict": "included",
+      "check": "recompute the root from this leaf, its index, the tree size and the sibling path; it must equal expected_root_hex and the verdict must be included. the leftmost leaf: three siblings, all on the right; the third is the same promoted tail that l03 uses, so the two paths share a node"
+    },
+    {
+      "id": "l07-inclusion-index-4",
+      "kind": "merkle_inclusion",
+      "leaves_utf8": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3",
+        "evidence-4",
+        "evidence-5"
+      ],
+      "leaf_utf8": "evidence-5",
+      "index": 4,
+      "size": 5,
+      "proof_hex": [
+        "0317029988efc51d071d53c5c3b33fcba5edd3c98652391e5a61c7d4b27ba18f"
+      ],
+      "proof_sides": [
+        "left"
+      ],
+      "expected_root_hex": "6f66fefec5aa03cc6d1328deb8646c2b47b807bb204451ee036aea4cf6b72f96",
+      "expected_verdict": "included",
+      "check": "recompute the root from this leaf, its index, the tree size and the sibling path; it must equal expected_root_hex and the verdict must be included. the promoted odd tail: ONE sibling and it sits on the LEFT while the index is even, so a verifier that derives left/right from index parity refuses a valid proof"
+    }
+  ]
+}
