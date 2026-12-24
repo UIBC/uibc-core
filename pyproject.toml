@@ -1,6 +1,6 @@
 [project]
 name = "uibc-core"
-version = "0.5.10"
+version = "0.5.20"
 description = "UIBC Core reference implementation - agent lifecycle evidence packaging and verification with three-valued verdicts and public Ed25519 seals."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,6 +24,15 @@ Issues = "https://github.com/UIBC/uibc-core/issues"
 uibc = "uibc_core.cli:main"
 uibc-mcp = "uibc_core.mcp_server:main"
 uibc-core = "uibc_core.mcp_server:main"
+# The gate tools, runnable from an installed wheel. `tools/` is a repository path and does
+# not exist after pip install, so the same bytes are packaged under uibc_core/tools/ and
+# exposed here; tests/test_packaged_tools_identity.py keeps the two copies identical.
+uibc-rule-coverage = "uibc_core.tools:coverage"
+uibc-fixtures-verdict = "uibc_core.tools:verdict_record"
+uibc-fixtures-pit = "uibc_core.tools:point_in_time"
+uibc-fixtures-scitt = "uibc_core.tools:scitt_comparison"
+uibc-fixtures-encoding = "uibc_core.tools:encoding_ambiguity"
+uibc-fixtures-byte-form = "uibc_core.tools:proof_byte_form"
 
 [project.optional-dependencies]
 # The verification path uses these two; the core needs neither. CI installs this extra
@@ -64,6 +73,11 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["uibc_core*"]
+
+[tool.setuptools.package-data]
+# The rule ledger the coverage gate reads. Without it the console script would run and find
+# no manifest, i.e. report zero rules and pass - the exact failure mode it exists to catch.
+"uibc_core.tools" = ["rule-fixtures.json"]
 
 [tool.pytest.ini_options]
 # audit/ holds point-in-time audit materials, not a test suite. In particular

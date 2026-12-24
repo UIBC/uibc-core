@@ -1,0 +1,6 @@
+positive honest anchor: resolved=True problems=0
+caught[proof missing]: proof is missing or empty
+caught[proof present but for another subject]: leaf_hash does not match the evidence leaf at that index
+caught[proof present but the proof belongs to another index]: inclusion proof does not verify against the declared root
+caught[proof present but wrong shape]: proof contains a non-hex sibling
+VERDICT: all three situations caught with their own reason

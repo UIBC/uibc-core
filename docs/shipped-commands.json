@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "note": "Every command this project tells an outsider to run, and the path it needs to resolve inside the artifact we hand over. Checked by tools/shipped_commands_check.py against the built sdist/wheel, not against the working tree. Added 2026-12-24 after Chris Hopley and Konrad Gruszka each downloaded uibc_core-0.5.10.tar.gz and found a file we had told them to run was not in it.",
+ "entries": [
+  {
+   "command": "python tools/lab_intake.py run --out lab/runs/<date> --epoch <ts>",
+   "path": "tools/lab_intake.py",
+   "token": "uibc-lab-intake",
+   "first_named": "2026-12-24, mail to Chris Hopley and Konrad Gruszka"
+  },
+  {
+   "command": "python tools/lab_intake.py report --out lab/runs/<date>",
+   "path": "tools/lab_intake.py",
+   "token": "def main",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "python tools/anchor_fold_domain_check.py",
+   "path": "tools/anchor_fold_domain_check.py",
+   "token": "def main",
+   "first_named": "2026-12-24, mail to Chris Hopley (the file was absent from 0.5.10)"
+  },
+  {
+   "command": "python tools/anchor_fold_domain_check.py --json",
+   "path": "tools/anchor_fold_domain_check.py",
+   "token": "WRONG REASON",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "python tools/rerun_register.py --check --outbound",
+   "path": "tools/rerun_register.py",
+   "token": "def main",
+   "first_named": "2026-12-24, RERUN-REGISTER.md"
+  },
+  {
+   "command": "python tools/anchor_check.py",
+   "path": "tools/anchor_check.py",
+   "token": "def main",
+   "first_named": "pre-existing, named in REPRODUCTION-REGISTER.md"
+  },
+  {
+   "command": "python -m pytest tests/test_lab_intake.py",
+   "path": "tests/test_lab_intake.py",
+   "token": "def test_",
+   "first_named": "2026-12-24, mail to Konrad Gruszka"
+  },
+  {
+   "command": "python -m pytest tests/test_anchor_check.py",
+   "path": "tests/test_anchor_check.py",
+   "token": "def test_",
+   "first_named": "pre-existing"
+  },
+  {
+   "command": "python -m pytest tests/test_release_identity.py",
+   "path": "tests/test_release_identity.py",
+   "token": "def test_",
+   "first_named": "2026-12-24, mail to Konrad Gruszka (he counted five tests; the fifteen I quoted were from the tree)"
+  },
+  {
+   "command": "python tools/shipped_commands_check.py --artifact <artifact>",
+   "path": "tools/shipped_commands_check.py",
+   "token": "uibc-shipped-commands",
+   "first_named": "this release"
+  },
+  {
+   "command": "read the four fold cases",
+   "path": "lab/cases/gates-fold-declared-domain.json",
+   "token": "declared",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "read the two-names case",
+   "path": "lab/cases/gates-two-names-absence.json",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "read the byte-producer case",
+   "path": "lab/cases/evidence-byte-producer.json",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "read the quarantine-append case",
+   "path": "lab/cases/evidence-quarantine-append.json",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "python tools/lab_manifest.py --dir lab/runs/<date> --archive <zip>",
+   "path": "tools/lab_manifest.py",
+   "token": "def main",
+   "first_named": "2026-12-24, lab/REPORT-20261224.md"
+  },
+  {
+   "command": "python -m check_lab_bundle.py <dir> <zip>",
+   "path": "tools/check_lab_bundle.py",
+   "token": "ACCEPTABLE",
+   "first_named": "2026-12-24, lab/REPORT-20261224.md"
+  },
+  {
+   "command": "read the rerun register",
+   "path": "docs/rerun-register.json",
+   "token": "entries",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "read the rerun register in prose",
+   "path": "docs/RERUN-REGISTER.md",
+   "token": "E4",
+   "first_named": "2026-12-24"
+  },
+  {
+   "command": "python tools/proof_byte_form_uniqueness.py",
+   "path": "tools/proof_byte_form_uniqueness.py",
+   "token": "uibc-proof-byte-form",
+   "first_named": "2026-12-24, R9 fixture derived from the NTI lost-response receipt (lab case external-nti-receipt-proof-order)"
+  },
+  {
+   "command": "python tools/lab_external_case.py run --submission lab/external/<id>.json",
+   "path": "tools/lab_external_case.py",
+   "token": "uibc-lab-external-v0",
+   "first_named": "2026-12-24, bench release 0.5.14"
+  },
+  {
+   "command": "python tools/lab_external_case.py wall",
+   "path": "tools/lab_external_case.py",
+   "token": "def build_wall(",
+   "first_named": "2026-12-24, bench release 0.5.14"
+  },
+  {
+   "command": "python tools/encoding_ambiguity_fixtures.py",
+   "path": "tools/encoding_ambiguity_fixtures.py",
+   "token": "uibc-encoding-ambiguity-v1",
+   "first_named": "2026-12-24, P9 / R5 / closure / closure-with-multiple-encodings (C4)"
+  },
+  {
+   "command": "python tools/rule_fixture_coverage.py",
+   "path": "tools/rule_fixture_coverage.py",
+   "token": "uibc-rule-fixture-coverage-v1",
+   "first_named": "2026-12-24, every rule is fixture-backed or a reasoned gap; v1 adds refusal-reason distinctness"
+  },
+  {
+   "command": "python tools/verdict_record_fixtures.py",
+   "path": "tools/verdict_record_fixtures.py",
+   "token": "uibc-verdict-record-fixtures-v0",
+   "first_named": "2026-12-24, arms for R1-R5, R7, R8"
+  },
+  {
+   "command": "python tools/point_in_time_fixtures.py",
+   "path": "tools/point_in_time_fixtures.py",
+   "token": "uibc-point-in-time-fixtures-v0",
+   "first_named": "2026-12-24, arms for P1-P8"
+  },
+  {
+   "command": "python tools/scitt_comparison_fixtures.py",
+   "path": "tools/scitt_comparison_fixtures.py",
+   "token": "uibc-scitt-comparison-fixtures-v0",
+   "first_named": "2026-12-24, arms for R1-R4 of the state-comparison draft"
+  },
+  {
+   "command": "uibc-rule-coverage  (console script; equivalent: python -m uibc_core.tools none / python tools/rule_fixture_coverage.py from an unpacked sdist)",
+   "path": "uibc_core/tools/rule_fixture_coverage.py",
+   "token": "uibc-rule-fixture-coverage-v1",
+   "first_named": "2026-12-24, the copy that exists after pip install"
+  }
+ ]
+}

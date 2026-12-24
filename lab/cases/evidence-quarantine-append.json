@@ -1,0 +1,11 @@
+{
+ "arrived": "2026-12-23T14:08:32Z",
+ "artefact": "docs/outsider-rerun-receipt.json + governance/reseal-run.json (append, never rewrite)",
+ "id": "evidence-quarantine-append",
+ "layer": "evidence",
+ "message_id": "1798034887120910396.1798034887@goodshyt.fun",
+ "question": "When a vector is quarantined, should a decision that merely cited it fall, while a decision that was independently supported stands — and where does the reassessment live?",
+ "raised_by": "Deonté O’dell Watts <deonte@goodshyt.fun>",
+ "resolution": "Accepted as a spec: the A/B pair is the test, and the reassessment is appended with a link to the original receipt; the original keeps its bytes even where it relied on the defective expectation. Open because the A/B pair is not yet two cases in the corpus, and calling it answered would be a claim without a run.",
+ "status": "open"
+}

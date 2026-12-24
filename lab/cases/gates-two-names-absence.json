@@ -1,0 +1,27 @@
+{
+ "arrived": "2026-12-23T09:17:53Z",
+ "artefact": "uibc_core.verdicts / verdict-gates vocabulary",
+ "caught": [
+  "absence because evidence is unreachable",
+  "absence because the check never ran"
+ ],
+ "command": [
+  "python",
+  "-m",
+  "uibc_core.cli",
+  "verify",
+  "examples/sample-package"
+ ],
+ "domain": [
+  "absence because evidence is unreachable",
+  "absence because the check never ran"
+ ],
+ "expect_exit": 0,
+ "id": "gates-two-names-absence",
+ "layer": "gates",
+ "message_id": "93Ym8U6Imfs14cfsDOzvMvD0QRjc6vkUByQpn_u4fFr7LFFEaZfBHrpZgpYGdRkRWXY5_qJd62-CI0rzbty9NZ0Y5IHFFaVvkqygmODpUig=@b7n0de.com",
+ "question": "Does ABSENT carry a required reason, and is NOT_RUN a different silence rather than the same one spelled twice?",
+ "raised_by": "Konrad Gruszka <kontakt@b7n0de.com>",
+ "resolution": "Two names adopted: ABSENT+not_obtained (evidence unreachable) and NOT_RUN+not_run (check never happened). The comparator gains the rule that a record without expected_reason fails on any reason present, so ACCEPT carrying a reason is testable. The command above is the shape of the evidence a reader can run: one statement, one exit code, no key needed.",
+ "status": "answered"
+}

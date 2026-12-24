@@ -1,0 +1,22 @@
+{
+  "id": "nti-receipt-layers",
+  "raised_by": "Abisheak P <abisheakp197@gmail.com>",
+  "arrived": "2026-12-23T16:04:06Z",
+  "question": "Can a third party reach a verdict on the lost-response receipt from the receipt's own declared encodings, without running the producer's verifier?",
+  "layer": "evidence",
+  "artefact": {
+    "path": "lab/fixtures/nti/nti_receipt.json",
+    "sha256": "e0e385b84e5cace66ec63c55377e18b989e79cddc850ab168cc017072a2b5aef"
+  },
+  "plan": [
+    ["python", "lab/fixtures/nti/independent_verifier.py", "lab/fixtures/nti/nti_receipt.json"]
+  ],
+  "claim": {
+    "artefact_sha256": "e0e385b84e5cace66ec63c55377e18b989e79cddc850ab168cc017072a2b5aef",
+    "exit": {
+      "all": 0
+    }
+  },
+  "claim_source": "the receipt is published as a conformance artefact at commit 1ebd198 and its own verify_receipt.py exits 0 on it; the claim above is only that a verifier outside the producer's code can reproduce the receipt's declared values and exit 0",
+  "control": false
+}

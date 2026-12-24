@@ -1,0 +1,112 @@
+{
+ "as_declared": 4,
+ "by_layer": {
+  "evidence": 3,
+  "gates": 2,
+  "registry": 0
+ },
+ "by_status": {
+  "answered": 4,
+  "held": 0,
+  "open": 1
+ },
+ "cases_total": 5,
+ "epoch": "1794700800",
+ "kind": "uibc-lab-intake-v0",
+ "results": [
+  {
+   "as_declared": true,
+   "command": "python -c b=open('sbom.spdx.json','rb').read(); p=open('docs/PARITY-TABLE.json','rb').read(); print('sbom CRLF', b.count(b'\\r\\n')); print('parity CRLF', p.count(b'\\r\\n'))",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "evidence-byte-producer.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 28,
+     "path": "evidence-byte-producer.out",
+     "sha256": "e7851f23b03bec877b875c72fe7bc6bd5a3abb30115f621d1aa0e235e6a98d4a"
+    }
+   },
+   "id": "evidence-byte-producer",
+   "ran": true,
+   "status": "answered"
+  },
+  {
+   "id": "evidence-quarantine-append",
+   "note": "not executed: status=open",
+   "ran": false,
+   "status": "open"
+  },
+  {
+   "as_declared": true,
+   "command": "python lab/fixtures/nti/independent_verifier.py lab/fixtures/nti/nti_receipt.json",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "external-nti-receipt-proof-order.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 969,
+     "path": "external-nti-receipt-proof-order.out",
+     "sha256": "50148e60be05933fe4af4bbd4ef81ab51c20f2e42634efd1b273cff05291edaa"
+    }
+   },
+   "id": "external-nti-receipt-proof-order",
+   "ran": true,
+   "status": "answered"
+  },
+  {
+   "as_declared": true,
+   "command": "python tools/anchor_fold_domain_check.py",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "gates-fold-declared-domain.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 455,
+     "path": "gates-fold-declared-domain.out",
+     "sha256": "c086a888b1b6c96991491c18e58a432cb3283e41984baae7872b5b91b01bf2d3"
+    }
+   },
+   "id": "gates-fold-declared-domain",
+   "ran": true,
+   "status": "answered"
+  },
+  {
+   "as_declared": true,
+   "command": "python -m uibc_core.cli verify examples/sample-package",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "gates-two-names-absence.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 9894,
+     "path": "gates-two-names-absence.out",
+     "sha256": "5a19bfc82ba2c27cc42732446173eebf962e5d4ff117fe545e70ed4709cfee42"
+    }
+   },
+   "id": "gates-two-names-absence",
+   "ran": true,
+   "status": "answered"
+  }
+ ]
+}

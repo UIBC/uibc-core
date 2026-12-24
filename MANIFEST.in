@@ -150,3 +150,11 @@ prune dist
 prune uibc_core.egg-info
 global-exclude __pycache__
 global-exclude *.pyc
+
+# Seventeenth pass, 2026-12-24. The lab tooling and the four intake cases were
+# written after the 0.5.10 build, and two readers of the published sdist were
+# told to run them. Chris Hopley reported "no such file
+# tools/anchor_fold_domain_check.py"; Konrad Gruszka reported that not_obtained
+# appears nowhere in the archive. Not grafted, so once more the instruction
+# travelled and the file it names did not.
+graft lab

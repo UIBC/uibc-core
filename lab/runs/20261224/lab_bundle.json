@@ -1,0 +1,99 @@
+{
+  "kind": "uibc-lab-bundle-v0",
+  "question": "Do four letters from four people survive as cases with runs, or only as prose?",
+  "claim": "an answered case carries a runnable command, its exit, and a caught set equal to its declared domain; where the domain grew while measuring, the growth is written down",
+  "built_utc": "2026-11-15T00:00:00Z",
+  "archive": {
+    "path": "uibc-intake-20261224.zip",
+    "bytes": 6261,
+    "sha256": "1f88853eb511a3316e668efb71bb9b358a154623d393e893f80b7a38bc7dde47"
+  },
+  "roles": {
+    "runner": "Xinghua Zhao <zhaoxinghua07@126.com>",
+    "operator": "",
+    "custodian": ""
+  },
+  "exposure": {
+    "blind": "runner wrote the cases; no expected answer folded back into a command",
+    "read_before_run": "",
+    "declared_by": "Xinghua Zhao <zhaoxinghua07@126.com>",
+    "declared_utc": "2026-11-15T00:00:00Z"
+  },
+  "run": {
+    "command": "python tools/lab_intake.py run --out lab/runs/20261224 --epoch 1794700800",
+    "exit_code": 0,
+    "python": "",
+    "platform": "",
+    "stdout_tail": "cases 4 | answered 3 open 1 held 0 | ran 3, as declared 3 | lab\\runs\\20261224\\intake.json"
+  },
+  "controls": {
+    "positive": {
+      "what": "three answered cases run and cover their whole declared domain; the fold check names a reason per situation",
+      "result": "ran 3, as declared 3, coverage 2+2+4 of the same"
+    },
+    "hostile": {
+      "what": "an answered case exiting 3 while declaring 0; answered with no command; held with no reason; answered with declared 3 caught 1; a fold whose two situations collapse onto one reason",
+      "result": "the first four refused by load_case or run; the fifth would print WRONG REASON and exit 1 (the check tests for the distinct string, not for refusal alone)",
+      "cases_total": 4
+    },
+    "negative": {
+      "what": "a fold that refuses everything without saying why",
+      "result": "not accepted as coverage: each situation must return its own documented problem string"
+    }
+  },
+  "limits": [
+    "not a third-party rerun",
+    " runner is the author",
+    " the four situations are ours, not an exhaustive fault taxonomy"
+  ],
+  "bytes": [
+    {
+      "path": "evidence-byte-producer.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "evidence-byte-producer.out",
+      "bytes": 28,
+      "sha256": "e7851f23b03bec877b875c72fe7bc6bd5a3abb30115f621d1aa0e235e6a98d4a",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "gates-fold-declared-domain.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "gates-fold-declared-domain.out",
+      "bytes": 459,
+      "sha256": "219f9eec1ac985aa0ffaa11fda39d4ce8cfe46ada89b0813556b22da93e8a759",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "gates-two-names-absence.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "gates-two-names-absence.out",
+      "bytes": 9894,
+      "sha256": "49f5a791954472b61de97cf24d81af10482aa9b5cd0fbec5e3d15384c3a11fd7",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 2212,
+      "sha256": "9f03cfeac12a2075c7b9c0a33ab56689cdde271262aaf1d359b20e9863a780f8",
+      "media_type": "application/json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5167,
+      "sha256": "04d5b6baa0e74713f4f721139132765c23b1a0555bbb31be6765af6f997db955",
+      "media_type": "text/markdown"
+    }
+  ]
+}

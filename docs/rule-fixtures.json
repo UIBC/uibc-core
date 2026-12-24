@@ -1,0 +1,486 @@
+{
+ "schema": "uibc-rule-fixtures/v1",
+ "note": "One line per normative rule we publish. A rule is either bound to a fixture that must show its two arms landing on different outcomes, or registered in 'gaps' with a reason. Nothing is allowed to be neither: that is the whole point of tools/rule_fixture_coverage.py.",
+ "drafts": {
+  "agent-verdict-record": {
+   "revision": "02",
+   "title": "draft-zhao-agent-verdict-record",
+   "rules_source": "headings",
+   "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+   ]
+  },
+  "point-in-time-verdicts": {
+   "revision": "02",
+   "title": "draft-zhao-point-in-time-verdicts",
+   "rules_source": "headings",
+   "rules": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+   ]
+  },
+  "scitt-state-comparison": {
+   "revision": "03",
+   "title": "draft-zhao-scitt-state-comparison-binding",
+   "rules_source": "headings",
+   "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+   ]
+  },
+  "lifecycle-closure": {
+   "revision": "03",
+   "title": "draft-zhao-lifecycle-closure-records",
+   "rules_source": "headings",
+   "rules": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  }
+ },
+ "fixtures": [
+  {
+   "rule": "agent-verdict-record:R9",
+   "why": "one commitment, one proof encoding: five byte forms, exactly one accepted, and the four refusals must name four different differences",
+   "command": [
+    "tools/proof_byte_form_uniqueness.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_rows",
+    "path": "rows",
+    "field": "verdict",
+    "present": [
+     "ACCEPT",
+     "REJECT"
+    ],
+    "min_distinct": 2,
+    "reason_field": "reason",
+    "refused_value": "REJECT",
+    "reason_min_distinct": 4
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P9",
+   "why": "reconstruction must name the encoding it folds; unnamed means not evaluable, not held",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P9",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "scitt-state-comparison:R5",
+   "why": "comparison must name the encoding it compares; two 14-byte states differing in content",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R5",
+    "min_distinct": 3
+   }
+  },
+  {
+   "rule": "lifecycle-closure:C1",
+   "why": "no record naming an encoding leaves the event open",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "closure",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "lifecycle-closure:C2",
+   "why": "a record naming an encoding the artefact fails leaves the event open",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "closure",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "lifecycle-closure:C3",
+   "why": "closure is reached only by the encoding that actually verifies on the artefact",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "closure",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R1",
+   "why": "layer unnamed is NOT_EVALUABLE; digest over transport bytes is not a match",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R1 layers are separate",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R2",
+   "why": "a transport rewrite must not become a match",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R2 digests are over consumed bytes",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R3",
+   "why": "absent needs a closed-set code; missing vs out-of-set are different refusals",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R3 absence is labelled",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R4",
+   "why": "an unmeasured record is NOT_EVALUABLE, not a pass",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R4 pass needs a measured pass",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R5",
+   "why": "one pass and one fail is a fail, not the later observation",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R5 disagreement outranks agreement",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R7",
+   "why": "a control with no bytes has not run",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R7 negative controls are executed",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "agent-verdict-record:R8",
+   "why": "a silent second record is not a re-evaluation",
+   "scope": "decision-function level on a synthetic record; no signature, no external artefact",
+   "command": [
+    "tools/verdict_record_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R8 re-evaluation is expressed",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P1",
+   "why": "one input cannot stand for three",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P1 separate the anchor",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P2",
+   "why": "no cosignature means NOT_EVALUABLE",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P2 a consistency proof does not authenticate",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P3",
+   "why": "partial set cannot yield ABSENT_AT_T",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P3 absence requires a complete entry set",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P4",
+   "why": "before the anchor is HELD_BY",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P4 the upper bound is its own outcome",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P5",
+   "why": "NOT_EVALUABLE outranks FAIL when an input is missing",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P5 missing inputs precede",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P6",
+   "why": "more than one accepted encoding kills the fold",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P6 the fold is a required negative control",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P7",
+   "why": "14 bytes each, different digests",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P7 equal length is not equal content",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "point-in-time-verdicts:P8",
+   "why": "same entry answers differently under two anchors",
+   "scope": "decision-function level on synthetic objects; no signature, no external artefact",
+   "command": [
+    "tools/point_in_time_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "P8 the outcome is a property of an evaluation",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "scitt-state-comparison:R1",
+   "why": "compared state, target and result are all required",
+   "scope": "decision-function level on synthetic comparison records; no signature, no external artefact",
+   "command": [
+    "tools/scitt_comparison_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R1 structural requirement",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "scitt-state-comparison:R2",
+   "why": "past the freshness bound is unresolved, not verified",
+   "scope": "decision-function level on synthetic comparison records; no signature, no external artefact",
+   "command": [
+    "tools/scitt_comparison_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R2 freshness",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "scitt-state-comparison:R3",
+   "why": "a moved state cannot keep an allow verdict",
+   "scope": "decision-function level on synthetic comparison records; no signature, no external artefact",
+   "command": [
+    "tools/scitt_comparison_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R3 movement and verdict",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "scitt-state-comparison:R4",
+   "why": "equality of state needs the same target and a named encoding",
+   "scope": "decision-function level on synthetic comparison records; no signature, no external artefact",
+   "command": [
+    "tools/scitt_comparison_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "R4 equality",
+    "min_distinct": 2
+   }
+  },
+  {
+   "rule": "lifecycle-closure:C4",
+   "why": "an artefact that admits three encodings (lowercase hex, uppercase hex, raw bytes) is not closed by naming one; naming nothing also leaves it open",
+   "scope": "decision-function level; the three encodings are verified against the tree by the library itself",
+   "command": [
+    "tools/encoding_ambiguity_fixtures.py",
+    "--json"
+   ],
+   "assert": {
+    "kind": "json_case",
+    "path": "results",
+    "match_key": "case",
+    "match_prefix": "C4",
+    "min_distinct": 2
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "rule": "agent-verdict-record:R6",
+   "reason": "this rule is the requirement the gate itself enforces (tools/rule_fixture_coverage.py); a fixture for it would be the gate run against itself, which the tests cover instead of a fixture",
+   "opened": "2026-12-24"
+  }
+ ]
+}

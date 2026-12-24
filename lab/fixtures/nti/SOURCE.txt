@@ -1,0 +1,6 @@
+source repo : https://github.com/abisheakp197/Neutral-Trust-Infrastructure
+path        : conformance/vate-recovery/nti_receipt.json
+last commit : 1ebd19874431f5e5ceb9f5b3a0306659645aa6e1 (2026-11-16T14:10:45Z)
+licence     : Apache-2.0 (repo root LICENSE)
+changed     : nothing; bytes copied as-is
+sha256      : e0e385b84e5cace66ec63c55377e18b989e79cddc850ab168cc017072a2b5aef

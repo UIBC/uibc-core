@@ -1,0 +1,28 @@
+{
+ "arrived": "2026-12-23T16:18:52Z",
+ "artefact": "uibc_core/anchor.py resolve() - four refusal branches",
+ "caught": [
+  "proof missing",
+  "proof present but naming another subject",
+  "proof present but belonging to another index",
+  "proof present but wrong shape"
+ ],
+ "command": [
+  "python",
+  "tools/anchor_fold_domain_check.py"
+ ],
+ "domain": [
+  "proof missing",
+  "proof present but naming another subject",
+  "proof present but belonging to another index",
+  "proof present but wrong shape"
+ ],
+ "expect_exit": 0,
+ "id": "gates-fold-declared-domain",
+ "layer": "gates",
+ "message_id": "6b2bf465.11635741.7618f.1b1e@mx.google.com",
+ "question": "A fold caught by one case proves reachability, not that the fold tests the fault it names; should G2 fail when a fold's declared domain is not fully caught?",
+ "raised_by": "Chris <chopmob@gmail.com>",
+ "resolution": "Chris's rule applied to the fold it was about: four named situations, four hostile anchors, each refused with its own reason rather than merely refused. The check would exit non-zero if two situations collapsed onto one problem string, because that would mean one branch is doing two jobs. Building the fixtures corrected one of our own claims: 'proof for another subject' is two situations, not one - an anchor naming a leaf the set does not hold at that index, and an anchor carrying a valid proof for a different index - and the code refuses them for different reasons, so the domain is four, not three.",
+ "status": "answered"
+}

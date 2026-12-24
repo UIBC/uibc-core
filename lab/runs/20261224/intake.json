@@ -1,0 +1,90 @@
+{
+ "as_declared": 3,
+ "by_layer": {
+  "evidence": 2,
+  "gates": 2,
+  "registry": 0
+ },
+ "by_status": {
+  "answered": 3,
+  "held": 0,
+  "open": 1
+ },
+ "cases_total": 4,
+ "epoch": "1794700800",
+ "kind": "uibc-lab-intake-v0",
+ "results": [
+  {
+   "as_declared": true,
+   "command": "python -c b=open('sbom.spdx.json','rb').read(); p=open('docs/PARITY-TABLE.json','rb').read(); print('sbom CRLF', b.count(b'\\r\\n')); print('parity CRLF', p.count(b'\\r\\n'))",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "evidence-byte-producer.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 28,
+     "path": "evidence-byte-producer.out",
+     "sha256": "e7851f23b03bec877b875c72fe7bc6bd5a3abb30115f621d1aa0e235e6a98d4a"
+    }
+   },
+   "id": "evidence-byte-producer",
+   "ran": true,
+   "status": "answered"
+  },
+  {
+   "id": "evidence-quarantine-append",
+   "note": "not executed: status=open",
+   "ran": false,
+   "status": "open"
+  },
+  {
+   "as_declared": true,
+   "command": "python tools/anchor_fold_domain_check.py",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "gates-fold-declared-domain.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 459,
+     "path": "gates-fold-declared-domain.out",
+     "sha256": "219f9eec1ac985aa0ffaa11fda39d4ce8cfe46ada89b0813556b22da93e8a759"
+    }
+   },
+   "id": "gates-fold-declared-domain",
+   "ran": true,
+   "status": "answered"
+  },
+  {
+   "as_declared": true,
+   "command": "python -m uibc_core.cli verify examples/sample-package",
+   "cwd": ".",
+   "exit": 0,
+   "expect_exit": 0,
+   "files": {
+    "err": {
+     "bytes": 0,
+     "path": "gates-two-names-absence.err",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+     "bytes": 9894,
+     "path": "gates-two-names-absence.out",
+     "sha256": "49f5a791954472b61de97cf24d81af10482aa9b5cd0fbec5e3d15384c3a11fd7"
+    }
+   },
+   "id": "gates-two-names-absence",
+   "ran": true,
+   "status": "answered"
+  }
+ ]
+}

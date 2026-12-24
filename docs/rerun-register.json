@@ -1,0 +1,135 @@
+{
+ "schema": "uibc-rerun-register/0",
+ "discipline": "这里登记“谁真的跑了什么”。我方按外人路径自跑（PyPI 包、匿名 tarball、对方自己的树）记 E3，**不得**写成外人实测；只有与我没有关系的第三方亲自跑出结果才记 E4，且必须带对方的 message id 或 URL。未登记的数字不得在对外材料中出现。",
+ "entries": [
+  {
+   "id": "uibc-0.5.10-sdist-stranger-path",
+   "what": "从 PyPI 取 uibc_core-0.5.10 sdist，解包，跑身份与可复现性测试",
+   "level": "E3",
+   "runner": "Xinghua Zhao (zhaoxinghua07@126.com)",
+   "who_ran_it": "us - stranger path only (download from PyPI into a clean venv, no local source)",
+   "ran_at": "2026-12-24T03:10:00+08:00",
+   "result": "15 passed, 1 skipped; 0.5.9 同一路径为 2 failed（已修，代码零改动）",
+   "evidence": [
+    "https://pypi.org/project/uibc-core/0.5.10/",
+    "sha256 sdist 07772f3c0db89add671ef4c4f0942ccd2678faf2fcaf8037e9a2b01c6ef8e39b",
+    "sha256 wheel 1cdb0e5e76c9c07b4ce6652cf4b4a2206f8158b89f8bef6c8688a62363274372"
+   ],
+   "cited_outward": true,
+   "outward_wording": "tested the published sdist the way a stranger would; runner is me",
+   "promotion_to_E4": "Francesco Marinoni Moretto（已约一月；两条前置已锁）或任何在 IETF/SCITT 列表上回信的人：pip download uibc-core==0.5.10 --no-binary :all: → 解包 → pytest tests/test_release_identity.py；他把输出贴出来即升 E4"
+  },
+  {
+   "id": "claims-kit-anon-tarball",
+   "what": "匿名取 uibc-claims-kit tarball，跑 check_all.py",
+   "level": "E3",
+   "runner": "Xinghua Zhao (zhaoxinghua07@126.com)",
+   "who_ran_it": "us - anonymous tarball, no account, no local source",
+   "ran_at": "2026-12-23T22:40:00+08:00",
+   "result": "kit=0.9.0, 7/7 gates returned their documented answer; mutations 11/11 killed; 54 records / 54 checks",
+   "evidence": [
+    "sha256 tarball 6415a5854e2da24d285ce8359a84cb7220b02fe7cc51355e8af010259719da4d",
+    "bytes 52731"
+   ],
+   "cited_outward": true,
+   "outward_wording": "anonymous tarball, run by me",
+   "promotion_to_E4": "Chris（他已在读 fold 与判词）：curl 匿名 tarball → python check_all.py，贴 7 行 gate 答案与 11/11 kill 计数即升 E4"
+  },
+  {
+   "id": "aae-vectors-encoding-newline",
+   "what": "在 Lars 仓的副本（b77dd95）上补 encoding+newline 四处，重跑四个 build 脚本，比对工作树差异",
+   "level": "E3",
+   "runner": "Xinghua Zhao (zhaoxinghua07@126.com)",
+   "who_ran_it": "us - on the counterpart's own tree, Windows, Python 3.13",
+   "ran_at": "2026-12-24T03:20:00+08:00",
+   "result": "补丁前 100 个文件差异，补丁后 0；产量不变（37/42/26/6）",
+   "evidence": [
+    "patch sha256 (git diff --output) 2362 B, CRLF 0, git apply --check rc=0",
+    "counterpart repo head b77dd95"
+   ],
+   "cited_outward": true,
+   "outward_wording": "on your tree, on Windows, by me",
+   "promotion_to_E4": "Lars Kroehl（他的树）：git apply 我发的补丁 → 跑四个 build 脚本 → git status --porcelain -- vectors interop 应为空；由他在自己机器上贴结果即升 E4"
+  },
+  {
+   "id": "anchor-fold-four-situations",
+   "what": "四种 fold 拒绝分支各构一个敌对锚，要求各得其名的理由",
+   "level": "E1",
+   "runner": "Xinghua Zhao (zhaoxinghua07@126.com)",
+   "who_ran_it": "us - our code, our fixtures",
+   "ran_at": "2026-12-24T03:50:00+08:00",
+   "result": "4/4 捕获且理由各不相同；退出码 0",
+   "evidence": [
+    "tools/anchor_fold_domain_check.py"
+   ],
+   "cited_outward": true,
+   "outward_wording": "our own fold, our own fixtures - a reachability test, not a third-party result",
+   "promotion_to_E4": "Chris：跑 tools/anchor_fold_domain_check.py；若他造出第五种情形而门没红，那是他的 E4 且是我的缺陷"
+  },
+  {
+   "id": "lab-intake-four-cases",
+   "what": "四封来信落成四个 case 并跑，出报告与可核包",
+   "level": "E1",
+   "runner": "Xinghua Zhao (zhaoxinghua07@126.com)",
+   "who_ran_it": "us - our cases, our runner",
+   "ran_at": "2026-12-24T03:52:00+08:00",
+   "result": "3 answered / 1 open；bundle ACCEPTABLE；archive 1f88853eb511…",
+   "evidence": [
+    "lab/runs/20261224/lab_bundle.json",
+    "lab/REPORT-20261224.md"
+   ],
+   "cited_outward": true,
+   "outward_wording": "our lab, our run; the bundle states the limits",
+   "promotion_to_E4": "Deonté 或 Konrad：把自己那条反对写成 case JSON 交回来（六个字段 + 一条可跑命令），由他们提交即升 E4"
+  },
+  {
+   "id": "lars-reproduced-vectors-89",
+   "what": "Lars 在他自己的机器上复跑我方自包含向量集",
+   "level": "E4",
+   "runner": "Lars Kroehl <lars@moltrust.ch>",
+   "who_ran_it": "third party - no relationship to us",
+   "ran_at": "2026-12-23T10:22:28+08:00",
+   "result": "89/89 通过（他自己的运行；我方未参与执行）",
+   "evidence": [
+    "his letter 2026-12-23 18:22 +0800"
+   ],
+   "their_message_id": "<41546BC1-787C-467B-B2FC-C963406A546E@moltrust.ch>",
+   "cited_outward": true,
+   "outward_wording": "you ran it, 89/89 - quoted as your result, not ours"
+  },
+  {
+   "id": "francesco-january-rerun",
+   "what": "Francesco 预定 2026-01 用 0.5.10 复跑（两条前置：先给哈希、issue 明写“我跑他发”）",
+   "level": "E4",
+   "runner": "Francesco Marinoni Moretto <francesco.marinoni.moretto@gmail.com>",
+   "who_ran_it": "third party - scheduled, not yet run",
+   "ran_at": "2026-01 (scheduled)",
+   "result": "未跑：他明确说一月再接；不得写成已复跑",
+   "evidence": [
+    "his letter 2026-12-23 18:23 +0800",
+    "our reply 2026-12-24 03:33"
+   ],
+   "their_message_id": "<CA+WbeBNdF3w63GncT0ZsCqePdczLkNd2Yo-kkj131Ag7a_RQ0Q@mail.gmail.com>",
+   "cited_outward": false,
+   "outward_wording": "scheduled, no result yet"
+  },
+  {
+   "id": "lars-pr-36-37-encoding-class",
+   "what": "Lars 在他自己的仓里开 PR#36（四个 vector builder 的写模式与编码）与 PR#37（Windows 跑 npm test 的路径引号）",
+   "level": "E4",
+   "runner": "Lars Kersten Kroehl <lars@moltrust.ch>",
+   "who_ran_it": "third party - his repository, his commits, his CI",
+   "ran_at": "2026-12-24T06:01:27+08:00",
+   "result": "PR#36 head 3abe3a3e7535 与 PR#37 head 1479ca3f4248：各 3 个 check-run 全部 completed/success（validate-and-verify、rebuild-and-verify、reserved names）；两 PR 仍 open，他计划 12-29 合并",
+   "evidence": [
+    "https://api.github.com/repos/MoltyCel/aae-conformance-vectors/pulls/36",
+    "https://api.github.com/repos/MoltyCel/aae-conformance-vectors/pulls/37",
+    "check-runs verified through the public API without a token, 2026-12-24 06:5x"
+   ],
+   "their_message_id": "<3DA153E1-C200-4DBE-86A0-D9933BB11F89@moltrust.ch>",
+   "cited_outward": true,
+   "outward_wording": "his PRs and his CI; verified by me via the public API, not taken on trust",
+   "promotion_to_E4": "已达成；待 12-29 合并后以其 merge commit 替换 head sha，把“已合并”这一层也钉进去"
+  }
+ ]
+}

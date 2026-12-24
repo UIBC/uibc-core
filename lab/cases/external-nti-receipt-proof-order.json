@@ -1,0 +1,31 @@
+{
+  "id": "external-nti-receipt-proof-order",
+  "raised_by": "Abisheak P <abisheakp197@gmail.com>",
+  "message_id": "<CALwwdfqZQRoFZhtsATgMTz3SSfEJoy8urCGXFtEvr2NocQud8A@mail.gmail.com>",
+  "arrived": "2026-12-23T16:04:06Z",
+  "question": "Can a third party reach a verdict on the lost-response receipt from the receipt's own declared encodings, without running the producer's verifier; and does the Merkle inclusion proof admit exactly one valid byte form?",
+  "layer": "evidence",
+  "artefact": "conformance/vate-recovery/nti_receipt.json @1ebd19874431f5e5ceb9f5b3a0306659645aa6e1 (Apache-2.0, bytes unchanged, see lab/fixtures/nti/SOURCE.txt)",
+  "status": "answered",
+  "command": [
+    "python",
+    "lab/fixtures/nti/independent_verifier.py",
+    "lab/fixtures/nti/nti_receipt.json"
+  ],
+  "expect_exit": 0,
+  "domain": [
+    "action payload digest recomputed from canonical JSON",
+    "leaf hash recomputed from the record at leaf_index",
+    "delegation chain root recomputed from the whole chain",
+    "inclusion proof folds to the declared root",
+    "ML-DSA-87 signature verifies over the declared signing payload"
+  ],
+  "caught": [
+    "action payload digest recomputed from canonical JSON",
+    "leaf hash recomputed from the record at leaf_index",
+    "delegation chain root recomputed from the whole chain",
+    "inclusion proof folds to the declared root",
+    "ML-DSA-87 signature verifies over the declared signing payload"
+  ],
+  "resolution": "All five layers reproduce from the receipt alone: payload digest ed93f6175b8d0430, chain root b8eaad91f6911a30, signature 4627 bytes verified by a second ML-DSA-87 implementation (cryptography 51.0.1, no openssl CLI). The inclusion proof does not admit exactly one byte form: it carries two siblings for a three-leaf tree, the first marked position=promoted and equal to the leaf's own hash. Ignoring it (the RFC 6962 reading) folds to the declared root; folding it as a sibling gives a266304a8db9bf45, and reversing the sibling order still verifies. So the same root accepts at least two byte-distinct proofs, and two conforming verifiers can disagree on the same object. Registered, not fixed: the receipt is their artifact, and the finding is reported to them with the command above."
+}

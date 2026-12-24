@@ -1,0 +1,25 @@
+{
+ "arrived": "2026-12-23T10:22:28Z",
+ "artefact": "tools/gen-sbom.py, tools/build_parity_table.py (our side); four build scripts (their side)",
+ "caught": [
+  "newline translation on write",
+  "encoding default on write"
+ ],
+ "command": [
+  "python",
+  "-c",
+  "b=open('sbom.spdx.json','rb').read(); p=open('docs/PARITY-TABLE.json','rb').read(); print('sbom CRLF', b.count(b'\\r\\n')); print('parity CRLF', p.count(b'\\r\\n'))"
+ ],
+ "domain": [
+  "newline translation on write",
+  "encoding default on write"
+ ],
+ "expect_exit": 0,
+ "id": "evidence-byte-producer",
+ "layer": "evidence",
+ "message_id": "41546BC1-787C-467B-B2FC-C963406A546E@moltrust.ch",
+ "question": "Is a 100-file diff on Windows a patch problem or a byte-producer problem, and does the same fix close both the newline and the encoding calls?",
+ "raised_by": "Lars Kroehl <lars@moltrust.ch>",
+ "resolution": "Both writers now emit LF explicitly, and the same class was closed on their tree (encoding+newline at four call sites): 100 files before, 0 after, productions unchanged. Reported as one claim, not as a newline bug plus an encoding bug.",
+ "status": "answered"
+}

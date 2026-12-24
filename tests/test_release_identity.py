@@ -26,13 +26,17 @@ def test_this_repository_is_honest_today():
 
 def test_the_package_and_the_archive_are_two_different_numbers():
     v = versions_in(ROOT)
-    assert v["package"] == "0.5.10"
+    # Read the package number instead of pinning it. Until 0.5.11 this test said
+    # "0.5.10" in two places, so every release began with an edit to a test whose
+    # subject is the invariant, not the number.
+    assert v["package"] == read_project_version(ROOT / "pyproject.toml")
     assert v["cff"] == "0.5.5"
     assert v["package"] != v["cff"], "the split is the fact this module exists to keep honest"
 
 
 def test_the_readers_read_the_real_files():
-    assert read_project_version(ROOT / "pyproject.toml") == "0.5.10"
+    v = versions_in(ROOT)
+    assert read_project_version(ROOT / "pyproject.toml") == v["package"]
     assert read_cff_version(ROOT / "CITATION.cff") == "0.5.5"
     assert read_cff_archive_mention(ROOT / "CITATION.cff") == "0.5.5"
 

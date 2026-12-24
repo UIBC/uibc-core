@@ -1,0 +1,266 @@
+{
+  "verifier_id": "uibc-core-verifier",
+  "verifier_version": "0.5.15",
+  "spec_version": "uibc-core/0.3.3-proposal",
+  "spec_id": "uibc-core/0.3.3-proposal@44a9fd053791",
+  "result": "PASS",
+  "result_scope": "unanchored",
+  "result_label": "PASS(unanchored)",
+  "trust_level": "unanchored",
+  "key_custody": null,
+  "subject": "sample-support-agent",
+  "format_version": 2,
+  "warnings": [],
+  "checks": [
+    {
+      "id": "S11",
+      "name": "strict serialization",
+      "result": "PASS",
+      "detail": "UTF-8, no duplicate member names, no raw control characters",
+      "basis": {
+        "class": "related",
+        "citation": "RFC 8785",
+        "note": "JCS 严格序列化；重复成员名拒收为加固"
+      },
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S1",
+      "name": "package structure",
+      "result": "PASS",
+      "detail": "structural members under evidence/: ['evidence/.lock'] (exempt by format)",
+      "basis": {
+        "class": "none",
+        "citation": "",
+        "note": "包文件布局（声明的文件都在、无多出文件）为本项目自定；草案规定的是回执载荷字段，不是包的文件布局"
+      },
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "exists": true
+        },
+        {
+          "path": "evidence/index.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S2",
+      "name": "identity consistency",
+      "result": "PASS",
+      "detail": "agent_id='sample-support-agent' consistent",
+      "basis": {
+        "class": "direct",
+        "citation": "draft-noa-scitt-ai-agent-receipt-00",
+        "note": "主体标识"
+      },
+      "evidence": [
+        {
+          "path": "identity.json",
+          "exists": true
+        },
+        {
+          "path": "lifecycle.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S3",
+      "name": "lifecycle state machine + semantics",
+      "result": "PASS",
+      "detail": "2 events, chain valid, timestamps monotonic, actors authorised",
+      "basis": {
+        "class": "related",
+        "citation": "draft-maintainer-1f916-agent-record-01",
+        "note": "状态机自定；事件类型集合参照该草案"
+      },
+      "evidence": [
+        {
+          "path": "lifecycle.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S4",
+      "name": "evidence integrity",
+      "result": "PASS",
+      "detail": "2 entries checked; all hashes match",
+      "basis": {
+        "class": "none",
+        "citation": "",
+        "note": "内容哈希为通用做法；符号链接围栏为本项目自定的安全加固"
+      },
+      "evidence": [
+        {
+          "path": "evidence/index.json",
+          "exists": true
+        },
+        {
+          "path": "evidence/",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "Checks bytes against declarations; says nothing about whether the evidence is true."
+    },
+    {
+      "id": "S12",
+      "name": "timestamp and identifier strictness",
+      "result": "PASS",
+      "detail": "timestamps are RFC 3339 with a zone; UUIDs are lowercase and non-nil",
+      "basis": {
+        "class": "none",
+        "citation": "",
+        "note": "时间戳与标识符按不可能值拒收（本项目自定）"
+      },
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "exists": true
+        },
+        {
+          "path": "lifecycle.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S7",
+      "name": "evidence index metadata",
+      "result": "PASS",
+      "detail": "index metadata matches evidence_index_digest (v1.2 scope: path, type, note, action_digest, evidence_id, media_type, created_at)",
+      "basis": {
+        "class": "none",
+        "citation": "",
+        "note": "索引元数据未可改由内容哈希看不到、需单独摘要，为本项目自定；草案中没有对应条款"
+      },
+      "evidence": [
+        {
+          "path": "evidence/index.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S8",
+      "name": "package checkpoint head",
+      "result": "PASS",
+      "detail": "checkpoint matches (2 event(s), 2 evidence item(s))",
+      "basis": {
+        "class": "related",
+        "citation": "draft-maintainer-1f916-agent-record-01",
+        "note": "checkpoint 概念；整状态提交自定"
+      },
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "This check answers its own question only; it is not a blanket endorsement."
+    },
+    {
+      "id": "S5",
+      "name": "evidence root",
+      "result": "PASS",
+      "detail": "computed=1ad658ecbfa5b47aa7aaa468f06f9eb4df7cc68055bd632a72b43abef601323c, manifest=1ad658ecbfa5b47aa7aaa468f06f9eb4df7cc68055bd632a72b43abef601323c",
+      "basis": {
+        "class": "related",
+        "citation": "RFC 6962",
+        "note": "Merkle 根的思想；本包的根构造自定"
+      },
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "exists": true
+        },
+        {
+          "path": "evidence/index.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "A matching root is not truth: it binds this list to this root and nothing more."
+    },
+    {
+      "id": "S6",
+      "name": "seal signature",
+      "result": "PASS",
+      "detail": "Ed25519 seal valid (key_id 56475aa75463474c...) coverage=lifecycle-bound, third-party verifiable, no secret involved",
+      "basis": {
+        "class": "related",
+        "citation": "RFC 8032",
+        "note": "Ed25519 签名；「签名须覆盖当前内容」的组合检查自定"
+      },
+      "evidence": [
+        {
+          "path": "signatures/seal.json",
+          "exists": true
+        }
+      ],
+      "reproduce": "python -m uibc_core.cli verify <package>",
+      "remediation": "none",
+      "limitations": "A valid signature proves key possession over this content, not that the content is true."
+    }
+  ],
+  "root_algorithm": "sha256(canonical-json(sorted(content_hashes))) v0.1-provisional",
+  "assurance": "public-key",
+  "scope": "Structure, identity consistency, lifecycle state machine, evidence content hashes, evidence root, and the seal signature of this submission package only. Ed25519 seals are verified publicly in every mode; HMAC seals only in strict --key mode.",
+  "limitations": [
+    "HMAC-SHA256 seals (v0.2) are symmetric: verification requires the owner key. Ed25519 seals (v0.3) are third-party verifiable with the public key recorded in the seal.",
+    "Anchor rule: in open mode the seal's public key is read out of the package under test, so a passing signature proves internal consistency only ('unanchored'). 'anchored' requires an out-of-band key (--pubkey).",
+    "There is no independent witness or transparency-log countersignature, so even an anchored run cannot reach the 'witnessed' strength. Truncation is caught by the S8 checkpoint, and rollback only by S9 with a head observed outside the package (--expect-head): nothing inside a package can detect being replaced by an older self-consistent one.",
+    "Key substitution is detectable only when verifying with the owner key (--key), a pinned public key (--pubkey), or out-of-band key pinning.",
+    "Evidence Root algorithm is provisional (pending canonical serialization ratification).",
+    "Timestamps are not independently anchored.",
+    "Lifecycle event signatures (event.signature) are not ratified and not verified.",
+    "No behavioral evaluation is performed (Evaluation is out of verifier scope, archive SS15)."
+  ],
+  "checked": [
+    "structure",
+    "identity",
+    "lifecycle",
+    "evidence hashes",
+    "evidence root",
+    "seal signature"
+  ],
+  "not_checked": [
+    "sealing-key revocation (no --key-chain supplied)",
+    "lifecycle event signatures",
+    "external timestamp anchoring",
+    "behavioral evaluation",
+    "memory fidelity/continuity"
+  ],
+  "statement": "No violation was detected within the observed evidence boundary.",
+  "strict": false
+}

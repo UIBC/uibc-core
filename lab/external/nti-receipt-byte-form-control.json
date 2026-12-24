@@ -1,0 +1,19 @@
+{
+  "id": "nti-receipt-byte-form-control",
+  "raised_by": "control (our reading of an external artefact, not a third party submission)",
+  "arrived": "2026-12-24T09:00:00Z",
+  "question": "Does the receipt's published inclusion proof admit exactly one byte form for its declared root?",
+  "layer": "evidence",
+  "artefact": {
+    "path": "lab/fixtures/nti/nti_receipt.json",
+    "sha256": "e0e385b84e5cace66ec63c55377e18b989e79cddc850ab168cc017072a2b5aef"
+  },
+  "plan": [
+    ["python", "lab/fixtures/nti/independent_verifier.py", "lab/fixtures/nti/nti_receipt.json"]
+  ],
+  "claim": {
+    "proof_forms_folding_to_root": 1
+  },
+  "claim_source": "the receipt carries one inclusion proof and presents it as its canonical proof; no sentence in it admits an alternative byte form. Treating the one published form as the only form is the claim under test - it is ours, not the producer's, which is why this row is marked control",
+  "control": true
+}

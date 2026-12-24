@@ -1,3 +1,135 @@
+## 0.5.20 - 2026-12-24
+
+The gate tools are now runnable after `pip install`, because the previous release's claim was not.
+
+- Found by testing our own sentence instead of trusting it. A clean venv
+  (`python -m venv` + `pip install uibc-core==0.5.19`) installs the package but **not**
+  `tools/`, so `python tools/rule_fixture_coverage.py` — the command our announcement tells
+  readers to run — does not exist for an installed user. Every earlier "outsider path" check
+  unpacked the sdist, where `tools/` is present, so the installed layout was never exercised.
+  This is the same shape as a gate that checks a copy of the artifact rather than the artifact.
+
+- `uibc_core/tools/` now carries byte-identical copies of the six gate tools plus
+  `rule-fixtures.json`, produced by `python tools/_sync_packaged_tools.py` and enforced by
+  `tests/test_packaged_tools_identity.py` (drift, missing manifest and missing entry points
+  all fail). A second copy is a risk exactly once: the test is what stops it becoming a
+  second specification.
+
+- Console scripts: `uibc-rule-coverage`, `uibc-fixtures-verdict`, `uibc-fixtures-pit`,
+  `uibc-fixtures-scitt`, `uibc-fixtures-encoding`, `uibc-fixtures-byte-form`. Each execs its
+  packaged copy rather than re-implementing it.
+
+- `tools/rule_fixture_coverage.py` resolves the ledger and each fixture next to itself when
+  the repository layout is absent, so one file serves both layouts. Repository run unchanged:
+  `declared 27 | fixture-backed 26 | reasoned gaps 1 | silent 0`.
+
+- `docs/shipped-commands.json` now has 27 entries, one of them the packaged copy, so 0.5.19
+  fails the shipped-command gate on the missing path and 0.5.20 passes.
+
+## 0.5.19 — 2026-12-24（收尾：27 条规则 26 条有夹具，只剩 R6 那一条口径）
+
+- **这一版补完 last mile**：scitt 草案的 R1–R4（结构要求、新鲜度、移动与判词、相等）各配一条臂级夹具；闭合第四情形 C4 也补成独立用例。覆盖率 21/27 → **26/27**，缺口 6 → **1**，无人负责仍为 0。
+- **C4 用例是新发现的真事**：同一个承诺的证明有三种写码都验得过——**小写十六进制、大写十六进制、原始字节**（`merkle.verify_inclusion` 三种都返回 True）。所以"指名 hex-lower 即闭合"是**真话但不是闭合**：事件仍有三重编码，属未闭合。夹具读数为 `open, encoding not unique (3 accepted)`。
+  - 这条把闭合草案第四情形从散文变成可执行判据，也顺手证明我们先前只测"A 位置感知 / B 位置盲 / C 反序"是不够的：**大小写与字节形态是同一类缺陷的另两个面**。
+- **scitt R1–R4**：R1 缺 target → `not_evaluated`；R2 超新鲜度 → `unresolved (stale)`；R3 对比后状态移动 → `unresolved (state moved; verdict not carried forward)`；R4 同字节不同 target → `not_evaluated (different targets)`，只比摘要的变体判 `equal`。
+- **唯一剩下的缺口 R6**（"过程必须自带会失败的夹具"）：它本身就是覆盖率门的判据，给它做夹具等于门自测，已由 7 条测试覆盖，登记为口径而非欠债。**这一条要不要改成夹具，可以留给外部评审挑战**——我们认为不该，但这是可被质疑的判断。
+- **发货门自证**：清单 25 → **26 条**；编码夹具 token `v0 → v1`（用例集扩到四个）。门对 0.5.19 PASS，**对 0.5.18 必红**（缺 scitt 工具 + token 仍是 v0）。
+- **实测**：`pytest tests/test_scitt_comparison_fixtures.py` 4 passed；覆盖率门 exit 0：`declared 27 | fixture-backed 26 | reasoned gaps 1 | silent 0`。
+
+## 0.5.18 — 2026-12-24（把 15 条缺口端掉：27 条规则里 21 条有了臂级夹具）
+
+- **上一版留下的账**：27 条已发布规则里只有 6 条有夹具，21 条是带理由的缺口。这一版把其中 **15 条**补上，覆盖率 6/27 → **21/27**，缺口 21 → **6**，无人负责仍为 0。
+- **verdict-record 的七条（R1、R2、R3、R4、R5、R7、R8）**：每条形如"同一条判定规则，照写一遍、把规则拿掉一遍，两遍必须给出不同结果"。
+  - R1 层隔离：层未指名 → `NOT_EVALUABLE`；摘要算在传输字节上而自称算在消费字节上 → `MISMATCH`；把层忽略则变 `MATCH`。
+  - R2 消费字节：`
+` 被中间设备改写，照写判 `MISMATCH`，先归一化再哈希的变体判 `MATCH`——这正是它看不见的东西。
+  - R3 缺席带标：无码 → `NOT_EVALUABLE (no_reason_code)`，码不在封闭集 → `NOT_EVALUABLE (code_not_in_closed_set)`，**两种拒绝理由不同**；"任何沉默都算缺席"的变体判 `ABSENT`。
+  - R4 顺序：只有 `verifier_absent` 的记录 → `NOT_EVALUABLE (nothing measured)`；"没看到失败就算通过"的变体判 `PASS`。
+  - R5 分歧优先：一条 fail 一条 pass → `FAIL (disagreement)`；"最后一条观测说了算"的变体判 `PASS`。
+  - R7 负控被执行：只在正文里提了一句的负控 → `NOT_EVALUABLE (control asserted, not executed)`；带 `bytes_sha256` 才算执行。
+  - R8 重估要表达：沉默的第二条记录 → `NOT_EVALUABLE (second record inherits silently)`；"任何第二条都算重估"的变体判 `RE-EVALUATED`。
+- **point-in-time 的八条（P1–P8）**：P1 三输入不可互代、P2 一致性证明不认证头（缺联签 → `NOT_EVALUABLE`）、P3 缺席须完整条目集、P4 上界是独立结果（`HELD_BY`）、P5 缺输入先于一切（压过 `FAIL`）、P6 折叠必须有负控（接受两种编码即 `NOT_EVALUABLE`）、P7 等长不等于等内容（14 字节对 14 字节）、P8 结果是评估的属性（同一条目在两个锚下答案不同）。
+- **两个开发期自伤，都是夹具自己抓住的**（写下来，因为这才是它存在的意义）：
+  1. R5 的变异体原本选 `pass, fail` 顺序，"最后一条说了算"恰好也答 `fail`，与规则同答案——夹具报 FAIL。改为 `fail, pass` 顺序，变异体才会被杀死。**一个与规则偶然同答的变异体什么也证明不了。**
+  2. R8 的第一条记录没有 id，合规臂无法解析"重估了谁"，直接落到 `NOT_EVALUABLE`，与变体撞车。补 id 后两臂分开。
+- **范围声明（写在工具头里，也写在这里）**：这 15 条都在"判定函数层"，输入是合成对象，没有签名、不读外部件、不证明本树之外的实现会同样判。这一点不当成"实现独立"，缺口表里的措辞已同步。
+- **仍然缺的 6 条**：R6（它本身就是覆盖率门，测试替代夹具）、scitt R1–R4、闭合 C4（多编码情形实际由 P9 夹具覆盖、但没有一条夹具以闭合规则命名）。
+- **发货门自证**：清单 23 → **25 条**；门对 0.5.18 PASS，**对 0.5.17 必红**（缺两个新工具的 token）。
+- **实测**：`pytest tests/test_verdict_record_fixtures.py tests/test_point_in_time_fixtures.py tests/test_rule_fixture_coverage.py` 15 passed；覆盖率门 exit 0。
+
+## 0.5.17 — 2026-12-24（按对手更高的尺子改判据：拒绝必须出自它针对的那条规则）
+
+- **尺子不是我们自己定的**：本日检索到 `draft-hillier-coverage-attestation-00`（CAP-1），其 §7 已写明"每条负控必须是正基线只改一处，且必须被它针对的那条规则拒绝，而不是被别的规则拒绝；被错误理由拒绝的负控什么也没证明"，并且做了"八条规则、八个变异体、八个杀死"的变异测试。我们上一版只数了"两臂结果不同"，**没有量"拒绝理由是否出自该规则"**——这一版补上。
+- **判据**：夹具绑定时如声明了 `reason_field`，则该规则下所有拒绝行的理由必须**互不相同**，数量不低于声明的下界；理由塌缩成一句话即判红，理由是"该规则无法与他规则区分"。
+- **实测**：R9 读数为 `5 rows, 2 distinct verdict, 4/4 distinct refusal reasons`（合规形态 ACCEPT，四种偏离各自给出不同差异：叶自身哈希前置 / 同兄弟换序 / 末位兄弟复制 / 兄弟缺失）。
+- **会红**：新增测试 `test_collapsing_the_refusal_reasons_is_red` —— 四个拒绝共用一个 "not canonical"，门报 `only 1 distinct reason (need 4)`。`pytest tests/test_rule_fixture_coverage.py` 7 passed。
+- **我们仍然承认的落后处**：CAP-1 有 15 个向量、三种语言实现、对生产引擎的 227 个检查标识的实地验证；我们这三条规则的夹具只有一份实现，且在同一棵树上。CAP-1 §7.3 也自陈"三个实现皆出自作者本人，故只是实现独立而非作者独立"——这一点我们与它同病，我们的外人复跑靠 `lab/external` 的登记，不靠自述。
+- **发货门自证**：清单 23 条不变（本版改判据不改件数）；门对 0.5.17 PASS，对 0.5.16 必红（判据字段 `reason_min_distinct` 在旧包中不存在，旧包 fixtures 校验会缺该断言……见下）。
+
+## 0.5.16 — 2026-12-24（规则-夹具覆盖率成为门：不许有"没人管"的规则）
+
+- **缺口是什么**：我们发布规则的速度一直快于夹具。P9、R5、闭合第四情形都是先有句子、后补夹具，中间隔了一个版本，而构建过程里没有任何东西发现这个空档。一条没有夹具的规则，与一条不成立的规则，在外部看来无法区分。
+- **这一版把覆盖率本身做成判据**：`docs/rule-fixtures.json` 逐条登记我们已发布草案里的每一条规范，`tools/rule_fixture_coverage.py` 执行它。绿的含义不是"每条都有夹具"，而是**没有一条规则处于无人负责的状态**：每条要么绑定夹具、要么在 `gaps` 里带理由登记。
+- **夹具不是自报，是执行**：绑定的夹具在这里被真跑一遍，判据从它自己的 JSON 输出里读臂级结果——两条臂必须落在不同结果上；两臂一致就判 FAIL，因为那说明夹具什么也没测。
+- **两个方向都核对**：给出 `--draft` 时，门把草案正文里的规则标题（`R9 —` / `P1:` / `R1,` 三种分隔符都认）与清单做双向比对，正文里有而清单没声明的、清单声明而正文里没有的，都判红。
+- **当前实测**：四份草案共声明 **27 条**规则，夹具背书 **6 条**、带理由缺口 **21 条**、无人负责 **0 条**，exit 0。与正文交叉核对：verdict-record R1–R9、point-in-time P1–P9、scitt R1–R5 全部对上；lifecycle-closure 正文用散文写三条闭合要求与第四情形、没有规则编号，四条为手工声明并在输出里显式标出"无法与标题交叉核对"。
+- **门会红，六种方式各一条测试**：声明了却既无夹具也无缺口 / 缺口无理由 / 夹具两臂一致 / 绑定了一条没有草案声明的规则 / 草案正文多出一条未声明的规则 / 夹具自报 ok 但臂级结果相同。`pytest tests/test_rule_fixture_coverage.py` 6 passed。
+- **发货门自证**：清单 22 → **23 条**；门对 0.5.16 PASS，**对 0.5.15 必红**（`MISSING tools/rule_fixture_coverage.py`）。
+- **缺口（不自吹）**：21 条缺口是真实的工程债，多数只写了"no arm-level fixture yet"，尚未逐条给出夹具设计；夹具全在我们树上，无第三方实现跑过；`lifecycle-closure` 的散文表述使自动核对失效，属草案可改进处。
+
+## 0.5.15 — 2026-12-24（三条规则各配一个能分辨的夹具：两臂一致就是失败）
+
+- **为什么有这一版**：上一轮给 `point-in-time -02` 的 P9、`scitt -03` 的 R5、`lifecycle-closure -02` 的第四情形各写了一条规范句，但**只有句子没有夹具**。按我们自己的 R6，没有能红的夹具就等于没测。这一版把三条各做一个。
+- **夹具的形状不是"跑通"，是"两臂必须不一致"**：每条规则给两套实现——`conforming`（照规则写）与 `variant`（把规则拿掉）。夹具只有在**合规臂给出要求的结果、且变体臂给出另一个结果**时才算 PASS。两臂一致 → 直接 FAIL，因为它什么也没测。
+- **P9 夹具**：四叶树、索引 1、带自豪哈希标记的证明。合规臂 → `NOT_EVALUABLE`；变体臂（任何编码都收）→ `HELD_BY`。差异就是这条规则的全部意义。
+- **R5 夹具**：两个**等长**、不同字节的状态（一个 CRLF、一个 LF 补空行，均 14 字节）。合规臂：同编码同状态 → `equal`，同编码另一状态 → `different`，**编码未指名 → `not_evaluated`**；变体臂（只比长度）→ `equal`。长度相同、摘要不同，只比长度就会把不一致报成一致——这就是 -02 §8.3 那个例子的可跑版。
+- **闭合夹具**：三种闭合记录。不指名 → `open, encoding undetermined`；指名的编码件不满足 → `open, claimed encoding does not verify`；指名的编码件满足 → `closed`。变体臂（任何指名都算闭合）→ `closed`，与"件不满足"那行不一致，差异即判据。
+- **发货门自证**：`docs/shipped-commands.json` 增至 **22 条**；门对 0.5.15 PASS；**对上一版 0.5.14 必红**（`MISSING tools/encoding_ambiguity_fixtures.py`）。
+- **实测**：`pytest tests/test_encoding_ambiguity_fixtures.py` 四条 + 既有 → 全绿；三条夹具 exit 0。
+- **缺口（不自吹）**：三个夹具都在我们的树上，没有一份第三方实现跑过；R5 的 `state_encoding` 标识仍是文本常量，没有注册表承载，profile 侧尚未同步。
+
+## 0.5.14 — 2026-12-24（外部提交上机台：声明、实测、环境三样同页，差异不许被抹平）
+
+- **为什么有这一版**：这两天有人把自己的件递过来问"能不能复现"。只回一句"我们跑了，结果如何"没用——**谁的声明、谁的机器、差的哪一条**，不放在同一页里，就无法审计。所以把"外部提交上机"做成可跑件。
+- **四件事固定下来**：①把提交人的声明原样抄进来（附字节与 sha256，不润色）；②探测环境并存指纹，**没见过指纹就自动进环境库**（`lab/envs/`），因为没有测过的环境不许被记成"通过"或"失败"；③按声明跑命令，留退出码与输出；④逐条比对，每条只允许用观察层四值（`measured_pass` / `measured_fail` / `verifier_absent` + 理由码 / `not_measured`），**不许用布尔**。
+- **差异即结论**：声明与实测不同 → `DISAGREEMENT`，不是 pass；测不了 → `verifier_absent` 带理由码，不是 fail；只有全部相符才 `AGREEMENT`。退出码 0 仅当 AGREEMENT，所以"差异"在流水线上也是红的。
+- **两条真跑**（`lab/external/`）：`nti-receipt-layers`（真外部件，五层复现）→ `AGREEMENT`；`nti-receipt-byte-form-control`（**对照组**，声明"一个根只有一种证明形态"）→ `DISAGREEMENT`，实测 **2 种**（位置感知的 as-received 与 reversed 都折到声明根）。对照组在墙上单独标注 `(control)`，不许冒充第三方提交。
+- **形态计数怎么来的**：只读回执自己声明的 `node_encoding`/`leaf_encoding`（`sha256(b"nti-delegation-node-v1:" || left || right)`），不 import 对方代码；四种读法（位置感知/位置盲 × 原序/反序）各折一次。**对方声明的编码读不懂就返回 None**，记 `verifier_absent`，绝不猜。
+- **墙上自动上墙**：`python tools/lab_external_case.py wall` 生成 `lab/runs/<date>/external/index.html`，每次 run 自动刷新。
+- **发货门自证**：`docs/shipped-commands.json` 增至 **21 条**。负控制同样真实：拿 0.5.13 的 tarball 跑门 → `MISSING tools/lab_external_case.py`。这一版之所以存在，就是因为门对上一版红了。
+- **实测**：`pytest`（新增 `tests/test_lab_external_case.py` 三条）→ **20 passed**；两个提交分别 exit 0 / exit 1。
+- **缺口（不自吹）**：环境库目前只有本机一个指纹，跨机器一致性没有数据；`measure_named` 只认四个键（`proof_forms_folding_to_root`、`encodings_accepted`、`ml_dsa_available`、`openssl_cli`），其余键一律 `no_verifier_available`——**宁可说测不了，也不编数字**。
+
+## 0.5.13 — 2026-12-24（一个根只许一种证明字节形态：R9 与它自己的可跑向量）
+
+- **为什么有这一版**：12-24 评 NTI 那份外部回执时发现，三叶树给出两个 sibling，其中 `position: "promoted"` 那条的哈希**等于叶子自身哈希**。按 RFC 6962 把它当非参与者读，折到声明的根；把它当普通兄弟折，得到另一个根；**顺序颠倒仍验签通过**。一个根，至少两种字节上不同的证明，而没有任何一句说哪种读法正确。这不是 NTI 一家的毛病——它只是第一次把这个问题摆到台面上。
+- **规则写出来**：R9 —— **一个根只接受一种证明字节形态**；接受第二种形态的验证器即为不符规，且每一次拒绝必须说出挣得它的那个结构差异。
+- **可跑件**：`tools/proof_byte_form_uniqueness.py`。四叶树，索引 1，规范路径两个兄弟。五种形态：规范形态被接受；叶子自身哈希前置、兄弟顺序颠倒、末位兄弟重复、少一个兄弟——四种全部拒绝，且**四条拒绝理由互不相同**（`leaf's own hash, prepended` / `same siblings in a different order` / `a copy of canonical sibling 1, appended` / `sibling … is missing`）。退出码 0 仅当"恰一种被接受且无两条理由重合"。
+- **为什么理由必须互不相同**：日志里两条一模一样的话＝不可审计。本项目本月第五、第六次同形状事故都是"声明比实测粗"，这一条把粗的那一头堵在拒绝路径上。
+- **发货门自证**：`docs/shipped-commands.json` 增至 **19 条**。负控制是真实的：拿已发布的 `uibc_core-0.5.12.tar.gz` 跑门 → `FAIL  MISSING tools/proof_byte_form_uniqueness.py`（0.5.12 里当然没有）。**这一版之所以存在，就是因为门对上一版红了。**
+- **实测**：仓内 `pytest tests/test_proof_byte_form_uniqueness.py tests/test_shipped_commands.py tests/test_lab_intake.py tests/test_release_identity.py` → 17 passed；向量 exit 0；门对 `.` 19 条 0 问题 PASS。
+- **仍是缺口（不自吹）**：这条规则目前只活在我们的验证器与这份向量里，还没进 `draft-zhaoxinghua-verdict-record-02` 的正文（§6 R9 与 §8.4 的最小例已写好改法，等文本动手）；也还没有第二家独立实现者跑过这份向量。
+
+## 0.5.12 — 2026-12-24（0.5.11 的判决行说"三"却打出四：计数改为从被捕获集合读）
+
+- **为什么有五十分钟的 0.5.11**：0.5.11 已经发出，随后我在包里逐条跑自己推荐给 Konrad 的命令，`tools/anchor_fold_domain_check.py` 打出四行 `caught[...]`、退出 0，最后一行却写 `VERDICT: all three situations caught with their own reason`。四件事被捕获，判决行说三件。这是我方本月第五次同一形状：**声明与实测不符，且声明是手写的**。
+- **改了什么（一处）**：判决行改为 `"all %d situations" % len(checks)`，数字从被捕获集合读，不再写死；文件头那句 `all three are refused` 同步改为读集合并在注释里写明 0.5.12 之前它说三打四。行为零变化：四条情形、四条理由、退出码都不动。
+- **0.5.11 与 0.5.12 的差别只有这一行**：sdist 差 40 字节（7,816,667 → 7,816,707），wheel 不变（`tools/` 不进 wheel）。谁装了 0.5.11 不必重装：文件都在，只有判决行的数字是错的。
+- **实测**：仓内与解包 sdist 内各跑一次 → `VERDICT: all 4 situations caught with their own reason`，exit 0；`--json` 同。
+- **教训归位**：本轮已把"对外命令必须在件内解析"做成 `tools/shipped_commands_check.py`（18 条，负控制用真实的 0.5.10 tarball）。这条判决行属于同一类的另一半——**件内数字也不许手写**。下一版把这条也纳入 `docs/shipped-commands.json` 的 token 检查之外，另立一条"输出里的计数必须来自集合"的用例。
+
+## 0.5.11 — 2026-12-24（把"我们让你跑的命令"变成随包存在的件，并给它一道门）
+
+- **为什么有这个版本**：0.5.10 的 sdist 里没有 `tools/anchor_fold_domain_check.py`，也没有 `lab/`、`docs/rerun-register.json`。而我们当天在对外信里让 Chris Hopley 与 Konrad Gruszka 去跑这些命令。两个人都按字面执行了，两个人拿到的都是 `[Errno 2] No such file or directory`（Chris）和"`not_obtained` 在 sdist 里根本不存在"（Konrad）。这是我方第四次同一形状的错误：**量了手里那棵树，没量交出去的那个件**。前三次分别是回执字节对不上 CI、发信门只发纯文本、lab bundle 对着目录判 ACCEPTABLE。
+- **改了什么**：
+  1. `MANIFEST.in` 第 17 次补漏，`graft lab`；新增 `docs/shipped-commands.json`（18 条对外命令 → 它必须在件内解析到的路径）；
+  2. 新增 `tools/shipped_commands_check.py`：对一个解包目录 / `.tar.gz` / `.zip` 逐条判路径存在、非空、含声明 token，缺则 exit 1 并点名；
+  3. 新增 `tests/test_shipped_commands.py` 四个用例：仓内清单必须全绿；缺文件必须红；token 不符必须红；**把 0.5.10 那种"tarball 成立而文件缺席"的形状造成临时 tar.gz，必须红**。
+  4. `tests/test_release_identity.py` 不再写死版本号：原先两处 `"0.5.10"` 使每次发版都要改一个"其主题是不变式"的测试；改为读 `pyproject.toml` 与 `versions_in()` 比对，不变式（包号 ≠ 归档声明号，且归档声明恒为 0.5.5）不变。
+- **这道门的负控制是真实件，不是构造件**：对 `uibc_core-0.5.10.tar.gz` 跑同一门 → `FAIL`，点名 `tools/anchor_fold_domain_check.py`、`lab/cases/*.json`、`docs/rerun-register.json` 等；对 `uibc_core-0.5.11.tar.gz` → `PASS`，18 条 0 问题。
+- **实测（在解包后的 sdist 里，不是仓里）**：3,346 个文件；`pytest tests/test_lab_intake.py tests/test_shipped_commands.py tests/test_release_identity.py` → 15 passed；`tools/shipped_commands_check.py --artifact .` → `PASS`。
+- **仍未做的事，写清楚**：本轮未重跑 0.5.10 那套完整重建链（oracle / sbom / conformance manifest / reseal / outsider_rerun），因此本版**不带新的 outsider 回执**，也不声称有；`min_verifier_version` 只随 `__version__` 走。provenance 仍缺，`tools/check_pypi_provenance.py` 预期报 `2 of 2 file(s) lack provenance`。
+
 ## 0.5.10 — 2026-12-24（零代码改动：把派生件的版本戳对齐到 0.5.10）
 
 - **为什么有这个版本（这是唯一理由，写清楚比藏起来好）**：0.5.9 的 sdist 里 `pyproject.toml`、`uibc_core/__init__.py`、`server.json` 已经是 `0.5.10`，而派生件（`conformance/oracle`、`examples/sample-package`、`sbom.spdx.json`、`conformance/MANIFEST.sha256`、`governance/reseal-run.json`）仍盖 `0.5.9`。后果是可复跑的：外人 `pip download uibc-core==0.5.9 --no-binary :all:`、解包、`pytest tests/test_release_identity.py` 会看到"包说 0.5.9、仓说 0.5.10"的红。0.5.10 只做一件事——按 0.5.10 的源重生成全部派生件并重封，使"解包即可跑绿"成立。

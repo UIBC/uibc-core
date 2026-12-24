@@ -1,0 +1,15 @@
+{
+ "platform": "Windows-11-10.0.22631-SP0",
+ "python": "3.13.14",
+ "machine": "AMD64",
+ "openssl_cli": false,
+ "openssl_version": null,
+ "cryptography": "51.0.1",
+ "pytest": "9.2.0",
+ "ml_dsa_available": true,
+ "fingerprint": "ca9410db98e36eab",
+ "name": "env-ca9410db98e36eab",
+ "first_seen": "2026-12-24T00:11:47Z",
+ "times_seen": 15,
+ "last_seen": "2026-12-24T00:24:31Z"
+}
