@@ -237,8 +237,29 @@ def fetch_pinned(repo, sha, cache):
     if not os.path.exists(tar_path):
         url = f"https://codeload.github.com/{repo}/tar.gz/{sha}"
         req = urllib.request.Request(url, headers={"User-Agent": "uibc-parity-audit"})
-        with urllib.request.urlopen(req, timeout=240) as r, open(tar_path, "wb") as f:
-            shutil.copyfileobj(r, f)
+        last = None
+        for attempt in range(1, 4):
+            tmp_path = tar_path + ".part"
+            try:
+                with urllib.request.urlopen(req, timeout=240) as r, open(tmp_path, "wb") as f:
+                    shutil.copyfileobj(r, f)
+                # 一次截断就会让后面 tarfile 抛 EOFError，而半截文件留在缓存里
+                # 会让下一次运行以为已经下好了。只认 .part 落完再改名。
+                size = os.path.getsize(tmp_path)
+                with tarfile.open(tmp_path) as _probe:
+                    pass
+                if size == 0:
+                    raise IOError("empty tarball")
+                os.replace(tmp_path, tar_path)
+                last = None
+                break
+            except Exception as exc:  # noqa: BLE001 - 网络层什么都可能抛
+                last = exc
+                if os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+                time.sleep(5 * attempt)
+        if last is not None:
+            raise RuntimeError(f"download failed after 3 attempts: {repo}@{sha[:12]}: {last}")
     tsha = hashlib.sha256(open(tar_path, "rb").read()).hexdigest()
     dest = os.path.join(cache, slug)
     if not os.path.isdir(dest):
@@ -617,7 +638,7 @@ def render_html(snap, path):
     html_text = BOARD_HTML % len(repos)
     html_text = html_text.replace("__FIGS__", render_figs(snap))
     html_text = html_text.replace("__SNAP__", blob)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(html_text)
     return path
 
@@ -999,18 +1020,29 @@ def refresh(snap, cache):
         row.update({"tarball_sha256": tsha, "tarball_bytes": tsize})
         row["lockfile"] = lockfile_of(root)
         row["dims"] = score_one(raw)
-    snap["audited_at"] = time.strftime("%Y-%m-%d")
-    snap["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     snap["ours"] = build_ours()
+    # 日期只写"这一天真的把整张表量完了"。有任一仓库没量到就保留旧日期，
+    # 否则 audited_at 会替没测过的行背书（test_audit_date 就是钉这条）。
+    unmeasured = [r["repo"] for r in snap["repos"] if "error" in r]
+    if unmeasured:
+        print("NOT re-dated: %d repos carry an error (%s)" % (len(unmeasured), ",".join(unmeasured[:3])))
+    else:
+        snap["audited_at"] = time.strftime("%Y-%m-%d")
+        snap["measured_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     save(snap)
     return snap
 
 
 def save(snap):
     snap["calibration"] = calibrate()
-    open(SNAPSHOT, "w", encoding="utf-8").write(json.dumps(snap, indent=1, ensure_ascii=False) + "\n")
-    open(DOC, "w", encoding="utf-8").write(render_doc(snap))
-    open(SVG, "w", encoding="utf-8").write(render_svg(snap))
+    # newline="\n"：不加的话 Windows 上的 open() 会写 CRLF，而 test_line_endings
+    # 要求入库文本一律 LF（否则这里的哈希在干净检出上对不上）。
+    with open(SNAPSHOT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(snap, indent=1, ensure_ascii=False) + "\n")
+    with open(DOC, "w", encoding="utf-8", newline="\n") as f:
+        f.write(render_doc(snap))
+    with open(SVG, "w", encoding="utf-8", newline="\n") as f:
+        f.write(render_svg(snap))
     render_html(snap, BOARD)
     print("written", SNAPSHOT, DOC, SVG, BOARD)
 

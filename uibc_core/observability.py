@@ -133,6 +133,11 @@ def verify_events(events):
             except ValueError:
                 errors.append(f"E5 event {i} timestamp not ISO-8601")
         if at is not None:
+            if at.tzinfo is not None:
+                # 一半来源写 "2026-12-09"，一半写 "2026-12-24T02:51:07Z"：带不带偏移
+                # 混在一起比较会抛 TypeError 而不是给出判词。统一折成 naive UTC 再比，
+                # 判词仍是 E5，而不是让监控自己崩掉。
+                at = at.astimezone(_dt.timezone.utc).replace(tzinfo=None)
             if last_at is not None and at < last_at:
                 errors.append(f"E5 event {i} timestamp goes backwards")
             last_at = at

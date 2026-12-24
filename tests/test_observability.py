@@ -226,3 +226,21 @@ def test_the_gate_refuses_to_call_a_degraded_monitor_ok(tmp_path):
     # available. The gate must say so rather than print it.
     assert out.returncode == 2, out.stdout + out.stderr
     assert "NOT OK" in out.stdout
+
+def test_aware_and_naive_timestamps_do_not_crash_the_verifier():
+    """Half the artifacts say "2026-12-09", half say "...T02:51:07Z".
+
+    Comparing those two directly raises TypeError, which turns a verdict into a
+    crash: the monitor stops being a gate exactly when the repository starts
+    carrying both formats. Both orders must produce a verdict, not an exception.
+    """
+    a = obs.make_event("IDENTITY", "fixture-a", "test/a", "0" * 64, at="2026-12-09")
+    b = obs.make_event("EVIDENCE", "fixture-b", "test/b", "1" * 64,
+                       at="2026-12-24T02:51:07Z")
+    assert obs.verify_events(obs.chain([a, b])) == []
+
+    c = obs.make_event("IDENTITY", "fixture-c", "test/c", "0" * 64,
+                       at="2026-12-24T02:51:07Z")
+    d = obs.make_event("EVIDENCE", "fixture-d", "test/d", "1" * 64, at="2026-12-09")
+    errors = obs.verify_events(obs.chain([c, d]))
+    assert any(e.startswith("E5") and "backwards" in e for e in errors), errors
