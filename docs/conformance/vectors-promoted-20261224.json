@@ -1,0 +1,119 @@
+{
+  "schema": "uibc-core/conformance-vectors-promoted@1",
+  "generated_by": "tools/conformance_vectors_promoted.py",
+  "adds_to": "docs/conformance/vectors.json (pinned) and docs/conformance/vectors-edges-20261224.json (five-leaf edges)",
+  "why": "l07 is one case; a table is an argument. Sizes 6 and 7 put the promoted edge at another parity and, inside size 6, inside a full subtree too, so the divergence is not a single-index quirk.",
+  "divergence_table": [
+    {
+      "size": 3,
+      "index": 2,
+      "split_sides": "L",
+      "parity_sides": "R"
+    },
+    {
+      "size": 5,
+      "index": 4,
+      "split_sides": "L",
+      "parity_sides": "R"
+    },
+    {
+      "size": 6,
+      "index": 4,
+      "split_sides": "RL",
+      "parity_sides": "RR"
+    },
+    {
+      "size": 6,
+      "index": 5,
+      "split_sides": "LL",
+      "parity_sides": "LR"
+    },
+    {
+      "size": 7,
+      "index": 6,
+      "split_sides": "LL",
+      "parity_sides": "RL"
+    }
+  ],
+  "vectors": [
+    {
+      "id": "p-6-4",
+      "kind": "merkle_inclusion",
+      "leaves_utf8": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3",
+        "evidence-4",
+        "evidence-5",
+        "evidence-6"
+      ],
+      "leaf_utf8": "evidence-5",
+      "index": 4,
+      "size": 6,
+      "proof_hex": [
+        "c126b1ba698e9b5e3a98f235bab4ed838f77650b1c7182130a2c0b8bf2cd1c5c",
+        "0317029988efc51d071d53c5c3b33fcba5edd3c98652391e5a61c7d4b27ba18f"
+      ],
+      "proof_sides": [
+        "R",
+        "L"
+      ],
+      "expected_root_hex": "032cadf97a74721d8516c5ea572793ad6808286a5ed12cfc6a2532e5396c586e",
+      "expected_verdict": "included",
+      "check": "same rule as the five-leaf tree: recompute the root from this leaf, its index, the size and the path; it must equal expected_root_hex. The sibling sides here are the ones the split gives (RL) and they differ from what index parity would give (RR), so this vector refuses a parity-based verifier."
+    },
+    {
+      "id": "p-6-5",
+      "kind": "merkle_inclusion",
+      "leaves_utf8": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3",
+        "evidence-4",
+        "evidence-5",
+        "evidence-6"
+      ],
+      "leaf_utf8": "evidence-6",
+      "index": 5,
+      "size": 6,
+      "proof_hex": [
+        "2012ef01da55cfa7716ea5de7e4f5aeec20c782ce6f09a0744695a094627a22a",
+        "0317029988efc51d071d53c5c3b33fcba5edd3c98652391e5a61c7d4b27ba18f"
+      ],
+      "proof_sides": [
+        "L",
+        "L"
+      ],
+      "expected_root_hex": "032cadf97a74721d8516c5ea572793ad6808286a5ed12cfc6a2532e5396c586e",
+      "expected_verdict": "included",
+      "check": "same rule as the five-leaf tree: recompute the root from this leaf, its index, the size and the path; it must equal expected_root_hex. The sibling sides here are the ones the split gives (LL) and they differ from what index parity would give (LR), so this vector refuses a parity-based verifier."
+    },
+    {
+      "id": "p-7-6",
+      "kind": "merkle_inclusion",
+      "leaves_utf8": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3",
+        "evidence-4",
+        "evidence-5",
+        "evidence-6",
+        "evidence-7"
+      ],
+      "leaf_utf8": "evidence-7",
+      "index": 6,
+      "size": 7,
+      "proof_hex": [
+        "ecb0d54e1efc6798dba01a5bb5a18a85b2849ff82074dab5fd62aac6d86d2059",
+        "0317029988efc51d071d53c5c3b33fcba5edd3c98652391e5a61c7d4b27ba18f"
+      ],
+      "proof_sides": [
+        "L",
+        "L"
+      ],
+      "expected_root_hex": "118eaaf405d8648563f5f22f7f802da6d36bb7a3aa4378d6529b015c4db532c3",
+      "expected_verdict": "included",
+      "check": "same rule as the five-leaf tree: recompute the root from this leaf, its index, the size and the path; it must equal expected_root_hex. The sibling sides here are the ones the split gives (LL) and they differ from what index parity would give (RL), so this vector refuses a parity-based verifier."
+    }
+  ]
+}

@@ -46,6 +46,14 @@ def k_of(n: int) -> int:
 
 
 def sides_from_split(size: int, index: int) -> list[str]:
+    """Sides bottom-up, matching the order the proof arrives in.
+
+    The walk below descends from the root, so it builds the list top-down; the
+    proof from audit_path() is leaf-first. Returning the top-down list here would
+    compare siblings against the wrong levels — a defect that stays invisible on
+    palindromic paths (all-right, or a single step) and shows up only on the
+    promoted edges. It showed up on 6 of the 8 six- and seven-leaf vectors.
+    """
     out, n, i = [], size, index
     while n > 1:
         k = k_of(n)
@@ -56,6 +64,7 @@ def sides_from_split(size: int, index: int) -> list[str]:
             out.append("left")
             i -= k
             n -= k
+    out.reverse()
     return out
 
 
@@ -132,11 +141,46 @@ def check_many(paths: list[pathlib.Path], parity: bool) -> tuple[int, list[str]]
     return rc, bad
 
 
+def div_table(sizes=range(2, 9)) -> list[tuple[int, int]]:
+    out = []
+    for n in sizes:
+        for i in range(n):
+            s = sides_from_split(n, i)
+            if len(s) != len(sides_from_parity(len(s), i)) or s != sides_from_parity(len(s), i):
+                out.append((n, i))
+    return out
+
+
+def check_table(vectors_path: pathlib.Path) -> int:
+    """The declared divergence table must equal the one computed from the rule.
+
+    A claim pair that is merely written down rots; this recomputes all pairs for
+    sizes 2..8 and refuses a file whose table disagrees with the rule it cites.
+    """
+    doc = json.loads(vectors_path.read_text(encoding="utf-8"))
+    declared = doc.get("divergence_table")
+    if declared is None:
+        print("%s: no divergence_table to check" % vectors_path.name)
+        return 0
+    got = {(r["size"], r["index"]) for r in declared}
+    want = set(div_table())
+    if got == want:
+        print("table ok: %d rows, sizes 2..8" % len(want))
+        return 0
+    print("TABLE MISMATCH")
+    for x in sorted(want - got):
+        print("  missing %s" % (x,))
+    for x in sorted(got - want):
+        print("  extra   %s" % (x,))
+    return 1
+
+
 def default_paths() -> list[pathlib.Path]:
     out = [DEFAULT_VECTORS]
-    edge = DEFAULT_VECTORS.with_name("vectors-edges-20261224.json")
-    if edge.exists():
-        out.append(edge)
+    for name in ("vectors-edges-20261224.json", "vectors-promoted-20261224.json"):
+        f = DEFAULT_VECTORS.with_name(name)
+        if f.exists():
+            out.append(f)
     return out
 
 
@@ -146,8 +190,12 @@ def main() -> int:
                     help="repeatable; defaults to vectors.json plus the additive edges file")
     ap.add_argument("--parity", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--table-check", action="store_true",
+                    help="recompute the submitted/parity divergence table for sizes 2..8")
     a = ap.parse_args()
     paths = [pathlib.Path(p) for p in a.vectors] if a.vectors else default_paths()
+    if a.table_check:
+        return max([check_table(p) for p in paths] + [0])
     if a.self_test:
         return self_test(paths)
     rcs, allbad = [], []
@@ -164,3 +212,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
