@@ -1,3 +1,91 @@
+## 0.6.0 — 2026-12-28（未发布：只在本树，未提交、未推、未上传、未存缴）
+
+本记录按 `VERSIONING.md` §3 的七项必填逐条给出，**每项都标了是实测还是未测**。
+七项里有一项（迁移向量 N+1→N）按本仓自己的纪律只能是 `UNKNOWN`——它要无关第三方跑，自己跑出来的不算。
+
+### 版本身份（§7 要求：说"当前版本"必须说在哪读的、哪天读的）
+
+| 位置 | 版本 | 怎么量的 |
+|---|---|---|
+| 本仓库（`pyproject.toml` / `server.json` ×2 / `uibc_core/__init__.py`） | **0.6.0** | `python tools/version_gate.py --static-only` → `GATE PASS: 版本来源一致` |
+| PyPI | **0.5.20** | `https://pypi.org/pypi/uibc-core/json` → `info.version`，2026-12-28 读 |
+| 归档 DOI 记录 | 未测（**[NV]**） | 本轮没去 DOI 本体读；不要引用任何"归档是某版本"的说法 |
+
+**这轮量出一个真缺陷**：抬版本之前，本树写 0.5.8 而 PyPI 已经是 0.5.20 —— 索引比仓库**超前 12 个 patch**，方向与 §7 当初记的相反（那次是仓库超前索引）。现在仓库 0.6.0 > 0.5.20，两半重新对齐；归档那一半仍 `[NV]`。
+`CITATION.cff` 故意不动：它里面写的 `version: "0.5.5"` 描述的是已归档的 0.5.5 快照，跟着包版本漂移就是造假。
+
+### 语料的身份（§5：语料是版本的一部分）
+
+- `conformance/manifest.json` 26,454 B，sha256 `fc2b578242f6ec06…`；`conformance/MANIFEST.sha256` 110,876 B，sha256 `a69ae45dcc7d6afe…`。
+- 用例 **58** 条（manifest 里的 `cases`），仓内 `conformance/cases` 下文件 456 个（含 oracle / failure corpus 支撑文件，不等于用例数）。
+
+## 0.6.0 归档（2026-12-28 构建，未钉、未上传）
+
+- `conformance/uibc-conformance-0.6.0.zip` —— **857,412 B**，sha256 `d68851cfdc9251a8…dfdc6e9`，内含 **456** 个用例文件，自带验证器（`run.py`）；同目录另有 `uibc-conformance-0.6.0.ARCHIVE.sha256`（5 条）。
+- **pin 未生成**：`python tools/make_release_pin.py --tag v0.6.0 --out anchors/pins/uibc-conformance-0.6.0.sha256` → `cannot pin v0.6.0: cannot read v0.6.0: gh: Sorry. Your account was suspended (HTTP 403)`。原因是远端读不到（账号被停用 / 无该 tag），不是本地打包错。
+- 因此 `STATUS.md` 里 conformance archive 一行如实显示 `missing`：**没有 pin 的归档不算归档**，这一页不替它圆场。`python tools/status_page.py --check` → `CURRENT`。
+
+### 1. Backward Compatibility（新验证器验旧包）
+
+**yes（有测试）**：`python tools/crossgen_run.py` → 7 行 **6 PASS / 0 FAIL / 1 UNKNOWN**，其中
+`new-agent-old-tool（upgrade）PASS`、`mixed-protocol-versions（compat）PASS`、`algorithm-upgrade（migration）PASS`、
+`anchor-migration（migration）PASS`、`historical-report-revalidation（history）PASS`、`delegation-chain-change（upgrade）PASS`。
+
+### 2. Forward Compatibility（旧验证器验新包）
+
+**INCONCLUSIVE，不是 PASS —— 而且是实跑出来的**，这是 §4 那条最重要的规则。
+`python tools/run_conformance.py --name "uibc-core in-repo verifier" --json` → `cases=58 passed=58 refused=52 ok=true`。
+其中 01–05 是"往包里加它不认识的东西"（追加 tree/chain、追加 evidence、追加 checkpoint、多声明一个文件）：
+五条全部落在 **`INCONCLUSIVE`**；06（正常封签包）为 `PASS`；07–58 为 `FAIL` 且报出的规则号与预期逐条一致。
+换句话说：**不认识的新字段不会被读成通过**，这一条有 5 条正例作证，不是声明。
+
+### 3. Breaking Changes
+
+无。本版不动 §1 的五个元素（证据信封结构、逐项摘要链与根、封签格式与 `key_id` 推导、三值判词、缺件必 `INCONCLUSIVE`）。
+按 §2 的分级，本版是 **minor**：`v0.5.8` 之后 441 个提交里有 357 行落在判词路径上（S20 封签 key 撤销与轮换、`outsider_rerun` 的"交付差异是证据不是失败"），判词语义虽未改定义，但落到验证器行为上足以构成"新能力"，故取 minor 而非 patch。
+
+### 4. Deprecation
+
+本版无废弃项；无移除。`did:ctid` / `did:oan` 仍是 validate-only，不是废弃，是未接解析通道。
+
+### 5. Migration（0.5.8 → 0.6.0）
+
+```bash
+pip install -U uibc-core==0.6.0        # 索引侧尚未发布，本版只在本树
+python tools/version_gate.py --static-only   # 期望 GATE PASS: 版本来源一致
+python tools/run_conformance.py --name "uibc-core in-repo verifier"   # 期望 cases=58 passed=58 refused=52
+python tools/crossgen_run.py                  # 期望 6 PASS / 0 FAIL / 1 UNKNOWN
+```
+包内 API 无改名、无删除；本次迁移只需换版本号与重跑上面三条。
+
+### 6. Security Impact
+
+- 修复/加固：S20 封签 key 撤销与轮换（被撤销 key 的有效封签不再通过）；`outsider_rerun` 把"交付渠道差异"与"内容失败"分开（此前混判）；
+  证据账本改为追加式、任何人可离线核（`#856`）；被拒包不得写高水位、既有标记不得被不可定位的头覆盖（S19）。
+- 未关闭：`old-agent-new-verifier` 仍 `UNKNOWN`（见下）；`did:wba` 未接；跨实现一致性仍只有本仓一个实现 + 2 个外部验证节点（见 `docs/EXTERNAL-NODES.md`，那是唯一数字源）。
+
+### 7. Interoperability Test（跑了哪份语料、哪个实现、什么结果）
+
+在 Windows / Python 3.12 上，用**本仓验证器**跑完 58 条语料：`passed=58 refused=52 ok=true`（`tools/run_conformance.py --name "uibc-core in-repo verifier" --json`，输出已留在本树）。
+**这是同操作者干跑，不是第三方实测**。第三方证据只有两个节点（node 001 Debian 13 / node 002 macOS，见 `docs/EXTERNAL-NODES.md`），本版没有新增节点。
+
+### 三项迁移测试集（§6）
+
+| 向量 | 期望判词（先写） | 实测 | 结果 |
+|---|---|---|---|
+| 1. 旧包 → 新验证器 | PASS | `crossgen_run.py` 行 `new-agent-old-tool` | PASS |
+| 2. 新包 → 旧验证器 | INCONCLUSIVE（绝不 PASS） | 需**无关第三方**跑 | **UNKNOWN**（原因：只有在无关系方跑过之后才算数） |
+| 3. 轮换前签名 → 轮换后验证 | PASS | `crossgen_run.py` 行 `anchor-migration` / `historical-report-revalidation` | PASS |
+
+### 状态
+
+**STATUS: NOT PUBLISHED.** 七项里六项有实测，第 2 项按纪律只能是 `UNKNOWN`；归档 DOI 记为 `[NV]`。
+本树未 commit、未 push、未上传索引、未存缴 Zenodo、未做 OTS、未发任何邮件。
+版本闸：`python tools/version_gate.py --static-only` → `GATE PASS: 版本来源一致`。
+
+
+# 以下为 0.6.0 之前逐条未发布记录（原样保留，作为本版证据明细）
+
 ## 未发布 — 2026-12-20（AER-1 1.6.2：从 1.5.7 的 143 推进到当前 144/144）
 
 - 按上游 corpus manifest 下载并逐文件核对 **73 文件 sha256**；`vector_count=144, check_count=147`，evaluated-set digest `sha256:90ad…305d`。两个独立工具（不 import `uibc_core`、不 import 发布方 runner）：`aer1_vector_replay.py` **49/49**、`aer1_receipt_verifier.py` **95/95**，合计 **144/144**。

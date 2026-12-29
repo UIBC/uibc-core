@@ -4,6 +4,8 @@ This document exists because "trust us" is not evidence. Everything below runs o
 
 ## Zero: the archive that needs no repository
 
+`conformance/uibc-conformance-0.6.0.zip` — sha256 `d68851cfdc9251a83ab212fae1187c8b5d25dc9642ad282c142d33d95dfdc6e9`, 857,412 bytes. Pin: `anchors/pins/uibc-conformance-0.6.0.sha256`. This is the archive the current tree ships; rebuild it with `python tools/build_conformance_bundle.py 0.6.0` and `sha256sum -c` the pin against the result.
+
 `conformance/uibc-conformance-0.5.5.zip` — sha256 `9cab24943117801ed4f02c8400a899916f237a1e2e668116eaac4accfb17932e`, 359,696 bytes. Pin: `anchors/pins/uibc-conformance-0.5.5.sha256`. The build is deterministic for a given tree, and this hash is reproducible only from the tree that produced it: `0.4.1` was built at commit `d72c4f9`, and rebuilding from today's tree gives `083c0dbc…` because the runner template was fixed afterwards. `tools/build_conformance_bundle.py` therefore refuses to overwrite a pinned archive whose bytes would change, and prints both hashes (measured 2026-11-20, exit 3). A version number names one set of bytes; "latest" does not. 
 
 One thing here is weaker than it reads: the archive's runner falls back to a

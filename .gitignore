@@ -16,6 +16,10 @@ tools/out/rekor_ec_key.pem
 
 # built outside-kit archives
 dist/
+
+# local build products (setuptools build/lib, never a source file; untracked
+# until 2026-12-29, where it kept a full second copy of the package in the tree)
+/build/
 /reports/
 
 # wheels fetched once and installed from disk by CI (see docs/supply-chain-pinning.md)

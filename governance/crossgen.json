@@ -1,8 +1,8 @@
 {
   "note": "由 tools/crossgen_run.py 实跑生成；PASS 必须带日志，UNKNOWN 必须带原因。",
-  "ran_at": "2026-12-09T18:26:14+00:00",
+  "ran_at": "2026-12-27T16:42:02+00:00",
   "python": "3.13.16",
-  "platform": "Windows-10-10.0.19045-SP0",
+  "platform": "Windows-11-10.0.22631-SP0",
   "scenarios": [
     {
       "scenario": "new-agent-old-tool",
