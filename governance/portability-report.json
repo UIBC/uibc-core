@@ -1,7 +1,7 @@
 {
   "schema": "uibc-portability-report/1",
-  "as_of": "2026-12-09",
-  "bundle_digest": "b54fd5eeaa9dd0bfeb55e378df277d1e361918619914a91655b65fa8544fd09d",
+  "as_of": "2026-12-27",
+  "bundle_digest": "c466d7e5475909c6b746fb369dd51b47594072f89e46250e93b745f5c5e0abba",
   "kinds": {
     "IDENTITY": {
       "label": "identities and identifier records",
@@ -70,7 +70,7 @@
         "ok": true,
         "notes": [
           "80 entries read in full, 0 by reference only",
-          "bundle dated 2026-12-09, rule v0.5.8, verifier uibc_core.verify"
+          "bundle dated 2026-12-27, rule v0.5.8, verifier uibc_core.verify"
         ],
         "problems": []
       },
@@ -79,7 +79,7 @@
         "ok": true,
         "notes": [
           "80 entries read in full, 0 by reference only",
-          "bundle dated 2026-12-09, rule v0.5.8, verifier uibc_core.verify"
+          "bundle dated 2026-12-27, rule v0.5.8, verifier uibc_core.verify"
         ],
         "problems": []
       }

@@ -70,7 +70,7 @@
       "state": "MET"
     },
     {
-      "detail": "a low-resource mode exists: ceiling 8 MB of Python allocations enforced, peak flat as evidence grows 1 MB -> 16 MB (measured=False) and as packages grow 1 -> 12 (measured=False), and the run refuses to answer when the ceiling would be crossed (measured=False)",
+      "detail": "a low-resource mode exists: ceiling 8 MB of Python allocations enforced, peak flat as evidence grows 1 MB -> 16 MB (measured=False) and as packages grow 1 -> 12 (measured=False), and the run refuses to answer when the ceiling would be crossed (measured=True)",
       "gap": "either the peak still grows with the input, or no ceiling is enforced",
       "id": "RESOURCE_FLOOR",
       "state": "PARTIAL"
@@ -124,7 +124,7 @@
       "flat_with_count": false,
       "flat_with_size": false,
       "ran": false,
-      "refused_when_over": false
+      "refused_when_over": true
     },
     "resources": {
       "ran": true,

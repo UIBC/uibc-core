@@ -156,6 +156,7 @@ anchors/pins/uibc-conformance-0.5.5.sha256
 anchors/pins/uibc-conformance-0.5.6.sha256
 anchors/pins/uibc-conformance-0.5.7.sha256
 anchors/pins/uibc-conformance-0.5.8.sha256
+anchors/pins/uibc-conformance-0.6.0.sha256
 anchors/pins/uibc-conformance-0.7.0.sha256
 anchors/pins/uibc-core-0.4.0.sha256
 anchors/pins/uibc-core-0.4.1.sha256
@@ -1129,6 +1130,8 @@ conformance/uibc-conformance-0.5.5.zip
 conformance/uibc-conformance-0.5.6.zip
 conformance/uibc-conformance-0.5.7.zip
 conformance/uibc-conformance-0.5.8.zip
+conformance/uibc-conformance-0.6.0.ARCHIVE.sha256
+conformance/uibc-conformance-0.6.0.zip
 conformance/uibc-conformance-0.7.0.zip
 contest/BENCHMARK.md
 contest/BENCHMARKING.md
@@ -1441,6 +1444,8 @@ docs/PARITY-RECOMPUTE.md
 docs/PARITY-SENSITIVITY.md
 docs/PARITY-TABLE.json
 docs/PARITY.md
+docs/PASSPORT-LAYER.md
+docs/PASSPORT-LAYER.zh-CN.md
 docs/PASSPORT-MATRIX-BOARD.html
 docs/PASSPORT-MATRIX.json
 docs/PASSPORT-MATRIX.md
@@ -3243,6 +3248,7 @@ tools/latency_probe.py
 tools/ledger_check.py
 tools/lens_review.py
 tools/lgd_eval.py
+tools/lgd_six.py
 tools/live_pointer_audit.py
 tools/make_bid_fixture.py
 tools/make_release_bundle.py

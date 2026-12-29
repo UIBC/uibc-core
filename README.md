@@ -73,8 +73,8 @@ Fetch it anonymously, without cloning (no login, no token — measured 2026-11-2
 
 ```bash
 curl -fL -o corpus.zip \
-  https://github.com/UIBC/uibc-core/raw/main/conformance/uibc-conformance-0.5.8.zip
-sha256sum corpus.zip   # a5c0e5b703ee8dd9293844d759df9cf2fad2b865c9271c98c7548393ddf71ffc, 389,203 bytes
+  https://github.com/UIBC/uibc-core/raw/main/conformance/uibc-conformance-0.6.0.zip
+sha256sum corpus.zip   # d68851cfdc9251a83ab212fae1187c8b5d25dc9642ad282c142d33d95dfdc6e9, 857,412 bytes
 unzip -q corpus.zip -d corpus && cd corpus && python run.py
 ```
 

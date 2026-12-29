@@ -14,7 +14,6 @@ APIS / AIP ×2），方法是"装他们的实现、按他们的规范复现"。�
 import json
 import os
 import sys
-import time
 
 SRC = os.environ.get("LGD_PASSPORT_SRC")
 if SRC:
